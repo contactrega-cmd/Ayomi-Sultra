@@ -1,39 +1,72 @@
 {
-  "updated_period": "November 2026 (Posisi s.d. 24/11/2026 - BI PIHPS)",
+  "updated_period": "Desember 2026 (Posisi s.d. 01/12/2026 - BI PIHPS)",
   "headline": {
     "title": "Perkembangan Harga 10 Komoditas Pangan Strategis (PIHPS Sultra)",
-    "description": "Perkembangan harga 10 komoditas pangan strategis posisi terkini Bank Indonesia PIHPS menunjukkan bahwa 1 komoditas stabil, 7 komoditas turun, dan 2 komoditas mengalami kenaikan terutama Gula Pasir (+2.81%), Beras (+0.32%), dan Bawang Merah (+0.0%).",
+    "description": "Perkembangan harga 10 komoditas pangan strategis posisi terkini Bank Indonesia PIHPS menunjukkan bahwa 6 komoditas stabil, 2 komoditas turun, dan 2 komoditas mengalami kenaikan terutama Daging Ayam (+6.13%), Cabai Rawit (+0.52%), dan Beras (+0.0%).",
     "summary_stats": {
-      "stabil": 1,
-      "turun": 7,
+      "stabil": 6,
+      "turun": 2,
       "naik": 2
     }
   },
   "komoditas_10": [
     {
       "no": 1,
-      "komoditas": "Gula Pasir",
-      "icon": "🍬",
-      "september": 21350,
-      "oktober": 21950,
-      "mtd_pct": 2.81,
+      "komoditas": "Daging Ayam",
+      "icon": "🍗",
+      "september": 32650,
+      "oktober": 34650,
+      "mtd_pct": 6.13,
       "status": "naik",
       "status_label": "Naik",
       "satuan": "kg"
     },
     {
       "no": 2,
-      "komoditas": "Beras",
-      "icon": "🌾",
-      "september": 15850,
-      "oktober": 15900,
-      "mtd_pct": 0.32,
+      "komoditas": "Cabai Rawit",
+      "icon": "🔥",
+      "september": 125000,
+      "oktober": 125650,
+      "mtd_pct": 0.52,
       "status": "naik",
       "status_label": "Naik",
       "satuan": "kg"
     },
     {
       "no": 3,
+      "komoditas": "Beras",
+      "icon": "🌾",
+      "september": 15900,
+      "oktober": 15900,
+      "mtd_pct": 0.0,
+      "status": "stabil",
+      "status_label": "Stabil",
+      "satuan": "kg"
+    },
+    {
+      "no": 4,
+      "komoditas": "Daging Sapi",
+      "icon": "🥩",
+      "september": 138750,
+      "oktober": 138750,
+      "mtd_pct": 0.0,
+      "status": "stabil",
+      "status_label": "Stabil",
+      "satuan": "kg"
+    },
+    {
+      "no": 5,
+      "komoditas": "Telur Ayam",
+      "icon": "🥚",
+      "september": 28350,
+      "oktober": 28350,
+      "mtd_pct": 0.0,
+      "status": "stabil",
+      "status_label": "Stabil",
+      "satuan": "kg"
+    },
+    {
+      "no": 6,
       "komoditas": "Bawang Merah",
       "icon": "🧅",
       "september": 39400,
@@ -44,67 +77,34 @@
       "satuan": "kg"
     },
     {
-      "no": 4,
+      "no": 7,
       "komoditas": "Minyak Goreng",
       "icon": "🍾",
-      "september": 24800,
+      "september": 24750,
       "oktober": 24750,
-      "mtd_pct": -0.2,
-      "status": "turun",
-      "status_label": "Turun",
-      "satuan": "kg"
-    },
-    {
-      "no": 5,
-      "komoditas": "Daging Sapi",
-      "icon": "🥩",
-      "september": 139400,
-      "oktober": 138750,
-      "mtd_pct": -0.47,
-      "status": "turun",
-      "status_label": "Turun",
-      "satuan": "kg"
-    },
-    {
-      "no": 6,
-      "komoditas": "Bawang Putih",
-      "icon": "🧄",
-      "september": 45650,
-      "oktober": 45400,
-      "mtd_pct": -0.55,
-      "status": "turun",
-      "status_label": "Turun",
-      "satuan": "kg"
-    },
-    {
-      "no": 7,
-      "komoditas": "Cabai Rawit",
-      "icon": "🔥",
-      "september": 126600,
-      "oktober": 125000,
-      "mtd_pct": -1.26,
-      "status": "turun",
-      "status_label": "Turun",
+      "mtd_pct": 0.0,
+      "status": "stabil",
+      "status_label": "Stabil",
       "satuan": "kg"
     },
     {
       "no": 8,
-      "komoditas": "Telur Ayam",
-      "icon": "🥚",
-      "september": 28850,
-      "oktober": 28350,
-      "mtd_pct": -1.73,
-      "status": "turun",
-      "status_label": "Turun",
+      "komoditas": "Gula Pasir",
+      "icon": "🍬",
+      "september": 21950,
+      "oktober": 21950,
+      "mtd_pct": 0.0,
+      "status": "stabil",
+      "status_label": "Stabil",
       "satuan": "kg"
     },
     {
       "no": 9,
-      "komoditas": "Daging Ayam",
-      "icon": "🍗",
-      "september": 36550,
-      "oktober": 32650,
-      "mtd_pct": -10.67,
+      "komoditas": "Bawang Putih",
+      "icon": "🧄",
+      "september": 45400,
+      "oktober": 44750,
+      "mtd_pct": -1.43,
       "status": "turun",
       "status_label": "Turun",
       "satuan": "kg"
@@ -113,9 +113,9 @@
       "no": 10,
       "komoditas": "Cabai Merah",
       "icon": "🌶️",
-      "september": 80950,
-      "oktober": 63450,
-      "mtd_pct": -21.62,
+      "september": 63450,
+      "oktober": 60650,
+      "mtd_pct": -4.41,
       "status": "turun",
       "status_label": "Turun",
       "satuan": "kg"
@@ -137,6 +137,6 @@
     "Sep Pekan III",
     "Sep Pekan IV",
     "Okt Pekan I",
-    "Okt (24/11/2026)"
+    "Okt (01/12/2026)"
   ]
 }

@@ -440,9 +440,19 @@ function buildKuadranScatterSvg(commObj, isZoomMode) {
   }
   const candX = [...candXSet];
   const candY = [];
-  if (yAbove >= dataTopPx - 2) candY.push({ y: yAbove, isAbove: true });
-  if (yBelow + pillH <= dataBotPx + 6) candY.push({ y: yBelow, isAbove: false });
-  if (candY.length === 0) candY.push({ y: Math.max(plotT + 4, yAbove), isAbove: true });
+  const tryAddCandY = (yVal, isAbove, shiftPen) => {
+    if (yVal >= dataTopPx - 2 && (yVal + pillH) <= dataBotPx + 6) {
+      candY.push({ y: yVal, isAbove, shiftPen });
+    }
+  };
+  tryAddCandY(yAbove, true, 0);
+  tryAddCandY(yBelow, false, 0);
+  [12, 24, 36].forEach((dy, idx) => {
+    const pen = 50 * (idx + 1);
+    tryAddCandY(yAbove - dy, true, pen);
+    tryAddCandY(yBelow + dy, false, pen + 10);
+  });
+  if (candY.length === 0) candY.push({ y: Math.max(plotT + 4, yAbove), isAbove: true, shiftPen: 0 });
 
   let bestPill = { x: candX[0], y: candY[0].y, score: Infinity };
   candX.forEach(cx => {
@@ -450,7 +460,7 @@ function buildKuadranScatterSvg(commObj, isZoomMode) {
     const distFromEdge = Math.min(cx - (plotL + 8), maxPillX - cx);
     candY.forEach(cyObj => {
       const cy = cyObj.y;
-      let sc = (cyObj.isAbove ? 0 : 4) + distFromEdge * 0.08;
+      let sc = (cyObj.isAbove ? 0 : 4) + (cyObj.shiftPen || 0) + distFromEdge * 0.08;
       if (crossesZero) sc += 30;
       ptsGeo.forEach(g => {
         const nx = Math.max(cx, Math.min(g.px, cx + pillW));
@@ -471,6 +481,11 @@ function buildKuadranScatterSvg(commObj, isZoomMode) {
   const pillY = bestPill.y;
   const pillRect = { x1: pillX, y1: pillY, x2: pillX + pillW, y2: pillY + pillH };
 
+  if (Math.abs((pillY + pillH / 2) - dBarY) > pillH * 0.9) {
+    const tickX = (pillX + pillW / 2).toFixed(1);
+    const tickY1 = (pillY + pillH < dBarY ? pillY + pillH : pillY).toFixed(1);
+    svg += `<line x1="${tickX}" y1="${tickY1}" x2="${tickX}" y2="${dBarY.toFixed(1)}" stroke="#64748b" stroke-width="0.9" stroke-dasharray="2 2" opacity="0.85" />`;
+  }
   svg += `<rect x="${pillX.toFixed(1)}" y="${pillY.toFixed(1)}" width="${pillW}" height="${pillH}" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="0.95" opacity="0.96" />`;
   svg += `<text x="${(pillX + pillW / 2).toFixed(1)}" y="${(pillY + 11.8).toFixed(1)}" text-anchor="middle" font-size="${pillFs}" font-weight="800" fill="#1e293b">${dBarText}</text>`;
 

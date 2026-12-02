@@ -384,7 +384,7 @@ def sync_pihps_data():
     for rec in all_records:
         h = rec.get("harga_harian_terkini", {})
         for d in list(h.keys()):
-            if ("/10/2026" in d or "/11/2026" in d) and d not in sorted_daily_dates:
+            if ("/10/2026" in d or "/11/2026" in d or "/12/2026" in d) and d not in sorted_daily_dates:
                 del h[d]
 
     print("\n" + "=" * 85)
@@ -459,7 +459,7 @@ def sync_pihps_data():
     # Bersihkan tanggal yang belum dirilis resmi
     for cname in list(daily_lookup.keys()):
         for d in list(daily_lookup[cname].keys()):
-            if ("/10/2026" in d or "/11/2026" in d) and d not in sorted_daily_dates:
+            if ("/10/2026" in d or "/11/2026" in d or "/12/2026" in d) and d not in sorted_daily_dates:
                 del daily_lookup[cname][d]
 
     with open(lookup_path, "w", encoding="utf-8") as f:
@@ -481,7 +481,7 @@ def sync_pihps_data():
 
             # Bersihkan tanggal belum rilis
             for d in list(row.keys()):
-                if ("/10/2026" in d or "/11/2026" in d) and d not in sorted_daily_dates and d not in ("no", "name", "level", "id", "cat_id"):
+                if ("/10/2026" in d or "/11/2026" in d or "/12/2026" in d) and d not in sorted_daily_dates and d not in ("no", "name", "level", "id", "cat_id"):
                     del row[d]
 
         with open(jul_oct_path, "w", encoding="utf-8") as f:
