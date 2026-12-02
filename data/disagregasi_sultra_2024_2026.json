@@ -2,10 +2,10 @@
   "metadata": {
     "judul": "Disagregasi Inflasi IHK Sulawesi Tenggara & 4 Kota IHK: CI, AP, dan VF",
     "sumber": "Badan Pusat Statistik (BPS) & Kertas Kerja Inflasi TD 2022_Project Integrasi_FPKP KPw BI Provinsi Sulawesi Tenggara",
-    "periode": "Januari 2024 - Oktober 2026",
-    "periode_terkini": "Okt '26",
-    "periode_lengkap": "Oktober 2026",
-    "bulan_angka_terkini": 10,
+    "periode": "Januari 2024 - November 2026",
+    "periode_terkini": "Nov '26",
+    "periode_lengkap": "November 2026",
+    "bulan_angka_terkini": 11,
     "tahun_terkini": 2026,
     "tahun_dasar": "2022 = 100",
     "daftar_wilayah": [
@@ -39,13 +39,13 @@
           "color_theme": "indigo",
           "status": "Di Atas Target",
           "status_cls": "bg-rose-100 text-rose-800 border-rose-200",
-          "yoy_terkini": 4.74,
-          "mtm_terkini": -0.04,
-          "andil_yoy_terkini": 4.74,
-          "andil_mtm_terkini": -0.04,
-          "ihk_terkini": 114.57,
-          "trend_note": "▼ Terkendali",
-          "trend_cls": "text-emerald-700"
+          "yoy_terkini": 4.93,
+          "mtm_terkini": 0.17,
+          "andil_yoy_terkini": 4.93,
+          "andil_mtm_terkini": 0.17,
+          "ihk_terkini": 114.76,
+          "trend_note": "▲ Tren Naik",
+          "trend_cls": "text-rose-600"
         },
         {
           "key": "ci",
@@ -55,11 +55,11 @@
           "color_theme": "sky",
           "status": "Bobot: 61.49%",
           "status_cls": "bg-sky-100 text-sky-800 border-sky-200",
-          "yoy_terkini": 3.45,
-          "mtm_terkini": 0.01,
-          "andil_yoy_terkini": 2.12,
-          "andil_mtm_terkini": 0.01,
-          "ihk_terkini": 110.8,
+          "yoy_terkini": 3.57,
+          "mtm_terkini": 0.23,
+          "andil_yoy_terkini": 2.2,
+          "andil_mtm_terkini": 0.14,
+          "ihk_terkini": 111.06,
           "trend_note": "Pilar Utama (61.5%)",
           "trend_cls": "text-sky-700 font-bold"
         },
@@ -71,11 +71,11 @@
           "color_theme": "amber",
           "status": "Bobot: 19.85%",
           "status_cls": "bg-amber-100 text-amber-800 border-amber-200",
-          "yoy_terkini": 4.83,
-          "mtm_terkini": -0.02,
-          "andil_yoy_terkini": 0.96,
-          "andil_mtm_terkini": -0.0,
-          "ihk_terkini": 119.26,
+          "yoy_terkini": 4.63,
+          "mtm_terkini": 0.15,
+          "andil_yoy_terkini": 0.92,
+          "andil_mtm_terkini": 0.03,
+          "ihk_terkini": 119.44,
           "trend_note": "Tarif & Transportasi",
           "trend_cls": "text-amber-700 font-bold"
         },
@@ -87,11 +87,11 @@
           "color_theme": "rose",
           "status": "Bobot: 18.65%",
           "status_cls": "bg-rose-100 text-rose-800 border-rose-200",
-          "yoy_terkini": 8.73,
-          "mtm_terkini": -0.22,
-          "andil_yoy_terkini": 1.63,
-          "andil_mtm_terkini": -0.04,
-          "ihk_terkini": 122.02,
+          "yoy_terkini": 9.6,
+          "mtm_terkini": -0.02,
+          "andil_yoy_terkini": 1.79,
+          "andil_mtm_terkini": -0.0,
+          "ihk_terkini": 122.0,
           "trend_note": "Komponen Paling Bergejolak",
           "trend_cls": "text-rose-700 font-bold"
         }
@@ -106,10 +106,10 @@
           "bulan_singkat": "Jan",
           "umum": {
             "ihk": 105.42,
-            "mtm": -0.03,
-            "andil_mtm": -0.03,
-            "yoy": 2.46,
-            "andil_yoy": 2.46
+            "mtm": 61.51,
+            "andil_mtm": 61.51,
+            "yoy": 132.05,
+            "andil_yoy": 132.05
           },
           "ci": {
             "ihk": 103.29,
@@ -151,8 +151,8 @@
             "ihk": 105.62,
             "mtm": 0.19,
             "andil_mtm": 0.19,
-            "yoy": 2.9,
-            "andil_yoy": 2.9
+            "yoy": 133.36,
+            "andil_yoy": 133.36
           },
           "ci": {
             "ihk": 103.48,
@@ -194,8 +194,8 @@
             "ihk": 106.28,
             "mtm": 0.62,
             "andil_mtm": 0.62,
-            "yoy": 2.93,
-            "andil_yoy": 2.93
+            "yoy": 66.74,
+            "andil_yoy": 66.74
           },
           "ci": {
             "ihk": 103.45,
@@ -237,8 +237,8 @@
             "ihk": 106.78,
             "mtm": 0.47,
             "andil_mtm": 0.47,
-            "yoy": 2.93,
-            "andil_yoy": 2.93
+            "yoy": 66.82,
+            "andil_yoy": 66.82
           },
           "ci": {
             "ihk": 103.57,
@@ -280,8 +280,8 @@
             "ihk": 106.89,
             "mtm": 0.1,
             "andil_mtm": 0.1,
-            "yoy": 2.57,
-            "andil_yoy": 2.57
+            "yoy": 132.22,
+            "andil_yoy": 132.22
           },
           "ci": {
             "ihk": 103.85,
@@ -323,8 +323,8 @@
             "ihk": 106.79,
             "mtm": -0.09,
             "andil_mtm": -0.09,
-            "yoy": 2.35,
-            "andil_yoy": 2.35
+            "yoy": 65.44,
+            "andil_yoy": 65.44
           },
           "ci": {
             "ihk": 103.93,
@@ -366,8 +366,8 @@
             "ihk": 106.62,
             "mtm": -0.16,
             "andil_mtm": -0.16,
-            "yoy": 1.73,
-            "andil_yoy": 1.73
+            "yoy": 130.33,
+            "andil_yoy": 130.33
           },
           "ci": {
             "ihk": 104.2,
@@ -409,8 +409,8 @@
             "ihk": 106.33,
             "mtm": -0.27,
             "andil_mtm": -0.27,
-            "yoy": 1.62,
-            "andil_yoy": 1.62
+            "yoy": 129.46,
+            "andil_yoy": 129.46
           },
           "ci": {
             "ihk": 104.26,
@@ -452,8 +452,8 @@
             "ihk": 106.12,
             "mtm": -0.2,
             "andil_mtm": -0.2,
-            "yoy": 1.06,
-            "andil_yoy": 1.06
+            "yoy": 63.26,
+            "andil_yoy": 63.26
           },
           "ci": {
             "ihk": 104.36,
@@ -495,8 +495,8 @@
             "ihk": 105.94,
             "mtm": -0.17,
             "andil_mtm": -0.17,
-            "yoy": 0.71,
-            "andil_yoy": 0.71
+            "yoy": 127.98,
+            "andil_yoy": 127.98
           },
           "ci": {
             "ihk": 104.42,
@@ -538,8 +538,8 @@
             "ihk": 106.25,
             "mtm": 0.29,
             "andil_mtm": 0.29,
-            "yoy": 1.05,
-            "andil_yoy": 1.05
+            "yoy": 128.45,
+            "andil_yoy": 128.45
           },
           "ci": {
             "ihk": 104.49,
@@ -581,8 +581,8 @@
             "ihk": 106.56,
             "mtm": 0.29,
             "andil_mtm": 0.29,
-            "yoy": 1.05,
-            "andil_yoy": 1.05
+            "yoy": 63.26,
+            "andil_yoy": 63.26
           },
           "ci": {
             "ihk": 104.61,
@@ -1355,8 +1355,8 @@
             "ihk": 114.6,
             "mtm": 1.29,
             "andil_mtm": 1.29,
-            "yoy": 1.29,
-            "andil_yoy": 1.29
+            "yoy": 4.68,
+            "andil_yoy": 4.68
           },
           "ci": {
             "ihk": 109.87,
@@ -1558,6 +1558,49 @@
             "yoy": 3.99,
             "andil_yoy": 0.25
           }
+        },
+        {
+          "periode": "2026-11",
+          "tahun": 2026,
+          "bulan": 11,
+          "periode_str": "November 2026",
+          "periode_singkat": "Nov '26",
+          "bulan_singkat": "Nov",
+          "umum": {
+            "ihk": 114.76,
+            "mtm": 0.17,
+            "andil_mtm": 0.17,
+            "yoy": 4.93,
+            "andil_yoy": 4.93
+          },
+          "ci": {
+            "ihk": 111.06,
+            "mtm": 0.23,
+            "andil_mtm": 0.14,
+            "yoy": 3.57,
+            "andil_yoy": 2.2
+          },
+          "ap": {
+            "ihk": 119.44,
+            "mtm": 0.15,
+            "andil_mtm": 0.03,
+            "yoy": 4.63,
+            "andil_yoy": 0.92
+          },
+          "vf": {
+            "ihk": 122.0,
+            "mtm": -0.02,
+            "andil_mtm": -0.0,
+            "yoy": 9.6,
+            "andil_yoy": 1.79
+          },
+          "ikan": {
+            "ihk": 107.74,
+            "mtm": -0.86,
+            "andil_mtm": -0.05,
+            "yoy": 1.56,
+            "andil_yoy": 0.1
+          }
         }
       ]
     },
@@ -1583,13 +1626,13 @@
           "color_theme": "indigo",
           "status": "Di Atas Target",
           "status_cls": "bg-rose-100 text-rose-800 border-rose-200",
-          "yoy_terkini": 4.47,
-          "mtm_terkini": -0.14,
-          "andil_yoy_terkini": 4.47,
-          "andil_mtm_terkini": -0.14,
-          "ihk_terkini": 113.56,
-          "trend_note": "▼ Terkendali",
-          "trend_cls": "text-emerald-700"
+          "yoy_terkini": 4.62,
+          "mtm_terkini": 0.2,
+          "andil_yoy_terkini": 4.62,
+          "andil_mtm_terkini": 0.2,
+          "ihk_terkini": 113.79,
+          "trend_note": "▲ Tren Naik",
+          "trend_cls": "text-rose-600"
         },
         {
           "key": "ci",
@@ -1599,11 +1642,11 @@
           "color_theme": "sky",
           "status": "Bobot: 64.47%",
           "status_cls": "bg-sky-100 text-sky-800 border-sky-200",
-          "yoy_terkini": 2.81,
-          "mtm_terkini": -0.1,
-          "andil_yoy_terkini": 1.81,
-          "andil_mtm_terkini": -0.06,
-          "ihk_terkini": 109.94,
+          "yoy_terkini": 3.08,
+          "mtm_terkini": 0.31,
+          "andil_yoy_terkini": 1.99,
+          "andil_mtm_terkini": 0.2,
+          "ihk_terkini": 110.28,
           "trend_note": "Pilar Utama (64.5%)",
           "trend_cls": "text-sky-700 font-bold"
         },
@@ -1615,11 +1658,11 @@
           "color_theme": "amber",
           "status": "Bobot: 18.96%",
           "status_cls": "bg-amber-100 text-amber-800 border-amber-200",
-          "yoy_terkini": 7.5,
-          "mtm_terkini": 0.13,
-          "andil_yoy_terkini": 1.42,
+          "yoy_terkini": 6.86,
+          "mtm_terkini": 0.11,
+          "andil_yoy_terkini": 1.3,
           "andil_mtm_terkini": 0.02,
-          "ihk_terkini": 120.85,
+          "ihk_terkini": 120.98,
           "trend_note": "Tarif & Transportasi",
           "trend_cls": "text-amber-700 font-bold"
         },
@@ -1631,11 +1674,11 @@
           "color_theme": "rose",
           "status": "Bobot: 16.57%",
           "status_cls": "bg-rose-100 text-rose-800 border-rose-200",
-          "yoy_terkini": 7.11,
-          "mtm_terkini": -0.62,
-          "andil_yoy_terkini": 1.18,
-          "andil_mtm_terkini": -0.1,
-          "ihk_terkini": 119.3,
+          "yoy_terkini": 7.8,
+          "mtm_terkini": -0.04,
+          "andil_yoy_terkini": 1.29,
+          "andil_mtm_terkini": -0.01,
+          "ihk_terkini": 119.25,
           "trend_note": "Komponen Paling Bergejolak",
           "trend_cls": "text-rose-700 font-bold"
         }
@@ -1652,8 +1695,8 @@
             "ihk": 104.73,
             "mtm": -0.46,
             "andil_mtm": -0.46,
-            "yoy": 1.92,
-            "andil_yoy": 1.92
+            "yoy": 42.06,
+            "andil_yoy": 42.06
           },
           "ci": {
             "ihk": 103.69,
@@ -1695,8 +1738,8 @@
             "ihk": 104.76,
             "mtm": 0.03,
             "andil_mtm": 0.03,
-            "yoy": 2.27,
-            "andil_yoy": 2.27
+            "yoy": 42.78,
+            "andil_yoy": 42.78
           },
           "ci": {
             "ihk": 103.87,
@@ -1824,8 +1867,8 @@
             "ihk": 106.67,
             "mtm": 0.09,
             "andil_mtm": 0.09,
-            "yoy": 2.55,
-            "andil_yoy": 2.55
+            "yoy": 42.74,
+            "andil_yoy": 42.74
           },
           "ci": {
             "ihk": 103.99,
@@ -1910,8 +1953,8 @@
             "ihk": 106.47,
             "mtm": -0.22,
             "andil_mtm": -0.22,
-            "yoy": 2.02,
-            "andil_yoy": 2.02
+            "yoy": 41.64,
+            "andil_yoy": 41.64
           },
           "ci": {
             "ihk": 104.41,
@@ -1953,8 +1996,8 @@
             "ihk": 106.16,
             "mtm": -0.29,
             "andil_mtm": -0.29,
-            "yoy": 1.62,
-            "andil_yoy": 1.62
+            "yoy": 41.21,
+            "andil_yoy": 41.21
           },
           "ci": {
             "ihk": 104.42,
@@ -2039,8 +2082,8 @@
             "ihk": 105.67,
             "mtm": -0.17,
             "andil_mtm": -0.17,
-            "yoy": 0.71,
-            "andil_yoy": 0.71
+            "yoy": 40.03,
+            "andil_yoy": 40.03
           },
           "ci": {
             "ihk": 104.56,
@@ -2082,8 +2125,8 @@
             "ihk": 105.82,
             "mtm": 0.14,
             "andil_mtm": 0.14,
-            "yoy": 0.79,
-            "andil_yoy": 0.79
+            "yoy": 39.99,
+            "andil_yoy": 39.99
           },
           "ci": {
             "ihk": 104.49,
@@ -3102,6 +3145,49 @@
             "yoy": 2.8,
             "andil_yoy": 0.16
           }
+        },
+        {
+          "periode": "2026-11",
+          "tahun": 2026,
+          "bulan": 11,
+          "periode_str": "November 2026",
+          "periode_singkat": "Nov '26",
+          "bulan_singkat": "Nov",
+          "umum": {
+            "ihk": 113.79,
+            "mtm": 0.2,
+            "andil_mtm": 0.2,
+            "yoy": 4.62,
+            "andil_yoy": 4.62
+          },
+          "ci": {
+            "ihk": 110.28,
+            "mtm": 0.31,
+            "andil_mtm": 0.2,
+            "yoy": 3.08,
+            "andil_yoy": 1.99
+          },
+          "ap": {
+            "ihk": 120.98,
+            "mtm": 0.11,
+            "andil_mtm": 0.02,
+            "yoy": 6.86,
+            "andil_yoy": 1.3
+          },
+          "vf": {
+            "ihk": 119.25,
+            "mtm": -0.04,
+            "andil_mtm": -0.01,
+            "yoy": 7.8,
+            "andil_yoy": 1.29
+          },
+          "ikan": {
+            "ihk": 98.08,
+            "mtm": -1.37,
+            "andil_mtm": -0.08,
+            "yoy": -0.25,
+            "andil_yoy": -0.01
+          }
         }
       ]
     },
@@ -3127,11 +3213,11 @@
           "color_theme": "indigo",
           "status": "Di Atas Target",
           "status_cls": "bg-rose-100 text-rose-800 border-rose-200",
-          "yoy_terkini": 4.84,
-          "mtm_terkini": 0.58,
-          "andil_yoy_terkini": 4.84,
-          "andil_mtm_terkini": 0.58,
-          "ihk_terkini": 115.71,
+          "yoy_terkini": 5.18,
+          "mtm_terkini": 0.48,
+          "andil_yoy_terkini": 5.18,
+          "andil_mtm_terkini": 0.48,
+          "ihk_terkini": 116.27,
           "trend_note": "▲ Tren Naik",
           "trend_cls": "text-rose-600"
         },
@@ -3143,11 +3229,11 @@
           "color_theme": "sky",
           "status": "Bobot: 61.52%",
           "status_cls": "bg-sky-100 text-sky-800 border-sky-200",
-          "yoy_terkini": 4.13,
-          "mtm_terkini": 0.17,
-          "andil_yoy_terkini": 2.54,
-          "andil_mtm_terkini": 0.1,
-          "ihk_terkini": 111.11,
+          "yoy_terkini": 4.06,
+          "mtm_terkini": 0.2,
+          "andil_yoy_terkini": 2.5,
+          "andil_mtm_terkini": 0.12,
+          "ihk_terkini": 111.33,
           "trend_note": "Pilar Utama (61.5%)",
           "trend_cls": "text-sky-700 font-bold"
         },
@@ -3159,11 +3245,11 @@
           "color_theme": "amber",
           "status": "Bobot: 21.90%",
           "status_cls": "bg-amber-100 text-amber-800 border-amber-200",
-          "yoy_terkini": 5.28,
-          "mtm_terkini": -0.37,
-          "andil_yoy_terkini": 1.16,
-          "andil_mtm_terkini": -0.08,
-          "ihk_terkini": 117.96,
+          "yoy_terkini": 5.74,
+          "mtm_terkini": 0.56,
+          "andil_yoy_terkini": 1.26,
+          "andil_mtm_terkini": 0.12,
+          "ihk_terkini": 118.62,
           "trend_note": "Tarif & Transportasi",
           "trend_cls": "text-amber-700 font-bold"
         },
@@ -3175,11 +3261,11 @@
           "color_theme": "rose",
           "status": "Bobot: 16.58%",
           "status_cls": "bg-rose-100 text-rose-800 border-rose-200",
-          "yoy_terkini": 6.59,
-          "mtm_terkini": 3.12,
-          "andil_yoy_terkini": 1.09,
-          "andil_mtm_terkini": 0.52,
-          "ihk_terkini": 129.82,
+          "yoy_terkini": 8.18,
+          "mtm_terkini": 1.28,
+          "andil_yoy_terkini": 1.36,
+          "andil_mtm_terkini": 0.21,
+          "ihk_terkini": 131.48,
           "trend_note": "Komponen Paling Bergejolak",
           "trend_cls": "text-rose-700 font-bold"
         }
@@ -3196,8 +3282,8 @@
             "ihk": 106.33,
             "mtm": 0.66,
             "andil_mtm": 0.66,
-            "yoy": 3.88,
-            "andil_yoy": 3.88
+            "yoy": 47.91,
+            "andil_yoy": 47.91
           },
           "ci": {
             "ihk": 102.14,
@@ -3239,8 +3325,8 @@
             "ihk": 105.97,
             "mtm": -0.34,
             "andil_mtm": -0.34,
-            "yoy": 3.58,
-            "andil_yoy": 3.58
+            "yoy": 47.32,
+            "andil_yoy": 47.32
           },
           "ci": {
             "ihk": 102.25,
@@ -3368,8 +3454,8 @@
             "ihk": 106.96,
             "mtm": 0.71,
             "andil_mtm": 0.71,
-            "yoy": 2.96,
-            "andil_yoy": 2.96
+            "yoy": 46.98,
+            "andil_yoy": 46.98
           },
           "ci": {
             "ihk": 103.06,
@@ -3454,8 +3540,8 @@
             "ihk": 106.41,
             "mtm": -0.62,
             "andil_mtm": -0.62,
-            "yoy": 1.91,
-            "andil_yoy": 1.91
+            "yoy": 45.53,
+            "andil_yoy": 45.53
           },
           "ci": {
             "ihk": 103.64,
@@ -3497,8 +3583,8 @@
             "ihk": 106.61,
             "mtm": 0.19,
             "andil_mtm": 0.19,
-            "yoy": 2.01,
-            "andil_yoy": 2.01
+            "yoy": 45.19,
+            "andil_yoy": 45.19
           },
           "ci": {
             "ihk": 103.74,
@@ -3583,8 +3669,8 @@
             "ihk": 106.17,
             "mtm": -0.12,
             "andil_mtm": -0.12,
-            "yoy": 1.19,
-            "andil_yoy": 1.19
+            "yoy": 44.59,
+            "andil_yoy": 44.59
           },
           "ci": {
             "ihk": 103.91,
@@ -3626,8 +3712,8 @@
             "ihk": 106.34,
             "mtm": 0.16,
             "andil_mtm": 0.16,
-            "yoy": 1.61,
-            "andil_yoy": 1.61
+            "yoy": 45.15,
+            "andil_yoy": 45.15
           },
           "ci": {
             "ihk": 103.94,
@@ -4646,6 +4732,49 @@
             "yoy": -3.76,
             "andil_yoy": -0.24
           }
+        },
+        {
+          "periode": "2026-11",
+          "tahun": 2026,
+          "bulan": 11,
+          "periode_str": "November 2026",
+          "periode_singkat": "Nov '26",
+          "bulan_singkat": "Nov",
+          "umum": {
+            "ihk": 116.27,
+            "mtm": 0.48,
+            "andil_mtm": 0.48,
+            "yoy": 5.18,
+            "andil_yoy": 5.18
+          },
+          "ci": {
+            "ihk": 111.33,
+            "mtm": 0.2,
+            "andil_mtm": 0.12,
+            "yoy": 4.06,
+            "andil_yoy": 2.5
+          },
+          "ap": {
+            "ihk": 118.62,
+            "mtm": 0.56,
+            "andil_mtm": 0.12,
+            "yoy": 5.74,
+            "andil_yoy": 1.26
+          },
+          "vf": {
+            "ihk": 131.48,
+            "mtm": 1.28,
+            "andil_mtm": 0.21,
+            "yoy": 8.18,
+            "andil_yoy": 1.36
+          },
+          "ikan": {
+            "ihk": 122.31,
+            "mtm": 1.62,
+            "andil_mtm": 0.1,
+            "yoy": -3.88,
+            "andil_yoy": -0.25
+          }
         }
       ]
     },
@@ -4671,13 +4800,13 @@
           "color_theme": "indigo",
           "status": "Di Atas Target",
           "status_cls": "bg-rose-100 text-rose-800 border-rose-200",
-          "yoy_terkini": 4.67,
-          "mtm_terkini": -0.29,
-          "andil_yoy_terkini": 4.67,
-          "andil_mtm_terkini": -0.29,
-          "ihk_terkini": 116.21,
-          "trend_note": "▼ Terkendali",
-          "trend_cls": "text-emerald-700"
+          "yoy_terkini": 5.34,
+          "mtm_terkini": 0.16,
+          "andil_yoy_terkini": 5.34,
+          "andil_mtm_terkini": 0.16,
+          "ihk_terkini": 116.4,
+          "trend_note": "▲ Tren Naik",
+          "trend_cls": "text-rose-600"
         },
         {
           "key": "ci",
@@ -4687,11 +4816,11 @@
           "color_theme": "sky",
           "status": "Bobot: 59.85%",
           "status_cls": "bg-sky-100 text-sky-800 border-sky-200",
-          "yoy_terkini": 3.43,
-          "mtm_terkini": -0.17,
-          "andil_yoy_terkini": 2.05,
-          "andil_mtm_terkini": -0.1,
-          "ihk_terkini": 112.13,
+          "yoy_terkini": 3.41,
+          "mtm_terkini": 0.14,
+          "andil_yoy_terkini": 2.04,
+          "andil_mtm_terkini": 0.08,
+          "ihk_terkini": 112.29,
           "trend_note": "Pilar Utama (59.9%)",
           "trend_cls": "text-sky-700 font-bold"
         },
@@ -4703,11 +4832,11 @@
           "color_theme": "amber",
           "status": "Bobot: 20.02%",
           "status_cls": "bg-amber-100 text-amber-800 border-amber-200",
-          "yoy_terkini": 1.07,
-          "mtm_terkini": -0.13,
-          "andil_yoy_terkini": 0.21,
-          "andil_mtm_terkini": -0.03,
-          "ihk_terkini": 117.97,
+          "yoy_terkini": 1.14,
+          "mtm_terkini": 0.07,
+          "andil_yoy_terkini": 0.23,
+          "andil_mtm_terkini": 0.01,
+          "ihk_terkini": 118.05,
           "trend_note": "Tarif & Transportasi",
           "trend_cls": "text-amber-700 font-bold"
         },
@@ -4719,11 +4848,11 @@
           "color_theme": "rose",
           "status": "Bobot: 20.13%",
           "status_cls": "bg-rose-100 text-rose-800 border-rose-200",
-          "yoy_terkini": 11.92,
-          "mtm_terkini": -0.77,
-          "andil_yoy_terkini": 2.4,
-          "andil_mtm_terkini": -0.16,
-          "ihk_terkini": 126.61,
+          "yoy_terkini": 15.41,
+          "mtm_terkini": 0.27,
+          "andil_yoy_terkini": 3.1,
+          "andil_mtm_terkini": 0.05,
+          "ihk_terkini": 126.95,
           "trend_note": "Komponen Paling Bergejolak",
           "trend_cls": "text-rose-700 font-bold"
         }
@@ -4738,10 +4867,10 @@
           "bulan_singkat": "Jan",
           "umum": {
             "ihk": 105.03,
-            "mtm": 0.16,
-            "andil_mtm": 0.16,
-            "yoy": 2.89,
-            "andil_yoy": 2.89
+            "mtm": 0.0,
+            "andil_mtm": 0.0,
+            "yoy": 0.0,
+            "andil_yoy": 0.0
           },
           "ci": {
             "ihk": 102.71,
@@ -4783,8 +4912,8 @@
             "ihk": 105.45,
             "mtm": 0.4,
             "andil_mtm": 0.4,
-            "yoy": 2.79,
-            "andil_yoy": 2.79
+            "yoy": 0.0,
+            "andil_yoy": 0.0
           },
           "ci": {
             "ihk": 102.65,
@@ -4826,8 +4955,8 @@
             "ihk": 106.14,
             "mtm": 0.65,
             "andil_mtm": 0.65,
-            "yoy": 2.34,
-            "andil_yoy": 2.34
+            "yoy": 0.0,
+            "andil_yoy": 0.0
           },
           "ci": {
             "ihk": 102.89,
@@ -4869,8 +4998,8 @@
             "ihk": 106.77,
             "mtm": 0.59,
             "andil_mtm": 0.59,
-            "yoy": 2.45,
-            "andil_yoy": 2.45
+            "yoy": 0.0,
+            "andil_yoy": 0.0
           },
           "ci": {
             "ihk": 103.24,
@@ -4912,8 +5041,8 @@
             "ihk": 106.51,
             "mtm": -0.24,
             "andil_mtm": -0.24,
-            "yoy": 2.48,
-            "andil_yoy": 2.48
+            "yoy": 0.0,
+            "andil_yoy": 0.0
           },
           "ci": {
             "ihk": 103.74,
@@ -4955,8 +5084,8 @@
             "ihk": 106.37,
             "mtm": -0.13,
             "andil_mtm": -0.13,
-            "yoy": 2.54,
-            "andil_yoy": 2.54
+            "yoy": 0.0,
+            "andil_yoy": 0.0
           },
           "ci": {
             "ihk": 103.85,
@@ -4998,8 +5127,8 @@
             "ihk": 106.93,
             "mtm": 0.53,
             "andil_mtm": 0.53,
-            "yoy": 1.77,
-            "andil_yoy": 1.77
+            "yoy": 0.0,
+            "andil_yoy": 0.0
           },
           "ci": {
             "ihk": 104.04,
@@ -5041,8 +5170,8 @@
             "ihk": 106.92,
             "mtm": -0.01,
             "andil_mtm": -0.01,
-            "yoy": 1.95,
-            "andil_yoy": 1.95
+            "yoy": 0.0,
+            "andil_yoy": 0.0
           },
           "ci": {
             "ihk": 104.26,
@@ -5084,8 +5213,8 @@
             "ihk": 106.98,
             "mtm": 0.06,
             "andil_mtm": 0.06,
-            "yoy": 1.74,
-            "andil_yoy": 1.74
+            "yoy": 0.0,
+            "andil_yoy": 0.0
           },
           "ci": {
             "ihk": 104.4,
@@ -5127,8 +5256,8 @@
             "ihk": 106.8,
             "mtm": -0.17,
             "andil_mtm": -0.17,
-            "yoy": 1.66,
-            "andil_yoy": 1.66
+            "yoy": 0.0,
+            "andil_yoy": 0.0
           },
           "ci": {
             "ihk": 104.62,
@@ -5170,8 +5299,8 @@
             "ihk": 106.9,
             "mtm": 0.09,
             "andil_mtm": 0.09,
-            "yoy": 2.09,
-            "andil_yoy": 2.09
+            "yoy": 0.0,
+            "andil_yoy": 0.0
           },
           "ci": {
             "ihk": 105.02,
@@ -5213,8 +5342,8 @@
             "ihk": 106.95,
             "mtm": 0.05,
             "andil_mtm": 0.05,
-            "yoy": 1.99,
-            "andil_yoy": 1.99
+            "yoy": 0.0,
+            "andil_yoy": 0.0
           },
           "ci": {
             "ihk": 105.08,
@@ -6190,6 +6319,49 @@
             "yoy": 14.93,
             "andil_yoy": 1.06
           }
+        },
+        {
+          "periode": "2026-11",
+          "tahun": 2026,
+          "bulan": 11,
+          "periode_str": "November 2026",
+          "periode_singkat": "Nov '26",
+          "bulan_singkat": "Nov",
+          "umum": {
+            "ihk": 116.4,
+            "mtm": 0.16,
+            "andil_mtm": 0.16,
+            "yoy": 5.34,
+            "andil_yoy": 5.34
+          },
+          "ci": {
+            "ihk": 112.29,
+            "mtm": 0.14,
+            "andil_mtm": 0.08,
+            "yoy": 3.41,
+            "andil_yoy": 2.04
+          },
+          "ap": {
+            "ihk": 118.05,
+            "mtm": 0.07,
+            "andil_mtm": 0.01,
+            "yoy": 1.14,
+            "andil_yoy": 0.23
+          },
+          "vf": {
+            "ihk": 126.95,
+            "mtm": 0.27,
+            "andil_mtm": 0.05,
+            "yoy": 15.41,
+            "andil_yoy": 3.1
+          },
+          "ikan": {
+            "ihk": 136.34,
+            "mtm": -2.1,
+            "andil_mtm": -0.15,
+            "yoy": 16.17,
+            "andil_yoy": 1.14
+          }
         }
       ]
     },
@@ -6215,11 +6387,11 @@
           "color_theme": "indigo",
           "status": "Di Atas Target",
           "status_cls": "bg-rose-100 text-rose-800 border-rose-200",
-          "yoy_terkini": 5.44,
-          "mtm_terkini": -0.03,
-          "andil_yoy_terkini": 5.44,
-          "andil_mtm_terkini": -0.03,
-          "ihk_terkini": 114.51,
+          "yoy_terkini": 5.07,
+          "mtm_terkini": -0.19,
+          "andil_yoy_terkini": 5.07,
+          "andil_mtm_terkini": -0.19,
+          "ihk_terkini": 114.29,
           "trend_note": "▼ Terkendali",
           "trend_cls": "text-emerald-700"
         },
@@ -6231,11 +6403,11 @@
           "color_theme": "sky",
           "status": "Bobot: 55.51%",
           "status_cls": "bg-sky-100 text-sky-800 border-sky-200",
-          "yoy_terkini": 4.74,
-          "mtm_terkini": 0.39,
-          "andil_yoy_terkini": 2.63,
-          "andil_mtm_terkini": 0.22,
-          "ihk_terkini": 111.57,
+          "yoy_terkini": 4.78,
+          "mtm_terkini": 0.13,
+          "andil_yoy_terkini": 2.65,
+          "andil_mtm_terkini": 0.07,
+          "ihk_terkini": 111.72,
           "trend_note": "Pilar Utama (55.5%)",
           "trend_cls": "text-sky-700 font-bold"
         },
@@ -6247,11 +6419,11 @@
           "color_theme": "amber",
           "status": "Bobot: 20.37%",
           "status_cls": "bg-amber-100 text-amber-800 border-amber-200",
-          "yoy_terkini": 2.18,
-          "mtm_terkini": 0.02,
+          "yoy_terkini": 2.14,
+          "mtm_terkini": -0.03,
           "andil_yoy_terkini": 0.44,
-          "andil_mtm_terkini": 0.0,
-          "ihk_terkini": 117.9,
+          "andil_mtm_terkini": -0.01,
+          "ihk_terkini": 117.87,
           "trend_note": "Tarif & Transportasi",
           "trend_cls": "text-amber-700 font-bold"
         },
@@ -6263,11 +6435,11 @@
           "color_theme": "rose",
           "status": "Bobot: 24.11%",
           "status_cls": "bg-rose-100 text-rose-800 border-rose-200",
-          "yoy_terkini": 10.0,
-          "mtm_terkini": -0.93,
-          "andil_yoy_terkini": 2.41,
-          "andil_mtm_terkini": -0.22,
-          "ihk_terkini": 118.42,
+          "yoy_terkini": 8.43,
+          "mtm_terkini": -1.02,
+          "andil_yoy_terkini": 2.03,
+          "andil_mtm_terkini": -0.25,
+          "ihk_terkini": 117.21,
           "trend_note": "Komponen Paling Bergejolak",
           "trend_cls": "text-rose-700 font-bold"
         }
@@ -6282,10 +6454,10 @@
           "bulan_singkat": "Jan",
           "umum": {
             "ihk": 106.91,
-            "mtm": 0.31,
-            "andil_mtm": 0.31,
-            "yoy": 2.29,
-            "andil_yoy": 2.29
+            "mtm": 0.0,
+            "andil_mtm": 0.0,
+            "yoy": 0.0,
+            "andil_yoy": 0.0
           },
           "ci": {
             "ihk": 103.8,
@@ -6327,8 +6499,8 @@
             "ihk": 107.76,
             "mtm": 0.8,
             "andil_mtm": 0.8,
-            "yoy": 4.1,
-            "andil_yoy": 4.1
+            "yoy": 0.0,
+            "andil_yoy": 0.0
           },
           "ci": {
             "ihk": 104.34,
@@ -6370,8 +6542,8 @@
             "ihk": 108.6,
             "mtm": 0.78,
             "andil_mtm": 0.78,
-            "yoy": 4.3,
-            "andil_yoy": 4.3
+            "yoy": 0.0,
+            "andil_yoy": 0.0
           },
           "ci": {
             "ihk": 103.91,
@@ -6413,8 +6585,8 @@
             "ihk": 107.79,
             "mtm": -0.75,
             "andil_mtm": -0.75,
-            "yoy": 2.85,
-            "andil_yoy": 2.85
+            "yoy": 0.0,
+            "andil_yoy": 0.0
           },
           "ci": {
             "ihk": 103.91,
@@ -6456,8 +6628,8 @@
             "ihk": 107.82,
             "mtm": 0.03,
             "andil_mtm": 0.03,
-            "yoy": 2.44,
-            "andil_yoy": 2.44
+            "yoy": 0.0,
+            "andil_yoy": 0.0
           },
           "ci": {
             "ihk": 104.26,
@@ -6499,8 +6671,8 @@
             "ihk": 107.26,
             "mtm": -0.52,
             "andil_mtm": -0.52,
-            "yoy": 1.51,
-            "andil_yoy": 1.51
+            "yoy": 0.0,
+            "andil_yoy": 0.0
           },
           "ci": {
             "ihk": 104.31,
@@ -6542,8 +6714,8 @@
             "ihk": 106.86,
             "mtm": -0.37,
             "andil_mtm": -0.37,
-            "yoy": 0.79,
-            "andil_yoy": 0.79
+            "yoy": 0.0,
+            "andil_yoy": 0.0
           },
           "ci": {
             "ihk": 104.28,
@@ -6585,8 +6757,8 @@
             "ihk": 105.88,
             "mtm": -0.92,
             "andil_mtm": -0.92,
-            "yoy": 0.88,
-            "andil_yoy": 0.88
+            "yoy": 0.0,
+            "andil_yoy": 0.0
           },
           "ci": {
             "ihk": 104.25,
@@ -6628,8 +6800,8 @@
             "ihk": 105.75,
             "mtm": -0.12,
             "andil_mtm": -0.12,
-            "yoy": 0.43,
-            "andil_yoy": 0.43
+            "yoy": 0.0,
+            "andil_yoy": 0.0
           },
           "ci": {
             "ihk": 104.28,
@@ -6671,8 +6843,8 @@
             "ihk": 105.54,
             "mtm": -0.2,
             "andil_mtm": -0.2,
-            "yoy": -0.63,
-            "andil_yoy": -0.63
+            "yoy": 0.0,
+            "andil_yoy": 0.0
           },
           "ci": {
             "ihk": 104.2,
@@ -6714,8 +6886,8 @@
             "ihk": 106.63,
             "mtm": 1.03,
             "andil_mtm": 1.03,
-            "yoy": 0.2,
-            "andil_yoy": 0.2
+            "yoy": 0.0,
+            "andil_yoy": 0.0
           },
           "ci": {
             "ihk": 104.35,
@@ -6757,8 +6929,8 @@
             "ihk": 106.81,
             "mtm": 0.17,
             "andil_mtm": 0.17,
-            "yoy": 0.22,
-            "andil_yoy": 0.22
+            "yoy": 0.0,
+            "andil_yoy": 0.0
           },
           "ci": {
             "ihk": 104.64,
@@ -7734,6 +7906,49 @@
             "yoy": -1.57,
             "andil_yoy": -0.11
           }
+        },
+        {
+          "periode": "2026-11",
+          "tahun": 2026,
+          "bulan": 11,
+          "periode_str": "November 2026",
+          "periode_singkat": "Nov '26",
+          "bulan_singkat": "Nov",
+          "umum": {
+            "ihk": 114.29,
+            "mtm": -0.19,
+            "andil_mtm": -0.19,
+            "yoy": 5.07,
+            "andil_yoy": 5.07
+          },
+          "ci": {
+            "ihk": 111.72,
+            "mtm": 0.13,
+            "andil_mtm": 0.07,
+            "yoy": 4.78,
+            "andil_yoy": 2.65
+          },
+          "ap": {
+            "ihk": 117.87,
+            "mtm": -0.03,
+            "andil_mtm": -0.01,
+            "yoy": 2.14,
+            "andil_yoy": 0.44
+          },
+          "vf": {
+            "ihk": 117.21,
+            "mtm": -1.02,
+            "andil_mtm": -0.25,
+            "yoy": 8.43,
+            "andil_yoy": 2.03
+          },
+          "ikan": {
+            "ihk": 86.46,
+            "mtm": 0.02,
+            "andil_mtm": 0.0,
+            "yoy": -8.79,
+            "andil_yoy": -0.63
+          }
         }
       ]
     }
@@ -7747,13 +7962,13 @@
       "color_theme": "indigo",
       "status": "Di Atas Target",
       "status_cls": "bg-rose-100 text-rose-800 border-rose-200",
-      "yoy_terkini": 4.74,
-      "mtm_terkini": -0.04,
-      "andil_yoy_terkini": 4.74,
-      "andil_mtm_terkini": -0.04,
-      "ihk_terkini": 114.57,
-      "trend_note": "▼ Terkendali",
-      "trend_cls": "text-emerald-700"
+      "yoy_terkini": 4.93,
+      "mtm_terkini": 0.17,
+      "andil_yoy_terkini": 4.93,
+      "andil_mtm_terkini": 0.17,
+      "ihk_terkini": 114.76,
+      "trend_note": "▲ Tren Naik",
+      "trend_cls": "text-rose-600"
     },
     {
       "key": "ci",
@@ -7763,11 +7978,11 @@
       "color_theme": "sky",
       "status": "Bobot: 61.49%",
       "status_cls": "bg-sky-100 text-sky-800 border-sky-200",
-      "yoy_terkini": 3.45,
-      "mtm_terkini": 0.01,
-      "andil_yoy_terkini": 2.12,
-      "andil_mtm_terkini": 0.01,
-      "ihk_terkini": 110.8,
+      "yoy_terkini": 3.57,
+      "mtm_terkini": 0.23,
+      "andil_yoy_terkini": 2.2,
+      "andil_mtm_terkini": 0.14,
+      "ihk_terkini": 111.06,
       "trend_note": "Pilar Utama (61.5%)",
       "trend_cls": "text-sky-700 font-bold"
     },
@@ -7779,11 +7994,11 @@
       "color_theme": "amber",
       "status": "Bobot: 19.85%",
       "status_cls": "bg-amber-100 text-amber-800 border-amber-200",
-      "yoy_terkini": 4.83,
-      "mtm_terkini": -0.02,
-      "andil_yoy_terkini": 0.96,
-      "andil_mtm_terkini": -0.0,
-      "ihk_terkini": 119.26,
+      "yoy_terkini": 4.63,
+      "mtm_terkini": 0.15,
+      "andil_yoy_terkini": 0.92,
+      "andil_mtm_terkini": 0.03,
+      "ihk_terkini": 119.44,
       "trend_note": "Tarif & Transportasi",
       "trend_cls": "text-amber-700 font-bold"
     },
@@ -7795,11 +8010,11 @@
       "color_theme": "rose",
       "status": "Bobot: 18.65%",
       "status_cls": "bg-rose-100 text-rose-800 border-rose-200",
-      "yoy_terkini": 8.73,
-      "mtm_terkini": -0.22,
-      "andil_yoy_terkini": 1.63,
-      "andil_mtm_terkini": -0.04,
-      "ihk_terkini": 122.02,
+      "yoy_terkini": 9.6,
+      "mtm_terkini": -0.02,
+      "andil_yoy_terkini": 1.79,
+      "andil_mtm_terkini": -0.0,
+      "ihk_terkini": 122.0,
       "trend_note": "Komponen Paling Bergejolak",
       "trend_cls": "text-rose-700 font-bold"
     }
@@ -7814,10 +8029,10 @@
       "bulan_singkat": "Jan",
       "umum": {
         "ihk": 105.42,
-        "mtm": -0.03,
-        "andil_mtm": -0.03,
-        "yoy": 2.46,
-        "andil_yoy": 2.46
+        "mtm": 61.51,
+        "andil_mtm": 61.51,
+        "yoy": 132.05,
+        "andil_yoy": 132.05
       },
       "ci": {
         "ihk": 103.29,
@@ -7859,8 +8074,8 @@
         "ihk": 105.62,
         "mtm": 0.19,
         "andil_mtm": 0.19,
-        "yoy": 2.9,
-        "andil_yoy": 2.9
+        "yoy": 133.36,
+        "andil_yoy": 133.36
       },
       "ci": {
         "ihk": 103.48,
@@ -7902,8 +8117,8 @@
         "ihk": 106.28,
         "mtm": 0.62,
         "andil_mtm": 0.62,
-        "yoy": 2.93,
-        "andil_yoy": 2.93
+        "yoy": 66.74,
+        "andil_yoy": 66.74
       },
       "ci": {
         "ihk": 103.45,
@@ -7945,8 +8160,8 @@
         "ihk": 106.78,
         "mtm": 0.47,
         "andil_mtm": 0.47,
-        "yoy": 2.93,
-        "andil_yoy": 2.93
+        "yoy": 66.82,
+        "andil_yoy": 66.82
       },
       "ci": {
         "ihk": 103.57,
@@ -7988,8 +8203,8 @@
         "ihk": 106.89,
         "mtm": 0.1,
         "andil_mtm": 0.1,
-        "yoy": 2.57,
-        "andil_yoy": 2.57
+        "yoy": 132.22,
+        "andil_yoy": 132.22
       },
       "ci": {
         "ihk": 103.85,
@@ -8031,8 +8246,8 @@
         "ihk": 106.79,
         "mtm": -0.09,
         "andil_mtm": -0.09,
-        "yoy": 2.35,
-        "andil_yoy": 2.35
+        "yoy": 65.44,
+        "andil_yoy": 65.44
       },
       "ci": {
         "ihk": 103.93,
@@ -8074,8 +8289,8 @@
         "ihk": 106.62,
         "mtm": -0.16,
         "andil_mtm": -0.16,
-        "yoy": 1.73,
-        "andil_yoy": 1.73
+        "yoy": 130.33,
+        "andil_yoy": 130.33
       },
       "ci": {
         "ihk": 104.2,
@@ -8117,8 +8332,8 @@
         "ihk": 106.33,
         "mtm": -0.27,
         "andil_mtm": -0.27,
-        "yoy": 1.62,
-        "andil_yoy": 1.62
+        "yoy": 129.46,
+        "andil_yoy": 129.46
       },
       "ci": {
         "ihk": 104.26,
@@ -8160,8 +8375,8 @@
         "ihk": 106.12,
         "mtm": -0.2,
         "andil_mtm": -0.2,
-        "yoy": 1.06,
-        "andil_yoy": 1.06
+        "yoy": 63.26,
+        "andil_yoy": 63.26
       },
       "ci": {
         "ihk": 104.36,
@@ -8203,8 +8418,8 @@
         "ihk": 105.94,
         "mtm": -0.17,
         "andil_mtm": -0.17,
-        "yoy": 0.71,
-        "andil_yoy": 0.71
+        "yoy": 127.98,
+        "andil_yoy": 127.98
       },
       "ci": {
         "ihk": 104.42,
@@ -8246,8 +8461,8 @@
         "ihk": 106.25,
         "mtm": 0.29,
         "andil_mtm": 0.29,
-        "yoy": 1.05,
-        "andil_yoy": 1.05
+        "yoy": 128.45,
+        "andil_yoy": 128.45
       },
       "ci": {
         "ihk": 104.49,
@@ -8289,8 +8504,8 @@
         "ihk": 106.56,
         "mtm": 0.29,
         "andil_mtm": 0.29,
-        "yoy": 1.05,
-        "andil_yoy": 1.05
+        "yoy": 63.26,
+        "andil_yoy": 63.26
       },
       "ci": {
         "ihk": 104.61,
@@ -9063,8 +9278,8 @@
         "ihk": 114.6,
         "mtm": 1.29,
         "andil_mtm": 1.29,
-        "yoy": 1.29,
-        "andil_yoy": 1.29
+        "yoy": 4.68,
+        "andil_yoy": 4.68
       },
       "ci": {
         "ihk": 109.87,
@@ -9265,6 +9480,49 @@
         "andil_mtm": -0.43,
         "yoy": 3.99,
         "andil_yoy": 0.25
+      }
+    },
+    {
+      "periode": "2026-11",
+      "tahun": 2026,
+      "bulan": 11,
+      "periode_str": "November 2026",
+      "periode_singkat": "Nov '26",
+      "bulan_singkat": "Nov",
+      "umum": {
+        "ihk": 114.76,
+        "mtm": 0.17,
+        "andil_mtm": 0.17,
+        "yoy": 4.93,
+        "andil_yoy": 4.93
+      },
+      "ci": {
+        "ihk": 111.06,
+        "mtm": 0.23,
+        "andil_mtm": 0.14,
+        "yoy": 3.57,
+        "andil_yoy": 2.2
+      },
+      "ap": {
+        "ihk": 119.44,
+        "mtm": 0.15,
+        "andil_mtm": 0.03,
+        "yoy": 4.63,
+        "andil_yoy": 0.92
+      },
+      "vf": {
+        "ihk": 122.0,
+        "mtm": -0.02,
+        "andil_mtm": -0.0,
+        "yoy": 9.6,
+        "andil_yoy": 1.79
+      },
+      "ikan": {
+        "ihk": 107.74,
+        "mtm": -0.86,
+        "andil_mtm": -0.05,
+        "yoy": 1.56,
+        "andil_yoy": 0.1
       }
     }
   ],

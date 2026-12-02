@@ -1,6 +1,6 @@
 {
-  "updated_period": "September 2026",
-  "total_bulan": 34,
+  "updated_period": "November 2026",
+  "total_bulan": 35,
   "data_bulanan": [
     {
       "periode_str": "Januari 2024",
@@ -5883,12 +5883,185 @@
           "andil_raw": -0.010629256403918475
         }
       ]
+    },
+    {
+      "periode_str": "November 2026",
+      "tahun": 2026,
+      "bulan": 11,
+      "penyumbang_mtm": [
+        {
+          "kode": "0117103",
+          "komoditas": "TOMAT",
+          "nama_asli": "TOMAT",
+          "komponen": "VF",
+          "andil": 0.06,
+          "andil_raw": 0.057581046516823955
+        },
+        {
+          "kode": "0633001",
+          "komoditas": "ANGKUTAN UDARA",
+          "nama_asli": "ANGKUTAN UDARA",
+          "komponen": "AP",
+          "andil": 0.05,
+          "andil_raw": 0.048804639543345484
+        },
+        {
+          "kode": "0117105",
+          "komoditas": "CABAI RAWIT",
+          "nama_asli": "CABAI RAWIT",
+          "komponen": "VF",
+          "andil": 0.04,
+          "andil_raw": 0.03956838055940752
+        },
+        {
+          "kode": "0622004",
+          "komoditas": "PELUMAS/OLI MESIN",
+          "nama_asli": "PELUMAS/OLI MESIN",
+          "komponen": "CI",
+          "andil": 0.02,
+          "andil_raw": 0.023026587563150135
+        },
+        {
+          "kode": "0113043",
+          "komoditas": "IKAN SELAR",
+          "nama_asli": "IKAN SELAR/ IKAN TUDE",
+          "komponen": "VF",
+          "andil": 0.02,
+          "andil_raw": 0.022448655345280084
+        }
+      ],
+      "penahan_mtm": [
+        {
+          "kode": "1121001",
+          "komoditas": "EMAS PERHIASAN",
+          "nama_asli": "EMAS PERHIASAN",
+          "komponen": "CI",
+          "andil": -0.04,
+          "andil_raw": -0.04194195159116649
+        },
+        {
+          "kode": "0342002",
+          "komoditas": "BAHAN BAKAR RUMAH TANGGA",
+          "nama_asli": "BAHAN BAKAR RUMAH TANGGA",
+          "komponen": "AP",
+          "andil": -0.03,
+          "andil_raw": -0.030606372315456164
+        },
+        {
+          "kode": "0111001",
+          "komoditas": "BERAS",
+          "nama_asli": "BERAS",
+          "komponen": "VF",
+          "andil": -0.03,
+          "andil_raw": -0.025457301746686874
+        },
+        {
+          "kode": "0113022",
+          "komoditas": "IKAN KATAMBA",
+          "nama_asli": "IKAN KATAMBA",
+          "komponen": "VF",
+          "andil": -0.03,
+          "andil_raw": -0.02515918026014658
+        },
+        {
+          "kode": "0117011",
+          "komoditas": "KANGKUNG",
+          "nama_asli": "KANGKUNG",
+          "komponen": "VF",
+          "andil": -0.02,
+          "andil_raw": -0.023328484397146625
+        }
+      ],
+      "penyumbang_yoy": [
+        {
+          "kode": "0633001",
+          "komoditas": "ANGKUTAN UDARA",
+          "nama_asli": "ANGKUTAN UDARA",
+          "komponen": "AP",
+          "andil": 0.45,
+          "andil_raw": 0.4533324178071638
+        },
+        {
+          "kode": "0111001",
+          "komoditas": "BERAS",
+          "nama_asli": "BERAS",
+          "komponen": "VF",
+          "andil": 0.38,
+          "andil_raw": 0.3827145645739719
+        },
+        {
+          "kode": "0117105",
+          "komoditas": "CABAI RAWIT",
+          "nama_asli": "CABAI RAWIT",
+          "komponen": "VF",
+          "andil": 0.29,
+          "andil_raw": 0.2925428058560483
+        },
+        {
+          "kode": "0622002",
+          "komoditas": "BENSIN",
+          "nama_asli": "BENSIN",
+          "komponen": "AP",
+          "andil": 0.25,
+          "andil_raw": 0.24614191113992887
+        },
+        {
+          "kode": "1121001",
+          "komoditas": "EMAS PERHIASAN",
+          "nama_asli": "EMAS PERHIASAN",
+          "komponen": "CI",
+          "andil": 0.2,
+          "andil_raw": 0.19809798246332472
+        }
+      ],
+      "penahan_yoy": [
+        {
+          "kode": "0113029",
+          "komoditas": "IKAN LAYANG",
+          "nama_asli": "IKAN LAYANG/ IKAN BENGGOL",
+          "komponen": "VF",
+          "andil": -0.07,
+          "andil_raw": -0.07347620001868022
+        },
+        {
+          "kode": "0114018",
+          "komoditas": "TELUR AYAM RAS",
+          "nama_asli": "TELUR AYAM RAS",
+          "komponen": "VF",
+          "andil": -0.06,
+          "andil_raw": -0.058087732608487534
+        },
+        {
+          "kode": "0113001",
+          "komoditas": "IKAN BANDENG / IKAN BOLU",
+          "nama_asli": "IKAN BANDENG/IKAN BOLU",
+          "komponen": "VF",
+          "andil": -0.02,
+          "andil_raw": -0.019074547849477933
+        },
+        {
+          "kode": "0113015",
+          "komoditas": "IKAN GABUS",
+          "nama_asli": "IKAN GABUS",
+          "komponen": "VF",
+          "andil": -0.01,
+          "andil_raw": -0.01210394725779178
+        },
+        {
+          "kode": "0113051",
+          "komoditas": "IKAN TERI",
+          "nama_asli": "IKAN TERI",
+          "komponen": "VF",
+          "andil": -0.01,
+          "andil_raw": -0.011192109644268903
+        }
+      ]
     }
   ],
   "wilayah": {
     "sultra": {
       "nama": "Provinsi Sulawesi Tenggara",
-      "total_bulan": 34,
+      "total_bulan": 35,
       "data_bulanan": [
         {
           "periode_str": "Januari 2024",
@@ -11771,12 +11944,185 @@
               "andil_raw": -0.010629256403918475
             }
           ]
+        },
+        {
+          "periode_str": "November 2026",
+          "tahun": 2026,
+          "bulan": 11,
+          "penyumbang_mtm": [
+            {
+              "kode": "0117103",
+              "komoditas": "TOMAT",
+              "nama_asli": "TOMAT",
+              "komponen": "VF",
+              "andil": 0.06,
+              "andil_raw": 0.057581046516823955
+            },
+            {
+              "kode": "0633001",
+              "komoditas": "ANGKUTAN UDARA",
+              "nama_asli": "ANGKUTAN UDARA",
+              "komponen": "AP",
+              "andil": 0.05,
+              "andil_raw": 0.048804639543345484
+            },
+            {
+              "kode": "0117105",
+              "komoditas": "CABAI RAWIT",
+              "nama_asli": "CABAI RAWIT",
+              "komponen": "VF",
+              "andil": 0.04,
+              "andil_raw": 0.03956838055940752
+            },
+            {
+              "kode": "0622004",
+              "komoditas": "PELUMAS/OLI MESIN",
+              "nama_asli": "PELUMAS/OLI MESIN",
+              "komponen": "CI",
+              "andil": 0.02,
+              "andil_raw": 0.023026587563150135
+            },
+            {
+              "kode": "0113043",
+              "komoditas": "IKAN SELAR",
+              "nama_asli": "IKAN SELAR/ IKAN TUDE",
+              "komponen": "VF",
+              "andil": 0.02,
+              "andil_raw": 0.022448655345280084
+            }
+          ],
+          "penahan_mtm": [
+            {
+              "kode": "1121001",
+              "komoditas": "EMAS PERHIASAN",
+              "nama_asli": "EMAS PERHIASAN",
+              "komponen": "CI",
+              "andil": -0.04,
+              "andil_raw": -0.04194195159116649
+            },
+            {
+              "kode": "0342002",
+              "komoditas": "BAHAN BAKAR RUMAH TANGGA",
+              "nama_asli": "BAHAN BAKAR RUMAH TANGGA",
+              "komponen": "AP",
+              "andil": -0.03,
+              "andil_raw": -0.030606372315456164
+            },
+            {
+              "kode": "0111001",
+              "komoditas": "BERAS",
+              "nama_asli": "BERAS",
+              "komponen": "VF",
+              "andil": -0.03,
+              "andil_raw": -0.025457301746686874
+            },
+            {
+              "kode": "0113022",
+              "komoditas": "IKAN KATAMBA",
+              "nama_asli": "IKAN KATAMBA",
+              "komponen": "VF",
+              "andil": -0.03,
+              "andil_raw": -0.02515918026014658
+            },
+            {
+              "kode": "0117011",
+              "komoditas": "KANGKUNG",
+              "nama_asli": "KANGKUNG",
+              "komponen": "VF",
+              "andil": -0.02,
+              "andil_raw": -0.023328484397146625
+            }
+          ],
+          "penyumbang_yoy": [
+            {
+              "kode": "0633001",
+              "komoditas": "ANGKUTAN UDARA",
+              "nama_asli": "ANGKUTAN UDARA",
+              "komponen": "AP",
+              "andil": 0.45,
+              "andil_raw": 0.4533324178071638
+            },
+            {
+              "kode": "0111001",
+              "komoditas": "BERAS",
+              "nama_asli": "BERAS",
+              "komponen": "VF",
+              "andil": 0.38,
+              "andil_raw": 0.3827145645739719
+            },
+            {
+              "kode": "0117105",
+              "komoditas": "CABAI RAWIT",
+              "nama_asli": "CABAI RAWIT",
+              "komponen": "VF",
+              "andil": 0.29,
+              "andil_raw": 0.2925428058560483
+            },
+            {
+              "kode": "0622002",
+              "komoditas": "BENSIN",
+              "nama_asli": "BENSIN",
+              "komponen": "AP",
+              "andil": 0.25,
+              "andil_raw": 0.24614191113992887
+            },
+            {
+              "kode": "1121001",
+              "komoditas": "EMAS PERHIASAN",
+              "nama_asli": "EMAS PERHIASAN",
+              "komponen": "CI",
+              "andil": 0.2,
+              "andil_raw": 0.19809798246332472
+            }
+          ],
+          "penahan_yoy": [
+            {
+              "kode": "0113029",
+              "komoditas": "IKAN LAYANG",
+              "nama_asli": "IKAN LAYANG/ IKAN BENGGOL",
+              "komponen": "VF",
+              "andil": -0.07,
+              "andil_raw": -0.07347620001868022
+            },
+            {
+              "kode": "0114018",
+              "komoditas": "TELUR AYAM RAS",
+              "nama_asli": "TELUR AYAM RAS",
+              "komponen": "VF",
+              "andil": -0.06,
+              "andil_raw": -0.058087732608487534
+            },
+            {
+              "kode": "0113001",
+              "komoditas": "IKAN BANDENG / IKAN BOLU",
+              "nama_asli": "IKAN BANDENG/IKAN BOLU",
+              "komponen": "VF",
+              "andil": -0.02,
+              "andil_raw": -0.019074547849477933
+            },
+            {
+              "kode": "0113015",
+              "komoditas": "IKAN GABUS",
+              "nama_asli": "IKAN GABUS",
+              "komponen": "VF",
+              "andil": -0.01,
+              "andil_raw": -0.01210394725779178
+            },
+            {
+              "kode": "0113051",
+              "komoditas": "IKAN TERI",
+              "nama_asli": "IKAN TERI",
+              "komponen": "VF",
+              "andil": -0.01,
+              "andil_raw": -0.011192109644268903
+            }
+          ]
         }
       ]
     },
     "kendari": {
       "nama": "Kota Kendari",
-      "total_bulan": 34,
+      "total_bulan": 35,
       "data_bulanan": [
         {
           "periode_str": "Januari 2024",
@@ -17659,12 +18005,185 @@
               "andil_raw": -0.015312832558415574
             }
           ]
+        },
+        {
+          "periode_str": "November 2026",
+          "tahun": 2026,
+          "bulan": 11,
+          "penyumbang_mtm": [
+            {
+              "kode": "0633001",
+              "komoditas": "ANGKUTAN UDARA",
+              "nama_asli": "ANGKUTAN UDARA",
+              "komponen": "AP",
+              "andil": 0.07,
+              "andil_raw": 0.06799117132651392
+            },
+            {
+              "kode": "0117105",
+              "komoditas": "CABAI RAWIT",
+              "nama_asli": "CABAI RAWIT",
+              "komponen": "VF",
+              "andil": 0.05,
+              "andil_raw": 0.054144752102501914
+            },
+            {
+              "kode": "0622004",
+              "komoditas": "PELUMAS/OLI MESIN",
+              "nama_asli": "PELUMAS/OLI MESIN",
+              "komponen": "CI",
+              "andil": 0.05,
+              "andil_raw": 0.05371646565252561
+            },
+            {
+              "kode": "0117103",
+              "komoditas": "TOMAT",
+              "nama_asli": "TOMAT",
+              "komponen": "VF",
+              "andil": 0.03,
+              "andil_raw": 0.02642289213869578
+            },
+            {
+              "kode": "0117099",
+              "komoditas": "JAGUNG MUDA/PUTREN",
+              "nama_asli": "JAGUNG MUDA/PUTREN",
+              "komponen": "CI",
+              "andil": 0.02,
+              "andil_raw": 0.02165524927174857
+            }
+          ],
+          "penahan_mtm": [
+            {
+              "kode": "0342002",
+              "komoditas": "BAHAN BAKAR RUMAH TANGGA",
+              "nama_asli": "BAHAN BAKAR RUMAH TANGGA",
+              "komponen": "AP",
+              "andil": -0.06,
+              "andil_raw": -0.06229333575303003
+            },
+            {
+              "kode": "1121001",
+              "komoditas": "EMAS PERHIASAN",
+              "nama_asli": "EMAS PERHIASAN",
+              "komponen": "CI",
+              "andil": -0.04,
+              "andil_raw": -0.038870153688445604
+            },
+            {
+              "kode": "0113051",
+              "komoditas": "IKAN TERI",
+              "nama_asli": "IKAN TERI",
+              "komponen": "VF",
+              "andil": -0.02,
+              "andil_raw": -0.02028124482995282
+            },
+            {
+              "kode": "0112003",
+              "komoditas": "DAGING AYAM RAS",
+              "nama_asli": "DAGING AYAM RAS",
+              "komponen": "VF",
+              "andil": -0.02,
+              "andil_raw": -0.01936511149180982
+            },
+            {
+              "kode": "0113022",
+              "komoditas": "IKAN KATAMBA",
+              "nama_asli": "IKAN KATAMBA",
+              "komponen": "VF",
+              "andil": -0.02,
+              "andil_raw": -0.019235481630470987
+            }
+          ],
+          "penyumbang_yoy": [
+            {
+              "kode": "0633001",
+              "komoditas": "ANGKUTAN UDARA",
+              "nama_asli": "ANGKUTAN UDARA",
+              "komponen": "AP",
+              "andil": 0.78,
+              "andil_raw": 0.7767947271748074
+            },
+            {
+              "kode": "0111001",
+              "komoditas": "BERAS",
+              "nama_asli": "BERAS",
+              "komponen": "VF",
+              "andil": 0.39,
+              "andil_raw": 0.3871841252914159
+            },
+            {
+              "kode": "0117105",
+              "komoditas": "CABAI RAWIT",
+              "nama_asli": "CABAI RAWIT",
+              "komponen": "VF",
+              "andil": 0.31,
+              "andil_raw": 0.31077594775219186
+            },
+            {
+              "kode": "0622002",
+              "komoditas": "BENSIN",
+              "nama_asli": "BENSIN",
+              "komponen": "AP",
+              "andil": 0.28,
+              "andil_raw": 0.27573430350246925
+            },
+            {
+              "kode": "0712001",
+              "komoditas": "TELEPON SELULER",
+              "nama_asli": "TELEPON SELULER",
+              "komponen": "CI",
+              "andil": 0.19,
+              "andil_raw": 0.18566715837485406
+            }
+          ],
+          "penahan_yoy": [
+            {
+              "kode": "0113051",
+              "komoditas": "IKAN TERI",
+              "nama_asli": "IKAN TERI",
+              "komponen": "VF",
+              "andil": -0.05,
+              "andil_raw": -0.04622048161004343
+            },
+            {
+              "kode": "0114018",
+              "komoditas": "TELUR AYAM RAS",
+              "nama_asli": "TELUR AYAM RAS",
+              "komponen": "VF",
+              "andil": -0.04,
+              "andil_raw": -0.03603213295030249
+            },
+            {
+              "kode": "0113029",
+              "komoditas": "IKAN LAYANG",
+              "nama_asli": "IKAN LAYANG/ IKAN BENGGOL",
+              "komponen": "VF",
+              "andil": -0.03,
+              "andil_raw": -0.03457424475328433
+            },
+            {
+              "kode": "0212089",
+              "komoditas": "BAJU MUSLIM ANAK",
+              "nama_asli": "BAJU MUSLIM ANAK",
+              "komponen": "CI",
+              "andil": -0.02,
+              "andil_raw": -0.018767651638367515
+            },
+            {
+              "kode": "0113043",
+              "komoditas": "IKAN SELAR",
+              "nama_asli": "IKAN SELAR/ IKAN TUDE",
+              "komponen": "VF",
+              "andil": -0.02,
+              "andil_raw": -0.018083363244317353
+            }
+          ]
         }
       ]
     },
     "baubau": {
       "nama": "Kota Baubau",
-      "total_bulan": 34,
+      "total_bulan": 35,
       "data_bulanan": [
         {
           "periode_str": "Januari 2024",
@@ -23547,12 +24066,185 @@
               "andil_raw": -0.05050454107553514
             }
           ]
+        },
+        {
+          "periode_str": "November 2026",
+          "tahun": 2026,
+          "bulan": 11,
+          "penyumbang_mtm": [
+            {
+              "kode": "0113043",
+              "komoditas": "IKAN SELAR",
+              "nama_asli": "IKAN SELAR/ IKAN TUDE",
+              "komponen": "VF",
+              "andil": 0.17,
+              "andil_raw": 0.17101746540241441
+            },
+            {
+              "kode": "0117103",
+              "komoditas": "TOMAT",
+              "nama_asli": "TOMAT",
+              "komponen": "VF",
+              "andil": 0.16,
+              "andil_raw": 0.1589920492826179
+            },
+            {
+              "kode": "0633001",
+              "komoditas": "ANGKUTAN UDARA",
+              "nama_asli": "ANGKUTAN UDARA",
+              "komponen": "AP",
+              "andil": 0.09,
+              "andil_raw": 0.09498207870221949
+            },
+            {
+              "kode": "0113029",
+              "komoditas": "IKAN LAYANG",
+              "nama_asli": "IKAN LAYANG/ IKAN BENGGOL",
+              "komponen": "VF",
+              "andil": 0.08,
+              "andil_raw": 0.07636801723890335
+            },
+            {
+              "kode": "0117101",
+              "komoditas": "LABU PARANG/MANIS/MERAH/KUNING",
+              "nama_asli": "LABU PARANG/MANIS/MERAH/KUNING",
+              "komponen": "CI",
+              "andil": 0.05,
+              "andil_raw": 0.04717611976886761
+            }
+          ],
+          "penahan_mtm": [
+            {
+              "kode": "0113024",
+              "komoditas": "IKAN KEMBUNG",
+              "nama_asli": "IKAN KEMBUNG/IKAN GEMBUNG/ IKAN BANYAR/IKAN GEMBOLO/ IKAN ASO-ASO",
+              "komponen": "VF",
+              "andil": -0.09,
+              "andil_raw": -0.08760430744718008
+            },
+            {
+              "kode": "0113022",
+              "komoditas": "IKAN KATAMBA",
+              "nama_asli": "IKAN KATAMBA",
+              "komponen": "VF",
+              "andil": -0.07,
+              "andil_raw": -0.07033490184399609
+            },
+            {
+              "kode": "0117011",
+              "komoditas": "KANGKUNG",
+              "nama_asli": "KANGKUNG",
+              "komponen": "VF",
+              "andil": -0.05,
+              "andil_raw": -0.0534452695179009
+            },
+            {
+              "kode": "0117104",
+              "komoditas": "CABAI MERAH",
+              "nama_asli": "CABAI MERAH",
+              "komponen": "VF",
+              "andil": -0.05,
+              "andil_raw": -0.051791524011453344
+            },
+            {
+              "kode": "0113009",
+              "komoditas": "IKAN BUBARA",
+              "nama_asli": "IKAN BUBARA",
+              "komponen": "CI",
+              "andil": -0.05,
+              "andil_raw": -0.05006487736327943
+            }
+          ],
+          "penyumbang_yoy": [
+            {
+              "kode": "0633001",
+              "komoditas": "ANGKUTAN UDARA",
+              "nama_asli": "ANGKUTAN UDARA",
+              "komponen": "AP",
+              "andil": 0.61,
+              "andil_raw": 0.6107699734242102
+            },
+            {
+              "kode": "0117004",
+              "komoditas": "DAUN KELOR",
+              "nama_asli": "DAUN KELOR",
+              "komponen": "VF",
+              "andil": 0.5,
+              "andil_raw": 0.5047062430648723
+            },
+            {
+              "kode": "0117103",
+              "komoditas": "TOMAT",
+              "nama_asli": "TOMAT",
+              "komponen": "VF",
+              "andil": 0.34,
+              "andil_raw": 0.3381746055381712
+            },
+            {
+              "kode": "0342002",
+              "komoditas": "BAHAN BAKAR RUMAH TANGGA",
+              "nama_asli": "BAHAN BAKAR RUMAH TANGGA",
+              "komponen": "AP",
+              "andil": 0.32,
+              "andil_raw": 0.31638347803785377
+            },
+            {
+              "kode": "0622002",
+              "komoditas": "BENSIN",
+              "nama_asli": "BENSIN",
+              "komponen": "AP",
+              "andil": 0.26,
+              "andil_raw": 0.2610680334575965
+            }
+          ],
+          "penahan_yoy": [
+            {
+              "kode": "0113024",
+              "komoditas": "IKAN KEMBUNG",
+              "nama_asli": "IKAN KEMBUNG/IKAN GEMBUNG/ IKAN BANYAR/IKAN GEMBOLO/ IKAN ASO-ASO",
+              "komponen": "VF",
+              "andil": -0.13,
+              "andil_raw": -0.134994845622928
+            },
+            {
+              "kode": "0113029",
+              "komoditas": "IKAN LAYANG",
+              "nama_asli": "IKAN LAYANG/ IKAN BENGGOL",
+              "komponen": "VF",
+              "andil": -0.13,
+              "andil_raw": -0.12921617977818173
+            },
+            {
+              "kode": "0114018",
+              "komoditas": "TELUR AYAM RAS",
+              "nama_asli": "TELUR AYAM RAS",
+              "komponen": "VF",
+              "andil": -0.08,
+              "andil_raw": -0.08177053783792035
+            },
+            {
+              "kode": "1129002",
+              "komoditas": "POPOK BAYI",
+              "nama_asli": "POPOK BAYI SEKALI PAKAI/ DIAPERS",
+              "komponen": "CI",
+              "andil": -0.07,
+              "andil_raw": -0.06559629823628904
+            },
+            {
+              "kode": "0113022",
+              "komoditas": "IKAN KATAMBA",
+              "nama_asli": "IKAN KATAMBA",
+              "komponen": "VF",
+              "andil": -0.05,
+              "andil_raw": -0.0516877784700296
+            }
+          ]
         }
       ]
     },
     "kolaka": {
       "nama": "Kabupaten Kolaka",
-      "total_bulan": 34,
+      "total_bulan": 35,
       "data_bulanan": [
         {
           "periode_str": "Januari 2024",
@@ -29435,12 +30127,185 @@
               "andil_raw": -0.028741420024651337
             }
           ]
+        },
+        {
+          "periode_str": "November 2026",
+          "tahun": 2026,
+          "bulan": 11,
+          "penyumbang_mtm": [
+            {
+              "kode": "0117105",
+              "komoditas": "CABAI RAWIT",
+              "nama_asli": "CABAI RAWIT",
+              "komponen": "VF",
+              "andil": 0.06,
+              "andil_raw": 0.06045131616922629
+            },
+            {
+              "kode": "0321020",
+              "komoditas": "SEMEN",
+              "nama_asli": "SEMEN",
+              "komponen": "CI",
+              "andil": 0.06,
+              "andil_raw": 0.05996060637957056
+            },
+            {
+              "kode": "0117007",
+              "komoditas": "DAUN PAKU / PAKIS",
+              "nama_asli": "DAUN PAKU / PAKIS",
+              "komponen": "CI",
+              "andil": 0.05,
+              "andil_raw": 0.052579286268072886
+            },
+            {
+              "kode": "0117102",
+              "komoditas": "TERONG",
+              "nama_asli": "TERONG",
+              "komponen": "VF",
+              "andil": 0.05,
+              "andil_raw": 0.04694485190045223
+            },
+            {
+              "kode": "0117103",
+              "komoditas": "TOMAT",
+              "nama_asli": "TOMAT",
+              "komponen": "VF",
+              "andil": 0.04,
+              "andil_raw": 0.03521411805770532
+            }
+          ],
+          "penahan_mtm": [
+            {
+              "kode": "1121001",
+              "komoditas": "EMAS PERHIASAN",
+              "nama_asli": "EMAS PERHIASAN",
+              "komponen": "CI",
+              "andil": -0.11,
+              "andil_raw": -0.10540206667926093
+            },
+            {
+              "kode": "0113001",
+              "komoditas": "IKAN BANDENG / IKAN BOLU",
+              "nama_asli": "IKAN BANDENG/IKAN BOLU",
+              "komponen": "VF",
+              "andil": -0.1,
+              "andil_raw": -0.09866792928147212
+            },
+            {
+              "kode": "0113024",
+              "komoditas": "IKAN KEMBUNG",
+              "nama_asli": "IKAN KEMBUNG/IKAN GEMBUNG/ IKAN BANYAR/IKAN GEMBOLO/ IKAN ASO-ASO",
+              "komponen": "VF",
+              "andil": -0.03,
+              "andil_raw": -0.03097290891622295
+            },
+            {
+              "kode": "0113022",
+              "komoditas": "IKAN KATAMBA",
+              "nama_asli": "IKAN KATAMBA",
+              "komponen": "VF",
+              "andil": -0.03,
+              "andil_raw": -0.028623334830507177
+            },
+            {
+              "kode": "0113051",
+              "komoditas": "IKAN TERI",
+              "nama_asli": "IKAN TERI",
+              "komponen": "VF",
+              "andil": -0.02,
+              "andil_raw": -0.019359042952841556
+            }
+          ],
+          "penyumbang_yoy": [
+            {
+              "kode": "0113010",
+              "komoditas": "IKAN CAKALANG",
+              "nama_asli": "IKAN CAKALANG/ IKAN SISIK",
+              "komponen": "VF",
+              "andil": 0.79,
+              "andil_raw": 0.7935179698088318
+            },
+            {
+              "kode": "1121001",
+              "komoditas": "EMAS PERHIASAN",
+              "nama_asli": "EMAS PERHIASAN",
+              "komponen": "CI",
+              "andil": 0.73,
+              "andil_raw": 0.7254179534409746
+            },
+            {
+              "kode": "0113314",
+              "komoditas": "UDANG BASAH",
+              "nama_asli": "UDANG BASAH",
+              "komponen": "VF",
+              "andil": 0.59,
+              "andil_raw": 0.5898293101490534
+            },
+            {
+              "kode": "0117105",
+              "komoditas": "CABAI RAWIT",
+              "nama_asli": "CABAI RAWIT",
+              "komponen": "VF",
+              "andil": 0.27,
+              "andil_raw": 0.27382765815800747
+            },
+            {
+              "kode": "0115002",
+              "komoditas": "MINYAK GORENG",
+              "nama_asli": "MINYAK GORENG",
+              "komponen": "CI",
+              "andil": 0.26,
+              "andil_raw": 0.25661939223865765
+            }
+          ],
+          "penahan_yoy": [
+            {
+              "kode": "0342002",
+              "komoditas": "BAHAN BAKAR RUMAH TANGGA",
+              "nama_asli": "BAHAN BAKAR RUMAH TANGGA",
+              "komponen": "AP",
+              "andil": -0.13,
+              "andil_raw": -0.12615421587060205
+            },
+            {
+              "kode": "0113001",
+              "komoditas": "IKAN BANDENG / IKAN BOLU",
+              "nama_asli": "IKAN BANDENG/IKAN BOLU",
+              "komponen": "VF",
+              "andil": -0.1,
+              "andil_raw": -0.1039037613276798
+            },
+            {
+              "kode": "0712001",
+              "komoditas": "TELEPON SELULER",
+              "nama_asli": "TELEPON SELULER",
+              "komponen": "CI",
+              "andil": -0.05,
+              "andil_raw": -0.04549434034576969
+            },
+            {
+              "kode": "0452027",
+              "komoditas": "ALAT-ALAT LISTRIK",
+              "nama_asli": "ALAT-ALAT LISTRIK",
+              "komponen": "CI",
+              "andil": -0.03,
+              "andil_raw": -0.0256010595279444
+            },
+            {
+              "kode": "0461007",
+              "komoditas": "SABUN CAIR/CUCI PIRING",
+              "nama_asli": "SABUN CAIR/CUCI PIRING",
+              "komponen": "CI",
+              "andil": -0.02,
+              "andil_raw": -0.019251862238699725
+            }
+          ]
         }
       ]
     },
     "konawe": {
       "nama": "Kabupaten Konawe",
-      "total_bulan": 34,
+      "total_bulan": 35,
       "data_bulanan": [
         {
           "periode_str": "Januari 2024",
@@ -35321,6 +36186,179 @@
               "komponen": "VF",
               "andil": -0.04,
               "andil_raw": -0.036250157406821214
+            }
+          ]
+        },
+        {
+          "periode_str": "November 2026",
+          "tahun": 2026,
+          "bulan": 11,
+          "penyumbang_mtm": [
+            {
+              "kode": "0117103",
+              "komoditas": "TOMAT",
+              "nama_asli": "TOMAT",
+              "komponen": "VF",
+              "andil": 0.08,
+              "andil_raw": 0.080944514675656
+            },
+            {
+              "kode": "0117125",
+              "komoditas": "KACANG PANJANG",
+              "nama_asli": "KACANG PANJANG",
+              "komponen": "VF",
+              "andil": 0.04,
+              "andil_raw": 0.04265253174306583
+            },
+            {
+              "kode": "0117102",
+              "komoditas": "TERONG",
+              "nama_asli": "TERONG",
+              "komponen": "VF",
+              "andil": 0.04,
+              "andil_raw": 0.036032518980353825
+            },
+            {
+              "kode": "0117105",
+              "komoditas": "CABAI RAWIT",
+              "nama_asli": "CABAI RAWIT",
+              "komponen": "VF",
+              "andil": 0.03,
+              "andil_raw": 0.028105168567826758
+            },
+            {
+              "kode": "0712001",
+              "komoditas": "TELEPON SELULER",
+              "nama_asli": "TELEPON SELULER",
+              "komponen": "CI",
+              "andil": 0.02,
+              "andil_raw": 0.02400738278644612
+            }
+          ],
+          "penahan_mtm": [
+            {
+              "kode": "0111001",
+              "komoditas": "BERAS",
+              "nama_asli": "BERAS",
+              "komponen": "VF",
+              "andil": -0.12,
+              "andil_raw": -0.12253493432751189
+            },
+            {
+              "kode": "0116007",
+              "komoditas": "PISANG",
+              "nama_asli": "PISANG",
+              "komponen": "VF",
+              "andil": -0.09,
+              "andil_raw": -0.09495259440080954
+            },
+            {
+              "kode": "0117011",
+              "komoditas": "KANGKUNG",
+              "nama_asli": "KANGKUNG",
+              "komponen": "VF",
+              "andil": -0.08,
+              "andil_raw": -0.08168047937394005
+            },
+            {
+              "kode": "0114018",
+              "komoditas": "TELUR AYAM RAS",
+              "nama_asli": "TELUR AYAM RAS",
+              "komponen": "VF",
+              "andil": -0.06,
+              "andil_raw": -0.06130070680796787
+            },
+            {
+              "kode": "0117001",
+              "komoditas": "BAYAM",
+              "nama_asli": "BAYAM",
+              "komponen": "VF",
+              "andil": -0.04,
+              "andil_raw": -0.04092624585768813
+            }
+          ],
+          "penyumbang_yoy": [
+            {
+              "kode": "0111001",
+              "komoditas": "BERAS",
+              "nama_asli": "BERAS",
+              "komponen": "VF",
+              "andil": 0.87,
+              "andil_raw": 0.8722608822820748
+            },
+            {
+              "kode": "0117105",
+              "komoditas": "CABAI RAWIT",
+              "nama_asli": "CABAI RAWIT",
+              "komponen": "VF",
+              "andil": 0.3,
+              "andil_raw": 0.2990927007749886
+            },
+            {
+              "kode": "0117125",
+              "komoditas": "KACANG PANJANG",
+              "nama_asli": "KACANG PANJANG",
+              "komponen": "VF",
+              "andil": 0.28,
+              "andil_raw": 0.2769108766111788
+            },
+            {
+              "kode": "0119001",
+              "komoditas": "KUE BASAH",
+              "nama_asli": "KUE BASAH",
+              "komponen": "CI",
+              "andil": 0.28,
+              "andil_raw": 0.2768598497503202
+            },
+            {
+              "kode": "0117103",
+              "komoditas": "TOMAT",
+              "nama_asli": "TOMAT",
+              "komponen": "VF",
+              "andil": 0.27,
+              "andil_raw": 0.26888821533059654
+            }
+          ],
+          "penahan_yoy": [
+            {
+              "kode": "0113029",
+              "komoditas": "IKAN LAYANG",
+              "nama_asli": "IKAN LAYANG/ IKAN BENGGOL",
+              "komponen": "VF",
+              "andil": -0.38,
+              "andil_raw": -0.38319536297973583
+            },
+            {
+              "kode": "0114018",
+              "komoditas": "TELUR AYAM RAS",
+              "nama_asli": "TELUR AYAM RAS",
+              "komponen": "VF",
+              "andil": -0.15,
+              "andil_raw": -0.1463333804634405
+            },
+            {
+              "kode": "0113010",
+              "komoditas": "IKAN CAKALANG",
+              "nama_asli": "IKAN CAKALANG/ IKAN SISIK",
+              "komponen": "VF",
+              "andil": -0.07,
+              "andil_raw": -0.07488565137692646
+            },
+            {
+              "kode": "0113015",
+              "komoditas": "IKAN GABUS",
+              "nama_asli": "IKAN GABUS",
+              "komponen": "VF",
+              "andil": -0.07,
+              "andil_raw": -0.06680245933590684
+            },
+            {
+              "kode": "0342002",
+              "komoditas": "BAHAN BAKAR RUMAH TANGGA",
+              "nama_asli": "BAHAN BAKAR RUMAH TANGGA",
+              "komponen": "AP",
+              "andil": -0.05,
+              "andil_raw": -0.05466692006589668
             }
           ]
         }

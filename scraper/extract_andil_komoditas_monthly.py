@@ -234,8 +234,13 @@ def main():
             }
             print(f"  {ckey.upper()}: {len(rows_mtm)} komoditas, {len(monthly_records)} periode bulanan berhasil diproses.")
 
+    latest_period_str = (
+        wilayah_payload["sultra"]["data_bulanan"][-1]["periode_str"]
+        if wilayah_payload.get("sultra", {}).get("data_bulanan")
+        else "November 2026"
+    )
     payload = {
-        "updated_period": "September 2026",
+        "updated_period": latest_period_str,
         "total_bulan": len(timeline),
         "data_bulanan": wilayah_payload["sultra"]["data_bulanan"], # Backward compatibility
         "wilayah": wilayah_payload

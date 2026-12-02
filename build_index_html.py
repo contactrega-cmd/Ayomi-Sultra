@@ -296,6 +296,35 @@ if os.path.exists(BPS_INFLATION_JSON_PATH):
     except Exception:
         pass
 
+# Deteksi otomatis bulan rilis BPS 2026 terakhir & angka headline Sultra
+MONTH_SHORT_ID = ["", "Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"]
+latest_bps_month_2026 = int(disagregasi_data.get("metadata", {}).get("bulan_angka_terkini", 11) or 11)
+bps_latest_short_id = f"{MONTH_SHORT_ID[latest_bps_month_2026]} 2026"
+_sultra_kr = {
+    x.get("key"): x
+    for x in disagregasi_data.get("wilayah", {}).get("sultra", {}).get("kartu_ringkasan", [])
+}
+_umum_yoy = float(_sultra_kr.get("umum", {}).get("yoy_terkini", 4.93))
+_umum_mtm = float(_sultra_kr.get("umum", {}).get("mtm_terkini", 0.17))
+_ci_yoy = float(_sultra_kr.get("ci", {}).get("yoy_terkini", 3.57))
+_ap_yoy = float(_sultra_kr.get("ap", {}).get("yoy_terkini", 4.63))
+_vf_yoy = float(_sultra_kr.get("vf", {}).get("yoy_terkini", 9.60))
+bps_sultra_yoy_plain = f"{_umum_yoy:.2f}%"
+bps_sultra_yoy_signed = f"{_umum_yoy:+.2f}%"
+bps_sultra_mtm_plain = f"{_umum_mtm:+.2f}%" if _umum_mtm > 0 else f"{_umum_mtm:.2f}%"
+bps_sultra_mtm_cls = "text-rose-700" if _umum_mtm > 0 else ("text-emerald-700" if _umum_mtm < 0 else "text-slate-600")
+bps_sultra_mtm_arrow = "🔼" if _umum_mtm > 0 else ("🔽" if _umum_mtm < 0 else "➖")
+bps_sultra_ci_signed = f"{_ci_yoy:+.2f}%"
+bps_sultra_ap_signed = f"{_ap_yoy:+.2f}%"
+bps_sultra_vf_signed = f"{_vf_yoy:+.2f}%"
+sel_inf_month_options_html = "\n".join(
+    f'                      <option value="{m}"'
+    + (" selected" if m == latest_bps_month_2026 else "")
+    + (" disabled" if m > latest_bps_month_2026 else "")
+    + f">{MONTH_NAMES_ID[m]}</option>"
+    for m in range(1, 13)
+)
+
 # Kunci tampilan rentang tanggal bawaan ke 7 hari survei terakhir
 oct_survey_dates = pihps_data.get("metadata", {}).get("daftar_tanggal_harian_terkini", pihps_data.get("metadata", {}).get("daftar_tanggal_harian_oktober", []))
 if len(oct_survey_dates) >= 7:
@@ -980,7 +1009,7 @@ html_content = f"""<!DOCTYPE html>
                       <span>📡</span> Radar Pantau 4 Wilayah IHK Sultra
                     </span>
                     <span class="text-[9px] font-black px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
-                      Live Okt 2026
+                      Live {bps_latest_short_id}
                     </span>
                   </div>
 
@@ -1065,11 +1094,11 @@ html_content = f"""<!DOCTYPE html>
                   <div class="grid grid-cols-2 gap-2">
                     <div class="bg-slate-50 p-3 rounded-xl border border-slate-100/90 h-[72px] flex flex-col justify-center">
                       <div class="text-[9.5px] font-extrabold text-slate-400 uppercase tracking-wider truncate">YoY Prov. Sultra</div>
-                      <div id="dash_bps_yoy" class="text-xl font-black text-rose-700 mt-0.5">4.74%</div>
+                      <div id="dash_bps_yoy" class="text-xl font-black text-rose-700 mt-0.5">{bps_sultra_yoy_plain}</div>
                     </div>
                     <div class="bg-slate-50 p-3 rounded-xl border border-slate-100/90 h-[72px] flex flex-col justify-center">
                       <div class="text-[9.5px] font-extrabold text-slate-400 uppercase tracking-wider truncate">MtM Prov. Sultra</div>
-                      <div id="dash_bps_mtm" class="text-xl font-black text-emerald-700 mt-0.5">-0.04%</div>
+                      <div id="dash_bps_mtm" class="text-xl font-black {bps_sultra_mtm_cls} mt-0.5">{bps_sultra_mtm_plain}</div>
                     </div>
                   </div>
 
@@ -1782,12 +1811,12 @@ html_content = f"""<!DOCTYPE html>
                           <span class="text-xs font-black text-blue-200 uppercase tracking-wider">Inflasi IHK Sultra (YoY)</span>
                         </div>
                         <div class="flex items-center gap-2 shrink-0">
-                          <span id="ewsHeroBpsPeriodBadge" class="text-[10px] px-2.5 py-0.5 rounded-lg bg-white/15 text-white font-bold whitespace-nowrap border border-white/15 shadow-2xs">Okt 2026</span>
+                          <span id="ewsHeroBpsPeriodBadge" class="text-[10px] px-2.5 py-0.5 rounded-lg bg-white/15 text-white font-bold whitespace-nowrap border border-white/15 shadow-2xs">{bps_latest_short_id}</span>
                         </div>
                       </div>
 
                       <div class="flex flex-wrap items-baseline gap-2.5 sm:gap-3">
-                        <div id="ewsHeroHeadlineYoy" class="text-3xl sm:text-4xl font-black text-white group-hover:text-amber-200 transition tracking-tight whitespace-nowrap">+4.74%</div>
+                        <div id="ewsHeroHeadlineYoy" class="text-3xl sm:text-4xl font-black text-white group-hover:text-amber-200 transition tracking-tight whitespace-nowrap">{bps_sultra_yoy_signed}</div>
                         <span id="ewsHeroHeadlineStatus" class="text-[10.5px] font-extrabold px-2.5 py-1 rounded-lg bg-rose-500/30 text-rose-200 border border-rose-400/30 whitespace-nowrap">Di Atas Target</span>
                       </div>
 
@@ -1795,15 +1824,15 @@ html_content = f"""<!DOCTYPE html>
                       <div class="pt-2.5 border-t border-white/15 grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-2.5 text-left sm:text-center">
                         <div class="py-2 px-3 sm:py-2.5 sm:px-2 rounded-xl bg-sky-500/15 border border-sky-400/25 flex flex-row sm:flex-col items-center sm:items-stretch justify-between sm:min-h-[64px]">
                           <div class="text-[11px] font-extrabold text-sky-200 leading-tight">Inflasi Inti (CI)</div>
-                          <div id="ewsHeroCiYoy" class="text-base sm:text-lg font-black text-white sm:mt-1 shrink-0">+3.59%</div>
+                          <div id="ewsHeroCiYoy" class="text-base sm:text-lg font-black text-white sm:mt-1 shrink-0">{bps_sultra_ci_signed}</div>
                         </div>
                         <div class="py-2 px-3 sm:py-2.5 sm:px-2 rounded-xl bg-amber-500/15 border border-amber-400/25 flex flex-row sm:flex-col items-center sm:items-stretch justify-between sm:min-h-[64px]">
                           <div class="text-[11px] font-extrabold text-amber-200 leading-tight">Harga Pemerintah (AP)</div>
-                          <div id="ewsHeroApYoy" class="text-base sm:text-lg font-black text-white sm:mt-1 shrink-0">+5.15%</div>
+                          <div id="ewsHeroApYoy" class="text-base sm:text-lg font-black text-white sm:mt-1 shrink-0">{bps_sultra_ap_signed}</div>
                         </div>
                         <div class="py-2 px-3 sm:py-2.5 sm:px-2 rounded-xl bg-rose-500/15 border border-rose-400/25 flex flex-row sm:flex-col items-center sm:items-stretch justify-between sm:min-h-[64px]">
                           <div class="text-[11px] font-extrabold text-rose-200 leading-tight">Gejolak Pangan (VF)</div>
-                          <div id="ewsHeroVfYoy" class="text-base sm:text-lg font-black text-white sm:mt-1 shrink-0">+4.91%</div>
+                          <div id="ewsHeroVfYoy" class="text-base sm:text-lg font-black text-white sm:mt-1 shrink-0">{bps_sultra_vf_signed}</div>
                         </div>
                       </div>
 
@@ -2119,18 +2148,7 @@ html_content = f"""<!DOCTYPE html>
                       Bulan
                     </label>
                     <select id="selInfMonth" onchange="onInflationMonthChange(this.value)" class="w-full h-[42px] bg-white border border-slate-300 hover:border-blue-400 rounded-xl px-3.5 text-sm font-bold text-slate-800 focus:ring-2 focus:ring-blue-500 focus:outline-none transition cursor-pointer shadow-xs">
-                      <option value="1">Januari</option>
-                      <option value="2">Februari</option>
-                      <option value="3">Maret</option>
-                      <option value="4">April</option>
-                      <option value="5">Mei</option>
-                      <option value="6">Juni</option>
-                      <option value="7">Juli</option>
-                      <option value="8">Agustus</option>
-                      <option value="9">September</option>
-                      <option value="10" selected>Oktober</option>
-                      <option value="11" disabled>November</option>
-                      <option value="12" disabled>Desember</option>
+{sel_inf_month_options_html}
                     </select>
                   </div>
 
@@ -2182,12 +2200,12 @@ html_content = f"""<!DOCTYPE html>
                     <div class="flex items-baseline justify-between pt-1.5">
                       <div>
                         <div id="disagMetricLbl_umum" class="text-[8.5px] text-slate-400 font-extrabold uppercase tracking-wider">YoY Terkini</div>
-                        <div id="disagVal_umum" class="text-lg md:text-xl font-black text-indigo-950 leading-tight">4.74%</div>
+                        <div id="disagVal_umum" class="text-lg md:text-xl font-black text-indigo-950 leading-tight">{bps_sultra_yoy_plain}</div>
                       </div>
                       <div class="text-right">
                         <div id="disagSecLbl_umum" class="text-[8.5px] text-slate-400 font-extrabold uppercase tracking-wider">Perubahan MtM</div>
-                        <span id="disagDiff_umum" class="text-xs font-black text-emerald-700 flex items-center justify-end gap-0.5 leading-tight">
-                          <span>🔽 -0.04%</span>
+                        <span id="disagDiff_umum" class="text-xs font-black {bps_sultra_mtm_cls} flex items-center justify-end gap-0.5 leading-tight">
+                          <span>{bps_sultra_mtm_arrow} {bps_sultra_mtm_plain}</span>
                         </span>
                       </div>
                     </div>
@@ -5285,7 +5303,7 @@ html_content = f"""<!DOCTYPE html>
     // =========================================================================
 
     let activeInflationYear = "2026"; // "all", "2026", "2025"
-    let activeInflationMonth = "10"; // "1", "2", ..., "12" (Default Oktober - rilis data BPS terkini)
+    let activeInflationMonth = "{latest_bps_month_2026}"; // "1", "2", ..., "12" (Default bulan rilis data BPS terkini)
     let activeInflationCities = {{
       sultra: true,
       kendari: true,
@@ -5488,13 +5506,13 @@ html_content = f"""<!DOCTYPE html>
       if (!yearSel || !monthSel) return;
 
       const year = yearSel.value;
-      const maxMonth2026 = 10; // Oktober 2026 is latest released by BPS
+      const maxMonth2026 = {latest_bps_month_2026}; // Latest released month by BPS
       let currentMonthVal = activeInflationMonth;
 
-      // Jika sebelumnya bernilai "all" atau bulan tidak tersedia pada 2026, set default ke Oktober (10)
+      // Jika sebelumnya bernilai "all" atau bulan tidak tersedia pada 2026, set default ke bulan rilis terbaru
       if (!currentMonthVal || currentMonthVal === "all" || (year === "2026" && parseInt(currentMonthVal) > maxMonth2026)) {{
-        currentMonthVal = "10";
-        activeInflationMonth = "10";
+        currentMonthVal = String(maxMonth2026);
+        activeInflationMonth = String(maxMonth2026);
       }}
 
       let html = "";
@@ -6314,11 +6332,11 @@ html_content = f"""<!DOCTYPE html>
       if (!tbody) return;
 
       const effectiveYear = activeInflationYear !== "all" ? activeInflationYear : "2026";
-      let effectiveMonth = 10;
+      let effectiveMonth = {latest_bps_month_2026};
       if (activeInflationMonth !== "all") {{
         effectiveMonth = parseInt(activeInflationMonth, 10);
       }} else {{
-        effectiveMonth = (effectiveYear === "2026") ? 10 : 12;
+        effectiveMonth = (effectiveYear === "2026") ? {latest_bps_month_2026} : 12;
       }}
 
       if (badge) {{
@@ -6557,7 +6575,7 @@ html_content = f"""<!DOCTYPE html>
           <div class="bg-gradient-to-br from-indigo-50/90 to-blue-50/50 border border-indigo-200/80 p-4 rounded-2xl flex flex-col justify-between shadow-2xs">
             <div>
               <div class="flex items-center justify-between pb-1.5 border-b border-indigo-100">
-                <span class="text-[11px] font-extrabold text-indigo-900 uppercase tracking-wider">YoY Terkini (${{latest.periode_singkat || "Okt 2026"}})</span>
+                <span class="text-[11px] font-extrabold text-indigo-900 uppercase tracking-wider">YoY Terkini (${{latest.periode_singkat || "{bps_latest_short_id}"}})</span>
                 <span class="text-[9.5px] font-extrabold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 border border-rose-200">Di Atas Target</span>
               </div>
               <div class="pt-2">
@@ -6574,7 +6592,7 @@ html_content = f"""<!DOCTYPE html>
           <div class="bg-gradient-to-br from-blue-50/90 to-slate-50/50 border border-blue-200/80 p-4 rounded-2xl flex flex-col justify-between shadow-2xs">
             <div>
               <div class="flex items-center justify-between pb-1.5 border-b border-blue-100">
-                <span class="text-[11px] font-extrabold text-blue-900 uppercase tracking-wider">MtM Terkini (${{latest.periode_singkat || "Okt 2026"}})</span>
+                <span class="text-[11px] font-extrabold text-blue-900 uppercase tracking-wider">MtM Terkini (${{latest.periode_singkat || "{bps_latest_short_id}"}})</span>
                 <span class="text-[9.5px] font-extrabold px-2 py-0.5 rounded-full ${{latest.mtm < 0 ? 'bg-emerald-100 text-emerald-800 border border-emerald-200' : 'bg-rose-100 text-rose-800 border border-rose-200'}}">${{latest.mtm < 0 ? '🔽 Deflasi Pangan' : '🔼 Kenaikan Tajam'}}</span>
               </div>
               <div class="pt-2">
@@ -6773,7 +6791,7 @@ html_content = f"""<!DOCTYPE html>
           <div class="bg-gradient-to-br from-indigo-50/90 to-blue-50/50 border border-indigo-200/80 p-4 rounded-2xl flex flex-col justify-between shadow-2xs">
             <div>
               <div class="flex items-center justify-between pb-1.5 border-b border-indigo-100">
-                <span class="text-[11px] font-extrabold text-indigo-900 uppercase tracking-wider">Posisi Terkini (${{latest.periode_singkat || "Okt 2026"}})</span>
+                <span class="text-[11px] font-extrabold text-indigo-900 uppercase tracking-wider">Posisi Terkini (${{latest.periode_singkat || "{bps_latest_short_id}"}})</span>
                 <span class="text-[9.5px] font-extrabold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 border border-rose-200">Di Atas Target</span>
               </div>
               <div class="pt-2">
@@ -7225,13 +7243,13 @@ html_content = f"""<!DOCTYPE html>
 
     function getResolvedPeriodForAndil() {{
       let y = activeInflationYear === "all" ? 2026 : parseInt(activeInflationYear, 10);
-      let m = 10;
+      let m = {latest_bps_month_2026};
       if (activeInflationMonth !== "all") {{
         m = parseInt(activeInflationMonth, 10);
       }} else {{
         // Jika Semua Bulan dipilih, gunakan bulan rilis data terbaru pada tahun tsb
         if (y === 2026) {{
-          m = 10; // Oktober 2026 adalah data rilis terkini BPS Sultra
+          m = {latest_bps_month_2026}; // Bulan rilis terkini BPS Sultra
         }} else {{
           m = 12; // Desember untuk tahun 2024 & 2025
         }}

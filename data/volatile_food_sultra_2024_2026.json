@@ -30,13 +30,13 @@
     },
     "2026": {
       "tahun": 2026,
-      "rata_rata_mtm": 0.87,
-      "rata_rata_yoy": 4.8,
-      "yoy_tertinggi": 8.73,
+      "rata_rata_mtm": 0.79,
+      "rata_rata_yoy": 5.24,
+      "yoy_tertinggi": 9.6,
       "bulan_puncak": "Juni (7.12%) & Mei (6.59%)",
       "yoy_terendah": 0.39,
-      "posisi_terkini_yoy": 8.73,
-      "posisi_terkini_mtm": -0.22,
+      "posisi_terkini_yoy": 9.6,
+      "posisi_terkini_mtm": -0.02,
       "catatan_tahunan": "Tahun berjalan 2026: Terjadi lonjakan di paruh pertama (Mei-Juni 2026), sempat deflasi tajam di Juli-Agustus, dan kembali naik ke 4.91% di September 2026."
     }
   },
@@ -609,6 +609,22 @@
       "yoy_kalkulasi": 10.3,
       "yoy_disagregasi": 8.73,
       "andil_yoy": 1.67,
+      "catatan": "Pergerakan stabil didukung kecukupan pasokan pangan strategis",
+      "faktor_kunci": "Pasokan Normal"
+    },
+    {
+      "tahun": 2026,
+      "bulan": 11,
+      "periode_str": "November 2026",
+      "periode_singkat": "Nov 2026",
+      "ihk": 122.0,
+      "mtm": -0.02,
+      "mtm_kalkulasi": 0.29,
+      "mtm_disagregasi": -0.02,
+      "yoy": 9.6,
+      "yoy_kalkulasi": 12.48,
+      "yoy_disagregasi": 9.6,
+      "andil_yoy": 1.82,
       "catatan": "Pergerakan stabil didukung kecukupan pasokan pangan strategis",
       "faktor_kunci": "Pasokan Normal"
     }
