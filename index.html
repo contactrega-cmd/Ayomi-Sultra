@@ -2679,14 +2679,6 @@
                     <strong>Catatan Survei PIHPS:</strong> Kota Bau-Bau saat ini hanya disurvei untuk kategori <strong>Pasar Tradisional</strong>. Pada kategori Pasar Modern, Pedagang Besar, dan Produsen, data di Sulawesi Tenggara hanya mencakup Kota Kendari.
                   </div>
                 </div>
-
-                <!-- Notice jika SP2KP Kabupaten dipilih -->
-                <div id="noticeSp2kp" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-emerald-900 text-xs flex items-start gap-2.5">
-                  <span class="text-sm">🏛️</span>
-                  <div>
-                    <strong>Mode Integrasi SP2KP Kemendag RI:</strong> Kabupaten ini dipantau menggunakan data survei harian pasar rakyat resmi dari <strong>Kementerian Perdagangan RI (SP2KP)</strong>, melengkapi 15 Kabupaten di Sultra yang tidak tercakup dalam survei harian PIHPS Bank Indonesia.
-                  </div>
-                </div>
               </div>
 
               <!-- BAGIAN 2: TABEL UTAMA 10 KOMODITAS -->
@@ -4567,15 +4559,6 @@
           noticeBauBau.classList.remove("hidden");
         } else {
           noticeBauBau.classList.add("hidden");
-        }
-      }
-
-      const noticeSp2kp = document.getElementById("noticeSp2kp");
-      if (noticeSp2kp) {
-        if (isSp2kp) {
-          noticeSp2kp.classList.remove("hidden");
-        } else {
-          noticeSp2kp.classList.add("hidden");
         }
       }
 
