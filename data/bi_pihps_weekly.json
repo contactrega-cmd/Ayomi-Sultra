@@ -1,11 +1,11 @@
 {
-  "updated_period": "Desember 2026 (Posisi s.d. 01/12/2026 - BI PIHPS)",
+  "updated_period": "Desember 2026 (Posisi s.d. 02/12/2026 - BI PIHPS)",
   "headline": {
     "title": "Perkembangan Harga 10 Komoditas Pangan Strategis (PIHPS Sultra)",
-    "description": "Perkembangan harga 10 komoditas pangan strategis posisi terkini Bank Indonesia PIHPS menunjukkan bahwa 6 komoditas stabil, 2 komoditas turun, dan 2 komoditas mengalami kenaikan terutama Daging Ayam (+6.13%), Cabai Rawit (+0.52%), dan Beras (+0.0%).",
+    "description": "Perkembangan harga 10 komoditas pangan strategis posisi terkini Bank Indonesia PIHPS menunjukkan bahwa 5 komoditas stabil, 3 komoditas turun, dan 2 komoditas mengalami kenaikan terutama Daging Ayam (+6.13%), Cabai Rawit (+0.52%), dan Beras (+0.0%).",
     "summary_stats": {
-      "stabil": 6,
-      "turun": 2,
+      "stabil": 5,
+      "turun": 3,
       "naik": 2
     }
   },
@@ -78,17 +78,6 @@
     },
     {
       "no": 7,
-      "komoditas": "Minyak Goreng",
-      "icon": "🍾",
-      "september": 24750,
-      "oktober": 24750,
-      "mtd_pct": 0.0,
-      "status": "stabil",
-      "status_label": "Stabil",
-      "satuan": "kg"
-    },
-    {
-      "no": 8,
       "komoditas": "Gula Pasir",
       "icon": "🍬",
       "september": 21950,
@@ -96,6 +85,17 @@
       "mtd_pct": 0.0,
       "status": "stabil",
       "status_label": "Stabil",
+      "satuan": "kg"
+    },
+    {
+      "no": 8,
+      "komoditas": "Minyak Goreng",
+      "icon": "🍾",
+      "september": 24750,
+      "oktober": 24600,
+      "mtd_pct": -0.61,
+      "status": "turun",
+      "status_label": "Turun",
       "satuan": "kg"
     },
     {
@@ -114,8 +114,8 @@
       "komoditas": "Cabai Merah",
       "icon": "🌶️",
       "september": 63450,
-      "oktober": 60650,
-      "mtd_pct": -4.41,
+      "oktober": 60950,
+      "mtd_pct": -3.94,
       "status": "turun",
       "status_label": "Turun",
       "satuan": "kg"
@@ -137,6 +137,6 @@
     "Sep Pekan III",
     "Sep Pekan IV",
     "Okt Pekan I",
-    "Okt (01/12/2026)"
+    "Okt (02/12/2026)"
   ]
 }
