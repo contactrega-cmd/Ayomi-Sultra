@@ -325,10 +325,10 @@ sel_inf_month_options_html = "\n".join(
     for m in range(1, 13)
 )
 
-# Kunci tampilan rentang tanggal bawaan ke 7 hari survei terakhir
+# Kunci tampilan rentang tanggal bawaan ke 10 hari survei terakhir (Mode Harian)
 oct_survey_dates = pihps_data.get("metadata", {}).get("daftar_tanggal_harian_terkini", pihps_data.get("metadata", {}).get("daftar_tanggal_harian_oktober", []))
-if len(oct_survey_dates) >= 7:
-    start_7d_date = oct_survey_dates[-7]
+if len(oct_survey_dates) >= 10:
+    start_7d_date = oct_survey_dates[-10]
 elif oct_survey_dates:
     start_7d_date = oct_survey_dates[0]
 else:
@@ -2890,7 +2890,7 @@ html_content = f"""<!DOCTYPE html>
                 <div class="min-w-0 flex-1">
                   <h3 class="font-extrabold text-slate-900 text-sm flex flex-wrap items-center gap-1.5 sm:gap-2 leading-snug">
                     <span>Tabel Harga 10 Komoditas Pangan Strategis (Rp)</span>
-                    <span id="badgeTable10Period" class="text-xs font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-lg shrink-0">7 Hari Terakhir</span>
+                    <span id="badgeTable10Period" class="text-xs font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-lg shrink-0">Harian • 10 Hari Terakhir</span>
                     <span id="badgeTable10Source" class="text-xs font-bold text-blue-800 bg-blue-100 border border-blue-300 px-2 py-0.5 rounded-lg shrink-0">PIHPS BI</span>
                   </h3>
                 </div>
@@ -2898,7 +2898,7 @@ html_content = f"""<!DOCTYPE html>
 
               <!-- BAGIAN 1: PARAMETER PEMANTAUAN HARGA (FILTER KONTROL TERINTEGRASI) -->
               <div class="p-4 sm:p-5 border-b border-slate-200/80">
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end mb-1">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end mb-1">
                   <!-- 1. WILAYAH -->
                   <div>
                     <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 leading-none">Wilayah</label>
@@ -2921,6 +2921,22 @@ html_content = f"""<!DOCTYPE html>
                       <option value="Kab. Muna Barat">Kab. Muna Barat</option>
                       <option value="Kab. Wakatobi">Kab. Wakatobi</option>
                     </select>
+                  </div>
+
+                  <!-- 2. PERIODE TAMPILAN (HARIAN / MINGGUAN / BULANAN) -->
+                  <div>
+                    <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 leading-none">Periode Tampilan</label>
+                    <div id="table10FreqToggle" class="h-[42px] w-full p-1 bg-slate-100 rounded-xl border border-slate-200 flex items-center shadow-2xs">
+                      <button type="button" id="btnTable10Freq_daily" onclick="setTable10PeriodMode('daily')" class="flex-1 h-full rounded-lg font-bold text-xs bg-white text-blue-700 shadow-2xs transition cursor-pointer flex items-center justify-center whitespace-nowrap">
+                        Harian
+                      </button>
+                      <button type="button" id="btnTable10Freq_weekly" onclick="setTable10PeriodMode('weekly')" class="flex-1 h-full rounded-lg font-bold text-xs text-slate-600 hover:text-slate-900 transition cursor-pointer flex items-center justify-center whitespace-nowrap">
+                        Mingguan
+                      </button>
+                      <button type="button" id="btnTable10Freq_monthly" onclick="setTable10PeriodMode('monthly')" class="flex-1 h-full rounded-lg font-bold text-xs text-slate-600 hover:text-slate-900 transition cursor-pointer flex items-center justify-center whitespace-nowrap">
+                        Bulanan
+                      </button>
+                    </div>
                   </div>
 
                   <!-- 3. TANGGAL MULAI (Persis Tampilan PIHPS BI) -->
@@ -3150,13 +3166,14 @@ html_content = f"""<!DOCTYPE html>
     const LATEST_PIHPS_DATE = (PIHPS_DATA.metadata && PIHPS_DATA.metadata.tanggal_terkini_bi) 
       ? PIHPS_DATA.metadata.tanggal_terkini_bi 
       : "{raw_bi_date}";
-    // Kunci tampilan tanggal bawaan ke 7 hari survei terakhir agar ringkas dan tidak terlalu panjang
+    // Kunci tampilan tanggal bawaan ke 10 hari survei terakhir (Mode Harian)
     const _allSurveyDates = (PIHPS_DATA.metadata && (PIHPS_DATA.metadata.daftar_tanggal_harian_terkini || PIHPS_DATA.metadata.daftar_tanggal_harian_oktober)) 
       ? (PIHPS_DATA.metadata.daftar_tanggal_harian_terkini || PIHPS_DATA.metadata.daftar_tanggal_harian_oktober) 
       : [];
-    const DEFAULT_START_DATE = (_allSurveyDates.length >= 7) 
-      ? _allSurveyDates[_allSurveyDates.length - 7] 
+    const DEFAULT_START_DATE = (_allSurveyDates.length >= 10) 
+      ? _allSurveyDates[_allSurveyDates.length - 10] 
       : (_allSurveyDates.length > 0 ? _allSurveyDates[0] : "{start_7d_date}");
+    let table10PeriodMode = "daily"; // "daily" (10 hari), "weekly" (3 bulan, I-V), "monthly" (12 bulan), "custom" (tanggal pasti)
     let startDateStr = DEFAULT_START_DATE;
     let endDateStr = LATEST_PIHPS_DATE;
     let activePickerTarget = "end"; // "start" or "end"
@@ -3513,6 +3530,8 @@ html_content = f"""<!DOCTYPE html>
         }}
       }}
 
+      table10PeriodMode = "custom";
+      updateTable10FreqButtons();
       closeDatepicker();
       applyFilters();
     }}
@@ -3645,6 +3664,14 @@ html_content = f"""<!DOCTYPE html>
       // 2. Cek di harga_harian_terkini record langsung (PIHPS)
       if (r.harga_harian_terkini && r.harga_harian_terkini[dateStr] !== undefined && r.harga_harian_terkini[dateStr] !== null) {{
         return r.harga_harian_terkini[dateStr];
+      }}
+
+      // 2b. Cek di PIHPS_CITY_LOOKUP (riwayat harian penuh 2024-2026 khusus per kota PIHPS)
+      if (typeof PIHPS_CITY_LOOKUP !== "undefined" && PIHPS_CITY_LOOKUP && PIHPS_CITY_LOOKUP[currentCity] && PIHPS_CITY_LOOKUP[currentCity][cName]) {{
+        const cityVal = PIHPS_CITY_LOOKUP[currentCity][cName][dateStr];
+        if (cityVal !== undefined && cityVal !== null && cityVal > 0) {{
+          return cityVal;
+        }}
       }}
 
       // 3. Cek di master lookup PIHPS_DAILY_LOOKUP
@@ -3781,12 +3808,256 @@ html_content = f"""<!DOCTYPE html>
     }}
 
     function selectDateFromMatrix(dStr) {{
+      if (!dStr) return;
+      startDateStr = dStr;
+      endDateStr = dStr;
+      table10PeriodMode = "custom";
+      updateTable10FreqButtons();
       const selDate = document.getElementById("selDate");
-      if (selDate) {{
-        selDate.value = dStr;
-        applyFilters();
+      if (selDate) selDate.value = dStr;
+      applyFilters();
+      if (typeof showToast === "function") {{
         showToast("info", `Memfilter tanggal rilis: ${{dStr}}`);
       }}
+    }}
+
+    function updateTable10FreqButtons() {{
+      const modes = ["daily", "weekly", "monthly"];
+      const activeCls = "flex-1 h-full rounded-lg font-bold text-xs bg-white text-blue-700 shadow-2xs transition cursor-pointer flex items-center justify-center whitespace-nowrap";
+      const inactiveCls = "flex-1 h-full rounded-lg font-bold text-xs text-slate-600 hover:text-slate-900 transition cursor-pointer flex items-center justify-center whitespace-nowrap";
+      modes.forEach(m => {{
+        const btn = document.getElementById(`btnTable10Freq_${{m}}`);
+        if (btn) {{
+          btn.className = (table10PeriodMode === m) ? activeCls : inactiveCls;
+        }}
+      }});
+    }}
+
+    function setTable10PeriodMode(mode) {{
+      if (!["daily", "weekly", "monthly", "custom"].includes(mode)) return;
+      table10PeriodMode = mode;
+      updateTable10FreqButtons();
+      applyFilters();
+    }}
+
+    function parseIdDateToObj(dStr) {{
+      if (!dStr) return null;
+      const p = dStr.split("/");
+      if (p.length !== 3) return null;
+      return new Date(parseInt(p[2], 10), parseInt(p[1], 10) - 1, parseInt(p[0], 10));
+    }}
+
+    function getAllAvailableCityDates(selCity) {{
+      const dateSet = new Set();
+      if (isSp2kpWilayah(selCity) && typeof SP2KP_DAILY_LOOKUP !== "undefined" && SP2KP_DAILY_LOOKUP && SP2KP_DAILY_LOOKUP[selCity]) {{
+        Object.values(SP2KP_DAILY_LOOKUP[selCity]).forEach(commObj => {{
+          if (commObj) {{
+            Object.entries(commObj).forEach(([d, v]) => {{
+              if (v && v > 0) dateSet.add(d);
+            }});
+          }}
+        }});
+      }} else if (typeof PIHPS_CITY_LOOKUP !== "undefined" && PIHPS_CITY_LOOKUP && PIHPS_CITY_LOOKUP[selCity]) {{
+        Object.values(PIHPS_CITY_LOOKUP[selCity]).forEach(commObj => {{
+          if (commObj) {{
+            Object.entries(commObj).forEach(([d, v]) => {{
+              if (v && v > 0) dateSet.add(d);
+            }});
+          }}
+        }});
+      }}
+      if (dateSet.size === 0 && typeof PIHPS_DAILY_LOOKUP !== "undefined" && PIHPS_DAILY_LOOKUP && PIHPS_DAILY_LOOKUP["Beras"]) {{
+        Object.keys(PIHPS_DAILY_LOOKUP["Beras"]).forEach(d => dateSet.add(d));
+      }}
+      const arr = Array.from(dateSet).filter(d => d.split("/").length === 3);
+      arr.sort((a, b) => parseIdDateToObj(a) - parseIdDateToObj(b));
+      return arr;
+    }}
+
+    function getCommodityBucketPrice(r, bucket, currKey) {{
+      if (!r || !bucket) return null;
+      const dates = bucket.dates || [];
+      if (dates.length === 1 && (bucket.kind === "daily" || bucket.kind === "custom")) {{
+        const v = getCommodityDailyPrice(r, dates[0], currKey);
+        return (v !== undefined && v !== null && v > 0) ? v : null;
+      }}
+      let sum = 0;
+      let cnt = 0;
+      for (let i = 0; i < dates.length; i++) {{
+        const dStr = dates[i];
+        const p = dStr.split("/");
+        const mKey = p.length === 3 ? `01/${{p[1]}}/${{p[2]}}` : currKey;
+        const v = getCommodityDailyPrice(r, dStr, mKey);
+        if (v !== undefined && v !== null && v > 0) {{
+          sum += Number(v);
+          cnt += 1;
+        }}
+      }}
+      if (cnt > 0) return Math.round(sum / cnt);
+      // Fallback untuk bulanan dari harga_per_tanggal jika tidak ada titik harian
+      if (bucket.kind === "monthly" && bucket.monthKey && r.harga_per_tanggal && r.harga_per_tanggal[bucket.monthKey]) {{
+        const mp = r.harga_per_tanggal[bucket.monthKey].harga_rp;
+        if (mp && mp > 0) return Math.round(mp);
+      }}
+      return null;
+    }}
+
+    function buildTable10PeriodBuckets(selCity, mode) {{
+      const allDates = getAllAvailableCityDates(selCity);
+      const latestCityDate = allDates.length > 0 ? allDates[allDates.length - 1] : LATEST_PIHPS_DATE;
+      const ROMAN_WEEKS = ["", "I", "II", "III", "IV", "V"];
+
+      if (mode === "monthly") {{
+        // 12 bulan terakhir berakhir pada bulan data terkini
+        const endDt = parseIdDateToObj(latestCityDate) || new Date(2026, 11, 1);
+        const endY = endDt.getFullYear();
+        const endM = endDt.getMonth() + 1; // 1..12
+        const buckets = [];
+        let firstDateInWindow = null;
+        for (let offset = 11; offset >= 0; offset--) {{
+          const mDt = new Date(endY, (endM - 1) - offset, 1);
+          const yr = mDt.getFullYear();
+          const mo = mDt.getMonth() + 1;
+          const mPad = String(mo).padStart(2, "0");
+          const mFull = MONTH_NAMES[mo - 1] || `Bulan ${{mo}}`;
+          const mShort = mFull.slice(0, 3);
+          const yrShort = String(yr).slice(-2);
+          const monthDates = allDates.filter(d => {{
+            const p = d.split("/");
+            return parseInt(p[1], 10) === mo && parseInt(p[2], 10) === yr;
+          }});
+          if (!firstDateInWindow && monthDates.length > 0) firstDateInWindow = monthDates[0];
+          buckets.push({{
+            kind: "monthly",
+            key: `${{yr}}-${{mPad}}`,
+            monthKey: `01/${{mPad}}/${{yr}}`,
+            year: yr,
+            month: mo,
+            dates: monthDates,
+            thHtml: `<div class="leading-tight"><div>${{mShort}}</div><div class="text-[9.5px] font-semibold text-slate-400">${{yr}}</div></div>`,
+            thTitle: `Rata-rata harga bulan ${{mFull}} ${{yr}}`,
+            shortLabel: `${{mShort}} '${{yrShort}}`,
+            chartLabel: `${{mShort}} '${{yrShort}}`,
+            tooltipTitle: `${{mFull}} ${{yr}}`,
+            clickableDate: null
+          }});
+        }}
+        return {{
+          mode: "monthly",
+          buckets,
+          rangeStart: firstDateInWindow || `01/${{String(buckets[0].month).padStart(2, "0")}}/${{buckets[0].year}}`,
+          rangeEnd: latestCityDate,
+          badgeText: "Bulanan • 12 Bulan Terakhir",
+          isSingleDay: false
+        }};
+      }}
+
+      if (mode === "weekly") {{
+        // Mingguan (I, II, III, IV, V) selama 3 bulan terakhir
+        const endDt = parseIdDateToObj(latestCityDate) || new Date(2026, 11, 1);
+        const startDt = new Date(endDt.getFullYear(), endDt.getMonth() - 3, endDt.getDate());
+        const winDates = allDates.filter(d => {{
+          const dt = parseIdDateToObj(d);
+          return dt && dt >= startDt && dt <= endDt;
+        }});
+        const weekMap = new Map();
+        winDates.forEach(dStr => {{
+          const p = dStr.split("/");
+          const day = parseInt(p[0], 10);
+          const mo = parseInt(p[1], 10);
+          const yr = parseInt(p[2], 10);
+          const weekIdx = Math.min(5, Math.floor((day - 1) / 7) + 1);
+          const roman = ROMAN_WEEKS[weekIdx];
+          const wKey = `${{yr}}-${{String(mo).padStart(2, "0")}}-W${{weekIdx}}`;
+          const mFull = MONTH_NAMES[mo - 1] || `Bln ${{mo}}`;
+          const mShort = mFull.slice(0, 3);
+          if (!weekMap.has(wKey)) {{
+            weekMap.set(wKey, {{
+              kind: "weekly",
+              key: wKey,
+              year: yr,
+              month: mo,
+              weekIdx,
+              roman,
+              dates: [],
+              thHtml: `<div class="leading-tight"><div class="text-[9.5px] font-bold text-slate-400">${{mShort}}</div><div class="text-[11px] font-extrabold text-slate-700">${{roman}}</div></div>`,
+              thTitle: `Rata-rata Minggu ${{roman}} ${{mFull}} ${{yr}}`,
+              shortLabel: `${{mShort}} ${{roman}}`,
+              chartLabel: `${{mShort}} ${{roman}}`,
+              tooltipTitle: `Minggu ${{roman}} ${{mShort}} ${{yr}}`,
+              clickableDate: null
+            }});
+          }}
+          weekMap.get(wKey).dates.push(dStr);
+        }});
+        const buckets = Array.from(weekMap.values());
+        return {{
+          mode: "weekly",
+          buckets,
+          rangeStart: winDates.length > 0 ? winDates[0] : latestCityDate,
+          rangeEnd: winDates.length > 0 ? winDates[winDates.length - 1] : latestCityDate,
+          badgeText: "Mingguan • 3 Bulan Terakhir",
+          isSingleDay: false
+        }};
+      }}
+
+      if (mode === "daily") {{
+        // Harian 10 hari survei terakhir
+        const last10 = allDates.slice(-10);
+        const buckets = last10.map(dStr => {{
+          const p = dStr.split("/");
+          const dNum = parseInt(p[0], 10);
+          const mShort = MONTH_NAMES[parseInt(p[1], 10) - 1] ? MONTH_NAMES[parseInt(p[1], 10) - 1].slice(0, 3) : "Bln";
+          return {{
+            kind: "daily",
+            key: dStr,
+            dates: [dStr],
+            thHtml: `${{dNum}} ${{mShort}}`,
+            thTitle: `Klik untuk pilih posisi tanggal ${{dStr}}`,
+            shortLabel: `${{dNum}} ${{mShort}}`,
+            chartLabel: `${{dNum}} ${{mShort}}`,
+            tooltipTitle: dStr,
+            clickableDate: dStr
+          }};
+        }});
+        return {{
+          mode: "daily",
+          buckets,
+          rangeStart: last10.length > 0 ? last10[0] : startDateStr,
+          rangeEnd: last10.length > 0 ? last10[last10.length - 1] : endDateStr,
+          badgeText: `Harian • ${{last10.length}} Hari Terakhir`,
+          isSingleDay: last10.length === 1
+        }};
+      }}
+
+      // Mode "custom": filter tanggal pasti (Tanggal Mulai s.d. Tanggal Selesai)
+      const rangeDates = getSurveyedDatesInRange(startDateStr, endDateStr);
+      const isSingleDay = (normalizeDateStr(startDateStr) === normalizeDateStr(endDateStr));
+      const effectiveDates = rangeDates.length > 0 ? rangeDates : [normalizeDateStr(endDateStr)];
+      const buckets = effectiveDates.map(dStr => {{
+        const p = dStr.split("/");
+        const dNum = parseInt(p[0], 10);
+        const mShort = MONTH_NAMES[parseInt(p[1], 10) - 1] ? MONTH_NAMES[parseInt(p[1], 10) - 1].slice(0, 3) : "Bln";
+        return {{
+          kind: "custom",
+          key: dStr,
+          dates: [dStr],
+          thHtml: `${{dNum}} ${{mShort}}`,
+          thTitle: `Klik untuk pilih posisi tanggal ${{dStr}}`,
+          shortLabel: `${{dNum}} ${{mShort}}`,
+          chartLabel: `${{dNum}} ${{mShort}}`,
+          tooltipTitle: dStr,
+          clickableDate: dStr
+        }};
+      }});
+      return {{
+        mode: "custom",
+        buckets,
+        rangeStart: startDateStr,
+        rangeEnd: endDateStr,
+        badgeText: isSingleDay ? `Tanggal: ${{formatDateShortID(endDateStr, true)}}` : `Rentang Kustom • ${{effectiveDates.length}} Hari Survei`,
+        isSingleDay
+      }};
     }}
 
     function formatRpShort(num) {{
@@ -3794,7 +4065,7 @@ html_content = f"""<!DOCTYPE html>
       return Math.round(num).toLocaleString('id-ID');
     }}
 
-    function renderWeekly10Table(currKey, prevKey, currLabel, prevLabel, selCat, selCity) {{
+    function renderWeekly10Table(currKey, prevKey, currLabel, prevLabel, selCat, selCity, periodCtx) {{
       const tbody = document.getElementById("table10Body");
       const thead = document.getElementById("table10Head");
       if (!tbody) return;
@@ -3809,8 +4080,8 @@ html_content = f"""<!DOCTYPE html>
       if (!selCat) selCat = "Pasar Tradisional";
       if (!selCity) selCity = document.getElementById("selCity") ? document.getElementById("selCity").value : "Kota Kendari";
 
-      // Ambil seluruh tanggal survei resmi PIHPS di dalam rentang
-      const rangeSurveyedDates = getSurveyedDatesInRange(startDateStr, endDateStr);
+      const ctx = periodCtx || buildTable10PeriodBuckets(selCity, table10PeriodMode);
+      const buckets = ctx.buckets || [];
 
       // 10 komoditas strategis level 1
       let items = (PIHPS_DATA.data || []).filter(r => 
@@ -3829,22 +4100,10 @@ html_content = f"""<!DOCTYPE html>
         ).map(r => Object.assign({{}}, r, {{ kota: selCity }}));
       }}
 
-      // ==========================================
-      // MATRIKS HARIAN LENGKAP DALAM RENTANG
-      // ==========================================
-      // Ambil seluruh tanggal survei dalam rentang yang diminta.
-      // Pada tampilan awal, startDateStr dan endDateStr secara bawaan telah mengunci ke 7 hari survei terakhir.
-      // Jika pengguna memilih rentang tanggal kustom (> 7 hari), tampilkan seluruh tanggal yang diminta.
-      let datesToShow = (rangeSurveyedDates.length > 0) ? rangeSurveyedDates : getSurveyedDatesForMonth(currKey);
-
-      // Perbarui label badge periode tabel sesuai jumlah hari survei yang aktif
+      // Perbarui label badge periode tabel sesuai mode yang aktif
       const badgeTable10 = document.getElementById("badgeTable10Period");
       if (badgeTable10) {{
-        if (datesToShow.length === 7) {{
-          badgeTable10.textContent = "7 Hari Terakhir";
-        }} else {{
-          badgeTable10.textContent = `${{datesToShow.length}} Hari Survei`;
-        }}
+        badgeTable10.textContent = ctx.badgeText || "Harian • 10 Hari Terakhir";
       }}
 
       if (thead) {{
@@ -3853,11 +4112,10 @@ html_content = f"""<!DOCTYPE html>
             <th class="h-10 py-0 px-2.5 text-center align-middle w-8 shrink-0">No</th>
             <th class="h-10 py-0 px-3 text-left align-middle min-w-[130px]">Komoditas</th>
         `;
-        datesToShow.forEach((dStr, dIdx) => {{
-          const p = dStr.split('/');
-          const dNum = parseInt(p[0], 10);
-          const mN = MONTH_NAMES[parseInt(p[1], 10) - 1] ? MONTH_NAMES[parseInt(p[1], 10) - 1].slice(0, 3) : "Bln";
-          thHtml += `<th class="h-10 py-0 px-2 text-right align-middle whitespace-nowrap cursor-pointer hover:bg-slate-100 transition" onclick="selectDateFromMatrix('${{dStr}}')" title="Klik untuk pilih posisi tanggal">${{dNum}} ${{mN}}</th>`;
+        buckets.forEach(b => {{
+          const clickAttr = b.clickableDate ? `onclick="selectDateFromMatrix('${{b.clickableDate}}')"` : "";
+          const cursorCls = b.clickableDate ? "cursor-pointer hover:bg-slate-100 transition" : "";
+          thHtml += `<th class="h-10 py-1 px-2 text-right align-middle whitespace-nowrap ${{cursorCls}}" ${{clickAttr}} title="${{b.thTitle || ''}}">${{b.thHtml}}</th>`;
         }});
         thHtml += `
           </tr>
@@ -3865,16 +4123,19 @@ html_content = f"""<!DOCTYPE html>
         thead.innerHTML = thHtml;
       }}
 
-      // Hitung perubahan harga dan urutkan komoditas berdasarkan lonjakan persentase tertinggi
+      // Hitung nilai per bucket dan urutkan komoditas berdasarkan perubahan persentase tertinggi
       const mapped = items.map(r => {{
-        const pStart = getCommodityDailyPrice(r, datesToShow[0], currKey);
-        const pEnd = getCommodityDailyPrice(r, datesToShow[datesToShow.length - 1], currKey);
+        const vals = buckets.map(b => getCommodityBucketPrice(r, b, currKey));
+        const validVals = vals.filter(v => v !== null && v !== undefined && v > 0);
+        const pStart = validVals.length > 0 ? validVals[0] : null;
+        const pEnd = validVals.length > 0 ? validVals[validVals.length - 1] : null;
         let diffPct = null;
         if (pStart && pEnd && pStart > 0) {{
           diffPct = ((pEnd - pStart) / pStart) * 100;
         }}
         return {{
           r,
+          vals,
           pStart,
           pEnd,
           diff: diffPct !== null ? diffPct : -999999
@@ -3888,22 +4149,7 @@ html_content = f"""<!DOCTYPE html>
         const no = idx + 1;
         const r = item.r;
         const icon = r.icon || "📦";
-        const diffPct = item.diff;
-
-        let changeStr = "-";
-        let changeColor = "text-slate-500 font-semibold";
-        if (diffPct !== -999999) {{
-          if (diffPct > 0.05) {{
-            changeStr = `+${{diffPct.toFixed(1)}}%`;
-            changeColor = "text-red-600 font-black";
-          }} else if (diffPct < -0.05) {{
-            changeStr = `${{diffPct.toFixed(1)}}%`;
-            changeColor = "text-emerald-600 font-black";
-          }} else {{
-            changeStr = "0.0%";
-            changeColor = "text-slate-400";
-          }}
-        }}
+        const vals = item.vals;
 
         tbHtml += `
           <tr class="hover:bg-slate-50 border-b border-slate-100/80 h-[46px]">
@@ -3913,14 +4159,13 @@ html_content = f"""<!DOCTYPE html>
             </td>
         `;
 
-        datesToShow.forEach((dStr, dIdx) => {{
-          const val = getCommodityDailyPrice(r, dStr, currKey);
-          const prevDVal = dIdx > 0 ? getCommodityDailyPrice(r, datesToShow[dIdx - 1], currKey) : null;
+        vals.forEach((val, bIdx) => {{
+          const prevVal = bIdx > 0 ? vals[bIdx - 1] : null;
 
           let diffIndicator = "";
-          if (val && prevDVal) {{
-            if (val > prevDVal) diffIndicator = `<span class="text-[9px] text-red-500 font-bold ml-0.5">▲</span>`;
-            else if (val < prevDVal) diffIndicator = `<span class="text-[9px] text-emerald-500 font-bold ml-0.5">▼</span>`;
+          if (val && prevVal) {{
+            if (val > prevVal) diffIndicator = `<span class="text-[9px] text-red-500 font-bold ml-0.5">▲</span>`;
+            else if (val < prevVal) diffIndicator = `<span class="text-[9px] text-emerald-500 font-bold ml-0.5">▼</span>`;
           }}
 
           tbHtml += `<td class="h-[46px] py-0 px-2 text-right align-middle whitespace-nowrap text-xs md:text-sm text-slate-700 font-medium">${{val ? formatRpShort(val) + diffIndicator : '-'}}</td>`;
@@ -4277,13 +4522,17 @@ html_content = f"""<!DOCTYPE html>
       }});
 
       let xLabels = "";
-      const xStep = labels.length > 7 ? Math.ceil(labels.length / 5) : 1;
+      const xStep = labels.length > 6 ? Math.ceil(labels.length / 4) : 1;
       labels.forEach((lbl, idx) => {{
-        const isEdge = (idx === 0 || idx === labels.length - 1);
-        const isRegularTick = (xStep === 1) || (idx % xStep === 0 && (labels.length - 1 - idx) >= xStep * 0.6);
+        const isFirst = (idx === 0);
+        const isLast = (idx === labels.length - 1);
+        const isEdge = isFirst || isLast;
+        const isRegularTick = (xStep === 1) || (idx % xStep === 0 && (labels.length - 1 - idx) >= Math.max(1, Math.ceil(xStep * 0.65)));
         if (!isEdge && !isRegularTick) return;
         const x = getX(idx);
-        xLabels += `<text x="${{x}}" y="${{H - 6}}" text-anchor="middle" font-size="8" font-weight="600" fill="#64748b">${{lbl}}</text>`;
+        const anchor = isFirst ? "start" : (isLast ? "end" : "middle");
+        const xPos = isFirst ? Math.max(padL - 2, x - 2) : (isLast ? Math.min(W - 4, x + 2) : x);
+        xLabels += `<text x="${{xPos}}" y="${{H - 6}}" text-anchor="${{anchor}}" font-size="7.8" font-weight="600" fill="#64748b">${{lbl}}</text>`;
       }});
 
       return `
@@ -4509,7 +4758,16 @@ html_content = f"""<!DOCTYPE html>
 
     function applyFilters() {{
       const selCat = "Pasar Tradisional";
-      const selCity = document.getElementById("selCity").value;
+      const selCityEl = document.getElementById("selCity");
+      const selCity = (selCityEl && selCityEl.value) ? selCityEl.value : "Kota Kendari";
+
+      // Bangun bucket periode (Harian 10 hr / Mingguan 3 bln / Bulanan 12 bln / Rentang Kustom)
+      const periodCtx = buildTable10PeriodBuckets(selCity, table10PeriodMode);
+      if (table10PeriodMode !== "custom") {{
+        if (periodCtx.rangeStart) startDateStr = periodCtx.rangeStart;
+        if (periodCtx.rangeEnd) endDateStr = periodCtx.rangeEnd;
+      }}
+      updateTable10FreqButtons();
 
       // Sinkronisasi bulan/tahun acuan berbasis endDateStr
       const endNorm = normalizeDateStr(endDateStr);
@@ -4587,7 +4845,8 @@ html_content = f"""<!DOCTYPE html>
 
       // Ambil seluruh tanggal survei resmi di dalam rentang
       const rangeSurveyedDates = getSurveyedDatesInRange(startDateStr, endDateStr);
-      const isSingleDay = (startDateStr === endDateStr);
+      const isSingleDay = periodCtx.isSingleDay;
+      const buckets = periodCtx.buckets || [];
 
       // Update badge ringkasan rentang tanggal
       const sumBadge = document.getElementById("dateFilterSummaryBadge");
@@ -4596,7 +4855,7 @@ html_content = f"""<!DOCTYPE html>
         if (isSingleDay) {{
           sumBadge.textContent = `Tanggal: ${{formatDisplayDate(endDateStr)}} (${{rangeSurveyedDates.length > 0 ? "Tersedia Rilis " + sumberNama : "Libur / Kosong"}})`;
         }} else {{
-          sumBadge.textContent = `Rentang: ${{formatDisplayDate(startDateStr)}} s.d. ${{formatDisplayDate(endDateStr)}} (${{rangeSurveyedDates.length}} Hari Survei ${{sumberNama}})`;
+          sumBadge.textContent = `${{periodCtx.badgeText}}: ${{formatDisplayDate(startDateStr)}} s.d. ${{formatDisplayDate(endDateStr)}} (${{sumberNama}})`;
         }}
       }}
 
@@ -4621,18 +4880,39 @@ html_content = f"""<!DOCTYPE html>
       if (elCount) elCount.textContent = `${{filtered.length}} Komoditas`;
 
       // 0. Render Tabel Harga 10 Komoditas Strategis
-      const sortedCommodities = renderWeekly10Table(currKey, prevKey, currLabel, prevLabel, selCat, selCity);
+      const sortedCommodities = renderWeekly10Table(currKey, prevKey, currLabel, prevLabel, selCat, selCity, periodCtx);
 
       // 1. Render Individual Commodity Cards
       const cardsGrid = document.getElementById("cardsGrid");
       cardsGrid.innerHTML = "";
 
       filtered.forEach(r => {{
-        let cP = getCommodityDailyPrice(r, endDateStr, currKey);
+        const bucketPoints = [];
+        buckets.forEach(b => {{
+          const v = getCommodityBucketPrice(r, b, currKey);
+          if (v !== null && v !== undefined && v > 0) {{
+            bucketPoints.push({{ bucket: b, val: v }});
+          }}
+        }});
+
+        const lastPt = bucketPoints.length > 0 ? bucketPoints[bucketPoints.length - 1] : null;
+        const firstPt = bucketPoints.length > 0 ? bucketPoints[0] : null;
+        let cP = isSingleDay
+          ? getCommodityDailyPrice(r, endDateStr, currKey)
+          : (lastPt ? lastPt.val : null);
         let pP = null;
         let compLabel = "";
         let diffLabel = "";
         let isPriceEmpty = (cP === null || cP === undefined);
+
+        let cardPriceHeader = `HARGA RILIS ${{formatDisplayDate(endDateStr)}}`;
+        if (periodCtx.mode === "monthly" && lastPt) {{
+          cardPriceHeader = `RATA-RATA ${{lastPt.bucket.tooltipTitle.toUpperCase()}}`;
+        }} else if (periodCtx.mode === "weekly" && lastPt) {{
+          cardPriceHeader = `RATA-RATA ${{lastPt.bucket.tooltipTitle.toUpperCase()}}`;
+        }} else if (periodCtx.mode === "daily" && lastPt && lastPt.bucket.dates && lastPt.bucket.dates[0]) {{
+          cardPriceHeader = `HARGA RILIS ${{formatDisplayDate(lastPt.bucket.dates[0])}}`;
+        }}
 
         if (isSingleDay) {{
           const priorD = getPriorSurveyedDate(endDateStr);
@@ -4640,29 +4920,26 @@ html_content = f"""<!DOCTYPE html>
           compLabel = priorD ? `Hari Seb (${{formatDateShortID(priorD)}}):` : "Rilis Seb:";
           diffLabel = "DoD:";
         }} else {{
-          pP = getCommodityDailyPrice(r, startDateStr, currKey);
-          compLabel = `Mulai (${{formatDateShortID(startDateStr)}}):`;
+          pP = firstPt ? firstPt.val : null;
+          const startLbl = firstPt ? firstPt.bucket.shortLabel : formatDateShortID(startDateStr);
+          compLabel = `Mulai (${{startLbl}}):`;
           diffLabel = "% Rentang:";
         }}
 
-        // Sparkline values: ambil data survei dalam rentang jika ada >= 2
+        // Sparkline values: sinkron 100% dengan bucket periode tabel (Harian 10 hr / Mingguan 3 bln / Bulanan 12 bln / Kustom)
         let chartVals = [];
         let chartLabels = [];
         let chartTooltips = [];
 
-        const sparklineDates = rangeSurveyedDates;
-        if (sparklineDates.length >= 2) {{
-          sparklineDates.forEach(dStr => {{
-            const v = getCommodityDailyPrice(r, dStr, currKey);
-            if (v !== undefined && v !== null) {{
-              chartVals.push(v);
-              chartLabels.push(dStr.split('/')[0]);
-              chartTooltips.push(`${{dStr}}: ${{formatRp(v)}}`);
-            }}
+        if (bucketPoints.length >= 2) {{
+          bucketPoints.forEach(pt => {{
+            chartVals.push(pt.val);
+            chartLabels.push(pt.bucket.chartLabel);
+            chartTooltips.push(pt.bucket.tooltipTitle);
           }});
         }}
         
-        // Fallback jika titik dalam rentang < 2
+        // Fallback jika titik dalam rentang < 2 (misal pilih 1 tanggal tunggal)
         if (chartVals.length < 2) {{
           const series = getCommoditySeries(r, currKey, prevKey, currLabel, chartFrequency, monthIdx);
           chartVals = series.values;
@@ -4724,7 +5001,7 @@ html_content = f"""<!DOCTYPE html>
             <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center mt-3">
               <div class="sm:col-span-5 space-y-1.5 min-w-0">
                 <div>
-                  <div class="text-[10px] font-black text-slate-500 uppercase tracking-wider">${{isPriceEmpty ? 'HARGA RILIS ' + formatDisplayDate(endDateStr) : 'HARGA RILIS ' + formatDisplayDate(endDateStr)}}</div>
+                  <div class="text-[10px] font-black text-slate-500 uppercase tracking-wider">${{cardPriceHeader}}</div>
                   <div class="text-xl sm:text-2xl font-black ${{priceColorClass}} tracking-tight mt-0.5">
                     ${{cP ? formatRp(cP) : '<span class="text-slate-400 italic text-lg font-bold">- (Kosong)</span>'}}
                     <span class="text-xs font-semibold text-slate-500">/kg</span>
