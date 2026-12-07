@@ -2699,7 +2699,7 @@
 
               <!-- BAGIAN 2: TABEL UTAMA 10 KOMODITAS -->
               <div class="overflow-x-auto rounded-b-2xl">
-                <table class="w-full text-left border-collapse text-xs md:text-sm">
+                <table class="w-full text-left border-collapse text-xs">
                   <thead id="table10Head">
                     <tr class="bg-slate-50/80 border-b border-slate-200 text-[11px] font-bold text-slate-500 uppercase tracking-wider h-10">
                       <th class="h-10 py-0 px-3 text-center align-middle w-10">No</th>
@@ -3991,7 +3991,7 @@
               weekIdx,
               roman,
               dates: [],
-              thHtml: `<div class="leading-tight"><div class="text-[9.5px] font-bold text-slate-400">${mShort}</div><div class="text-[11px] font-extrabold text-slate-700">${roman}</div></div>`,
+              thHtml: `<div class="leading-tight"><div class="text-[9px] font-bold text-slate-400">${mShort}</div><div class="text-[10.5px] font-extrabold text-slate-700">${roman}</div></div>`,
               thTitle: `Rata-rata Minggu ${roman} ${mFull} ${yr}`,
               shortLabel: `${mShort} ${roman}`,
               chartLabel: `${mShort} ${roman}`,
@@ -4117,16 +4117,44 @@
         badgeTable10.textContent = ctx.badgeText || "Harian • 10 Hari Terakhir";
       }
 
+      // Penyesuaian ukuran font & padding adaptif agar seluruh kolom (Harian 10 / Bulanan 12 / Mingguan ~16) muat tanpa scroll kanan-kiri di desktop
+      const colCount = buckets.length;
+      const isDense = colCount >= 13;
+      const isMedium = colCount >= 10 && colCount < 13;
+      const thRowH = isDense ? "h-9" : (isMedium ? "h-9" : "h-10");
+      const thNoCls = isDense
+        ? "h-9 py-0 px-1.5 text-center align-middle w-6 shrink-0 text-[10px]"
+        : (isMedium ? "h-9 py-0 px-2 text-center align-middle w-7 shrink-0 text-[10.5px]" : "h-10 py-0 px-2.5 text-center align-middle w-8 shrink-0 text-[11px]");
+      const thCommCls = isDense
+        ? "h-9 py-0 px-2 text-left align-middle text-[10px] whitespace-nowrap"
+        : (isMedium ? "h-9 py-0 px-2.5 text-left align-middle text-[10.5px] whitespace-nowrap" : "h-10 py-0 px-3 text-left align-middle text-[11px] whitespace-nowrap");
+      const thColCls = isDense
+        ? "h-9 py-1 px-1 text-right align-middle whitespace-nowrap text-[10px]"
+        : (isMedium ? "h-9 py-1 px-1.5 text-right align-middle whitespace-nowrap text-[10.5px]" : "h-10 py-1 px-2 text-right align-middle whitespace-nowrap text-[11px]");
+
+      const tdRowH = isDense ? "h-[38px]" : (isMedium ? "h-[40px]" : "h-[42px]");
+      const tdNoCls = isDense
+        ? "h-[38px] py-0 px-1.5 text-center align-middle font-extrabold text-slate-400 text-[10.5px] w-6"
+        : (isMedium ? "h-[40px] py-0 px-2 text-center align-middle font-extrabold text-slate-400 text-[11px] w-7" : "h-[42px] py-0 px-2.5 text-center align-middle font-extrabold text-slate-400 text-xs w-8");
+      const tdCommCls = isDense
+        ? "h-[38px] py-0 px-2 text-left align-middle font-bold text-slate-900 text-[11px] whitespace-nowrap"
+        : (isMedium ? "h-[40px] py-0 px-2.5 text-left align-middle font-bold text-slate-900 text-xs whitespace-nowrap" : "h-[42px] py-0 px-3 text-left align-middle font-bold text-slate-900 text-xs sm:text-[13px] whitespace-nowrap");
+      const tdIconCls = isDense ? "text-xs mr-0.5" : (isMedium ? "text-xs mr-1" : "text-sm mr-1");
+      const tdColCls = isDense
+        ? "h-[38px] py-0 px-1 text-right align-middle whitespace-nowrap text-[10.5px] xl:text-[11px] text-slate-700 font-medium tabular-nums"
+        : (isMedium ? "h-[40px] py-0 px-1.5 text-right align-middle whitespace-nowrap text-xs text-slate-700 font-medium tabular-nums" : "h-[42px] py-0 px-2 text-right align-middle whitespace-nowrap text-xs sm:text-[13px] text-slate-700 font-medium tabular-nums");
+      const indCls = isDense ? "text-[7px] font-bold ml-0.5" : (isMedium ? "text-[8px] font-bold ml-0.5" : "text-[8.5px] font-bold ml-0.5");
+
       if (thead) {
         let thHtml = `
-          <tr class="bg-slate-50/80 border-b border-slate-200 text-[11px] font-bold text-slate-500 uppercase tracking-wider h-10">
-            <th class="h-10 py-0 px-2.5 text-center align-middle w-8 shrink-0">No</th>
-            <th class="h-10 py-0 px-3 text-left align-middle min-w-[130px]">Komoditas</th>
+          <tr class="bg-slate-50/80 border-b border-slate-200 font-bold text-slate-500 uppercase tracking-wider ${thRowH}">
+            <th class="${thNoCls}">No</th>
+            <th class="${thCommCls}">Komoditas</th>
         `;
         buckets.forEach(b => {
           const clickAttr = b.clickableDate ? `onclick="selectDateFromMatrix('${b.clickableDate}')"` : "";
           const cursorCls = b.clickableDate ? "cursor-pointer hover:bg-slate-100 transition" : "";
-          thHtml += `<th class="h-10 py-1 px-2 text-right align-middle whitespace-nowrap ${cursorCls}" ${clickAttr} title="${b.thTitle || ''}">${b.thHtml}</th>`;
+          thHtml += `<th class="${thColCls} ${cursorCls}" ${clickAttr} title="${b.thTitle || ''}">${b.thHtml}</th>`;
         });
         thHtml += `
           </tr>
@@ -4163,10 +4191,10 @@
         const vals = item.vals;
 
         tbHtml += `
-          <tr class="hover:bg-slate-50 border-b border-slate-100/80 h-[46px]">
-            <td class="h-[46px] py-0 px-2.5 text-center align-middle font-extrabold text-slate-400 text-xs w-8">${no}</td>
-            <td class="h-[46px] py-0 px-3 text-left align-middle font-bold text-slate-900 whitespace-nowrap">
-              <span class="text-sm mr-1">${icon}</span> ${r.komoditas}
+          <tr class="hover:bg-slate-50 border-b border-slate-100/80 ${tdRowH}">
+            <td class="${tdNoCls}">${no}</td>
+            <td class="${tdCommCls}">
+              <span class="${tdIconCls}">${icon}</span> ${r.komoditas}
             </td>
         `;
 
@@ -4175,11 +4203,11 @@
 
           let diffIndicator = "";
           if (val && prevVal) {
-            if (val > prevVal) diffIndicator = `<span class="text-[9px] text-red-500 font-bold ml-0.5">▲</span>`;
-            else if (val < prevVal) diffIndicator = `<span class="text-[9px] text-emerald-500 font-bold ml-0.5">▼</span>`;
+            if (val > prevVal) diffIndicator = `<span class="${indCls} text-red-500">▲</span>`;
+            else if (val < prevVal) diffIndicator = `<span class="${indCls} text-emerald-500">▼</span>`;
           }
 
-          tbHtml += `<td class="h-[46px] py-0 px-2 text-right align-middle whitespace-nowrap text-xs md:text-sm text-slate-700 font-medium">${val ? formatRpShort(val) + diffIndicator : '-'}</td>`;
+          tbHtml += `<td class="${tdColCls}">${val ? formatRpShort(val) + diffIndicator : '-'}</td>`;
         });
 
         tbHtml += `
