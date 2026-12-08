@@ -658,7 +658,7 @@
                       <span>📡</span> Radar Pantau 4 Wilayah IHK Sultra
                     </span>
                     <span class="text-[9px] font-black px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
-                      Live Nov 2026
+                      Live November 2026
                     </span>
                   </div>
 
@@ -1460,7 +1460,7 @@
                           <span class="text-xs font-black text-blue-200 uppercase tracking-wider">Inflasi IHK Sultra (YoY)</span>
                         </div>
                         <div class="flex items-center gap-2 shrink-0">
-                          <span id="ewsHeroBpsPeriodBadge" class="text-[10px] px-2.5 py-0.5 rounded-lg bg-white/15 text-white font-bold whitespace-nowrap border border-white/15 shadow-2xs">Nov 2026</span>
+                          <span id="ewsHeroBpsPeriodBadge" class="text-[10px] px-2.5 py-0.5 rounded-lg bg-white/15 text-white font-bold whitespace-nowrap border border-white/15 shadow-2xs">November 2026</span>
                         </div>
                       </div>
 
@@ -8786,8 +8786,14 @@
             }
           }
           const elPeriod = document.getElementById("ewsHeroBpsPeriodBadge");
-          if (elPeriod && DISAGREGASI_DATA.metadata && DISAGREGASI_DATA.metadata.periode_terkini) {
-            elPeriod.textContent = DISAGREGASI_DATA.metadata.periode_terkini;
+          if (elPeriod && DISAGREGASI_DATA.metadata) {
+            const fullPeriod = DISAGREGASI_DATA.metadata.periode_lengkap
+              || ((DISAGREGASI_DATA.metadata.bulan_angka_terkini && DISAGREGASI_DATA.metadata.tahun_terkini && typeof MONTH_NAMES !== "undefined")
+                  ? `${MONTH_NAMES[DISAGREGASI_DATA.metadata.bulan_angka_terkini - 1]} ${DISAGREGASI_DATA.metadata.tahun_terkini}`
+                  : DISAGREGASI_DATA.metadata.periode_terkini);
+            if (fullPeriod) {
+              elPeriod.textContent = fullPeriod;
+            }
           }
           const elCi = document.getElementById("ewsHeroCiYoy");
           if (elCi && ci && ci.yoy_terkini !== undefined) {

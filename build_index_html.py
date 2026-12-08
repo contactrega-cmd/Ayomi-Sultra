@@ -299,7 +299,9 @@ if os.path.exists(BPS_INFLATION_JSON_PATH):
 # Deteksi otomatis bulan rilis BPS 2026 terakhir & angka headline Sultra
 MONTH_SHORT_ID = ["", "Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"]
 latest_bps_month_2026 = int(disagregasi_data.get("metadata", {}).get("bulan_angka_terkini", 11) or 11)
-bps_latest_short_id = f"{MONTH_SHORT_ID[latest_bps_month_2026]} 2026"
+latest_bps_year = int(disagregasi_data.get("metadata", {}).get("tahun_terkini", 2026) or 2026)
+bps_latest_short_id = f"{MONTH_SHORT_ID[latest_bps_month_2026]} {latest_bps_year}"
+bps_latest_full_id = disagregasi_data.get("metadata", {}).get("periode_lengkap") or f"{MONTH_NAMES_ID[latest_bps_month_2026]} {latest_bps_year}"
 _sultra_kr = {
     x.get("key"): x
     for x in disagregasi_data.get("wilayah", {}).get("sultra", {}).get("kartu_ringkasan", [])
@@ -1009,7 +1011,7 @@ html_content = f"""<!DOCTYPE html>
                       <span>📡</span> Radar Pantau 4 Wilayah IHK Sultra
                     </span>
                     <span class="text-[9px] font-black px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
-                      Live {bps_latest_short_id}
+                      Live {bps_latest_full_id}
                     </span>
                   </div>
 
@@ -1811,7 +1813,7 @@ html_content = f"""<!DOCTYPE html>
                           <span class="text-xs font-black text-blue-200 uppercase tracking-wider">Inflasi IHK Sultra (YoY)</span>
                         </div>
                         <div class="flex items-center gap-2 shrink-0">
-                          <span id="ewsHeroBpsPeriodBadge" class="text-[10px] px-2.5 py-0.5 rounded-lg bg-white/15 text-white font-bold whitespace-nowrap border border-white/15 shadow-2xs">{bps_latest_short_id}</span>
+                          <span id="ewsHeroBpsPeriodBadge" class="text-[10px] px-2.5 py-0.5 rounded-lg bg-white/15 text-white font-bold whitespace-nowrap border border-white/15 shadow-2xs">{bps_latest_full_id}</span>
                         </div>
                       </div>
 
@@ -8774,8 +8776,14 @@ html_content = f"""<!DOCTYPE html>
             }}
           }}
           const elPeriod = document.getElementById("ewsHeroBpsPeriodBadge");
-          if (elPeriod && DISAGREGASI_DATA.metadata && DISAGREGASI_DATA.metadata.periode_terkini) {{
-            elPeriod.textContent = DISAGREGASI_DATA.metadata.periode_terkini;
+          if (elPeriod && DISAGREGASI_DATA.metadata) {{
+            const fullPeriod = DISAGREGASI_DATA.metadata.periode_lengkap
+              || ((DISAGREGASI_DATA.metadata.bulan_angka_terkini && DISAGREGASI_DATA.metadata.tahun_terkini && typeof MONTH_NAMES !== "undefined")
+                  ? `${{MONTH_NAMES[DISAGREGASI_DATA.metadata.bulan_angka_terkini - 1]}} ${{DISAGREGASI_DATA.metadata.tahun_terkini}}`
+                  : DISAGREGASI_DATA.metadata.periode_terkini);
+            if (fullPeriod) {{
+              elPeriod.textContent = fullPeriod;
+            }}
           }}
           const elCi = document.getElementById("ewsHeroCiYoy");
           if (elCi && ci && ci.yoy_terkini !== undefined) {{
