@@ -3173,7 +3173,7 @@ html_content = f"""<!DOCTYPE html>
     const DEFAULT_START_DATE = (_allSurveyDates.length >= 10) 
       ? _allSurveyDates[_allSurveyDates.length - 10] 
       : (_allSurveyDates.length > 0 ? _allSurveyDates[0] : "{start_7d_date}");
-    let table10PeriodMode = "daily"; // "daily" (10 hari), "weekly" (3 bulan, I-V), "monthly" (12 bulan), "custom" (tanggal pasti)
+    let table10PeriodMode = "daily"; // "daily" (10 hari), "weekly" (2 bulan, I-V), "monthly" (12 bulan), "custom" (tanggal pasti)
     let startDateStr = DEFAULT_START_DATE;
     let endDateStr = LATEST_PIHPS_DATE;
     let activePickerTarget = "end"; // "start" or "end"
@@ -3953,9 +3953,9 @@ html_content = f"""<!DOCTYPE html>
       }}
 
       if (mode === "weekly") {{
-        // Mingguan (I, II, III, IV, V) selama 3 bulan terakhir
+        // Mingguan (I, II, III, IV, V) selama 2 bulan terakhir
         const endDt = parseIdDateToObj(latestCityDate) || new Date(2026, 11, 1);
-        const startDt = new Date(endDt.getFullYear(), endDt.getMonth() - 3, endDt.getDate());
+        const startDt = new Date(endDt.getFullYear(), endDt.getMonth() - 2, endDt.getDate());
         const winDates = allDates.filter(d => {{
           const dt = parseIdDateToObj(d);
           return dt && dt >= startDt && dt <= endDt;
@@ -3996,7 +3996,7 @@ html_content = f"""<!DOCTYPE html>
           buckets,
           rangeStart: winDates.length > 0 ? winDates[0] : latestCityDate,
           rangeEnd: winDates.length > 0 ? winDates[winDates.length - 1] : latestCityDate,
-          badgeText: "Mingguan • 3 Bulan Terakhir",
+          badgeText: "Mingguan • 2 Bulan Terakhir",
           isSingleDay: false
         }};
       }}
