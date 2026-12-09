@@ -2620,10 +2620,10 @@ html_content = f"""<!DOCTYPE html>
             <!-- ================= WIDGET PETA SEBARAN HARGA 10 KOMODITAS SULTRA (PERSIS CONTOH BAPANAS/PIHPS) ================= -->
             <div class="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-5 md:p-6 shadow-sm space-y-6">
               
-              <!-- HEADER MODUL PETA SEBARAN HARGA -->
+              <!-- HEADER MODUL SEBARAN HARGA -->
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
                 <h3 class="font-extrabold text-slate-900 text-sm md:text-base leading-snug">
-                  Peta Sebaran Harga Komoditas Pangan Sulawesi Tenggara
+                  Sebaran Harga Komoditas Pangan Sulawesi Tenggara
                 </h3>
                 <div class="flex items-center gap-2 text-xs flex-wrap self-start sm:self-auto shrink-0 max-w-full">
                   <div class="inline-flex flex-wrap items-center gap-x-1.5 gap-y-0.5 px-2.5 sm:px-3 py-1 rounded-xl bg-slate-100 border border-slate-200/90 text-slate-700 font-semibold shadow-xs text-[11px] sm:text-xs max-w-full" title="Waktu pembaruan dan sinkronisasi data harga pangan PIHPS Bank Indonesia & SP2KP Kemendag RI ({pihps_last_update_id})">
@@ -2737,14 +2737,18 @@ html_content = f"""<!DOCTYPE html>
               <!-- 2. BARIS 5 KARTU METRIK EKSEKUTIF (PERSIS CONTOH GAMBAR) -->
               <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-3.5">
                 
-                <!-- Card 1: Harga Kab/Kota Terpilih (Posisi Paling Kiri) -->
+                <!-- Card 1: Informasi HET/HAP Komoditas (Posisi Paling Kiri) -->
                 <div id="commKpiCard4" class="bg-white border border-slate-200/90 rounded-2xl p-3 sm:p-4 shadow-2xs flex flex-col justify-between hover:shadow-xs transition min-h-[96px]">
                   <div class="flex items-center justify-between gap-1">
-                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 leading-tight">Harga Kab/Kota</span>
-                    <span class="w-7 h-7 rounded-lg bg-indigo-50 text-indigo-700 flex items-center justify-center font-bold text-xs shrink-0">📍</span>
+                    <span id="commKpiHetLabel" class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 leading-tight">HET/HAP</span>
+                    <span class="w-7 h-7 rounded-lg bg-indigo-50 text-indigo-700 flex items-center justify-center font-bold text-xs shrink-0">🏷️</span>
                   </div>
                   <div class="my-2">
-                    <div id="commKpiSelectedPrice" class="text-lg sm:text-2xl font-black text-slate-900 tracking-tight">-</div>
+                    <div class="flex items-baseline gap-1 flex-wrap">
+                      <span id="commKpiSelectedPrice" class="text-lg sm:text-2xl font-black text-indigo-900 tracking-tight">Rp 14.900</span>
+                      <span id="commKpiHetUnit" class="text-xs font-extrabold text-slate-500">/kg</span>
+                    </div>
+                    <div id="commKpiSelectedSubtext" class="text-[10px] font-bold text-slate-500 truncate mt-0.5" title="Perbadan Bapanas No. 5/2024 (Zona 2)">HET &bull; Perbadan Bapanas No. 5/2024 (Zona 2)</div>
                   </div>
                 </div>
 
@@ -2797,87 +2801,43 @@ html_content = f"""<!DOCTYPE html>
 
               </div>
 
-              <!-- 3. MAIN AREA: PETA LEAFLET (KIRI) & 5 TERTINGGI / 5 TERENDAH (KANAN) -->
-              <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-                
-                <!-- PETA SULTRA (8 KOLOM) -->
-                <div class="lg:col-span-8 relative bg-slate-100 rounded-2xl overflow-hidden border border-slate-200/90 shadow-sm flex flex-col">
-                  
-                  <!-- Leaflet Map Canvas -->
-                  <div id="commPriceMap" class="w-full h-[430px] sm:h-[620px] z-10"></div>
+              <!-- 3. MAIN AREA: KAB/KOTA DI ATAS HET/HAP & KAB/KOTA DI BAWAH HET/HAP -->
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
 
-                  <!-- LEGENDA STATUS HARGA DI SUDUT KIRI BAWAH -->
-                  <div class="absolute left-2 right-2 bottom-2 sm:left-3.5 sm:right-auto sm:bottom-3.5 z-20 bg-white/95 backdrop-blur-md border border-slate-200/90 rounded-2xl p-2 sm:p-3 shadow-lg text-xs space-y-1 sm:space-y-2 pointer-events-auto sm:max-w-[250px]">
-                    <div class="text-[9.5px] sm:text-[10px] font-black uppercase tracking-wider text-slate-400">Legenda Status Harga</div>
-                    
-                    <div class="flex flex-wrap sm:flex-col items-center sm:items-start gap-x-3 gap-y-1 sm:gap-2">
-                      <div class="flex items-center gap-1.5 sm:gap-2">
-                        <span class="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-rose-600 text-white font-black text-[9px] sm:text-[10px] flex items-center justify-center shadow-xs shrink-0">▲</span>
-                        <span class="text-[10.5px] sm:text-[11px] font-bold text-slate-800">Di atas HET/HAP</span>
-                      </div>
-
-                      <div class="flex items-center gap-1.5 sm:gap-2">
-                        <span class="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-emerald-600 text-white font-black text-[9px] sm:text-[10px] flex items-center justify-center shadow-xs shrink-0">▼</span>
-                        <span class="text-[10.5px] sm:text-[11px] font-bold text-slate-800">Di bawah HET/HAP</span>
-                      </div>
+                <!-- CARD 1: KAB/KOTA DI ATAS HET/HAP -->
+                <div class="bg-white border border-slate-200/90 rounded-2xl p-4 shadow-2xs flex flex-col">
+                  <div class="flex flex-wrap items-center justify-between gap-1.5 pb-2.5 border-b border-slate-100">
+                    <div class="flex items-center gap-2">
+                      <span class="w-2.5 h-2.5 rounded-full bg-rose-600 inline-block animate-pulse"></span>
+                      <h4 class="text-sm font-black text-rose-700 tracking-tight">Kab/Kota di Atas HET/HAP</h4>
                     </div>
-
-                    <div class="hidden sm:flex items-center gap-2 pt-1 border-t border-slate-100">
-                      <span class="text-[10px] text-slate-500 font-medium">Survei Pasar: <strong>17 Kab/Kota Se-Sultra</strong></span>
-                    </div>
+                    <span id="commTop5HetBadge" class="text-[10px] font-black text-rose-700 bg-rose-50 px-2 py-0.5 rounded-md border border-rose-200 shrink-0">
+                      0 Kab/Kota
+                    </span>
                   </div>
 
-                  <!-- TOMBOL RESET TAMPILAN PETA -->
-                  <button 
-                    type="button" 
-                    onclick="resetCommPriceMapView()" 
-                    class="absolute right-2.5 top-2.5 sm:right-3.5 sm:top-3.5 z-20 bg-white/90 hover:bg-white p-1.5 sm:p-2 rounded-xl border border-slate-200 text-slate-700 hover:text-blue-900 shadow-md transition cursor-pointer text-[11px] sm:text-xs font-bold flex items-center gap-1.5"
-                    title="Kembalikan Tampilan Peta ke Seluruh Wilayah Sulawesi Tenggara"
-                  >
-                    <span>🗺️ Reset Tampilan</span>
-                  </button>
-
+                  <!-- Ranked List: Di Atas HET/HAP -->
+                  <div id="commTop5List" class="divide-y divide-slate-100 mt-1">
+                    <!-- Rendered dynamically via JS -->
+                  </div>
                 </div>
 
-                <!-- PANEL KANAN: 5 HARGA TERTINGGI & 5 HARGA TERENDAH (4 KOLOM) -->
-                <div class="lg:col-span-4 flex flex-col gap-4">
-                  
-                  <!-- CARD 1: 5 HARGA TERTINGGI -->
-                  <div class="bg-white border border-slate-200/90 rounded-2xl p-4 shadow-2xs flex-1 flex flex-col justify-between">
-                    <div class="flex flex-wrap items-center justify-between gap-1.5 pb-2.5 border-b border-slate-100">
-                      <div class="flex items-center gap-2">
-                        <span class="w-2.5 h-2.5 rounded-full bg-rose-600 inline-block animate-pulse"></span>
-                        <h4 class="text-sm font-black text-rose-700 tracking-tight">5 Harga Tertinggi</h4>
-                      </div>
-                      <span id="commTop5HetBadge" class="text-[10px] font-black text-slate-600 bg-slate-100 px-2 py-0.5 rounded-md border border-slate-200 shrink-0">
-                        HET: Rp 14.900/kg
-                      </span>
+                <!-- CARD 2: KAB/KOTA DI BAWAH HET/HAP -->
+                <div class="bg-white border border-slate-200/90 rounded-2xl p-4 shadow-2xs flex flex-col">
+                  <div class="flex flex-wrap items-center justify-between gap-1.5 pb-2.5 border-b border-slate-100">
+                    <div class="flex items-center gap-2">
+                      <span class="w-2.5 h-2.5 rounded-full bg-emerald-600 inline-block"></span>
+                      <h4 class="text-sm font-black text-emerald-700 tracking-tight">Kab/Kota di Bawah HET/HAP</h4>
                     </div>
-
-                    <!-- Ranked List -->
-                    <div id="commTop5List" class="divide-y divide-slate-100 my-1 flex-1">
-                      <!-- Rendered dynamically via JS -->
-                    </div>
+                    <span id="commLow5HetBadge" class="text-[10px] font-black text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200 shrink-0">
+                      0 Kab/Kota
+                    </span>
                   </div>
 
-                  <!-- CARD 2: 5 HARGA TERENDAH -->
-                  <div class="bg-white border border-slate-200/90 rounded-2xl p-4 shadow-2xs flex-1 flex flex-col justify-between">
-                    <div class="flex flex-wrap items-center justify-between gap-1.5 pb-2.5 border-b border-slate-100">
-                      <div class="flex items-center gap-2">
-                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-600 inline-block"></span>
-                        <h4 class="text-sm font-black text-emerald-700 tracking-tight">5 Harga Terendah</h4>
-                      </div>
-                      <span id="commLow5HetBadge" class="text-[10px] font-black text-slate-600 bg-slate-100 px-2 py-0.5 rounded-md border border-slate-200 shrink-0">
-                        HET: Rp 14.900/kg
-                      </span>
-                    </div>
-
-                    <!-- Ranked List -->
-                    <div id="commLow5List" class="divide-y divide-slate-100 my-1 flex-1">
-                      <!-- Rendered dynamically via JS -->
-                    </div>
+                  <!-- Ranked List: Di Bawah / Sesuai HET/HAP -->
+                  <div id="commLow5List" class="divide-y divide-slate-100 mt-1">
+                    <!-- Rendered dynamically via JS -->
                   </div>
-
                 </div>
 
               </div>
@@ -9817,29 +9777,22 @@ html_content = f"""<!DOCTYPE html>
       if (elMinP) elMinP.textContent = `Rp ${{minObj.price.toLocaleString('id-ID')}}`;
       if (elMinR) elMinR.textContent = `${{minObj.name}}`;
 
-      // Kartu 4: Harga Kab/Kota Terpilih
-      if (activeCommMapRegion && activeCommMapRegion !== "all") {{
-        const found = regionData.find(r => r.name === activeCommMapRegion);
-        if (found) {{
-          if (elSelP) elSelP.textContent = `Rp ${{found.price.toLocaleString('id-ID')}}`;
-          if (elSelSub) {{
-            const dSign = found.diffPct >= 0 ? '+' : '';
-            elSelSub.textContent = `${{found.name}} (${{dSign}}${{found.diffPct.toFixed(1)}}% vs Acuan)`;
-            elSelSub.className = `text-xs font-bold truncate mt-1 ${{found.diffPct > 0 ? 'text-rose-600' : 'text-emerald-600'}}`;
-          }}
-          if (card4El) {{
-            card4El.className = "bg-white border border-slate-200/90 rounded-2xl p-3 sm:p-4 shadow-2xs flex flex-col justify-between hover:shadow-xs transition min-h-[96px]";
-          }}
-        }}
-      }} else {{
-        if (elSelP) elSelP.textContent = "-";
-        if (elSelSub) {{
-          elSelSub.textContent = "Sulawesi Tenggara";
-          elSelSub.className = "text-xs font-bold text-slate-500 truncate mt-1";
-        }}
-        if (card4El) {{
-          card4El.className = "bg-white border border-slate-200/90 rounded-2xl p-3 sm:p-4 shadow-2xs flex flex-col justify-between hover:shadow-xs transition min-h-[96px]";
-        }}
+      // Kartu 1: Informasi HET/HAP Komoditas Terpilih
+      const elHetUnit = document.getElementById("commKpiHetUnit");
+      if (elSelP && commObj) {{
+        elSelP.textContent = `Rp ${{commObj.het_hap.toLocaleString('id-ID')}}`;
+      }}
+      if (elHetUnit && commObj) {{
+        elHetUnit.textContent = `/${{commObj.satuan}}`;
+      }}
+      if (elSelSub && commObj) {{
+        const hetSubText = `${{commObj.type}} • ${{commObj.regulasi}}`;
+        elSelSub.textContent = hetSubText;
+        elSelSub.title = hetSubText;
+        elSelSub.className = "text-[10px] font-bold text-slate-500 truncate mt-0.5";
+      }}
+      if (card4El) {{
+        card4El.className = "bg-white border border-slate-200/90 rounded-2xl p-3 sm:p-4 shadow-2xs flex flex-col justify-between hover:shadow-xs transition min-h-[96px]";
       }}
 
       // Kartu 5: Status HET/HAP
@@ -9854,58 +9807,68 @@ html_content = f"""<!DOCTYPE html>
         }}
       }}
 
-      // 3. Render Badges HET/HAP pada Daftar Kanan
+      // 3. Partisi 17 Kab/Kota: Di Atas HET/HAP vs Di Bawah / Sesuai HET/HAP
+      const aboveHetList = sortedByPriceDesc.filter(r => r.price > commObj.het_hap);
+      const belowHetList = regionData.filter(r => r.price <= commObj.het_hap).sort((a, b) => a.price - b.price);
+
       const elTopHet = document.getElementById("commTop5HetBadge");
       const elLowHet = document.getElementById("commLow5HetBadge");
-      const hetLabel = `${{commObj.type}}: Rp ${{commObj.het_hap.toLocaleString('id-ID')}}/${{commObj.satuan}}`;
-      if (elTopHet) elTopHet.textContent = hetLabel;
-      if (elLowHet) elLowHet.textContent = hetLabel;
+      if (elTopHet) elTopHet.textContent = `${{aboveHetList.length}} Kab/Kota`;
+      if (elLowHet) elLowHet.textContent = `${{belowHetList.length}} Kab/Kota`;
 
-      // 4. Render 5 Harga Tertinggi (Top 5 Descending)
+      // 4. Render Daftar Kab/Kota di Atas HET/HAP (Tertinggi ke Terendah)
       const elTopList = document.getElementById("commTop5List");
       if (elTopList) {{
-        const top5 = sortedByPriceDesc.slice(0, 5);
-        let topHtml = "";
-        top5.forEach((r, idx) => {{
-          const isSelected = (activeCommMapRegion && activeCommMapRegion !== "all" && r.name === activeCommMapRegion);
-          const activeBg = isSelected ? "bg-blue-100/90 text-blue-900 shadow-xs font-black" : "hover:bg-rose-50/60";
-          topHtml += `
-            <div class="py-2.5 flex items-center justify-between text-xs cursor-pointer ${{activeBg}} px-2 rounded-xl transition group" onclick="zoomToCommMapRegion('${{r.name}}')" title="Klik untuk fokus ke ${{r.name}} di peta">
-              <div class="flex items-center gap-3 min-w-0">
-                <span class="font-mono font-black ${{isSelected ? 'text-blue-700' : 'text-slate-400'}} text-xs w-4 shrink-0 text-center">${{idx + 1}}</span>
-                <span class="font-extrabold ${{isSelected ? 'text-blue-900' : 'text-slate-900'}} group-hover:text-rose-700 truncate transition">${{r.name}}</span>
+        if (aboveHetList.length === 0) {{
+          elTopList.innerHTML = `<div class="py-6 text-center text-xs font-semibold text-emerald-700 bg-emerald-50/60 rounded-xl my-2">Seluruh Kab/Kota berada di bawah atau sesuai ${{commObj.type}}.</div>`;
+        }} else {{
+          let topHtml = "";
+          aboveHetList.forEach((r, idx) => {{
+            const isSelected = (activeCommMapRegion && activeCommMapRegion !== "all" && r.name === activeCommMapRegion);
+            const activeBg = isSelected ? "bg-blue-100/90 text-blue-900 shadow-xs font-black" : "hover:bg-rose-50/60";
+            topHtml += `
+              <div class="py-2 flex items-center justify-between text-xs cursor-pointer ${{activeBg}} px-2 rounded-xl transition group" onclick="zoomToCommMapRegion('${{r.name}}')" title="Klik untuk memilih ${{r.name}}">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="font-mono font-black ${{isSelected ? 'text-blue-700' : 'text-slate-400'}} text-xs w-5 shrink-0 text-center">${{idx + 1}}</span>
+                  <span class="font-extrabold ${{isSelected ? 'text-blue-900' : 'text-slate-900'}} group-hover:text-rose-700 truncate transition">${{r.name}}</span>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="text-[10px] font-bold text-rose-600 tabular-nums">+${{r.diffPct.toFixed(1)}}%</span>
+                  <div class="font-black ${{isSelected ? 'text-blue-900' : 'text-slate-900'}} text-xs sm:text-sm tabular-nums">Rp ${{r.price.toLocaleString('id-ID')}}</div>
+                </div>
               </div>
-              <div class="text-right shrink-0">
-                <div class="font-black ${{isSelected ? 'text-blue-900' : 'text-slate-900'}} text-xs sm:text-sm">Rp ${{r.price.toLocaleString('id-ID')}}</div>
-              </div>
-            </div>
-          `;
-        }});
-        elTopList.innerHTML = topHtml;
+            `;
+          }});
+          elTopList.innerHTML = topHtml;
+        }}
       }}
 
-      // 5. Render 5 Harga Terendah (Top 5 Ascending)
+      // 5. Render Daftar Kab/Kota di Bawah / Sesuai HET/HAP (Terendah ke Tertinggi)
       const elLowList = document.getElementById("commLow5List");
       if (elLowList) {{
-        const sortedByPriceAsc = [...regionData].sort((a, b) => a.price - b.price);
-        const low5 = sortedByPriceAsc.slice(0, 5);
-        let lowHtml = "";
-        low5.forEach((r, idx) => {{
-          const isSelected = (activeCommMapRegion && activeCommMapRegion !== "all" && r.name === activeCommMapRegion);
-          const activeBg = isSelected ? "bg-blue-100/90 text-blue-900 shadow-xs font-black" : "hover:bg-emerald-50/60";
-          lowHtml += `
-            <div class="py-2.5 flex items-center justify-between text-xs cursor-pointer ${{activeBg}} px-2 rounded-xl transition group" onclick="zoomToCommMapRegion('${{r.name}}')" title="Klik untuk fokus ke ${{r.name}} di peta">
-              <div class="flex items-center gap-3 min-w-0">
-                <span class="font-mono font-black ${{isSelected ? 'text-blue-700' : 'text-slate-400'}} text-xs w-4 shrink-0 text-center">${{idx + 1}}</span>
-                <span class="font-extrabold ${{isSelected ? 'text-blue-900' : 'text-slate-900'}} group-hover:text-emerald-700 truncate transition">${{r.name}}</span>
+        if (belowHetList.length === 0) {{
+          elLowList.innerHTML = `<div class="py-6 text-center text-xs font-semibold text-rose-700 bg-rose-50/60 rounded-xl my-2">Belum ada Kab/Kota di bawah atau sesuai ${{commObj.type}}.</div>`;
+        }} else {{
+          let lowHtml = "";
+          belowHetList.forEach((r, idx) => {{
+            const isSelected = (activeCommMapRegion && activeCommMapRegion !== "all" && r.name === activeCommMapRegion);
+            const activeBg = isSelected ? "bg-blue-100/90 text-blue-900 shadow-xs font-black" : "hover:bg-emerald-50/60";
+            const pctStr = r.diffPct < 0 ? `${{r.diffPct.toFixed(1)}}%` : "0.0%";
+            lowHtml += `
+              <div class="py-2 flex items-center justify-between text-xs cursor-pointer ${{activeBg}} px-2 rounded-xl transition group" onclick="zoomToCommMapRegion('${{r.name}}')" title="Klik untuk memilih ${{r.name}}">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="font-mono font-black ${{isSelected ? 'text-blue-700' : 'text-slate-400'}} text-xs w-5 shrink-0 text-center">${{idx + 1}}</span>
+                  <span class="font-extrabold ${{isSelected ? 'text-blue-900' : 'text-slate-900'}} group-hover:text-emerald-700 truncate transition">${{r.name}}</span>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="text-[10px] font-bold text-emerald-600 tabular-nums">${{pctStr}}</span>
+                  <div class="font-black ${{isSelected ? 'text-blue-900' : 'text-slate-900'}} text-xs sm:text-sm tabular-nums">Rp ${{r.price.toLocaleString('id-ID')}}</div>
+                </div>
               </div>
-              <div class="text-right shrink-0">
-                <div class="font-black ${{isSelected ? 'text-blue-900' : 'text-slate-900'}} text-xs sm:text-sm">Rp ${{r.price.toLocaleString('id-ID')}}</div>
-              </div>
-            </div>
-          `;
-        }});
-        elLowList.innerHTML = lowHtml;
+            `;
+          }});
+          elLowList.innerHTML = lowHtml;
+        }}
       }}
 
       // 6. Gambar Marker 17 Kabupaten/Kota pada Leaflet Map
@@ -9975,22 +9938,24 @@ html_content = f"""<!DOCTYPE html>
       }});
     }}
 
-    // Interaksi Zoom ke Wilayah Tertentu
+    // Interaksi Pilih Wilayah Tertentu
     function zoomToCommMapRegion(regionName) {{
-      if (!commPriceMapInstance || !regionName) return;
+      if (!regionName) return;
       const reg = COMM_MAP_REGIONS.find(r => r.name === regionName);
       if (reg) {{
         activeCommMapRegion = regionName;
         const selReg = document.getElementById("commMapFilterRegion");
         if (selReg) selReg.value = regionName;
 
-        commPriceMapInstance.flyTo([reg.lat, reg.lng], 10, {{ duration: 0.8 }});
+        if (commPriceMapInstance) {{
+          commPriceMapInstance.flyTo([reg.lat, reg.lng], 10, {{ duration: 0.8 }});
+        }}
 
-        // Re-render markers dan metrics agar highlight marker dan Card 4 langsung aktif
+        // Re-render metrics dan daftar peringkat agar highlight baris dan Card Harga Kab/Kota langsung aktif
         renderCommPriceMapModule();
 
         const marker = commPriceMarkersMap[regionName];
-        if (marker) {{
+        if (marker && commPriceMapInstance) {{
           setTimeout(() => marker.openPopup(), 450);
         }}
       }}
