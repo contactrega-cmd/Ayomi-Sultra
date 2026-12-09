@@ -806,7 +806,7 @@ html_content = f"""<!DOCTYPE html>
       <div class="flex items-center gap-3 shrink-0 z-10">
         <a href="#ews" onclick="switchDashboardTab('ews');" class="flex items-center gap-2.5 group cursor-pointer">
           <!-- Logo Bank Indonesia (Official Circular Emblem Tanpa Tulisan) -->
-          <img src="{BI_LOGO_DATA_URI}" alt="Logo Bank Indonesia" class="w-10 h-10 object-contain rounded-full ring-2 ring-white/90 bg-white/10 drop-shadow-xs group-hover:scale-105 transition-transform shrink-0" />
+          <img src="{BI_LOGO_DATA_URI}" alt="Logo Bank Indonesia" class="w-10 h-10 object-contain drop-shadow-xs group-hover:scale-105 transition-transform shrink-0" />
           <span class="text-base sm:text-lg font-black tracking-tight text-white group-hover:text-sky-200 transition leading-tight">
             AYOMI SULTRA
           </span>
