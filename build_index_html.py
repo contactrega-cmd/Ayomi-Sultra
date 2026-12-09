@@ -2636,22 +2636,13 @@ html_content = f"""<!DOCTYPE html>
 
               <!-- 1. FILTER BAR (TERKUNCI PASAR TRADISIONAL) -->
               <div class="bg-slate-50/90 border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-2xs">
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-end">
                   
                   <!-- Dropdown Komoditas -->
                   <div>
                     <label for="commMapFilterCommodity" class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 leading-none">Komoditas</label>
                     <select id="commMapFilterCommodity" onchange="onCommMapFilterChange()" class="w-full h-[42px] bg-white border border-slate-300 hover:border-blue-400 rounded-xl px-3.5 text-sm font-bold text-slate-800 focus:ring-2 focus:ring-blue-500 focus:outline-none transition cursor-pointer shadow-xs">
                       <!-- Populated via JS / COMM_MAP_COMMODITIES -->
-                    </select>
-                  </div>
-
-                  <!-- Dropdown Wilayah / Kabupaten -->
-                  <div>
-                    <label for="commMapFilterRegion" class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 leading-none">Kabupaten / Kota</label>
-                    <select id="commMapFilterRegion" onchange="onCommMapFilterChange()" class="w-full h-[42px] bg-white border border-slate-300 hover:border-blue-400 rounded-xl px-3.5 text-sm font-bold text-slate-800 focus:ring-2 focus:ring-blue-500 focus:outline-none transition cursor-pointer shadow-xs">
-                      <option value="all" selected>Sulawesi Tenggara</option>
-                      <!-- Populated via JS -->
                     </select>
                   </div>
 
@@ -2748,7 +2739,6 @@ html_content = f"""<!DOCTYPE html>
                       <span id="commKpiSelectedPrice" class="text-lg sm:text-2xl font-black text-indigo-900 tracking-tight">Rp 14.900</span>
                       <span id="commKpiHetUnit" class="text-xs font-extrabold text-slate-500">/kg</span>
                     </div>
-                    <div id="commKpiSelectedSubtext" class="text-[10px] font-bold text-slate-500 truncate mt-0.5" title="Perbadan Bapanas No. 5/2024 (Zona 2)">HET &bull; Perbadan Bapanas No. 5/2024 (Zona 2)</div>
                   </div>
                 </div>
 
@@ -9784,12 +9774,6 @@ html_content = f"""<!DOCTYPE html>
       }}
       if (elHetUnit && commObj) {{
         elHetUnit.textContent = `/${{commObj.satuan}}`;
-      }}
-      if (elSelSub && commObj) {{
-        const hetSubText = `${{commObj.type}} • ${{commObj.regulasi}}`;
-        elSelSub.textContent = hetSubText;
-        elSelSub.title = hetSubText;
-        elSelSub.className = "text-[10px] font-bold text-slate-500 truncate mt-0.5";
       }}
       if (card4El) {{
         card4El.className = "bg-white border border-slate-200/90 rounded-2xl p-3 sm:p-4 shadow-2xs flex flex-col justify-between hover:shadow-xs transition min-h-[96px]";
