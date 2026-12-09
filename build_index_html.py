@@ -717,18 +717,18 @@ html_content = f"""<!DOCTYPE html>
 
     /* Executive Top Navbar Navigation Styles (Locked Size, Weight & Zero Horizontal Shift) */
     .top-nav-active-item {{
-      color: #0b2447 !important;
+      color: #ffffff !important;
       font-weight: 700 !important;
-      border-bottom: 3px solid #0b2447 !important;
+      border-bottom: 3px solid #ffffff !important;
     }}
     .top-nav-inactive-item {{
-      color: #334e68 !important;
+      color: rgba(255, 255, 255, 0.88) !important;
       font-weight: 700 !important;
       border-bottom: 3px solid transparent !important;
     }}
     .top-nav-inactive-item:hover {{
-      color: #0b2447 !important;
-      border-bottom-color: #94a3b8 !important;
+      color: #ffffff !important;
+      border-bottom-color: rgba(255, 255, 255, 0.5) !important;
     }}
     #mainTopNavbar nav .top-nav-tab-btn {{
       font-size: 12px !important;
@@ -799,15 +799,15 @@ html_content = f"""<!DOCTYPE html>
 <body class="dashboard-ultra-light-bg text-slate-800 font-sans antialiased min-h-screen flex flex-col">
 
   <!-- ================= TOP NAVIGATION NAVBAR (BPS & BAPANAS STYLE) ================= -->
-  <header id="mainTopNavbar" class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-2xs transition-colors duration-200 w-full">
+  <header id="mainTopNavbar" class="sticky top-0 z-50 bg-[#012b6a] border-b-[4px] border-[#0093dd] shadow-md transition-colors duration-200 w-full">
     <div class="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 relative flex items-center justify-between h-16 md:h-18">
       
       <!-- Left: Branding & Bank Indonesia Crest (Persis BPS & Bapanas) -->
       <div class="flex items-center gap-3 shrink-0 z-10">
         <a href="#ews" onclick="switchDashboardTab('ews');" class="flex items-center gap-2.5 group cursor-pointer">
           <!-- Logo Bank Indonesia (Official Circular Emblem Tanpa Tulisan) -->
-          <img src="{BI_LOGO_DATA_URI}" alt="Logo Bank Indonesia" class="w-10 h-10 object-contain drop-shadow-xs group-hover:scale-105 transition-transform shrink-0" />
-          <span class="text-base sm:text-lg font-black tracking-tight text-[#072448] group-hover:text-blue-700 transition leading-tight">
+          <img src="{BI_LOGO_DATA_URI}" alt="Logo Bank Indonesia" class="w-10 h-10 object-contain rounded-full ring-2 ring-white/90 bg-white/10 drop-shadow-xs group-hover:scale-105 transition-transform shrink-0" />
+          <span class="text-base sm:text-lg font-black tracking-tight text-white group-hover:text-sky-200 transition leading-tight">
             AYOMI SULTRA
           </span>
         </a>
@@ -820,7 +820,7 @@ html_content = f"""<!DOCTYPE html>
         <button 
           id="navBtn_ews" 
           onclick="switchDashboardTab('ews')" 
-          class="top-nav-tab-btn h-full px-2 flex items-center justify-center text-[12px] font-bold text-blue-900 border-b-[3px] border-blue-900 transition-colors cursor-pointer select-none whitespace-nowrap"
+          class="top-nav-tab-btn h-full px-2 flex items-center justify-center text-[12px] font-bold text-white border-b-[3px] border-white transition-colors cursor-pointer select-none whitespace-nowrap"
         >
           <span class="nav-label-lock whitespace-nowrap" data-label="Beranda">Beranda</span>
         </button>
@@ -829,7 +829,7 @@ html_content = f"""<!DOCTYPE html>
         <button 
           id="navBtn_inflasi" 
           onclick="switchDashboardTab('inflasi')" 
-          class="top-nav-tab-btn h-full px-2 flex items-center justify-center text-[12px] font-bold text-slate-600 hover:text-blue-900 border-b-[3px] border-transparent hover:border-slate-300 transition-colors cursor-pointer select-none whitespace-nowrap"
+          class="top-nav-tab-btn h-full px-2 flex items-center justify-center text-[12px] font-bold text-white/85 hover:text-white border-b-[3px] border-transparent hover:border-white/50 transition-colors cursor-pointer select-none whitespace-nowrap"
         >
           <span class="nav-label-lock whitespace-nowrap" data-label="Perkembangan Inflasi">Perkembangan Inflasi</span>
         </button>
@@ -838,7 +838,7 @@ html_content = f"""<!DOCTYPE html>
         <button 
           id="navBtn_komoditas" 
           onclick="switchDashboardTab('komoditas')" 
-          class="top-nav-tab-btn h-full px-2 flex items-center justify-center text-[12px] font-bold text-slate-600 hover:text-blue-900 border-b-[3px] border-transparent hover:border-slate-300 transition-colors cursor-pointer select-none whitespace-nowrap"
+          class="top-nav-tab-btn h-full px-2 flex items-center justify-center text-[12px] font-bold text-white/85 hover:text-white border-b-[3px] border-transparent hover:border-white/50 transition-colors cursor-pointer select-none whitespace-nowrap"
         >
           <span class="nav-label-lock whitespace-nowrap" data-label="Harga Komoditas">Harga Komoditas</span>
         </button>
@@ -847,7 +847,7 @@ html_content = f"""<!DOCTYPE html>
         <button 
           id="navBtn_alps" 
           onclick="switchDashboardTab('alps')" 
-          class="top-nav-tab-btn h-full px-2 flex items-center justify-center text-[12px] font-bold text-slate-600 hover:text-blue-900 border-b-[3px] border-transparent hover:border-slate-300 transition-colors cursor-pointer select-none whitespace-nowrap"
+          class="top-nav-tab-btn h-full px-2 flex items-center justify-center text-[12px] font-bold text-white/85 hover:text-white border-b-[3px] border-transparent hover:border-white/50 transition-colors cursor-pointer select-none whitespace-nowrap"
         >
           <span class="nav-label-lock whitespace-nowrap" data-label="Deteksi Lonjakan Harga">Deteksi Lonjakan Harga</span>
         </button>
@@ -856,7 +856,7 @@ html_content = f"""<!DOCTYPE html>
         <button 
           id="navBtn_kuadran" 
           onclick="switchDashboardTab('kuadran')" 
-          class="top-nav-tab-btn h-full px-2 flex items-center justify-center text-[12px] font-bold text-slate-600 hover:text-blue-900 border-b-[3px] border-transparent hover:border-slate-300 transition-colors cursor-pointer select-none whitespace-nowrap"
+          class="top-nav-tab-btn h-full px-2 flex items-center justify-center text-[12px] font-bold text-white/85 hover:text-white border-b-[3px] border-transparent hover:border-white/50 transition-colors cursor-pointer select-none whitespace-nowrap"
         >
           <span class="nav-label-lock whitespace-nowrap" data-label="Kuadran Pangan">Kuadran Pangan</span>
         </button>
@@ -866,12 +866,12 @@ html_content = f"""<!DOCTYPE html>
       <div class="flex items-center gap-3 shrink-0 z-10">
         
         <!-- Live Date & Clock GMT+7 Compact Executive Badge (Ultra-sleek, Zero Overlap, Clean No-Shape WIB) -->
-        <div class="hidden sm:flex flex-col items-center justify-center bg-slate-50/90 hover:bg-slate-100/90 px-3 py-1.5 rounded-xl border border-slate-200/90 shadow-2xs transition shrink-0 select-none" title="Waktu Nyata Indonesia Barat (GMT+7 / WIB)">
+        <div class="hidden sm:flex flex-col items-center justify-center bg-white/10 hover:bg-white/15 px-3 py-1.5 rounded-xl border border-white/15 shadow-2xs transition shrink-0 select-none" title="Waktu Nyata Indonesia Barat (GMT+7 / WIB)">
           <div class="flex items-center justify-center gap-1.5 leading-none">
-            <span id="ewsHeroLiveClock" class="live-clock-gmt7 font-mono font-black text-blue-950 text-xs tracking-tight tabular-nums">--:--:--</span>
-            <span class="text-[10px] font-bold text-slate-500 tracking-wide shrink-0">WIB</span>
+            <span id="ewsHeroLiveClock" class="live-clock-gmt7 font-mono font-black text-white text-xs tracking-tight tabular-nums">--:--:--</span>
+            <span class="text-[10px] font-bold text-sky-200 tracking-wide shrink-0">WIB</span>
           </div>
-          <span id="ewsHeroLiveDate" class="live-date-gmt7 text-slate-500 font-semibold text-[10px] mt-1 whitespace-nowrap leading-none text-center">-- --- ----</span>
+          <span id="ewsHeroLiveDate" class="live-date-gmt7 text-blue-100/90 font-semibold text-[10px] mt-1 whitespace-nowrap leading-none text-center">-- --- ----</span>
         </div>
 
         <!-- Mobile Hamburger Toggle Button -->
@@ -881,7 +881,7 @@ html_content = f"""<!DOCTYPE html>
           aria-expanded="false"
           aria-controls="mobileTopNavbarDrawer"
           onclick="toggleMobileTopNavbar()" 
-          class="lg:hidden p-2 rounded-xl text-slate-700 hover:text-blue-900 hover:bg-slate-100 transition cursor-pointer"
+          class="lg:hidden p-2 rounded-xl text-white hover:text-sky-200 hover:bg-white/10 transition cursor-pointer"
           title="Buka Menu Navigasi"
         >
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -893,40 +893,40 @@ html_content = f"""<!DOCTYPE html>
     </div>
 
     <!-- Mobile Dropdown Navigation Drawer -->
-    <div id="mobileTopNavbarDrawer" class="hidden lg:hidden border-t border-slate-200 bg-white/98 backdrop-blur-md px-4 py-3 space-y-2 shadow-lg animate-in slide-in-from-top-2 duration-150">
+    <div id="mobileTopNavbarDrawer" class="hidden lg:hidden border-t border-white/15 bg-[#012b6a] px-4 py-3 space-y-2 shadow-xl animate-in slide-in-from-top-2 duration-150">
       <!-- Mobile Clock Pill -->
-      <div class="sm:hidden flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+      <div class="sm:hidden flex items-center justify-between p-2.5 rounded-xl bg-white/10 border border-white/15 text-xs">
         <div class="flex items-center gap-1.5">
-          <span class="live-clock-gmt7 font-mono font-black text-blue-900 text-xs">--:--:--</span>
-          <span class="text-[10px] font-bold text-slate-500 tracking-wide">WIB</span>
+          <span class="live-clock-gmt7 font-mono font-black text-white text-xs">--:--:--</span>
+          <span class="text-[10px] font-bold text-sky-200 tracking-wide">WIB</span>
         </div>
-        <div class="live-date-gmt7 text-slate-600 text-[10.5px] font-semibold">-- --- ----</div>
+        <div class="live-date-gmt7 text-blue-100 text-[10.5px] font-semibold">-- --- ----</div>
       </div>
 
       <!-- Mobile Navigation Links -->
       <div class="space-y-1.5">
         <!-- 1. Beranda -->
-        <button id="mobileNavBtn_ews" type="button" onclick="selectMobileDashboardTab('ews')" class="w-full text-left py-2.5 px-3 rounded-xl text-sm font-extrabold text-blue-900 bg-blue-50 border border-blue-200/80 flex items-center justify-start cursor-pointer">
+        <button id="mobileNavBtn_ews" type="button" onclick="selectMobileDashboardTab('ews')" class="w-full text-left py-2.5 px-3 rounded-xl text-sm font-extrabold text-white bg-white/15 border border-white/25 flex items-center justify-start cursor-pointer">
           <span>Beranda</span>
         </button>
 
         <!-- 2. Perkembangan Inflasi -->
-        <button id="mobileNavBtn_inflasi" type="button" onclick="selectMobileDashboardTab('inflasi')" class="w-full text-left py-2.5 px-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 flex items-center justify-start cursor-pointer">
+        <button id="mobileNavBtn_inflasi" type="button" onclick="selectMobileDashboardTab('inflasi')" class="w-full text-left py-2.5 px-3 rounded-xl text-sm font-semibold text-white/90 hover:text-white hover:bg-white/10 flex items-center justify-start cursor-pointer">
           <span>Perkembangan Inflasi</span>
         </button>
 
         <!-- 3. Harga Komoditas -->
-        <button id="mobileNavBtn_komoditas" type="button" onclick="selectMobileDashboardTab('komoditas')" class="w-full text-left py-2.5 px-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 flex items-center justify-start cursor-pointer">
+        <button id="mobileNavBtn_komoditas" type="button" onclick="selectMobileDashboardTab('komoditas')" class="w-full text-left py-2.5 px-3 rounded-xl text-sm font-semibold text-white/90 hover:text-white hover:bg-white/10 flex items-center justify-start cursor-pointer">
           <span>Harga Komoditas</span>
         </button>
 
         <!-- 4. Deteksi Lonjakan Harga -->
-        <button id="mobileNavBtn_alps" type="button" onclick="selectMobileDashboardTab('alps')" class="w-full text-left py-2.5 px-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 flex items-center justify-start cursor-pointer">
+        <button id="mobileNavBtn_alps" type="button" onclick="selectMobileDashboardTab('alps')" class="w-full text-left py-2.5 px-3 rounded-xl text-sm font-semibold text-white/90 hover:text-white hover:bg-white/10 flex items-center justify-start cursor-pointer">
           <span>Deteksi Lonjakan Harga</span>
         </button>
 
         <!-- 5. Kuadran Pangan -->
-        <button id="mobileNavBtn_kuadran" type="button" onclick="selectMobileDashboardTab('kuadran')" class="w-full text-left py-2.5 px-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 flex items-center justify-start cursor-pointer">
+        <button id="mobileNavBtn_kuadran" type="button" onclick="selectMobileDashboardTab('kuadran')" class="w-full text-left py-2.5 px-3 rounded-xl text-sm font-semibold text-white/90 hover:text-white hover:bg-white/10 flex items-center justify-start cursor-pointer">
           <span>Kuadran Pangan</span>
         </button>
       </div>
@@ -8887,20 +8887,20 @@ html_content = f"""<!DOCTYPE html>
 
         if (t === tabId) {{
           if (btn) {{
-            btn.className = "top-nav-tab-btn h-full px-2 flex items-center justify-center text-[12px] font-bold text-blue-900 border-b-[3px] border-blue-900 transition-colors cursor-pointer select-none whitespace-nowrap";
+            btn.className = "top-nav-tab-btn h-full px-2 flex items-center justify-center text-[12px] font-bold text-white border-b-[3px] border-white transition-colors cursor-pointer select-none whitespace-nowrap";
           }}
           if (mobileBtn) {{
-            mobileBtn.className = "w-full text-left py-2.5 px-3 rounded-xl text-sm font-extrabold text-blue-900 bg-blue-50 border border-blue-200/80 flex items-center justify-start cursor-pointer";
+            mobileBtn.className = "w-full text-left py-2.5 px-3 rounded-xl text-sm font-extrabold text-white bg-white/15 border border-white/25 flex items-center justify-start cursor-pointer";
           }}
           if (content) {{
             content.classList.remove("hidden");
           }}
         }} else {{
           if (btn) {{
-            btn.className = "top-nav-tab-btn h-full px-2 flex items-center justify-center text-[12px] font-bold text-slate-600 hover:text-blue-900 border-b-[3px] border-transparent hover:border-slate-300 transition-colors cursor-pointer select-none whitespace-nowrap";
+            btn.className = "top-nav-tab-btn h-full px-2 flex items-center justify-center text-[12px] font-bold text-white/85 hover:text-white border-b-[3px] border-transparent hover:border-white/50 transition-colors cursor-pointer select-none whitespace-nowrap";
           }}
           if (mobileBtn) {{
-            mobileBtn.className = "w-full text-left py-2.5 px-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 flex items-center justify-start cursor-pointer";
+            mobileBtn.className = "w-full text-left py-2.5 px-3 rounded-xl text-sm font-semibold text-white/90 hover:text-white hover:bg-white/10 flex items-center justify-start cursor-pointer";
           }}
           if (content) {{
             content.classList.add("hidden");
