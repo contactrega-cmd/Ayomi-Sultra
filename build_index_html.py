@@ -92,6 +92,16 @@ if os.path.exists(ALPS_17_JSON_PATH):
         alps_17_data = json.load(f)
 alps_17_str = json.dumps(alps_17_data, ensure_ascii=False)
 
+BLOOMBERG_NEWS_JSON_PATH = os.path.join(DATA_DIR, "berita_bloombergtechnoz.json")
+bloomberg_news_data = {"metadata": {}, "articles": []}
+if os.path.exists(BLOOMBERG_NEWS_JSON_PATH):
+    with open(BLOOMBERG_NEWS_JSON_PATH, "r", encoding="utf-8") as f:
+        bloomberg_news_data = json.load(f)
+bloomberg_news_str = json.dumps(bloomberg_news_data, ensure_ascii=False).replace("</", "<\\/")
+berita_last_update_id = bloomberg_news_data.get("metadata", {}).get("waktu_pembaruan_id", "-")
+berita_date_label_id = bloomberg_news_data.get("metadata", {}).get("tanggal_berita_id", "Hari Ini")
+berita_total_count = len(bloomberg_news_data.get("articles", []))
+
 ALPS_17_TAB_HTML_PATH = os.path.join(BASE_DIR, "templates", "alps_17_tab.html")
 alps_17_tab_html = ""
 if os.path.exists(ALPS_17_TAB_HTML_PATH):
@@ -3119,29 +3129,69 @@ html_content = f"""<!DOCTYPE html>
 
         <!-- ================= SUB MENU LAINNYA 1: KANAL BERITA ================= -->
         <section id="tabContent_berita" class="hidden space-y-6 w-full min-w-0">
-          <div class="bg-white border border-slate-200/80 rounded-2xl p-5 sm:p-6 shadow-sm space-y-5">
+          <div class="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-5 md:p-6 shadow-sm space-y-5">
+            <!-- Header Kanal Berita -->
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
               <div>
                 <h2 class="font-extrabold text-slate-900 text-base md:text-lg leading-snug">
-                  Kanal Berita Inflasi &amp; Ekonomi Sulawesi Tenggara
+                  Kanal Berita — Bloomberg Technoz
                 </h2>
                 <p class="text-xs text-slate-500 mt-1">
-                  Pusat informasi berita terkini, siaran pers TPID, dan pemantauan isu pangan daerah Sulawesi Tenggara.
+                  Berita terkini yang terbit pada hari ini di <strong>bloombergtechnoz.com</strong>. Klik judul berita untuk membuka halaman artikel resmi.
                 </p>
               </div>
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-blue-50 border border-blue-200 text-[#012b6a] text-xs font-extrabold self-start sm:self-auto shrink-0">
-                <span class="w-2 h-2 rounded-full bg-[#0093dd]"></span>
-                <span>Modul Siap Diintegrasikan</span>
-              </span>
+              <div class="flex items-center gap-2 flex-wrap self-start sm:self-auto shrink-0 max-w-full">
+                <div class="inline-flex flex-wrap items-center gap-x-1.5 gap-y-0.5 px-2.5 sm:px-3 py-1 rounded-xl bg-slate-100 border border-slate-200/90 text-slate-700 font-semibold shadow-xs text-[11px] sm:text-xs max-w-full" title="Kanal Berita diperbarui otomatis setiap 1 jam (07:00–22:00 WIB)">
+                  <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
+                  <span class="text-slate-500 font-medium">Terakhir Diperbarui:</span>
+                  <strong id="beritaTopUpdateTimestamp" class="text-slate-900 font-black">{berita_last_update_id}</strong>
+                </div>
+                <button
+                  type="button"
+                  id="btnRefreshBerita"
+                  onclick="fetchLiveKanalBerita(true)"
+                  class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-white hover:bg-blue-50 border border-slate-300 hover:border-blue-400 text-slate-700 hover:text-[#012b6a] text-[11px] sm:text-xs font-bold shadow-2xs transition cursor-pointer shrink-0"
+                  title="Muat ulang berita terbaru dari server"
+                >
+                  <span id="beritaRefreshIcon" aria-hidden="true">↻</span>
+                  <span>Muat Ulang</span>
+                </button>
+                <a
+                  href="https://www.bloombergtechnoz.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 px-3 py-1 rounded-xl bg-[#012b6a] hover:bg-blue-900 text-white text-[11px] sm:text-xs font-bold shadow-xs transition shrink-0"
+                >
+                  <span>bloombergtechnoz.com</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
             </div>
 
-            <div class="rounded-2xl bg-slate-50/90 border border-dashed border-slate-300 p-6 sm:p-8 text-center space-y-2.5">
-              <div class="text-sm font-extrabold text-slate-800">
-                Belum Ada Sumber Berita yang Dihubungkan
+            <!-- Bar Pencarian & Ringkasan Tanggal Berita -->
+            <div class="bg-slate-50/90 border border-slate-200/90 rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="relative flex-1 max-w-md">
+                <input
+                  type="text"
+                  id="beritaSearchInput"
+                  oninput="renderKanalBeritaModule(this.value)"
+                  placeholder="Cari judul atau topik berita hari ini..."
+                  class="w-full h-[40px] bg-white border border-slate-300 hover:border-blue-400 rounded-xl pl-3.5 pr-9 text-xs sm:text-sm font-semibold text-slate-800 placeholder:text-slate-400 focus:ring-2 focus:ring-blue-500 focus:outline-none transition shadow-2xs"
+                />
+                <svg class="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                </svg>
               </div>
-              <p class="text-xs text-slate-500 max-w-xl mx-auto leading-relaxed">
-                Halaman <strong>Kanal Berita</strong> sudah aktif dan siap menayangkan pembaruan berita otomatis dari media/RSS resmi maupun rilis kegiatan TPID &amp; KPwBI Provinsi Sulawesi Tenggara.
-              </p>
+              <div id="beritaCountBadge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 border border-blue-200 text-[#012b6a] text-xs font-extrabold self-start sm:self-auto shrink-0">
+                <span>{berita_total_count} Berita Hari Ini</span>
+                <span class="text-blue-300">&bull;</span>
+                <span>{berita_date_label_id}</span>
+              </div>
+            </div>
+
+            <!-- Grid Kartu Berita Hari Ini -->
+            <div id="beritaCardsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- Rendered dynamically by renderKanalBeritaModule() -->
             </div>
           </div>
         </section>
@@ -3243,6 +3293,8 @@ html_content = f"""<!DOCTYPE html>
     const YOY_BENCHMARK_DATA = {yoy_benchmark_str};
     const EWS_ALPS_DATA = {ews_alps_str};
     const ALPS_17_DATA = {alps_17_str};
+    let BLOOMBERG_NEWS_DATA = {bloomberg_news_str};
+    let lastBeritaLiveFetchMs = 0;
 
     let viewMode = 1; // 1 = 10 Utama
     let chartFrequency = "daily"; // "daily" | "weekly" | "monthly"
@@ -9061,6 +9113,18 @@ html_content = f"""<!DOCTYPE html>
         }} catch (err) {{
           console.error("Error in renderCommPriceMapModule:", err);
         }}
+      }} else if (tabId === "berita") {{
+        try {{
+          if (typeof renderKanalBeritaModule === "function") {{
+            const qInput = document.getElementById("beritaSearchInput");
+            renderKanalBeritaModule(qInput ? qInput.value : "");
+          }}
+          if (typeof fetchLiveKanalBerita === "function") {{
+            fetchLiveKanalBerita(false);
+          }}
+        }} catch (err) {{
+          console.error("Error in renderKanalBeritaModule:", err);
+        }}
       }}
 
       // Update URL hash
@@ -10230,6 +10294,131 @@ html_content = f"""<!DOCTYPE html>
 
 {kuadran_pangan_module_js}
 
+    function escapeBeritaHtml(str) {{
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }}
+
+    function renderKanalBeritaModule(searchQuery = "") {{
+      const grid = document.getElementById("beritaCardsGrid");
+      const badge = document.getElementById("beritaCountBadge");
+      const tsEl = document.getElementById("beritaTopUpdateTimestamp");
+      if (!grid) return;
+
+      const meta = (typeof BLOOMBERG_NEWS_DATA !== "undefined" && BLOOMBERG_NEWS_DATA && BLOOMBERG_NEWS_DATA.metadata)
+        ? BLOOMBERG_NEWS_DATA.metadata
+        : {{}};
+      const allArticles = (typeof BLOOMBERG_NEWS_DATA !== "undefined" && BLOOMBERG_NEWS_DATA && Array.isArray(BLOOMBERG_NEWS_DATA.articles))
+        ? BLOOMBERG_NEWS_DATA.articles
+        : [];
+
+      if (tsEl && meta.waktu_pembaruan_id) {{
+        tsEl.textContent = meta.waktu_pembaruan_id;
+      }}
+
+      const q = String(searchQuery || "").trim().toLowerCase();
+      const filtered = q
+        ? allArticles.filter(a =>
+            String(a.title || "").toLowerCase().includes(q) ||
+            String(a.summary || "").toLowerCase().includes(q)
+          )
+        : allArticles;
+
+      const dateLabel = meta.tanggal_berita_id || "Hari Ini";
+      if (badge) {{
+        const countText = q
+          ? `${{filtered.length}} dari ${{allArticles.length}} Berita`
+          : `${{allArticles.length}} Berita Hari Ini`;
+        badge.innerHTML = `<span>${{escapeBeritaHtml(countText)}}</span><span class="text-blue-300">&bull;</span><span>${{escapeBeritaHtml(dateLabel)}}</span>`;
+      }}
+
+      if (filtered.length === 0) {{
+        grid.innerHTML = `
+          <div class="col-span-1 md:col-span-2 rounded-2xl bg-slate-50 border border-dashed border-slate-300 p-8 text-center space-y-1.5">
+            <div class="text-sm font-extrabold text-slate-800">Tidak ada berita yang cocok${{q ? ` untuk "${{escapeBeritaHtml(searchQuery)}}"` : ""}}.</div>
+            <p class="text-xs text-slate-500">Coba kata kunci lain atau kosongkan kolom pencarian untuk melihat seluruh berita hari ini.</p>
+          </div>
+        `;
+        return;
+      }}
+
+      grid.innerHTML = filtered.map((art, idx) => {{
+        const safeUrl = escapeBeritaHtml(art.link || "https://www.bloombergtechnoz.com");
+        const safeTitle = escapeBeritaHtml(art.title || "");
+        const safeSummary = escapeBeritaHtml(art.summary || "");
+        const safeTime = escapeBeritaHtml(art.time_wib || art.date_id || "");
+        const safeImg = escapeBeritaHtml(art.image_url || "");
+        const imgBlock = safeImg
+          ? `<a href="${{safeUrl}}" target="_blank" rel="noopener noreferrer" class="block w-28 h-24 sm:w-36 sm:h-28 rounded-xl overflow-hidden bg-slate-100 border border-slate-200/80 shrink-0">
+               <img src="${{safeImg}}" alt="${{safeTitle}}" loading="lazy" onerror="this.parentElement.style.display='none'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+             </a>`
+          : "";
+
+        return `
+          <article class="group bg-white border border-slate-200/90 hover:border-blue-400 rounded-2xl p-3.5 sm:p-4 shadow-2xs hover:shadow-md transition flex items-start gap-3.5">
+            ${{imgBlock}}
+            <div class="min-w-0 flex-1 flex flex-col justify-between gap-2">
+              <div class="space-y-1.5">
+                <div class="flex flex-wrap items-center gap-1.5 text-[10px]">
+                  <span class="font-extrabold px-2 py-0.5 rounded-md bg-blue-50 text-[#012b6a] border border-blue-200/80">Bloomberg Technoz</span>
+                  <span class="font-bold text-slate-500 tabular-nums">${{safeTime}}</span>
+                </div>
+                <h3 class="text-sm font-extrabold text-slate-900 leading-snug">
+                  <a href="${{safeUrl}}" target="_blank" rel="noopener noreferrer" class="hover:text-[#012b6a] hover:underline decoration-2 underline-offset-2 transition inline">
+                    ${{safeTitle}}
+                  </a>
+                </h3>
+                ${{safeSummary ? `<p class="text-xs text-slate-600 leading-relaxed line-clamp-2">${{safeSummary}}</p>` : ""}}
+              </div>
+              <div>
+                <a href="${{safeUrl}}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] font-extrabold text-[#012b6a] hover:text-[#0093dd] transition">
+                  <span>Baca berita selengkapnya</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        `;
+      }}).join("");
+    }}
+
+    async function fetchLiveKanalBerita(force = false) {{
+      try {{
+        if (typeof fetch !== "function") return;
+        const proto = (typeof window !== "undefined" && window.location && window.location.protocol) ? window.location.protocol : "";
+        if (!proto.startsWith("http")) return;
+        const nowMs = Date.now();
+        if (!force && (nowMs - lastBeritaLiveFetchMs) < 60000) return;
+        lastBeritaLiveFetchMs = nowMs;
+
+        const btn = document.getElementById("btnRefreshBerita");
+        const icon = document.getElementById("beritaRefreshIcon");
+        if (btn) btn.disabled = true;
+        if (icon) icon.classList.add("inline-block", "animate-spin");
+
+        const res = await fetch(`./data/berita_bloombergtechnoz.json?t=${{nowMs}}`, {{ cache: "no-store" }});
+        if (res && res.ok) {{
+          const fresh = await res.json();
+          if (fresh && Array.isArray(fresh.articles)) {{
+            BLOOMBERG_NEWS_DATA = fresh;
+            const qInput = document.getElementById("beritaSearchInput");
+            renderKanalBeritaModule(qInput ? qInput.value : "");
+          }}
+        }}
+      }} catch (err) {{
+        // Fallback diam-diam tetap menggunakan data tersemat jika sedang offline
+      }} finally {{
+        const btn = document.getElementById("btnRefreshBerita");
+        const icon = document.getElementById("beritaRefreshIcon");
+        if (btn) btn.disabled = false;
+        if (icon) icon.classList.remove("animate-spin");
+      }}
+    }}
+
     function initDashboard() {{
       try {{
         initLiveClockGmt7();
@@ -10238,6 +10427,8 @@ html_content = f"""<!DOCTYPE html>
         applyFilters();
         renderCommPriceMapModule();
         initInflationModule();
+        renderKanalBeritaModule();
+        fetchLiveKanalBerita(false);
 
         const hash = window.location.hash ? window.location.hash.substring(1) : "";
         if (hash.startsWith("ews-")) {{
