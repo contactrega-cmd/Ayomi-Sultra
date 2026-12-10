@@ -3134,10 +3134,10 @@ html_content = f"""<!DOCTYPE html>
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
               <div>
                 <h2 class="font-extrabold text-slate-900 text-base md:text-lg leading-snug">
-                  Kanal Berita — Bloomberg Technoz
+                  Kanal Berita — Terkini Hari Ini
                 </h2>
                 <p class="text-xs text-slate-500 mt-1">
-                  Berita terkini yang terbit pada hari ini di <strong>bloombergtechnoz.com</strong>. Klik judul berita untuk membuka halaman artikel resmi.
+                  Berita terbaru yang terbit hari ini dari <strong>Bloomberg Technoz</strong>, <strong>CNBC Indonesia</strong>, dan <strong>CNN Indonesia</strong>. Klik judul untuk membuka halaman artikel resmi.
                 </p>
               </div>
               <div class="flex items-center gap-2 flex-wrap self-start sm:self-auto shrink-0 max-w-full">
@@ -3156,36 +3156,46 @@ html_content = f"""<!DOCTYPE html>
                   <span id="beritaRefreshIcon" aria-hidden="true">↻</span>
                   <span>Muat Ulang</span>
                 </button>
-                <a
-                  href="https://www.bloombergtechnoz.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex items-center gap-1 px-3 py-1 rounded-xl bg-[#012b6a] hover:bg-blue-900 text-white text-[11px] sm:text-xs font-bold shadow-xs transition shrink-0"
-                >
-                  <span>bloombergtechnoz.com</span>
-                  <span aria-hidden="true">↗</span>
-                </a>
               </div>
             </div>
 
-            <!-- Bar Pencarian & Ringkasan Tanggal Berita -->
-            <div class="bg-slate-50/90 border border-slate-200/90 rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div class="relative flex-1 max-w-md">
+            <!-- Bar Filter Sumber Media, Pencarian, & Ringkasan Tanggal -->
+            <div class="bg-slate-50/90 border border-slate-200/90 rounded-2xl p-3.5 sm:p-4 space-y-3">
+              <!-- Baris 1: Tombol Filter Sumber Media -->
+              <div class="flex flex-wrap items-center justify-between gap-2.5">
+                <div id="beritaSourceFilters" class="flex flex-wrap items-center gap-1.5">
+                  <button type="button" id="btnBeritaSrc_all" onclick="setBeritaSourceFilter('all')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-[#012b6a] text-white shadow-2xs transition cursor-pointer">
+                    Semua Media
+                  </button>
+                  <button type="button" id="btnBeritaSrc_bloombergtechnoz" onclick="setBeritaSourceFilter('bloombergtechnoz')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-700 hover:text-[#012b6a] border border-slate-200 hover:border-blue-300 transition cursor-pointer">
+                    Bloomberg Technoz
+                  </button>
+                  <button type="button" id="btnBeritaSrc_cnbcindonesia" onclick="setBeritaSourceFilter('cnbcindonesia')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-700 hover:text-amber-800 border border-slate-200 hover:border-amber-300 transition cursor-pointer">
+                    CNBC Indonesia
+                  </button>
+                  <button type="button" id="btnBeritaSrc_cnnindonesia" onclick="setBeritaSourceFilter('cnnindonesia')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-700 hover:text-rose-700 border border-slate-200 hover:border-rose-300 transition cursor-pointer">
+                    CNN Indonesia
+                  </button>
+                </div>
+                <div id="beritaCountBadge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 border border-blue-200 text-[#012b6a] text-xs font-extrabold shrink-0">
+                  <span>{berita_total_count} Berita Hari Ini</span>
+                  <span class="text-blue-300">&bull;</span>
+                  <span>{berita_date_label_id}</span>
+                </div>
+              </div>
+
+              <!-- Baris 2: Pencarian Judul / Topik -->
+              <div class="relative">
                 <input
                   type="text"
                   id="beritaSearchInput"
                   oninput="renderKanalBeritaModule(this.value)"
-                  placeholder="Cari judul atau topik berita hari ini..."
+                  placeholder="Cari judul atau topik berita hari ini dari seluruh media..."
                   class="w-full h-[40px] bg-white border border-slate-300 hover:border-blue-400 rounded-xl pl-3.5 pr-9 text-xs sm:text-sm font-semibold text-slate-800 placeholder:text-slate-400 focus:ring-2 focus:ring-blue-500 focus:outline-none transition shadow-2xs"
                 />
                 <svg class="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"></path>
                 </svg>
-              </div>
-              <div id="beritaCountBadge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 border border-blue-200 text-[#012b6a] text-xs font-extrabold self-start sm:self-auto shrink-0">
-                <span>{berita_total_count} Berita Hari Ini</span>
-                <span class="text-blue-300">&bull;</span>
-                <span>{berita_date_label_id}</span>
               </div>
             </div>
 
@@ -3295,6 +3305,7 @@ html_content = f"""<!DOCTYPE html>
     const ALPS_17_DATA = {alps_17_str};
     let BLOOMBERG_NEWS_DATA = {bloomberg_news_str};
     let lastBeritaLiveFetchMs = 0;
+    let activeBeritaSourceFilter = "all";
 
     let viewMode = 1; // 1 = 10 Utama
     let chartFrequency = "daily"; // "daily" | "weekly" | "monthly"
@@ -10303,6 +10314,22 @@ html_content = f"""<!DOCTYPE html>
         .replace(/'/g, "&#39;");
     }}
 
+    function setBeritaSourceFilter(sourceKey) {{
+      activeBeritaSourceFilter = sourceKey || "all";
+      const qInput = document.getElementById("beritaSearchInput");
+      renderKanalBeritaModule(qInput ? qInput.value : "");
+    }}
+
+    function getBeritaSourceBadgeClass(sourceKey) {{
+      if (sourceKey === "cnbcindonesia") {{
+        return "bg-amber-50 text-amber-800 border-amber-200/90";
+      }}
+      if (sourceKey === "cnnindonesia") {{
+        return "bg-rose-50 text-rose-700 border-rose-200/90";
+      }}
+      return "bg-blue-50 text-[#012b6a] border-blue-200/80";
+    }}
+
     function renderKanalBeritaModule(searchQuery = "") {{
       const grid = document.getElementById("beritaCardsGrid");
       const badge = document.getElementById("beritaCountBadge");
@@ -10320,17 +10347,47 @@ html_content = f"""<!DOCTYPE html>
         tsEl.textContent = meta.waktu_pembaruan_id;
       }}
 
+      // Hitung jumlah artikel per sumber & perbarui tombol filter pill
+      const countsBySource = {{
+        all: allArticles.length,
+        bloombergtechnoz: 0,
+        cnbcindonesia: 0,
+        cnnindonesia: 0
+      }};
+      allArticles.forEach(a => {{
+        const sk = a.source_key || "bloombergtechnoz";
+        if (countsBySource[sk] !== undefined) countsBySource[sk] += 1;
+      }});
+      const srcMetaList = [
+        {{ key: "all", label: "Semua Media" }},
+        {{ key: "bloombergtechnoz", label: "Bloomberg Technoz" }},
+        {{ key: "cnbcindonesia", label: "CNBC Indonesia" }},
+        {{ key: "cnnindonesia", label: "CNN Indonesia" }}
+      ];
+      srcMetaList.forEach(s => {{
+        const b = document.getElementById("btnBeritaSrc_" + s.key);
+        if (!b) return;
+        const isAct = activeBeritaSourceFilter === s.key;
+        b.className = isAct
+          ? "px-3 py-1.5 rounded-xl text-xs font-extrabold bg-[#012b6a] text-white shadow-2xs transition cursor-pointer"
+          : "px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-700 hover:text-[#012b6a] border border-slate-200 hover:border-blue-300 transition cursor-pointer";
+        b.innerHTML = `${{s.label}} <span class="${{isAct ? 'text-sky-200' : 'text-slate-400'}} ml-1 tabular-nums">(${{countsBySource[s.key] || 0}})</span>`;
+      }});
+
       const q = String(searchQuery || "").trim().toLowerCase();
-      const filtered = q
-        ? allArticles.filter(a =>
-            String(a.title || "").toLowerCase().includes(q) ||
-            String(a.summary || "").toLowerCase().includes(q)
-          )
-        : allArticles;
+      const filtered = allArticles.filter(a => {{
+        const sk = a.source_key || "bloombergtechnoz";
+        if (activeBeritaSourceFilter !== "all" && sk !== activeBeritaSourceFilter) return false;
+        if (!q) return true;
+        return String(a.title || "").toLowerCase().includes(q)
+          || String(a.summary || "").toLowerCase().includes(q)
+          || String(a.source || "").toLowerCase().includes(q);
+      }});
 
       const dateLabel = meta.tanggal_berita_id || "Hari Ini";
       if (badge) {{
-        const countText = q
+        const isFiltered = (activeBeritaSourceFilter !== "all") || Boolean(q);
+        const countText = isFiltered
           ? `${{filtered.length}} dari ${{allArticles.length}} Berita`
           : `${{allArticles.length}} Berita Hari Ini`;
         badge.innerHTML = `<span>${{escapeBeritaHtml(countText)}}</span><span class="text-blue-300">&bull;</span><span>${{escapeBeritaHtml(dateLabel)}}</span>`;
@@ -10340,17 +10397,19 @@ html_content = f"""<!DOCTYPE html>
         grid.innerHTML = `
           <div class="col-span-1 md:col-span-2 rounded-2xl bg-slate-50 border border-dashed border-slate-300 p-8 text-center space-y-1.5">
             <div class="text-sm font-extrabold text-slate-800">Tidak ada berita yang cocok${{q ? ` untuk "${{escapeBeritaHtml(searchQuery)}}"` : ""}}.</div>
-            <p class="text-xs text-slate-500">Coba kata kunci lain atau kosongkan kolom pencarian untuk melihat seluruh berita hari ini.</p>
+            <p class="text-xs text-slate-500">Pilih "Semua Media" atau ubah kata kunci pencarian untuk melihat seluruh berita hari ini.</p>
           </div>
         `;
         return;
       }}
 
-      grid.innerHTML = filtered.map((art, idx) => {{
-        const safeUrl = escapeBeritaHtml(art.link || "https://www.bloombergtechnoz.com");
+      grid.innerHTML = filtered.map((art) => {{
+        const safeUrl = escapeBeritaHtml(art.link || art.source_url || "https://www.bloombergtechnoz.com");
         const safeTitle = escapeBeritaHtml(art.title || "");
         const safeSummary = escapeBeritaHtml(art.summary || "");
         const safeTime = escapeBeritaHtml(art.time_wib || art.date_id || "");
+        const safeSource = escapeBeritaHtml(art.source || "Bloomberg Technoz");
+        const srcBadgeCls = getBeritaSourceBadgeClass(art.source_key || "bloombergtechnoz");
         const safeImg = escapeBeritaHtml(art.image_url || "");
         const imgBlock = safeImg
           ? `<a href="${{safeUrl}}" target="_blank" rel="noopener noreferrer" class="block w-28 h-24 sm:w-36 sm:h-28 rounded-xl overflow-hidden bg-slate-100 border border-slate-200/80 shrink-0">
@@ -10364,7 +10423,7 @@ html_content = f"""<!DOCTYPE html>
             <div class="min-w-0 flex-1 flex flex-col justify-between gap-2">
               <div class="space-y-1.5">
                 <div class="flex flex-wrap items-center gap-1.5 text-[10px]">
-                  <span class="font-extrabold px-2 py-0.5 rounded-md bg-blue-50 text-[#012b6a] border border-blue-200/80">Bloomberg Technoz</span>
+                  <span class="font-extrabold px-2 py-0.5 rounded-md border ${{srcBadgeCls}}">${{safeSource}}</span>
                   <span class="font-bold text-slate-500 tabular-nums">${{safeTime}}</span>
                 </div>
                 <h3 class="text-sm font-extrabold text-slate-900 leading-snug">

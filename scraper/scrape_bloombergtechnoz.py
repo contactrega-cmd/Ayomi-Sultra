@@ -1,8 +1,13 @@
 """
-Scraper RSS Resmi Bloomberg Technoz (https://www.bloombergtechnoz.com/rss)
-Menarik seluruh berita yang terbit pada hari ini (zona waktu WIB / UTC+7)
-dan menyimpannya ke data/berita_bloombergtechnoz.json untuk ditampilkan pada
-sub-menu Kanal Berita (Tab Lainnya) di Dashboard AYOMI SULTRA.
+Aggregator RSS Resmi Kanal Berita AYOMI SULTRA
+Menarik berita terbaru yang terbit pada hari ini (zona waktu WIB / UTC+7) dari:
+  1. Bloomberg Technoz (https://www.bloombergtechnoz.com/rss)
+  2. CNBC Indonesia    (https://www.cnbcindonesia.com/rss)
+  3. CNN Indonesia     (https://www.cnnindonesia.com/ekonomi/rss)
+
+Menyimpan hasil gabungan terurut kronologis terbaru-ke-terlama ke:
+  data/berita_bloombergtechnoz.json
+agar langsung terbaca oleh dashboard dan terotomatisasi tiap jam oleh GitHub Actions.
 """
 
 import os
@@ -20,7 +25,6 @@ DATA_DIR = os.path.join(BASE_DIR, "data")
 os.makedirs(DATA_DIR, exist_ok=True)
 OUT_FILE = os.path.join(DATA_DIR, "berita_bloombergtechnoz.json")
 
-RSS_URL = "https://www.bloombergtechnoz.com/rss"
 WIB_TZ = timezone(timedelta(hours=7))
 WITA_TZ = timezone(timedelta(hours=8))
 
@@ -28,6 +32,32 @@ DAYS_ID = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"]
 MONTHS_ID = [
     "", "Januari", "Februari", "Maret", "April", "Mei", "Juni",
     "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+]
+
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+    "Accept": "application/rss+xml, application/xml, text/xml;q=0.9, */*;q=0.8",
+}
+
+SOURCES = [
+    {
+        "key": "bloombergtechnoz",
+        "name": "Bloomberg Technoz",
+        "url": "https://www.bloombergtechnoz.com",
+        "rss_url": "https://www.bloombergtechnoz.com/rss",
+    },
+    {
+        "key": "cnbcindonesia",
+        "name": "CNBC Indonesia",
+        "url": "https://www.cnbcindonesia.com",
+        "rss_url": "https://www.cnbcindonesia.com/rss",
+    },
+    {
+        "key": "cnnindonesia",
+        "name": "CNN Indonesia",
+        "url": "https://www.cnnindonesia.com",
+        "rss_url": "https://www.cnnindonesia.com/ekonomi/rss",
+    },
 ]
 
 
@@ -54,32 +84,23 @@ def format_date_id(dt: datetime, include_day: bool = True) -> str:
     return f"{dt.day} {month_name} {dt.year}"
 
 
-def scrape_bloombergtechnoz(skip_if_unchanged: bool = False):
-    req = urllib.request.Request(
-        RSS_URL,
-        headers={
-            "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-            "Accept": "application/rss+xml, application/xml, text/xml;q=0.9, */*;q=0.8",
-        },
-    )
+def fetch_source_articles(src: dict, today_wib_str: str):
+    req = urllib.request.Request(src["rss_url"], headers=HEADERS)
     with urllib.request.urlopen(req, timeout=20) as resp:
         xml_text = resp.read().decode("utf-8", errors="ignore")
 
     root = ET.fromstring(xml_text)
     items = root.findall("./channel/item")
-
-    now_wib = datetime.now(WIB_TZ)
-    now_wita = datetime.now(WITA_TZ)
-    today_wib_str = now_wib.strftime("%Y-%m-%d")
-
-    parsed_all = []
+    parsed = []
     seen_links = set()
 
     for idx, it in enumerate(items):
-        title = (it.findtext("title") or "").strip()
+        raw_title = (it.findtext("title") or "").strip()
         link = (it.findtext("link") or "").strip()
-        if not title or not link or link in seen_links:
+        if not raw_title or not link or link in seen_links:
             continue
+
+        title = html.unescape(raw_title)
         seen_links.add(link)
 
         pub_raw = (it.findtext("pubDate") or "").strip()
@@ -93,24 +114,29 @@ def scrape_bloombergtechnoz(skip_if_unchanged: bool = False):
             except Exception:
                 dt_wib = None
 
+        date_iso = dt_wib.strftime("%Y-%m-%d") if dt_wib else ""
+        dt_wita = dt_wib.astimezone(WITA_TZ) if dt_wib else None
+
         raw_desc = it.findtext("description") or ""
         summary = clean_html_text(raw_desc)
-        if len(summary) > 220:
-            summary = summary[:217].rsplit(" ", 1)[0].rstrip(".,;:") + "..."
+        if len(summary) > 210:
+            summary = summary[:207].rsplit(" ", 1)[0].rstrip(".,;:") + "..."
 
         enclosure = it.find("enclosure")
         image_url = ""
         if enclosure is not None and enclosure.attrib.get("url"):
             image_url = enclosure.attrib.get("url", "").strip()
         if not image_url:
+            for child in it:
+                if child.tag.endswith("content") and child.attrib.get("url"):
+                    image_url = child.attrib.get("url", "").strip()
+                    break
+        if not image_url:
             image_url = extract_img_from_desc(raw_desc)
 
-        dt_wita = dt_wib.astimezone(WITA_TZ) if dt_wib else None
-        date_iso = dt_wib.strftime("%Y-%m-%d") if dt_wib else ""
-
-        parsed_all.append({
-            "id": f"bt-{idx + 1}",
-            "title": html.unescape(title),
+        parsed.append({
+            "id": f"{src['key']}-{idx + 1}",
+            "title": title,
             "link": link,
             "pub_date_iso": dt_wib.isoformat() if dt_wib else "",
             "date_wib": date_iso,
@@ -119,36 +145,76 @@ def scrape_bloombergtechnoz(skip_if_unchanged: bool = False):
             "time_wita": dt_wita.strftime("%H:%M WITA") if dt_wita else "",
             "summary": summary,
             "image_url": image_url,
-            "source": "Bloomberg Technoz",
+            "source": src["name"],
+            "source_key": src["key"],
+            "source_url": src["url"],
         })
 
-    # Urutkan terbaru ke terlama berdasarkan timestamp ISO
-    parsed_all.sort(key=lambda x: x.get("pub_date_iso") or "", reverse=True)
+    parsed.sort(key=lambda x: x.get("pub_date_iso") or "", reverse=True)
+    today_only = [a for a in parsed if a.get("date_wib") == today_wib_str]
+    return today_only, parsed
 
-    # Filter berita yang terbit HARI INI (berdasarkan tanggal WIB)
-    today_articles = [a for a in parsed_all if a.get("date_wib") == today_wib_str]
+
+def scrape_all_news(skip_if_unchanged: bool = False):
+    now_wib = datetime.now(WIB_TZ)
+    now_wita = datetime.now(WITA_TZ)
+    today_wib_str = now_wib.strftime("%Y-%m-%d")
     display_date_str = today_wib_str
     display_date_id = format_date_id(now_wib, include_day=True)
 
-    # Fallback jika dijalankan tepat lewat tengah malam sebelum berita pertama terbit
-    if not today_articles and parsed_all:
-        latest_avail_date = parsed_all[0].get("date_wib") or today_wib_str
-        today_articles = [a for a in parsed_all if a.get("date_wib") == latest_avail_date]
-        display_date_str = latest_avail_date
-        display_date_id = parsed_all[0].get("date_id") or display_date_id
+    today_combined = []
+    all_fallback_pool = []
+    source_counts = {}
+    source_status = {}
+
+    for src in SOURCES:
+        try:
+            today_list, all_list = fetch_source_articles(src, today_wib_str)
+            today_combined.extend(today_list)
+            all_fallback_pool.extend(all_list[:20])
+            source_counts[src["key"]] = len(today_list)
+            source_status[src["key"]] = "ok"
+            print(f"  [OK] {src['name']:18s}: {len(today_list):2d} berita hari ini (total feed: {len(all_list)})")
+        except Exception as err:
+            source_counts[src["key"]] = 0
+            source_status[src["key"]] = f"error: {err}"
+            print(f"  [WARN] Gagal menarik {src['name']}: {err}")
+
+    today_combined.sort(key=lambda x: x.get("pub_date_iso") or "", reverse=True)
+
+    if not today_combined and all_fallback_pool:
+        all_fallback_pool.sort(key=lambda x: x.get("pub_date_iso") or "", reverse=True)
+        latest_date = all_fallback_pool[0].get("date_wib") or today_wib_str
+        today_combined = [a for a in all_fallback_pool if a.get("date_wib") == latest_date]
+        display_date_str = latest_date
+        display_date_id = all_fallback_pool[0].get("date_id") or display_date_id
+        for src in SOURCES:
+            source_counts[src["key"]] = sum(1 for a in today_combined if a.get("source_key") == src["key"])
+
+    if not today_combined and all(str(v).startswith("error:") for v in source_status.values()):
+        print("[ERROR] Seluruh sumber berita gagal dijangkau; berkas lama dipertahankan.")
+        sys.exit(1)
 
     payload = {
         "metadata": {
-            "sumber": "Bloomberg Technoz",
-            "url_sumber": "https://www.bloombergtechnoz.com",
-            "rss_url": RSS_URL,
+            "sumber": "Bloomberg Technoz, CNBC Indonesia, & CNN Indonesia",
+            "daftar_sumber": [
+                {
+                    "key": src["key"],
+                    "name": src["name"],
+                    "url": src["url"],
+                    "count": source_counts.get(src["key"], 0),
+                    "status": source_status.get(src["key"], "ok"),
+                }
+                for src in SOURCES
+            ],
             "tanggal_berita": display_date_str,
             "tanggal_berita_id": display_date_id,
             "waktu_ekstraksi": now_wita.strftime("%Y-%m-%dT%H:%M:%S+08:00"),
             "waktu_pembaruan_id": f"{now_wita.day} {MONTHS_ID[now_wita.month]} {now_wita.year}, {now_wita.strftime('%H:%M')} WITA",
-            "total_berita_hari_ini": len(today_articles),
+            "total_berita_hari_ini": len(today_combined),
         },
-        "articles": today_articles,
+        "articles": today_combined,
     }
 
     if skip_if_unchanged and os.path.exists(OUT_FILE):
@@ -156,16 +222,16 @@ def scrape_bloombergtechnoz(skip_if_unchanged: bool = False):
             with open(OUT_FILE, "r", encoding="utf-8") as f:
                 existing = json.load(f)
             old_sig = [
-                (a.get("link"), a.get("title"), a.get("pub_date_iso"))
+                (a.get("source_key"), a.get("link"), a.get("title"), a.get("pub_date_iso"))
                 for a in existing.get("articles", [])
             ]
             new_sig = [
-                (a.get("link"), a.get("title"), a.get("pub_date_iso"))
-                for a in today_articles
+                (a.get("source_key"), a.get("link"), a.get("title"), a.get("pub_date_iso"))
+                for a in today_combined
             ]
             old_date = existing.get("metadata", {}).get("tanggal_berita")
             if old_date == display_date_str and old_sig == new_sig:
-                print(f"[SKIP] Tidak ada berita baru sejak pembaruan terakhir ({len(today_articles)} artikel pada {display_date_id}).")
+                print(f"[SKIP] Tidak ada berita baru sejak pembaruan terakhir ({len(today_combined)} artikel pada {display_date_id}).")
                 return False
         except Exception:
             pass
@@ -173,12 +239,10 @@ def scrape_bloombergtechnoz(skip_if_unchanged: bool = False):
     with open(OUT_FILE, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
 
-    print(f"[SUKSES] {len(today_articles)} berita Bloomberg Technoz ({display_date_id}) tersimpan ke {OUT_FILE}")
-    for i, a in enumerate(today_articles, 1):
-        print(f"  {i:2d}. [{a['time_wib']}] {a['title']}")
+    print(f"[SUKSES] Total {len(today_combined)} berita ({display_date_id}) tersimpan ke {OUT_FILE}")
     return True
 
 
 if __name__ == "__main__":
     skip_unchanged = "--skip-if-unchanged" in sys.argv
-    scrape_bloombergtechnoz(skip_if_unchanged=skip_unchanged)
+    scrape_all_news(skip_if_unchanged=skip_unchanged)
