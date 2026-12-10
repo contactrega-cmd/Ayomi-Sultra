@@ -3138,7 +3138,7 @@ html_content = f"""<!DOCTYPE html>
                 </h2>
               </div>
               <div class="flex items-center gap-2 flex-wrap self-start sm:self-auto shrink-0 max-w-full">
-                <div class="inline-flex flex-wrap items-center gap-x-1.5 gap-y-0.5 px-2.5 sm:px-3 py-1 rounded-xl bg-slate-100 border border-slate-200/90 text-slate-700 font-semibold shadow-xs text-[11px] sm:text-xs max-w-full" title="Kanal Berita diperbarui otomatis setiap 1 jam (07:00–22:00 WIB)">
+                <div class="inline-flex flex-wrap items-center gap-x-1.5 gap-y-0.5 px-2.5 sm:px-3 py-1 rounded-xl bg-slate-100 border border-slate-200/90 text-slate-700 font-semibold shadow-xs text-[11px] sm:text-xs max-w-full" title="Berita diperbarui otomatis secara live dari RSS resmi (jeda maks. 5 menit; klik Muat Ulang untuk tarik langsung)">
                   <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
                   <span class="text-slate-500 font-medium">Terakhir Diperbarui:</span>
                   <strong id="beritaTopUpdateTimestamp" class="text-slate-900 font-black">{berita_last_update_id}</strong>
@@ -10430,13 +10430,25 @@ html_content = f"""<!DOCTYPE html>
         if (btn) btn.disabled = true;
         if (icon) icon.classList.add("inline-block", "animate-spin");
 
-        const res = await fetch(`./data/berita_bloombergtechnoz.json?t=${{nowMs}}`, {{ cache: "no-store" }});
-        if (res && res.ok) {{
-          const fresh = await res.json();
-          if (fresh && Array.isArray(fresh.articles)) {{
-            BLOOMBERG_NEWS_DATA = fresh;
-            const qInput = document.getElementById("beritaSearchInput");
-            renderKanalBeritaModule(qInput ? qInput.value : "");
+        const endpoints = [
+          force ? `/api/berita?force=1&t=${{nowMs}}` : `/api/berita?t=${{Math.floor(nowMs / 300000)}}`,
+          `./data/berita_bloombergtechnoz.json?t=${{nowMs}}`
+        ];
+
+        for (const ep of endpoints) {{
+          try {{
+            const res = await fetch(ep, {{ cache: "no-store" }});
+            if (res && res.ok) {{
+              const fresh = await res.json();
+              if (fresh && Array.isArray(fresh.articles) && fresh.articles.length > 0) {{
+                BLOOMBERG_NEWS_DATA = fresh;
+                const qInput = document.getElementById("beritaSearchInput");
+                renderKanalBeritaModule(qInput ? qInput.value : "");
+                break;
+              }}
+            }}
+          }} catch (innerErr) {{
+            // Coba endpoint fallback berikutnya
           }}
         }}
       }} catch (err) {{
