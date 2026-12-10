@@ -1,0 +1,45 @@
+name: Auto-Update Kanal Berita Bloomberg Technoz
+
+on:
+  schedule:
+    # Jalan otomatis setiap 1 jam mulai 07:00 WIB s.d. 22:00 WIB (00:00 - 15:00 UTC) setiap hari
+    - cron: '0 0-15 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-berita-bloombergtechnoz
+  cancel-in-progress: true
+
+jobs:
+  update-news:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Tarik berita hari ini dari RSS Bloomberg Technoz
+        run: python3 scraper/scrape_bloombergtechnoz.py --skip-if-unchanged
+
+      - name: Commit dan publikasikan pembaruan JSON berita jika ada berita baru
+        run: |
+          if git diff --quiet -- data/berita_bloombergtechnoz.json; then
+            echo "Tidak ada perubahan pada data/berita_bloombergtechnoz.json"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/berita_bloombergtechnoz.json
+          DATE_ID=$(python3 -c 'import json; m=json.load(open("data/berita_bloombergtechnoz.json")).get("metadata",{}); print(m.get("tanggal_berita_id","Hari Ini"), "(" + str(m.get("total_berita_hari_ini",0)) + " berita)")')
+          git commit -m "chore(berita): perbarui otomatis Bloomberg Technoz - ${DATE_ID}"
+          git pull --rebase origin main
+          git push origin main
