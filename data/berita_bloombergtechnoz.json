@@ -5,13 +5,65 @@
     "rss_url": "https://www.bloombergtechnoz.com/rss",
     "tanggal_berita": "2026-12-10",
     "tanggal_berita_id": "Kamis, 10 Desember 2026",
-    "waktu_ekstraksi": "2026-12-10T08:42:49+08:00",
-    "waktu_pembaruan_id": "10 Desember 2026, 08:42 WITA",
-    "total_berita_hari_ini": 10
+    "waktu_ekstraksi": "2026-12-10T09:15:17+08:00",
+    "waktu_pembaruan_id": "10 Desember 2026, 09:15 WITA",
+    "total_berita_hari_ini": 14
   },
   "articles": [
     {
       "id": "bt-1",
+      "title": "Investor Asing Net Sell Ratusan Miliar, Saham-saham Ini Dijual",
+      "link": "https://www.bloombergtechnoz.com/detail-news/130239/investor-asing-net-sell-ratusan-miliar-saham-saham-ini-dijual",
+      "pub_date_iso": "2026-12-10T08:15:00+07:00",
+      "date_wib": "2026-12-10",
+      "date_id": "Kamis, 10 Desember 2026",
+      "time_wib": "08:15 WIB",
+      "time_wita": "09:15 WITA",
+      "summary": "Kemarin, Rabu (9/12), IHSG melemah 1,68% di posisi 5.262,59, tersengat nett sell investor asing yang kembali deras hingga jual saham-saham ini.",
+      "image_url": "https://images.bloombergtechnoz.com/data/2026/08/image-20260814105502.jpeg",
+      "source": "Bloomberg Technoz"
+    },
+    {
+      "id": "bt-2",
+      "title": "Menpar: BINA Great Sale 2026 Bidik Transaksi Rp45 T",
+      "link": "https://www.bloombergtechnoz.com/detail-news/130238/menpar-bina-great-sale-2026-bidik-transaksi-rp45-t",
+      "pub_date_iso": "2026-12-10T08:00:00+07:00",
+      "date_wib": "2026-12-10",
+      "date_id": "Kamis, 10 Desember 2026",
+      "time_wib": "08:00 WIB",
+      "time_wita": "09:00 WITA",
+      "summary": "Kementerian Pariwisata mengungkap target transaksi BINA Indonesia Great Sale 2026 mencapai Rp45 triliun.",
+      "image_url": "https://images.bloombergtechnoz.com/data/2025/12/image-20251218133552.jpeg",
+      "source": "Bloomberg Technoz"
+    },
+    {
+      "id": "bt-3",
+      "title": "Fed Hawkish, Rupiah Masih Dibayangi Rapuhnya Fundamental Domestik",
+      "link": "https://www.bloombergtechnoz.com/detail-news/130237/fed-hawkish-rupiah-masih-dibayangi-rapuhnya-fundamental-domestik",
+      "pub_date_iso": "2026-12-10T07:55:55+07:00",
+      "date_wib": "2026-12-10",
+      "date_id": "Kamis, 10 Desember 2026",
+      "time_wib": "07:55 WIB",
+      "time_wita": "08:55 WITA",
+      "summary": "Rupiah berpotensi melanjutkan pelemahan.",
+      "image_url": "https://images.bloombergtechnoz.com/data/2026/09/image-20260929190034.jpeg",
+      "source": "Bloomberg Technoz"
+    },
+    {
+      "id": "bt-4",
+      "title": "Apa Itu Razor Blade Throat yang Dikaitkan dengan Gejala Covid-19?",
+      "link": "https://www.bloombergtechnoz.com/detail-news/130236/apa-itu-razor-blade-throat-yang-dikaitkan-dengan-gejala-covid-19",
+      "pub_date_iso": "2026-12-10T07:45:00+07:00",
+      "date_wib": "2026-12-10",
+      "date_id": "Kamis, 10 Desember 2026",
+      "time_wib": "07:45 WIB",
+      "time_wita": "08:45 WITA",
+      "summary": "Organisasi Kesehatan Dunia (WHO) tengah memantau varian baru COVID-19, yaitu PJ.2.1, setelah mengalami peningkatan di sejumlah wilayah.",
+      "image_url": "https://images.bloombergtechnoz.com/data/2023/12/image-20231228162329.jpg",
+      "source": "Bloomberg Technoz"
+    },
+    {
+      "id": "bt-5",
       "title": "Harga Minyak Stabil, Pasokan Melimpah Redam Eskalasi Timur Tengah",
       "link": "https://www.bloombergtechnoz.com/detail-news/130233/harga-minyak-stabil-pasokan-melimpah-redam-eskalasi-timur-tengah",
       "pub_date_iso": "2026-12-10T07:30:00+07:00",
@@ -24,7 +76,7 @@
       "source": "Bloomberg Technoz"
     },
     {
-      "id": "bt-2",
+      "id": "bt-6",
       "title": "Sentimen Bursa Asia Menguat usai The Fed Kerek Suku Bunga Acuan",
       "link": "https://www.bloombergtechnoz.com/detail-news/130235/sentimen-bursa-asia-menguat-usai-the-fed-kerek-suku-bunga-acuan",
       "pub_date_iso": "2026-12-10T07:15:00+07:00",
@@ -37,7 +89,7 @@
       "source": "Bloomberg Technoz"
     },
     {
-      "id": "bt-3",
+      "id": "bt-7",
       "title": "Harga Emas Melonjak Meski The Fed Naikkan Bunga, Jual atau Beli?",
       "link": "https://www.bloombergtechnoz.com/detail-news/130234/harga-emas-melonjak-meski-the-fed-naikkan-bunga-jual-atau-beli",
       "pub_date_iso": "2026-12-10T07:08:44+07:00",
@@ -50,7 +102,7 @@
       "source": "Bloomberg Technoz"
     },
     {
-      "id": "bt-4",
+      "id": "bt-8",
       "title": "DPR AS Sahkan Anggaran Cegah Shutdown, Senat Tertahan Isu Iran",
       "link": "https://www.bloombergtechnoz.com/detail-news/130230/dpr-as-sahkan-anggaran-cegah-shutdown-senat-tertahan-isu-iran",
       "pub_date_iso": "2026-12-10T06:40:00+07:00",
@@ -63,7 +115,7 @@
       "source": "Bloomberg Technoz"
     },
     {
-      "id": "bt-5",
+      "id": "bt-9",
       "title": "Konser BTS Jadi Peluang Mal Jakarta Gaet Pembeli Baru",
       "link": "https://www.bloombergtechnoz.com/detail-news/130232/konser-bts-jadi-peluang-mal-jakarta-gaet-pembeli-baru",
       "pub_date_iso": "2026-12-10T06:20:00+07:00",
@@ -76,7 +128,7 @@
       "source": "Bloomberg Technoz"
     },
     {
-      "id": "bt-6",
+      "id": "bt-10",
       "title": "Target IHSG Hari Ini, Kamis 10 Desember 2026",
       "link": "https://www.bloombergtechnoz.com/detail-news/130231/target-ihsg-hari-ini-kamis-10-desember-2026",
       "pub_date_iso": "2026-12-10T06:14:32+07:00",
@@ -89,7 +141,7 @@
       "source": "Bloomberg Technoz"
     },
     {
-      "id": "bt-7",
+      "id": "bt-11",
       "title": "Tak Dapat Email Desakan Trump, Warsh Pastikan The Fed Independen",
       "link": "https://www.bloombergtechnoz.com/detail-news/130229/tak-dapat-email-desakan-trump-warsh-pastikan-the-fed-independen",
       "pub_date_iso": "2026-12-10T06:00:00+07:00",
@@ -102,7 +154,7 @@
       "source": "Bloomberg Technoz"
     },
     {
-      "id": "bt-8",
+      "id": "bt-12",
       "title": "Poin-poin Penting dari Keputusan The Fed Naikkan Suku Bunga",
       "link": "https://www.bloombergtechnoz.com/detail-news/130228/poin-poin-penting-dari-keputusan-the-fed-naikkan-suku-bunga",
       "pub_date_iso": "2026-12-10T05:40:00+07:00",
@@ -115,7 +167,7 @@
       "source": "Bloomberg Technoz"
     },
     {
-      "id": "bt-9",
+      "id": "bt-13",
       "title": "Wall Street Melemah usai The Fed Sinyalkan Kenaikan Bunga Lagi",
       "link": "https://www.bloombergtechnoz.com/detail-news/130227/wall-street-melemah-usai-the-fed-sinyalkan-kenaikan-bunga-lagi",
       "pub_date_iso": "2026-12-10T05:20:00+07:00",
@@ -128,7 +180,7 @@
       "source": "Bloomberg Technoz"
     },
     {
-      "id": "bt-10",
+      "id": "bt-14",
       "title": "The Fed Kerek Suku Bunga 25 Bps, Sinyalkan Kenaikan Lanjutan",
       "link": "https://www.bloombergtechnoz.com/detail-news/130226/the-fed-kerek-suku-bunga-25-bps-sinyalkan-kenaikan-lanjutan",
       "pub_date_iso": "2026-12-10T05:00:00+07:00",
