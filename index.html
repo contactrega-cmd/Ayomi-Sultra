@@ -3098,11 +3098,8 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
               <div>
                 <h2 class="font-extrabold text-slate-900 text-base md:text-lg leading-snug">
-                  Kanal Berita — Terkini Hari Ini
+                  Berita Terbaru Hari Ini
                 </h2>
-                <p class="text-xs text-slate-500 mt-1">
-                  Berita terbaru yang terbit hari ini dari <strong>Bloomberg Technoz</strong>, <strong>CNBC Indonesia</strong>, dan <strong>CNN Indonesia</strong>. Klik judul untuk membuka halaman artikel resmi.
-                </p>
               </div>
               <div class="flex items-center gap-2 flex-wrap self-start sm:self-auto shrink-0 max-w-full">
                 <div class="inline-flex flex-wrap items-center gap-x-1.5 gap-y-0.5 px-2.5 sm:px-3 py-1 rounded-xl bg-slate-100 border border-slate-200/90 text-slate-700 font-semibold shadow-xs text-[11px] sm:text-xs max-w-full" title="Kanal Berita diperbarui otomatis setiap 1 jam (07:00–22:00 WIB)">
@@ -3123,44 +3120,18 @@
               </div>
             </div>
 
-            <!-- Bar Filter Sumber Media, Pencarian, & Ringkasan Tanggal -->
-            <div class="bg-slate-50/90 border border-slate-200/90 rounded-2xl p-3.5 sm:p-4 space-y-3">
-              <!-- Baris 1: Tombol Filter Sumber Media -->
-              <div class="flex flex-wrap items-center justify-between gap-2.5">
-                <div id="beritaSourceFilters" class="flex flex-wrap items-center gap-1.5">
-                  <button type="button" id="btnBeritaSrc_all" onclick="setBeritaSourceFilter('all')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-[#012b6a] text-white shadow-2xs transition cursor-pointer">
-                    Semua Media
-                  </button>
-                  <button type="button" id="btnBeritaSrc_bloombergtechnoz" onclick="setBeritaSourceFilter('bloombergtechnoz')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-700 hover:text-[#012b6a] border border-slate-200 hover:border-blue-300 transition cursor-pointer">
-                    Bloomberg Technoz
-                  </button>
-                  <button type="button" id="btnBeritaSrc_cnbcindonesia" onclick="setBeritaSourceFilter('cnbcindonesia')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-700 hover:text-amber-800 border border-slate-200 hover:border-amber-300 transition cursor-pointer">
-                    CNBC Indonesia
-                  </button>
-                  <button type="button" id="btnBeritaSrc_cnnindonesia" onclick="setBeritaSourceFilter('cnnindonesia')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-700 hover:text-rose-700 border border-slate-200 hover:border-rose-300 transition cursor-pointer">
-                    CNN Indonesia
-                  </button>
-                </div>
-                <div id="beritaCountBadge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 border border-blue-200 text-[#012b6a] text-xs font-extrabold shrink-0">
-                  <span>77 Berita Hari Ini</span>
-                  <span class="text-blue-300">&bull;</span>
-                  <span>Kamis, 10 Desember 2026</span>
-                </div>
-              </div>
-
-              <!-- Baris 2: Pencarian Judul / Topik -->
-              <div class="relative">
-                <input
-                  type="text"
-                  id="beritaSearchInput"
-                  oninput="renderKanalBeritaModule(this.value)"
-                  placeholder="Cari judul atau topik berita hari ini dari seluruh media..."
-                  class="w-full h-[40px] bg-white border border-slate-300 hover:border-blue-400 rounded-xl pl-3.5 pr-9 text-xs sm:text-sm font-semibold text-slate-800 placeholder:text-slate-400 focus:ring-2 focus:ring-blue-500 focus:outline-none transition shadow-2xs"
-                />
-                <svg class="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-                </svg>
-              </div>
+            <!-- Bar Pencarian Judul / Topik -->
+            <div class="relative">
+              <input
+                type="text"
+                id="beritaSearchInput"
+                oninput="renderKanalBeritaModule(this.value)"
+                placeholder="Cari judul atau topik berita hari ini dari seluruh media..."
+                class="w-full h-[42px] bg-slate-50/80 border border-slate-300 hover:border-blue-400 rounded-xl pl-3.5 pr-9 text-xs sm:text-sm font-semibold text-slate-800 placeholder:text-slate-400 focus:bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none transition shadow-2xs"
+              />
+              <svg class="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+              </svg>
             </div>
 
             <!-- Grid Kartu Berita Hari Ini -->
