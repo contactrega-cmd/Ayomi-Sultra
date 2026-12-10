@@ -814,7 +814,7 @@ html_content = f"""<!DOCTYPE html>
       </div>
 
       <!-- Center: Horizontal Navigation Menu Tabs (FLEX-CENTERED, LOCKED FONT & SINGLE LINE) -->
-      <nav class="hidden lg:flex items-center justify-center flex-1 min-w-0 h-16 md:h-18 mx-3 gap-1.5 whitespace-nowrap z-20">
+      <nav class="hidden lg:flex items-center justify-center flex-1 min-w-0 h-16 md:h-18 mx-3 gap-2.5 whitespace-nowrap z-20">
         
         <!-- 1. Beranda -->
         <button 
@@ -834,32 +834,94 @@ html_content = f"""<!DOCTYPE html>
           <span class="nav-label-lock whitespace-nowrap" data-label="Perkembangan Inflasi">Perkembangan Inflasi</span>
         </button>
 
-        <!-- 3. Harga Komoditas -->
-        <button 
-          id="navBtn_komoditas" 
-          onclick="switchDashboardTab('komoditas')" 
-          class="top-nav-tab-btn h-full px-2 flex items-center justify-center text-[12px] font-bold text-white/85 hover:text-white border-b-[3px] border-transparent hover:border-white/50 transition-colors cursor-pointer select-none whitespace-nowrap"
-        >
-          <span class="nav-label-lock whitespace-nowrap" data-label="Harga Komoditas">Harga Komoditas</span>
-        </button>
+        <!-- 3. Informasi Harga (Dropdown Sub Menu: Harga Komoditas, Deteksi Lonjakan Harga, Kuadran Pangan) -->
+        <div id="navDropdownWrap_harga" class="relative h-full flex items-center">
+          <button 
+            id="navBtn_harga" 
+            type="button"
+            aria-haspopup="true"
+            aria-expanded="false"
+            aria-controls="navDropdownMenu_harga"
+            onclick="toggleNavDropdown('harga', event)" 
+            class="top-nav-tab-btn h-full px-2 flex items-center justify-center gap-1 text-[12px] font-bold text-white/85 hover:text-white border-b-[3px] border-transparent hover:border-white/50 transition-colors cursor-pointer select-none whitespace-nowrap"
+          >
+            <span class="nav-label-lock whitespace-nowrap" data-label="Informasi Harga">Informasi Harga</span>
+            <svg id="navChevron_harga" class="w-3.5 h-3.5 transition-transform duration-150 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </button>
 
-        <!-- 4. Deteksi Lonjakan Harga (ALPS 17 Kab/Kota) -->
-        <button 
-          id="navBtn_alps" 
-          onclick="switchDashboardTab('alps')" 
-          class="top-nav-tab-btn h-full px-2 flex items-center justify-center text-[12px] font-bold text-white/85 hover:text-white border-b-[3px] border-transparent hover:border-white/50 transition-colors cursor-pointer select-none whitespace-nowrap"
-        >
-          <span class="nav-label-lock whitespace-nowrap" data-label="Deteksi Lonjakan Harga">Deteksi Lonjakan Harga</span>
-        </button>
+          <!-- Dropdown Menu Panel: Informasi Harga -->
+          <div id="navDropdownMenu_harga" role="menu" class="hidden absolute top-full left-0 mt-1.5 w-56 bg-white rounded-xl shadow-xl border border-slate-200/90 py-1.5 z-50">
+            <button
+              id="navSubBtn_komoditas"
+              type="button"
+              role="menuitem"
+              onclick="selectNavSubTab('komoditas')"
+              class="w-full text-left px-3.5 py-2.5 text-xs font-bold text-slate-700 hover:bg-blue-50/80 hover:text-[#012b6a] transition flex items-center gap-2 cursor-pointer"
+            >
+              <span>Harga Komoditas</span>
+            </button>
+            <button
+              id="navSubBtn_alps"
+              type="button"
+              role="menuitem"
+              onclick="selectNavSubTab('alps')"
+              class="w-full text-left px-3.5 py-2.5 text-xs font-bold text-slate-700 hover:bg-blue-50/80 hover:text-[#012b6a] transition flex items-center gap-2 cursor-pointer"
+            >
+              <span>Deteksi Lonjakan Harga</span>
+            </button>
+            <button
+              id="navSubBtn_kuadran"
+              type="button"
+              role="menuitem"
+              onclick="selectNavSubTab('kuadran')"
+              class="w-full text-left px-3.5 py-2.5 text-xs font-bold text-slate-700 hover:bg-blue-50/80 hover:text-[#012b6a] transition flex items-center gap-2 cursor-pointer"
+            >
+              <span>Kuadran Pangan</span>
+            </button>
+          </div>
+        </div>
 
-        <!-- 5. Kuadran Pangan -->
-        <button 
-          id="navBtn_kuadran" 
-          onclick="switchDashboardTab('kuadran')" 
-          class="top-nav-tab-btn h-full px-2 flex items-center justify-center text-[12px] font-bold text-white/85 hover:text-white border-b-[3px] border-transparent hover:border-white/50 transition-colors cursor-pointer select-none whitespace-nowrap"
-        >
-          <span class="nav-label-lock whitespace-nowrap" data-label="Kuadran Pangan">Kuadran Pangan</span>
-        </button>
+        <!-- 4. Lainnya (Dropdown Sub Menu: Kanal Berita & Pertumbuhan Ekonomi) -->
+        <div id="navDropdownWrap_lainnya" class="relative h-full flex items-center">
+          <button 
+            id="navBtn_lainnya" 
+            type="button"
+            aria-haspopup="true"
+            aria-expanded="false"
+            aria-controls="navDropdownMenu_lainnya"
+            onclick="toggleNavDropdown('lainnya', event)" 
+            class="top-nav-tab-btn h-full px-2 flex items-center justify-center gap-1 text-[12px] font-bold text-white/85 hover:text-white border-b-[3px] border-transparent hover:border-white/50 transition-colors cursor-pointer select-none whitespace-nowrap"
+          >
+            <span class="nav-label-lock whitespace-nowrap" data-label="Lainnya">Lainnya</span>
+            <svg id="navChevron_lainnya" class="w-3.5 h-3.5 transition-transform duration-150 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </button>
+
+          <!-- Dropdown Menu Panel: Lainnya -->
+          <div id="navDropdownMenu_lainnya" role="menu" class="hidden absolute top-full right-0 mt-1.5 w-52 bg-white rounded-xl shadow-xl border border-slate-200/90 py-1.5 z-50">
+            <button
+              id="navSubBtn_berita"
+              type="button"
+              role="menuitem"
+              onclick="selectNavSubTab('berita')"
+              class="w-full text-left px-3.5 py-2.5 text-xs font-bold text-slate-700 hover:bg-blue-50/80 hover:text-[#012b6a] transition flex items-center gap-2 cursor-pointer"
+            >
+              <span>Kanal Berita</span>
+            </button>
+            <button
+              id="navSubBtn_ekonomi"
+              type="button"
+              role="menuitem"
+              onclick="selectNavSubTab('ekonomi')"
+              class="w-full text-left px-3.5 py-2.5 text-xs font-bold text-slate-700 hover:bg-blue-50/80 hover:text-[#012b6a] transition flex items-center gap-2 cursor-pointer"
+            >
+              <span>Pertumbuhan Ekonomi</span>
+            </button>
+          </div>
+        </div>
       </nav>
 
       <!-- Right: Executive Live Clock GMT+7 & Mobile Hamburger Button -->
@@ -915,20 +977,44 @@ html_content = f"""<!DOCTYPE html>
           <span>Perkembangan Inflasi</span>
         </button>
 
-        <!-- 3. Harga Komoditas -->
-        <button id="mobileNavBtn_komoditas" type="button" onclick="selectMobileDashboardTab('komoditas')" class="w-full text-left py-2.5 px-3 rounded-xl text-sm font-semibold text-white/90 hover:text-white hover:bg-white/10 flex items-center justify-start cursor-pointer">
-          <span>Harga Komoditas</span>
-        </button>
+        <!-- 3. Informasi Harga (Expandable Sub Menu) -->
+        <div class="space-y-1">
+          <button id="mobileNavBtn_harga" type="button" aria-expanded="false" aria-controls="mobileSubmenu_harga" onclick="toggleMobileSubmenu('harga')" class="w-full text-left py-2.5 px-3 rounded-xl text-sm font-semibold text-white/90 hover:text-white hover:bg-white/10 gap-2 flex items-center justify-start cursor-pointer">
+            <span>Informasi Harga</span>
+            <svg id="mobileChevron_harga" class="w-3.5 h-3.5 transition-transform duration-150 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </button>
+          <div id="mobileSubmenu_harga" class="hidden pl-4 space-y-1 border-l border-white/15 ml-3">
+            <button id="mobileNavBtn_komoditas" type="button" onclick="selectMobileDashboardTab('komoditas')" class="w-full text-left py-2 px-3 rounded-xl text-sm font-semibold text-white/85 hover:text-white hover:bg-white/10 flex items-center justify-start cursor-pointer">
+              <span>Harga Komoditas</span>
+            </button>
+            <button id="mobileNavBtn_alps" type="button" onclick="selectMobileDashboardTab('alps')" class="w-full text-left py-2 px-3 rounded-xl text-sm font-semibold text-white/85 hover:text-white hover:bg-white/10 flex items-center justify-start cursor-pointer">
+              <span>Deteksi Lonjakan Harga</span>
+            </button>
+            <button id="mobileNavBtn_kuadran" type="button" onclick="selectMobileDashboardTab('kuadran')" class="w-full text-left py-2 px-3 rounded-xl text-sm font-semibold text-white/85 hover:text-white hover:bg-white/10 flex items-center justify-start cursor-pointer">
+              <span>Kuadran Pangan</span>
+            </button>
+          </div>
+        </div>
 
-        <!-- 4. Deteksi Lonjakan Harga -->
-        <button id="mobileNavBtn_alps" type="button" onclick="selectMobileDashboardTab('alps')" class="w-full text-left py-2.5 px-3 rounded-xl text-sm font-semibold text-white/90 hover:text-white hover:bg-white/10 flex items-center justify-start cursor-pointer">
-          <span>Deteksi Lonjakan Harga</span>
-        </button>
-
-        <!-- 5. Kuadran Pangan -->
-        <button id="mobileNavBtn_kuadran" type="button" onclick="selectMobileDashboardTab('kuadran')" class="w-full text-left py-2.5 px-3 rounded-xl text-sm font-semibold text-white/90 hover:text-white hover:bg-white/10 flex items-center justify-start cursor-pointer">
-          <span>Kuadran Pangan</span>
-        </button>
+        <!-- 4. Lainnya (Expandable Sub Menu) -->
+        <div class="space-y-1">
+          <button id="mobileNavBtn_lainnya" type="button" aria-expanded="false" aria-controls="mobileSubmenu_lainnya" onclick="toggleMobileSubmenu('lainnya')" class="w-full text-left py-2.5 px-3 rounded-xl text-sm font-semibold text-white/90 hover:text-white hover:bg-white/10 gap-2 flex items-center justify-start cursor-pointer">
+            <span>Lainnya</span>
+            <svg id="mobileChevron_lainnya" class="w-3.5 h-3.5 transition-transform duration-150 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </button>
+          <div id="mobileSubmenu_lainnya" class="hidden pl-4 space-y-1 border-l border-white/15 ml-3">
+            <button id="mobileNavBtn_berita" type="button" onclick="selectMobileDashboardTab('berita')" class="w-full text-left py-2 px-3 rounded-xl text-sm font-semibold text-white/85 hover:text-white hover:bg-white/10 flex items-center justify-start cursor-pointer">
+              <span>Kanal Berita</span>
+            </button>
+            <button id="mobileNavBtn_ekonomi" type="button" onclick="selectMobileDashboardTab('ekonomi')" class="w-full text-left py-2 px-3 rounded-xl text-sm font-semibold text-white/85 hover:text-white hover:bg-white/10 flex items-center justify-start cursor-pointer">
+              <span>Pertumbuhan Ekonomi</span>
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   </header>
@@ -3030,6 +3116,64 @@ html_content = f"""<!DOCTYPE html>
         {alps_17_tab_html}
 
         {kuadran_pangan_tab_html}
+
+        <!-- ================= SUB MENU LAINNYA 1: KANAL BERITA ================= -->
+        <section id="tabContent_berita" class="hidden space-y-6 w-full min-w-0">
+          <div class="bg-white border border-slate-200/80 rounded-2xl p-5 sm:p-6 shadow-sm space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+              <div>
+                <h2 class="font-extrabold text-slate-900 text-base md:text-lg leading-snug">
+                  Kanal Berita Inflasi &amp; Ekonomi Sulawesi Tenggara
+                </h2>
+                <p class="text-xs text-slate-500 mt-1">
+                  Pusat informasi berita terkini, siaran pers TPID, dan pemantauan isu pangan daerah Sulawesi Tenggara.
+                </p>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-blue-50 border border-blue-200 text-[#012b6a] text-xs font-extrabold self-start sm:self-auto shrink-0">
+                <span class="w-2 h-2 rounded-full bg-[#0093dd]"></span>
+                <span>Modul Siap Diintegrasikan</span>
+              </span>
+            </div>
+
+            <div class="rounded-2xl bg-slate-50/90 border border-dashed border-slate-300 p-6 sm:p-8 text-center space-y-2.5">
+              <div class="text-sm font-extrabold text-slate-800">
+                Belum Ada Sumber Berita yang Dihubungkan
+              </div>
+              <p class="text-xs text-slate-500 max-w-xl mx-auto leading-relaxed">
+                Halaman <strong>Kanal Berita</strong> sudah aktif dan siap menayangkan pembaruan berita otomatis dari media/RSS resmi maupun rilis kegiatan TPID &amp; KPwBI Provinsi Sulawesi Tenggara.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= SUB MENU LAINNYA 2: PERTUMBUHAN EKONOMI ================= -->
+        <section id="tabContent_ekonomi" class="hidden space-y-6 w-full min-w-0">
+          <div class="bg-white border border-slate-200/80 rounded-2xl p-5 sm:p-6 shadow-sm space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+              <div>
+                <h2 class="font-extrabold text-slate-900 text-base md:text-lg leading-snug">
+                  Pertumbuhan Ekonomi Sulawesi Tenggara (PDRB)
+                </h2>
+                <p class="text-xs text-slate-500 mt-1">
+                  Pemantauan kinerja pertumbuhan ekonomi triwulanan (YoY, QtQ, CtC), lapangan usaha, dan komponen pengeluaran BPS Sulawesi Tenggara.
+                </p>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-blue-50 border border-blue-200 text-[#012b6a] text-xs font-extrabold self-start sm:self-auto shrink-0">
+                <span class="w-2 h-2 rounded-full bg-[#0093dd]"></span>
+                <span>Modul Siap Diintegrasikan</span>
+              </span>
+            </div>
+
+            <div class="rounded-2xl bg-slate-50/90 border border-dashed border-slate-300 p-6 sm:p-8 text-center space-y-2.5">
+              <div class="text-sm font-extrabold text-slate-800">
+                Data PDRB &amp; Pertumbuhan Ekonomi Siap Ditambahkan
+              </div>
+              <p class="text-xs text-slate-500 max-w-xl mx-auto leading-relaxed">
+                Halaman <strong>Pertumbuhan Ekonomi</strong> sudah aktif dan siap menampilkan grafik tren PDRB, struktur lapangan usaha, serta perbandingan antar wilayah Sulawesi Tenggara sesuai rilis resmi BPS.
+              </p>
+            </div>
+          </div>
+        </section>
 
       </main>
 
@@ -8828,7 +8972,11 @@ html_content = f"""<!DOCTYPE html>
       window.scrollTo(0, 0);
       document.documentElement.scrollTop = 0;
       document.body.scrollTop = 0;
-      const tabs = ["ews", "inflasi", "komoditas", "alps", "kuadran"];
+      const tabs = ["ews", "inflasi", "komoditas", "alps", "kuadran", "berita", "ekonomi"];
+      const dropdownGroups = {{
+        harga: ["komoditas", "alps", "kuadran"],
+        lainnya: ["berita", "ekonomi"]
+      }};
 
       tabs.forEach(t => {{
         const btn = document.getElementById("navBtn_" + t);
@@ -8857,6 +9005,32 @@ html_content = f"""<!DOCTYPE html>
           }}
         }}
       }});
+
+      // Update status aktif tombol induk dropdown ("Informasi Harga" & "Lainnya") beserta sub-menu
+      Object.entries(dropdownGroups).forEach(([groupKey, subTabs]) => {{
+        const isGroupActive = subTabs.includes(tabId);
+        const parentBtn = document.getElementById("navBtn_" + groupKey);
+        if (parentBtn) {{
+          parentBtn.className = isGroupActive
+            ? "top-nav-tab-btn h-full px-2 flex items-center justify-center gap-1 text-[12px] font-bold text-white border-b-[3px] border-white transition-colors cursor-pointer select-none whitespace-nowrap"
+            : "top-nav-tab-btn h-full px-2 flex items-center justify-center gap-1 text-[12px] font-bold text-white/85 hover:text-white border-b-[3px] border-transparent hover:border-white/50 transition-colors cursor-pointer select-none whitespace-nowrap";
+        }}
+        const mobileParentBtn = document.getElementById("mobileNavBtn_" + groupKey);
+        if (mobileParentBtn) {{
+          mobileParentBtn.className = isGroupActive
+            ? "w-full text-left py-2.5 px-3 rounded-xl text-sm font-extrabold text-white bg-white/15 border border-white/25 gap-2 flex items-center justify-start cursor-pointer"
+            : "w-full text-left py-2.5 px-3 rounded-xl text-sm font-semibold text-white/90 hover:text-white hover:bg-white/10 gap-2 flex items-center justify-start cursor-pointer";
+        }}
+        subTabs.forEach(sub => {{
+          const subBtn = document.getElementById("navSubBtn_" + sub);
+          if (subBtn) {{
+            subBtn.className = (sub === tabId)
+              ? "w-full text-left px-3.5 py-2.5 text-xs font-extrabold text-[#012b6a] bg-blue-50 transition flex items-center gap-2 cursor-pointer"
+              : "w-full text-left px-3.5 py-2.5 text-xs font-bold text-slate-700 hover:bg-blue-50/80 hover:text-[#012b6a] transition flex items-center gap-2 cursor-pointer";
+          }}
+        }});
+      }});
+      closeAllNavDropdowns();
 
       if (tabId === "ews") {{
         updateEwsPortalKpiCards();
@@ -8960,6 +9134,72 @@ html_content = f"""<!DOCTYPE html>
       }}
     }}
 
+    function closeNavDropdown(groupKey) {{
+      const menu = document.getElementById("navDropdownMenu_" + groupKey);
+      if (menu && !menu.classList.contains("hidden")) {{
+        menu.classList.add("hidden");
+      }}
+      const btn = document.getElementById("navBtn_" + groupKey);
+      if (btn) btn.setAttribute("aria-expanded", "false");
+      const chev = document.getElementById("navChevron_" + groupKey);
+      if (chev) chev.classList.remove("rotate-180");
+    }}
+
+    function closeAllNavDropdowns() {{
+      ["harga", "lainnya"].forEach(g => closeNavDropdown(g));
+    }}
+
+    function closeLainnyaDropdown() {{
+      closeNavDropdown("lainnya");
+    }}
+
+    function toggleNavDropdown(groupKey, event) {{
+      if (event && typeof event.stopPropagation === "function") event.stopPropagation();
+      const menu = document.getElementById("navDropdownMenu_" + groupKey);
+      if (!menu) return;
+      const willOpen = menu.classList.contains("hidden");
+      closeAllNavDropdowns();
+      if (willOpen) {{
+        menu.classList.remove("hidden");
+        const btn = document.getElementById("navBtn_" + groupKey);
+        if (btn) btn.setAttribute("aria-expanded", "true");
+        const chev = document.getElementById("navChevron_" + groupKey);
+        if (chev) chev.classList.add("rotate-180");
+      }}
+    }}
+
+    function toggleLainnyaDropdown(event) {{
+      toggleNavDropdown("lainnya", event);
+    }}
+
+    function selectNavSubTab(subTabId) {{
+      closeAllNavDropdowns();
+      switchDashboardTab(subTabId);
+    }}
+
+    function selectLainnyaSubTab(subTabId) {{
+      selectNavSubTab(subTabId);
+    }}
+
+    function toggleMobileSubmenu(groupKey) {{
+      const sub = document.getElementById("mobileSubmenu_" + groupKey);
+      if (!sub) return;
+      const willOpen = sub.classList.contains("hidden");
+      if (willOpen) sub.classList.remove("hidden");
+      else sub.classList.add("hidden");
+      const btn = document.getElementById("mobileNavBtn_" + groupKey);
+      if (btn) btn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+      const chev = document.getElementById("mobileChevron_" + groupKey);
+      if (chev) {{
+        if (willOpen) chev.classList.add("rotate-180");
+        else chev.classList.remove("rotate-180");
+      }}
+    }}
+
+    function toggleMobileLainnyaSubmenu() {{
+      toggleMobileSubmenu("lainnya");
+    }}
+
     function closeMobileTopNavbar() {{
       const drawer = document.getElementById("mobileTopNavbarDrawer");
       if (drawer && !drawer.classList.contains("hidden")) {{
@@ -9001,6 +9241,18 @@ html_content = f"""<!DOCTYPE html>
         const navbar = document.getElementById("mainTopNavbar");
         if (drawer && !drawer.classList.contains("hidden") && navbar && typeof navbar.contains === "function" && e && e.target && !navbar.contains(e.target)) {{
           closeMobileTopNavbar();
+        }}
+        ["harga", "lainnya"].forEach(g => {{
+          const wrap = document.getElementById("navDropdownWrap_" + g);
+          const menu = document.getElementById("navDropdownMenu_" + g);
+          if (menu && !menu.classList.contains("hidden") && wrap && typeof wrap.contains === "function" && e && e.target && !wrap.contains(e.target)) {{
+            closeNavDropdown(g);
+          }}
+        }});
+      }});
+      document.addEventListener("keydown", (e) => {{
+        if (e && e.key === "Escape") {{
+          closeAllNavDropdowns();
         }}
       }});
     }}
@@ -9991,7 +10243,7 @@ html_content = f"""<!DOCTYPE html>
         if (hash.startsWith("ews-")) {{
           switchDashboardTab("ews");
         }} else {{
-          const initialTab = ["ews", "inflasi", "komoditas", "alps", "kuadran"].includes(hash) ? hash : "ews";
+          const initialTab = ["ews", "inflasi", "komoditas", "alps", "kuadran", "berita", "ekonomi"].includes(hash) ? hash : "ews";
           switchDashboardTab(initialTab);
         }}
         renderAlps17MatrixModule();
