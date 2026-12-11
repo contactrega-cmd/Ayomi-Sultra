@@ -1,0 +1,723 @@
+{
+  "metadata": {
+    "judul": "[Seri 2010] Laju Pertumbuhan (y-on-y) PDRB Menurut Kabupaten/Kota",
+    "satuan": "Persen",
+    "sumber": "Badan Pusat Statistik (BPS) Provinsi Sulawesi Tenggara",
+    "bps_url": "https://sultra.bps.go.id/id/statistics-table/2/NjI3IzI=/-seri-2010--laju-pertumbuhan--y-on-y--pdrb-menurut-kabupaten-kota--persen-.html",
+    "table_id": "NjI3IzI=",
+    "var_id": 627,
+    "last_update": "2026-12-07 13:32:59",
+    "last_update_id": "7 Desember 2026",
+    "waktu_ekstraksi": "2026-12-11T09:32:49+08:00",
+    "waktu_pembaruan_id": "11 Desember 2026, 09:32 WITA",
+    "tahun_tersedia": [
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "periode_terkini_key": "2026-Q3",
+    "periode_terkini_label": "Triwulan III 2026",
+    "tahun_tahunan_terkini": 2025,
+    "total_wilayah": 17,
+    "catatan": "- 2026 : Angka Sangat Sangat Sementara - 2025 : Angka Sangat Sementara - 2024 : Angka Sementara"
+  },
+  "quarters": [
+    {
+      "key": "2023-Q1",
+      "tahun": 2023,
+      "triwulan": 1,
+      "label_singkat": "TW I 2023",
+      "label_sumbu": "TW I'23",
+      "label_lengkap": "Triwulan I 2023"
+    },
+    {
+      "key": "2023-Q2",
+      "tahun": 2023,
+      "triwulan": 2,
+      "label_singkat": "TW II 2023",
+      "label_sumbu": "TW II'23",
+      "label_lengkap": "Triwulan II 2023"
+    },
+    {
+      "key": "2023-Q3",
+      "tahun": 2023,
+      "triwulan": 3,
+      "label_singkat": "TW III 2023",
+      "label_sumbu": "TW III'23",
+      "label_lengkap": "Triwulan III 2023"
+    },
+    {
+      "key": "2023-Q4",
+      "tahun": 2023,
+      "triwulan": 4,
+      "label_singkat": "TW IV 2023",
+      "label_sumbu": "TW IV'23",
+      "label_lengkap": "Triwulan IV 2023"
+    },
+    {
+      "key": "2024-Q1",
+      "tahun": 2024,
+      "triwulan": 1,
+      "label_singkat": "TW I 2024",
+      "label_sumbu": "TW I'24",
+      "label_lengkap": "Triwulan I 2024"
+    },
+    {
+      "key": "2024-Q2",
+      "tahun": 2024,
+      "triwulan": 2,
+      "label_singkat": "TW II 2024",
+      "label_sumbu": "TW II'24",
+      "label_lengkap": "Triwulan II 2024"
+    },
+    {
+      "key": "2024-Q3",
+      "tahun": 2024,
+      "triwulan": 3,
+      "label_singkat": "TW III 2024",
+      "label_sumbu": "TW III'24",
+      "label_lengkap": "Triwulan III 2024"
+    },
+    {
+      "key": "2024-Q4",
+      "tahun": 2024,
+      "triwulan": 4,
+      "label_singkat": "TW IV 2024",
+      "label_sumbu": "TW IV'24",
+      "label_lengkap": "Triwulan IV 2024"
+    },
+    {
+      "key": "2025-Q1",
+      "tahun": 2025,
+      "triwulan": 1,
+      "label_singkat": "TW I 2025",
+      "label_sumbu": "TW I'25",
+      "label_lengkap": "Triwulan I 2025"
+    },
+    {
+      "key": "2025-Q2",
+      "tahun": 2025,
+      "triwulan": 2,
+      "label_singkat": "TW II 2025",
+      "label_sumbu": "TW II'25",
+      "label_lengkap": "Triwulan II 2025"
+    },
+    {
+      "key": "2025-Q3",
+      "tahun": 2025,
+      "triwulan": 3,
+      "label_singkat": "TW III 2025",
+      "label_sumbu": "TW III'25",
+      "label_lengkap": "Triwulan III 2025"
+    },
+    {
+      "key": "2025-Q4",
+      "tahun": 2025,
+      "triwulan": 4,
+      "label_singkat": "TW IV 2025",
+      "label_sumbu": "TW IV'25",
+      "label_lengkap": "Triwulan IV 2025"
+    },
+    {
+      "key": "2026-Q1",
+      "tahun": 2026,
+      "triwulan": 1,
+      "label_singkat": "TW I 2026",
+      "label_sumbu": "TW I'26",
+      "label_lengkap": "Triwulan I 2026"
+    },
+    {
+      "key": "2026-Q2",
+      "tahun": 2026,
+      "triwulan": 2,
+      "label_singkat": "TW II 2026",
+      "label_sumbu": "TW II'26",
+      "label_lengkap": "Triwulan II 2026"
+    },
+    {
+      "key": "2026-Q3",
+      "tahun": 2026,
+      "triwulan": 3,
+      "label_singkat": "TW III 2026",
+      "label_sumbu": "TW III'26",
+      "label_lengkap": "Triwulan III 2026"
+    }
+  ],
+  "annual_years": [
+    2023,
+    2024,
+    2025
+  ],
+  "avg_17_kabkota": {
+    "nama": "Rata-rata 17 Kab/Kota",
+    "quarterly": {
+      "2023-Q1": 5.45,
+      "2023-Q2": 4.31,
+      "2023-Q3": 4.35,
+      "2023-Q4": 5.1,
+      "2024-Q1": 5.51,
+      "2024-Q2": 5.26,
+      "2024-Q3": 4.85,
+      "2024-Q4": 4.52,
+      "2025-Q1": 4.68,
+      "2025-Q2": 4.66,
+      "2025-Q3": 4.97,
+      "2025-Q4": 5.23,
+      "2026-Q1": 5.11,
+      "2026-Q2": 5.05,
+      "2026-Q3": 4.53
+    },
+    "annual": {
+      "2023": 4.77,
+      "2024": 4.98,
+      "2025": 4.87
+    }
+  },
+  "regions": [
+    {
+      "code": 7401,
+      "nama_bps": "Buton",
+      "nama": "Kab. Buton",
+      "tipe": "Kabupaten",
+      "quarterly": {
+        "2023-Q1": 0.61,
+        "2023-Q2": 0.06,
+        "2023-Q3": 2.76,
+        "2023-Q4": 8.3,
+        "2024-Q1": 7.56,
+        "2024-Q2": 5.63,
+        "2024-Q3": 1.06,
+        "2024-Q4": -0.61,
+        "2025-Q1": 1.52,
+        "2025-Q2": 2.56,
+        "2025-Q3": 4.14,
+        "2025-Q4": 2.6,
+        "2026-Q1": 4.68,
+        "2026-Q2": 5.32,
+        "2026-Q3": 4.5
+      },
+      "annual": {
+        "2023": 3.03,
+        "2024": 3.2,
+        "2025": 2.72
+      },
+      "latest_q_val": 4.5,
+      "prev_q_val": 5.32,
+      "delta_q": -0.82,
+      "latest_annual_val": 2.72
+    },
+    {
+      "code": 7402,
+      "nama_bps": "Muna",
+      "nama": "Kab. Muna",
+      "tipe": "Kabupaten",
+      "quarterly": {
+        "2023-Q1": 3.77,
+        "2023-Q2": 2.79,
+        "2023-Q3": 0.17,
+        "2023-Q4": 1.67,
+        "2024-Q1": 5.34,
+        "2024-Q2": 4.86,
+        "2024-Q3": 4.66,
+        "2024-Q4": 5.51,
+        "2025-Q1": 2.89,
+        "2025-Q2": 2.27,
+        "2025-Q3": 4.91,
+        "2025-Q4": 5.35,
+        "2026-Q1": 5.59,
+        "2026-Q2": 4.16,
+        "2026-Q3": 3.5
+      },
+      "annual": {
+        "2023": 2.06,
+        "2024": 5.09,
+        "2025": 3.89
+      },
+      "latest_q_val": 3.5,
+      "prev_q_val": 4.16,
+      "delta_q": -0.66,
+      "latest_annual_val": 3.89
+    },
+    {
+      "code": 7403,
+      "nama_bps": "Konawe",
+      "nama": "Kab. Konawe",
+      "tipe": "Kabupaten",
+      "quarterly": {
+        "2023-Q1": 29.95,
+        "2023-Q2": 11.97,
+        "2023-Q3": 17.47,
+        "2023-Q4": 31.29,
+        "2024-Q1": 13.8,
+        "2024-Q2": 13.47,
+        "2024-Q3": 13.81,
+        "2024-Q4": 7.16,
+        "2025-Q1": 13.38,
+        "2025-Q2": 14.32,
+        "2025-Q3": 13.13,
+        "2025-Q4": 8.81,
+        "2026-Q1": 10.06,
+        "2026-Q2": 14.94,
+        "2026-Q3": 12.73
+      },
+      "annual": {
+        "2023": 22.52,
+        "2024": 11.82,
+        "2025": 12.28
+      },
+      "latest_q_val": 12.73,
+      "prev_q_val": 14.94,
+      "delta_q": -2.21,
+      "latest_annual_val": 12.28
+    },
+    {
+      "code": 7404,
+      "nama_bps": "Kolaka",
+      "nama": "Kab. Kolaka",
+      "tipe": "Kabupaten",
+      "quarterly": {
+        "2023-Q1": 12.14,
+        "2023-Q2": 7.3,
+        "2023-Q3": 6.62,
+        "2023-Q4": -3.79,
+        "2024-Q1": -1.76,
+        "2024-Q2": 4.51,
+        "2024-Q3": 7.29,
+        "2024-Q4": 10.0,
+        "2025-Q1": 9.92,
+        "2025-Q2": 7.87,
+        "2025-Q3": 5.9,
+        "2025-Q4": 4.61,
+        "2026-Q1": 7.13,
+        "2026-Q2": 5.2,
+        "2026-Q3": 7.01
+      },
+      "annual": {
+        "2023": 5.17,
+        "2024": 5.06,
+        "2025": 6.96
+      },
+      "latest_q_val": 7.01,
+      "prev_q_val": 5.2,
+      "delta_q": 1.81,
+      "latest_annual_val": 6.96
+    },
+    {
+      "code": 7405,
+      "nama_bps": "Konawe Selatan",
+      "nama": "Kab. Konawe Selatan",
+      "tipe": "Kabupaten",
+      "quarterly": {
+        "2023-Q1": 2.66,
+        "2023-Q2": 3.02,
+        "2023-Q3": 4.85,
+        "2023-Q4": 9.85,
+        "2024-Q1": 9.06,
+        "2024-Q2": 5.47,
+        "2024-Q3": 4.56,
+        "2024-Q4": 3.9,
+        "2025-Q1": 4.32,
+        "2025-Q2": 6.15,
+        "2025-Q3": 5.45,
+        "2025-Q4": 6.74,
+        "2026-Q1": 5.75,
+        "2026-Q2": 6.25,
+        "2026-Q3": 4.65
+      },
+      "annual": {
+        "2023": 5.19,
+        "2024": 5.63,
+        "2025": 5.7
+      },
+      "latest_q_val": 4.65,
+      "prev_q_val": 6.25,
+      "delta_q": -1.6,
+      "latest_annual_val": 5.7
+    },
+    {
+      "code": 7406,
+      "nama_bps": "Bombana",
+      "nama": "Kab. Bombana",
+      "tipe": "Kabupaten",
+      "quarterly": {
+        "2023-Q1": 7.09,
+        "2023-Q2": 4.06,
+        "2023-Q3": 7.57,
+        "2023-Q4": -1.11,
+        "2024-Q1": 0.6,
+        "2024-Q2": 1.72,
+        "2024-Q3": 4.63,
+        "2024-Q4": 12.84,
+        "2025-Q1": 7.28,
+        "2025-Q2": 4.11,
+        "2025-Q3": 3.15,
+        "2025-Q4": 3.2,
+        "2026-Q1": 1.12,
+        "2026-Q2": 4.62,
+        "2026-Q3": 4.15
+      },
+      "annual": {
+        "2023": 4.26,
+        "2024": 5.04,
+        "2025": 4.34
+      },
+      "latest_q_val": 4.15,
+      "prev_q_val": 4.62,
+      "delta_q": -0.47,
+      "latest_annual_val": 4.34
+    },
+    {
+      "code": 7407,
+      "nama_bps": "Wakatobi",
+      "nama": "Kab. Wakatobi",
+      "tipe": "Kabupaten",
+      "quarterly": {
+        "2023-Q1": 5.21,
+        "2023-Q2": 4.94,
+        "2023-Q3": 4.22,
+        "2023-Q4": 3.52,
+        "2024-Q1": 6.24,
+        "2024-Q2": 4.48,
+        "2024-Q3": 4.16,
+        "2024-Q4": 4.32,
+        "2025-Q1": 1.71,
+        "2025-Q2": 3.01,
+        "2025-Q3": 4.37,
+        "2025-Q4": 4.47,
+        "2026-Q1": 2.6,
+        "2026-Q2": 3.46,
+        "2026-Q3": 3.17
+      },
+      "annual": {
+        "2023": 4.44,
+        "2024": 4.77,
+        "2025": 3.43
+      },
+      "latest_q_val": 3.17,
+      "prev_q_val": 3.46,
+      "delta_q": -0.29,
+      "latest_annual_val": 3.43
+    },
+    {
+      "code": 7408,
+      "nama_bps": "Kolaka Utara",
+      "nama": "Kab. Kolaka Utara",
+      "tipe": "Kabupaten",
+      "quarterly": {
+        "2023-Q1": 2.91,
+        "2023-Q2": 4.1,
+        "2023-Q3": 2.75,
+        "2023-Q4": 6.06,
+        "2024-Q1": 5.01,
+        "2024-Q2": 6.26,
+        "2024-Q3": 7.02,
+        "2024-Q4": -1.79,
+        "2025-Q1": 1.67,
+        "2025-Q2": 4.58,
+        "2025-Q3": 5.66,
+        "2025-Q4": 4.5,
+        "2026-Q1": 2.96,
+        "2026-Q2": 2.72,
+        "2026-Q3": 3.19
+      },
+      "annual": {
+        "2023": 3.99,
+        "2024": 3.97,
+        "2025": 4.14
+      },
+      "latest_q_val": 3.19,
+      "prev_q_val": 2.72,
+      "delta_q": 0.47,
+      "latest_annual_val": 4.14
+    },
+    {
+      "code": 7409,
+      "nama_bps": "Buton Utara",
+      "nama": "Kab. Buton Utara",
+      "tipe": "Kabupaten",
+      "quarterly": {
+        "2023-Q1": 2.3,
+        "2023-Q2": 2.35,
+        "2023-Q3": 2.18,
+        "2023-Q4": 2.96,
+        "2024-Q1": 6.65,
+        "2024-Q2": 3.5,
+        "2024-Q3": 2.25,
+        "2024-Q4": 2.63,
+        "2025-Q1": 3.24,
+        "2025-Q2": 4.05,
+        "2025-Q3": 3.86,
+        "2025-Q4": 3.07,
+        "2026-Q1": 3.71,
+        "2026-Q2": 3.18,
+        "2026-Q3": 2.21
+      },
+      "annual": {
+        "2023": 2.46,
+        "2024": 3.68,
+        "2025": 3.55
+      },
+      "latest_q_val": 2.21,
+      "prev_q_val": 3.18,
+      "delta_q": -0.97,
+      "latest_annual_val": 3.55
+    },
+    {
+      "code": 7410,
+      "nama_bps": "Konawe Utara",
+      "nama": "Kab. Konawe Utara",
+      "tipe": "Kabupaten",
+      "quarterly": {
+        "2023-Q1": 6.3,
+        "2023-Q2": 7.04,
+        "2023-Q3": 5.55,
+        "2023-Q4": 1.61,
+        "2024-Q1": 3.71,
+        "2024-Q2": 4.08,
+        "2024-Q3": 4.01,
+        "2024-Q4": 10.83,
+        "2025-Q1": 5.82,
+        "2025-Q2": 4.39,
+        "2025-Q3": 4.52,
+        "2025-Q4": 2.86,
+        "2026-Q1": 6.03,
+        "2026-Q2": 6.01,
+        "2026-Q3": 5.77
+      },
+      "annual": {
+        "2023": 5.03,
+        "2024": 5.74,
+        "2025": 4.34
+      },
+      "latest_q_val": 5.77,
+      "prev_q_val": 6.01,
+      "delta_q": -0.24,
+      "latest_annual_val": 4.34
+    },
+    {
+      "code": 7411,
+      "nama_bps": "Kolaka Timur",
+      "nama": "Kab. Kolaka Timur",
+      "tipe": "Kabupaten",
+      "quarterly": {
+        "2023-Q1": 1.44,
+        "2023-Q2": 2.65,
+        "2023-Q3": 3.43,
+        "2023-Q4": 0.62,
+        "2024-Q1": 3.55,
+        "2024-Q2": 2.92,
+        "2024-Q3": 1.44,
+        "2024-Q4": 4.73,
+        "2025-Q1": 2.71,
+        "2025-Q2": 2.7,
+        "2025-Q3": 2.89,
+        "2025-Q4": 2.59,
+        "2026-Q1": 2.82,
+        "2026-Q2": 3.11,
+        "2026-Q3": 2.43
+      },
+      "annual": {
+        "2023": 2.03,
+        "2024": 3.16,
+        "2025": 2.72
+      },
+      "latest_q_val": 2.43,
+      "prev_q_val": 3.11,
+      "delta_q": -0.68,
+      "latest_annual_val": 2.72
+    },
+    {
+      "code": 7412,
+      "nama_bps": "Konawe Kepulauan",
+      "nama": "Kab. Konawe Kepulauan",
+      "tipe": "Kabupaten",
+      "quarterly": {
+        "2023-Q1": 2.23,
+        "2023-Q2": 4.43,
+        "2023-Q3": 2.18,
+        "2023-Q4": 2.35,
+        "2024-Q1": 8.6,
+        "2024-Q2": 10.02,
+        "2024-Q3": 8.9,
+        "2024-Q4": 1.32,
+        "2025-Q1": 1.03,
+        "2025-Q2": 2.44,
+        "2025-Q3": 5.18,
+        "2025-Q4": 11.64,
+        "2026-Q1": 4.62,
+        "2026-Q2": 3.47,
+        "2026-Q3": 4.05
+      },
+      "annual": {
+        "2023": 2.79,
+        "2024": 7.16,
+        "2025": 5.03
+      },
+      "latest_q_val": 4.05,
+      "prev_q_val": 3.47,
+      "delta_q": 0.58,
+      "latest_annual_val": 5.03
+    },
+    {
+      "code": 7413,
+      "nama_bps": "Muna Barat",
+      "nama": "Kab. Muna Barat",
+      "tipe": "Kabupaten",
+      "quarterly": {
+        "2023-Q1": 1.42,
+        "2023-Q2": 5.21,
+        "2023-Q3": 6.9,
+        "2023-Q4": 7.93,
+        "2024-Q1": 5.12,
+        "2024-Q2": 3.58,
+        "2024-Q3": 0.81,
+        "2024-Q4": 3.06,
+        "2025-Q1": 4.89,
+        "2025-Q2": 2.07,
+        "2025-Q3": 4.6,
+        "2025-Q4": 2.96,
+        "2026-Q1": 4.91,
+        "2026-Q2": 3.58,
+        "2026-Q3": 2.48
+      },
+      "annual": {
+        "2023": 5.46,
+        "2024": 3.07,
+        "2025": 3.6
+      },
+      "latest_q_val": 2.48,
+      "prev_q_val": 3.58,
+      "delta_q": -1.1,
+      "latest_annual_val": 3.6
+    },
+    {
+      "code": 7414,
+      "nama_bps": "Buton Tengah",
+      "nama": "Kab. Buton Tengah",
+      "tipe": "Kabupaten",
+      "quarterly": {
+        "2023-Q1": 6.05,
+        "2023-Q2": 3.66,
+        "2023-Q3": 2.54,
+        "2023-Q4": 2.2,
+        "2024-Q1": 1.4,
+        "2024-Q2": 4.4,
+        "2024-Q3": 3.26,
+        "2024-Q4": 4.09,
+        "2025-Q1": 6.79,
+        "2025-Q2": 5.55,
+        "2025-Q3": 5.14,
+        "2025-Q4": 4.89,
+        "2026-Q1": 6.24,
+        "2026-Q2": 3.66,
+        "2026-Q3": 4.39
+      },
+      "annual": {
+        "2023": 3.53,
+        "2024": 3.32,
+        "2025": 5.56
+      },
+      "latest_q_val": 4.39,
+      "prev_q_val": 3.66,
+      "delta_q": 0.73,
+      "latest_annual_val": 5.56
+    },
+    {
+      "code": 7415,
+      "nama_bps": "Buton Selatan",
+      "nama": "Kab. Buton Selatan",
+      "tipe": "Kabupaten",
+      "quarterly": {
+        "2023-Q1": 3.45,
+        "2023-Q2": 1.41,
+        "2023-Q3": -0.03,
+        "2023-Q4": 4.79,
+        "2024-Q1": 5.22,
+        "2024-Q2": 5.62,
+        "2024-Q3": 5.42,
+        "2024-Q4": 3.28,
+        "2025-Q1": 6.96,
+        "2025-Q2": 5.67,
+        "2025-Q3": 2.89,
+        "2025-Q4": 4.4,
+        "2026-Q1": 3.61,
+        "2026-Q2": 4.06,
+        "2026-Q3": 3.62
+      },
+      "annual": {
+        "2023": 2.41,
+        "2024": 4.84,
+        "2025": 4.94
+      },
+      "latest_q_val": 3.62,
+      "prev_q_val": 4.06,
+      "delta_q": -0.44,
+      "latest_annual_val": 4.94
+    },
+    {
+      "code": 7471,
+      "nama_bps": "Kendari",
+      "nama": "Kota Kendari",
+      "tipe": "Kota",
+      "quarterly": {
+        "2023-Q1": 2.64,
+        "2023-Q2": 3.28,
+        "2023-Q3": 2.23,
+        "2023-Q4": 4.88,
+        "2024-Q1": 7.49,
+        "2024-Q2": 4.61,
+        "2024-Q3": 4.31,
+        "2024-Q4": 3.15,
+        "2025-Q1": 3.16,
+        "2025-Q2": 4.46,
+        "2025-Q3": 4.13,
+        "2025-Q4": 8.58,
+        "2026-Q1": 7.78,
+        "2026-Q2": 6.58,
+        "2026-Q3": 6.36
+      },
+      "annual": {
+        "2023": 3.29,
+        "2024": 4.81,
+        "2025": 5.16
+      },
+      "latest_q_val": 6.36,
+      "prev_q_val": 6.58,
+      "delta_q": -0.22,
+      "latest_annual_val": 5.16
+    },
+    {
+      "code": 7472,
+      "nama_bps": "Baubau",
+      "nama": "Kota Baubau",
+      "tipe": "Kota",
+      "quarterly": {
+        "2023-Q1": 2.45,
+        "2023-Q2": 4.93,
+        "2023-Q3": 2.55,
+        "2023-Q4": 3.59,
+        "2024-Q1": 6.1,
+        "2024-Q2": 4.35,
+        "2024-Q3": 4.78,
+        "2024-Q4": 2.47,
+        "2025-Q1": 2.27,
+        "2025-Q2": 3.1,
+        "2025-Q3": 4.56,
+        "2025-Q4": 7.62,
+        "2026-Q1": 7.26,
+        "2026-Q2": 5.58,
+        "2026-Q3": 2.75
+      },
+      "annual": {
+        "2023": 3.38,
+        "2024": 4.36,
+        "2025": 4.48
+      },
+      "latest_q_val": 2.75,
+      "prev_q_val": 5.58,
+      "delta_q": -2.83,
+      "latest_annual_val": 4.48
+    }
+  ]
+}
