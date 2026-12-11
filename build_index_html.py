@@ -3320,11 +3320,19 @@ html_content = f"""<!DOCTYPE html>
                   Klik salah satu Kabupaten/Kota untuk melihat tren perkembangannya pada grafik di atas.
                 </p>
               </div>
-              <div class="flex items-center gap-2 shrink-0">
-                <label for="pdrbRankPeriod" class="text-xs font-bold text-slate-500 whitespace-nowrap">Periode:</label>
-                <select id="pdrbRankPeriod" onchange="renderPdrbRankingChart()" class="h-[36px] bg-white border border-slate-300 hover:border-blue-400 rounded-xl px-3 text-xs font-bold text-slate-800 focus:ring-2 focus:ring-blue-500 focus:outline-none cursor-pointer shadow-2xs">
-                  <!-- Populated via JS -->
-                </select>
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <div class="flex items-center gap-1.5">
+                  <label for="pdrbRankQuarter" class="text-xs font-bold text-slate-500 whitespace-nowrap">Triwulan:</label>
+                  <select id="pdrbRankQuarter" onchange="renderPdrbRankingChart()" class="h-[36px] bg-white border border-slate-300 hover:border-blue-400 rounded-xl px-3 text-xs font-bold text-slate-800 focus:ring-2 focus:ring-blue-500 focus:outline-none cursor-pointer shadow-2xs">
+                    <!-- Populated via JS -->
+                  </select>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <label for="pdrbRankYear" class="text-xs font-bold text-slate-500 whitespace-nowrap">Tahun:</label>
+                  <select id="pdrbRankYear" onchange="onPdrbRankYearChange()" class="h-[36px] bg-white border border-slate-300 hover:border-blue-400 rounded-xl px-3 text-xs font-bold text-slate-800 focus:ring-2 focus:ring-blue-500 focus:outline-none cursor-pointer shadow-2xs">
+                    <!-- Populated via JS -->
+                  </select>
+                </div>
               </div>
             </div>
             <div id="pdrbRankingChartContainer" class="space-y-2">
@@ -10678,23 +10686,21 @@ html_content = f"""<!DOCTYPE html>
         selReg.value = "7471";
       }}
 
-      const selRank = document.getElementById("pdrbRankPeriod");
-      if (selRank && selRank.options.length === 0) {{
-        const qs = [...(BPS_PDRB_DATA.quarters || [])].filter(q => Number(q.tahun) >= PDRB_MIN_YEAR).reverse();
-        qs.forEach((q, idx) => {{
+      const selRankYr = document.getElementById("pdrbRankYear");
+      if (selRankYr && selRankYr.options.length === 0) {{
+        const yrsSet = new Set();
+        (BPS_PDRB_DATA.quarters || []).forEach(q => {{ if (Number(q.tahun) >= PDRB_MIN_YEAR) yrsSet.add(Number(q.tahun)); }});
+        (BPS_PDRB_DATA.annual_years || []).forEach(y => {{ if (Number(y) >= PDRB_MIN_YEAR) yrsSet.add(Number(y)); }});
+        const sortedYrs = [...yrsSet].sort((a, b) => b - a);
+        sortedYrs.forEach((yr, idx) => {{
           const opt = document.createElement("option");
-          opt.value = "Q:" + q.key;
-          opt.textContent = q.label_lengkap;
+          opt.value = String(yr);
+          opt.textContent = String(yr);
           if (idx === 0) opt.selected = true;
-          selRank.appendChild(opt);
+          selRankYr.appendChild(opt);
         }});
-        const yrs = [...(BPS_PDRB_DATA.annual_years || [])].filter(yr => Number(yr) >= PDRB_MIN_YEAR).reverse();
-        yrs.forEach(yr => {{
-          const opt = document.createElement("option");
-          opt.value = "A:" + String(yr);
-          opt.textContent = `Tahunan ${{yr}}`;
-          selRank.appendChild(opt);
-        }});
+        if (sortedYrs.length > 0) selRankYr.value = String(sortedYrs[0]);
+        syncPdrbRankQuarterOptions();
       }}
 
       const footEl = document.getElementById("pdrbFootnoteBar");
@@ -10935,16 +10941,55 @@ html_content = f"""<!DOCTYPE html>
       `;
     }}
 
+    function syncPdrbRankQuarterOptions() {{
+      const selYr = document.getElementById("pdrbRankYear");
+      const selQ = document.getElementById("pdrbRankQuarter");
+      if (!selYr || !selQ || typeof BPS_PDRB_DATA === "undefined" || !BPS_PDRB_DATA) return;
+
+      const yrNum = Number(selYr.value || 2026);
+      const prevVal = selQ.value || "";
+      const qNames = {{ 1: "Triwulan I", 2: "Triwulan II", 3: "Triwulan III", 4: "Triwulan IV" }};
+      const availQs = (BPS_PDRB_DATA.quarters || [])
+        .filter(q => Number(q.tahun) === yrNum)
+        .sort((a, b) => b.triwulan - a.triwulan);
+      const hasAnnual = (BPS_PDRB_DATA.annual_years || []).some(y => Number(y) === yrNum);
+
+      const opts = [];
+      availQs.forEach(q => {{
+        opts.push({{ value: "Q" + q.triwulan, label: qNames[q.triwulan] || ("Triwulan " + q.triwulan) }});
+      }});
+      if (hasAnnual) {{
+        opts.push({{ value: "ANNUAL", label: "Tahunan" }});
+      }}
+
+      selQ.innerHTML = "";
+      if (Array.isArray(selQ.options)) selQ.options.length = 0;
+      opts.forEach(o => {{
+        const opt = document.createElement("option");
+        opt.value = o.value;
+        opt.textContent = o.label;
+        selQ.appendChild(opt);
+      }});
+      const keepPrev = prevVal && opts.some(o => o.value === prevVal);
+      selQ.value = keepPrev ? prevVal : (opts.length > 0 ? opts[0].value : "Q3");
+    }}
+
+    function onPdrbRankYearChange() {{
+      syncPdrbRankQuarterOptions();
+      renderPdrbRankingChart();
+    }}
+
     function renderPdrbRankingChart() {{
       const container = document.getElementById("pdrbRankingChartContainer");
-      const selPeriod = document.getElementById("pdrbRankPeriod");
-      const selReg = document.getElementById("pdrbFilterRegion");
+      const selYr = document.getElementById("pdrbRankYear");
+      const selQ = document.getElementById("pdrbRankQuarter");
       if (!container || !BPS_PDRB_DATA || !Array.isArray(BPS_PDRB_DATA.regions)) return;
 
-      const selectedCode = selReg ? Number(selReg.value) : 7471;
-      const pVal = selPeriod && selPeriod.value ? selPeriod.value : ("Q:" + (BPS_PDRB_DATA.metadata.periode_terkini_key || ""));
-      const isAnnual = pVal.startsWith("A:");
-      const key = pVal.slice(2);
+      const latestKey = BPS_PDRB_DATA.metadata.periode_terkini_key || "2026-Q3";
+      const yrStr = (selYr && selYr.value) ? selYr.value : latestKey.split("-")[0];
+      const qStr = (selQ && selQ.value) ? selQ.value : (latestKey.split("-")[1] || "Q3");
+      const isAnnual = qStr === "ANNUAL";
+      const key = isAnnual ? yrStr : `${{yrStr}}-${{qStr}}`;
 
       const rows = BPS_PDRB_DATA.regions.map(r => ({{
         code: r.code,
@@ -11061,7 +11106,7 @@ html_content = f"""<!DOCTYPE html>
         if (curVal !== null && curVal !== undefined && prevVal !== null && prevVal !== undefined) {{
           const d = Number((curVal - prevVal).toFixed(2));
           const arrow = d > 0 ? "▲" : (d < 0 ? "▼" : "▬");
-          el.textContent = `${{arrow}} ${{d > 0 ? "+" : ""}}${{d.toFixed(2).replace(".", ",")}} pp`;
+          el.textContent = `${{arrow}} ${{d > 0 ? "+" : ""}}${{d.toFixed(2).replace(".", ",")}}%`;
           el.className = d > 0
             ? "text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 tabular-nums"
             : (d < 0
