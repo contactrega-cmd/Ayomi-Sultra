@@ -21,6 +21,19 @@ OUT_FILE = os.path.join(DATA_DIR, "bps_pdrb_yoy_kabkota.json")
 TABLE_ID = "NjI3IzI="  # 627#2
 VAR_ID = 627
 BPS_URL = "https://sultra.bps.go.id/id/statistics-table/2/NjI3IzI=/-seri-2010--laju-pertumbuhan--y-on-y--pdrb-menurut-kabupaten-kota--persen-.html"
+
+PENGELUARAN_TABLE_ID = "NDU0IzI="  # 454#2
+PENGELUARAN_VAR_ID = 454
+PENGELUARAN_VERVAR_ID = 8  # "PDRB Pengeluaran"
+PENGELUARAN_BPS_URL = "https://sultra.bps.go.id/id/statistics-table/2/NDU0IzI=/-seri-2010--pertumbuhan-ekonomi-menurut-pengeluaran--y-o-y---persen-.html"
+PENGELUARAN_QUARTER_MAP = [
+    (319, 1),
+    (320, 2),
+    (321, 3),
+    (322, 4),
+]
+PENGELUARAN_ANNUAL_TURVAR = 323
+
 DEFAULT_ACTION_ID = "40aa0e277138bb29bcbcd63375edee677219577bb0"
 
 WITA_TZ = timezone(timedelta(hours=8))
@@ -89,8 +102,8 @@ def discover_get_data_table_action(html_body: str) -> str:
     return DEFAULT_ACTION_ID
 
 
-def fetch_ssr_initial_payload():
-    req = urllib.request.Request(BPS_URL, headers=HEADERS_GET)
+def fetch_ssr_initial_payload(bps_url: str = BPS_URL):
+    req = urllib.request.Request(bps_url, headers=HEADERS_GET)
     html_body = urllib.request.urlopen(req, timeout=20).read().decode("utf-8", errors="ignore")
     chunks = re.findall(r'self\.__next_f\.push\(\[1,"(.*?)"\]\)', html_body, flags=re.S)
     full = "".join(json.loads('"' + c + '"') for c in chunks if c)
@@ -123,22 +136,78 @@ def fetch_ssr_initial_payload():
     }
 
 
-def fetch_year_via_action(action_id: str, th_id: int) -> dict:
+def fetch_year_via_action(action_id: str, th_id: int, table_id: str = TABLE_ID, bps_url: str = BPS_URL) -> dict:
     headers = {
         "Next-Action": action_id,
         "Content-Type": "text/plain;charset=UTF-8",
         "Accept": "text/x-component",
         "User-Agent": HEADERS_GET["User-Agent"],
     }
-    body = json.dumps([{"locale": "id", "id": TABLE_ID, "year": str(th_id)}]).encode("utf-8")
-    req = urllib.request.Request(BPS_URL, data=body, headers=headers, method="POST")
+    body = json.dumps([{"locale": "id", "id": table_id, "year": str(th_id)}]).encode("utf-8")
+    req = urllib.request.Request(bps_url, data=body, headers=headers, method="POST")
     with urllib.request.urlopen(req, timeout=20) as resp:
         txt = resp.read().decode("utf-8", errors="ignore")
     idx = txt.find('1:{"status":true')
     if idx == -1:
-        raise RuntimeError(f"Format respon Next-Action tidak dikenali untuk th_id={th_id}")
+        raise RuntimeError(f"Format respon Next-Action tidak dikenali untuk table={table_id}, th_id={th_id}")
     parsed = json.loads(txt[idx + 2:])
     return parsed.get("response", {})
+
+
+def scrape_pdrb_pengeluaran_sultra(target_years: list, action_id: str) -> dict:
+    """Tarik baris 'PDRB Pengeluaran' (vervar=8) dari tabel BPS Sultra NDU0IzI= (var_id=454)."""
+    print("\n=== Scraping PDRB Pengeluaran Provinsi Sultra (y-o-y, %) [NDU0IzI=] ===")
+    ssr = fetch_ssr_initial_payload(PENGELUARAN_BPS_URL)
+    target_set = {str(y) for y in target_years}
+    list_tahun = sorted(
+        [{"th": str(x["th"]), "th_id": int(x["th_id"])} for x in ssr["list_tahun"] if str(x["th"]) in target_set],
+        key=lambda x: int(x["th"]),
+    )
+    vervar_match = [v for v in ssr["vervar"] if int(v["val"]) == PENGELUARAN_VERVAR_ID]
+    row_label = vervar_match[0]["label"].strip() if vervar_match else "PDRB Pengeluaran"
+    last_update = ssr["last_update"]
+
+    q_vals = {}
+    a_vals = {}
+    for item in list_tahun:
+        y_str = item["th"]
+        th_id = item["th_id"]
+        if ssr["ssr_th_id"] == th_id and ssr["ssr_datacontent"]:
+            dc = ssr["ssr_datacontent"]
+            src_mode = "SSR"
+        else:
+            try:
+                resp = fetch_year_via_action(action_id, th_id, table_id=PENGELUARAN_TABLE_ID, bps_url=PENGELUARAN_BPS_URL)
+            except Exception:
+                action_id = discover_get_data_table_action(ssr["html_body"])
+                resp = fetch_year_via_action(action_id, th_id, table_id=PENGELUARAN_TABLE_ID, bps_url=PENGELUARAN_BPS_URL)
+            dc = resp.get("datacontent", {})
+            src_mode = "Server Action"
+
+        found_q = []
+        for tv_val, q_num in PENGELUARAN_QUARTER_MAP:
+            k = f"{PENGELUARAN_VERVAR_ID}{PENGELUARAN_VAR_ID}{tv_val}{th_id}0"
+            if k in dc and dc[k] is not None:
+                q_vals[f"{y_str}-Q{q_num}"] = round(float(dc[k]), 2)
+                found_q.append(f"Q{q_num}={q_vals[f'{y_str}-Q{q_num}']}")
+        ak = f"{PENGELUARAN_VERVAR_ID}{PENGELUARAN_VAR_ID}{PENGELUARAN_ANNUAL_TURVAR}{th_id}0"
+        ann_txt = "-"
+        if ak in dc and dc[ak] is not None:
+            a_vals[y_str] = round(float(dc[ak]), 2)
+            ann_txt = str(a_vals[y_str])
+        print(f"  [OK] Tahun {y_str} ({src_mode}): {', '.join(found_q)} | Tahunan={ann_txt}")
+
+    return {
+        "nama": "PDRB Pengeluaran (Sultra)",
+        "nama_bps": row_label,
+        "bps_url": PENGELUARAN_BPS_URL,
+        "table_id": PENGELUARAN_TABLE_ID,
+        "var_id": PENGELUARAN_VAR_ID,
+        "last_update": last_update,
+        "last_update_id": format_last_update_id(last_update),
+        "quarterly": q_vals,
+        "annual": a_vals,
+    }
 
 
 def scrape_bps_pdrb_sultra():
@@ -242,18 +311,8 @@ def scrape_bps_pdrb_sultra():
             "latest_annual_val": a_vals.get(latest_annual_yr),
         })
 
-    # Hitung rata-rata sederhana 17 Kab/Kota per periode sebagai referensi pembanding opsional
-    avg_quarterly = {}
-    for q in quarters:
-        vals = [r["quarterly"][q["key"]] for r in regions if q["key"] in r["quarterly"]]
-        if vals:
-            avg_quarterly[q["key"]] = round(sum(vals) / len(vals), 2)
-    avg_annual = {}
-    for yr in annual_years:
-        ys = str(yr)
-        vals = [r["annual"][ys] for r in regions if ys in r["annual"]]
-        if vals:
-            avg_annual[ys] = round(sum(vals) / len(vals), 2)
+    # Tarik angka resmi PDRB Pengeluaran Provinsi Sulawesi Tenggara (tabel NDU0IzI=) sebagai pembanding utama
+    sultra_pengeluaran = scrape_pdrb_pengeluaran_sultra([x["th"] for x in list_tahun], action_id)
 
     raw_note = (var_info.get("note") or "").replace("<br>", " ").replace("\n", " ").strip()
     clean_note = re.sub(r"\s+", " ", raw_note)
@@ -265,10 +324,12 @@ def scrape_bps_pdrb_sultra():
             "satuan": var_info.get("unit") or "Persen",
             "sumber": "Badan Pusat Statistik (BPS) Provinsi Sulawesi Tenggara",
             "bps_url": BPS_URL,
+            "pdrb_pengeluaran_url": PENGELUARAN_BPS_URL,
             "table_id": TABLE_ID,
             "var_id": VAR_ID,
             "last_update": last_update,
             "last_update_id": format_last_update_id(last_update),
+            "pdrb_pengeluaran_last_update_id": sultra_pengeluaran.get("last_update_id", "-"),
             "waktu_ekstraksi": now_wita.strftime("%Y-%m-%dT%H:%M:%S+08:00"),
             "waktu_pembaruan_id": f"{now_wita.day} {MONTHS_ID[now_wita.month]} {now_wita.year}, {now_wita.strftime('%H:%M')} WITA",
             "tahun_tersedia": [int(x["th"]) for x in list_tahun],
@@ -280,11 +341,7 @@ def scrape_bps_pdrb_sultra():
         },
         "quarters": quarters,
         "annual_years": annual_years,
-        "avg_17_kabkota": {
-            "nama": "Rata-rata 17 Kab/Kota",
-            "quarterly": avg_quarterly,
-            "annual": avg_annual,
-        },
+        "sultra_pdrb_pengeluaran": sultra_pengeluaran,
         "regions": regions,
     }
 

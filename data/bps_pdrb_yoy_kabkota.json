@@ -4,12 +4,14 @@
     "satuan": "Persen",
     "sumber": "Badan Pusat Statistik (BPS) Provinsi Sulawesi Tenggara",
     "bps_url": "https://sultra.bps.go.id/id/statistics-table/2/NjI3IzI=/-seri-2010--laju-pertumbuhan--y-on-y--pdrb-menurut-kabupaten-kota--persen-.html",
+    "pdrb_pengeluaran_url": "https://sultra.bps.go.id/id/statistics-table/2/NDU0IzI=/-seri-2010--pertumbuhan-ekonomi-menurut-pengeluaran--y-o-y---persen-.html",
     "table_id": "NjI3IzI=",
     "var_id": 627,
     "last_update": "2026-12-07 13:32:59",
     "last_update_id": "7 Desember 2026",
-    "waktu_ekstraksi": "2026-12-11T09:32:49+08:00",
-    "waktu_pembaruan_id": "11 Desember 2026, 09:32 WITA",
+    "pdrb_pengeluaran_last_update_id": "11 Desember 2026",
+    "waktu_ekstraksi": "2026-12-11T14:16:22+08:00",
+    "waktu_pembaruan_id": "11 Desember 2026, 14:16 WITA",
     "tahun_tersedia": [
       2023,
       2024,
@@ -149,29 +151,35 @@
     2024,
     2025
   ],
-  "avg_17_kabkota": {
-    "nama": "Rata-rata 17 Kab/Kota",
+  "sultra_pdrb_pengeluaran": {
+    "nama": "PDRB Pengeluaran (Sultra)",
+    "nama_bps": "PDRB Pengeluaran",
+    "bps_url": "https://sultra.bps.go.id/id/statistics-table/2/NDU0IzI=/-seri-2010--pertumbuhan-ekonomi-menurut-pengeluaran--y-o-y---persen-.html",
+    "table_id": "NDU0IzI=",
+    "var_id": 454,
+    "last_update": "2026-12-11 09:46:21",
+    "last_update_id": "11 Desember 2026",
     "quarterly": {
-      "2023-Q1": 5.45,
-      "2023-Q2": 4.31,
-      "2023-Q3": 4.35,
-      "2023-Q4": 5.1,
-      "2024-Q1": 5.51,
-      "2024-Q2": 5.26,
-      "2024-Q3": 4.85,
-      "2024-Q4": 4.52,
-      "2025-Q1": 4.68,
-      "2025-Q2": 4.66,
-      "2025-Q3": 4.97,
-      "2025-Q4": 5.23,
-      "2026-Q1": 5.11,
-      "2026-Q2": 5.05,
-      "2026-Q3": 4.53
+      "2023-Q1": 6.48,
+      "2023-Q2": 4.85,
+      "2023-Q3": 4.92,
+      "2023-Q4": 5.25,
+      "2024-Q1": 5.78,
+      "2024-Q2": 5.54,
+      "2024-Q3": 5.24,
+      "2024-Q4": 5.08,
+      "2025-Q1": 5.66,
+      "2025-Q2": 5.89,
+      "2025-Q3": 5.65,
+      "2025-Q4": 5.94,
+      "2026-Q1": 6.23,
+      "2026-Q2": 6.19,
+      "2026-Q3": 5.79
     },
     "annual": {
-      "2023": 4.77,
-      "2024": 4.98,
-      "2025": 4.87
+      "2023": 5.35,
+      "2024": 5.4,
+      "2025": 5.79
     }
   },
   "regions": [

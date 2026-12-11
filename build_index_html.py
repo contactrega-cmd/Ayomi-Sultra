@@ -103,7 +103,7 @@ berita_date_label_id = bloomberg_news_data.get("metadata", {}).get("tanggal_beri
 berita_total_count = len(bloomberg_news_data.get("articles", []))
 
 BPS_PDRB_JSON_PATH = os.path.join(DATA_DIR, "bps_pdrb_yoy_kabkota.json")
-bps_pdrb_data = {"metadata": {}, "quarters": [], "annual_years": [], "avg_17_kabkota": {}, "regions": []}
+bps_pdrb_data = {"metadata": {}, "quarters": [], "annual_years": [], "sultra_pdrb_pengeluaran": {}, "regions": []}
 if os.path.exists(BPS_PDRB_JSON_PATH):
     with open(BPS_PDRB_JSON_PATH, "r", encoding="utf-8") as f:
         bps_pdrb_data = json.load(f)
@@ -3219,7 +3219,7 @@ html_content = f"""<!DOCTYPE html>
 
             <!-- Bar Filter Kontrol -->
             <div class="bg-slate-50/90 border border-slate-200/90 rounded-2xl p-4 shadow-2xs">
-              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 items-end">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 items-end">
                 <!-- 1. Wilayah Utama -->
                 <div>
                   <label for="pdrbFilterRegion" class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 leading-none">
@@ -3230,31 +3230,20 @@ html_content = f"""<!DOCTYPE html>
                   </select>
                 </div>
 
-                <!-- 2. Wilayah Pembanding -->
-                <div>
-                  <label for="pdrbCompareRegion" class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 leading-none">
-                    Pembanding
-                  </label>
-                  <select id="pdrbCompareRegion" onchange="renderPertumbuhanEkonomiModule()" class="w-full h-[42px] bg-white border border-slate-300 hover:border-blue-400 rounded-xl px-3.5 text-sm font-bold text-slate-800 focus:ring-2 focus:ring-blue-500 focus:outline-none transition cursor-pointer shadow-xs">
-                    <!-- Populated via JS -->
-                  </select>
-                </div>
-
-                <!-- 3. Rentang Tahun -->
+                <!-- 2. Rentang Tahun -->
                 <div>
                   <label for="pdrbFilterYear" class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 leading-none">
                     Rentang Tahun
                   </label>
                   <select id="pdrbFilterYear" onchange="renderPertumbuhanEkonomiModule()" class="w-full h-[42px] bg-white border border-slate-300 hover:border-blue-400 rounded-xl px-3.5 text-sm font-bold text-slate-800 focus:ring-2 focus:ring-blue-500 focus:outline-none transition cursor-pointer shadow-xs">
-                    <option value="all" selected>Semua Tahun (2023–2026)</option>
+                    <option value="all" selected>Semua Tahun</option>
                     <option value="2026">2026</option>
                     <option value="2025">2025</option>
                     <option value="2024">2024</option>
-                    <option value="2023">2023</option>
                   </select>
                 </div>
 
-                <!-- 4. Periode Tampilan -->
+                <!-- 3. Periode Tampilan -->
                 <div>
                   <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 leading-none">
                     Periode Tampilan
@@ -3271,56 +3260,35 @@ html_content = f"""<!DOCTYPE html>
               </div>
             </div>
 
-            <!-- 4 Kartu KPI Ringkasan -->
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-3.5">
-              <!-- KPI 1: Pertumbuhan Terkini Wilayah Terpilih -->
-              <div class="bg-white border border-slate-200/90 rounded-2xl p-3.5 sm:p-4 shadow-2xs flex flex-col justify-between min-h-[104px]">
-                <div class="flex items-center justify-between gap-1">
-                  <span id="pdrbKpiLatestLabel" class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 leading-tight">Pertumbuhan Terkini</span>
+            <!-- 2 Kartu KPI Ringkasan (Kab/Kota Terpilih vs Provinsi Sulawesi Tenggara) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-3.5">
+              <!-- KPI 1: Pertumbuhan Ekonomi Kab/Kota yang Disorot -->
+              <div class="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-2xs flex flex-col justify-between min-h-[108px]">
+                <div class="flex items-center justify-between gap-2">
+                  <span id="pdrbKpiLatestLabel" class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 leading-tight">Pertumbuhan Ekonomi • Kota Kendari</span>
                   <span class="w-7 h-7 rounded-lg bg-blue-50 text-[#012b6a] flex items-center justify-center text-xs font-black shrink-0">📈</span>
                 </div>
                 <div class="my-1.5">
-                  <div class="flex items-baseline gap-2 flex-wrap">
-                    <span id="pdrbKpiLatestVal" class="text-xl sm:text-2xl font-black text-[#012b6a] tracking-tight tabular-nums">-</span>
-                    <span id="pdrbKpiLatestDelta" class="text-[10.5px] font-extrabold px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-600 tabular-nums">-</span>
+                  <div class="flex items-baseline gap-2.5 flex-wrap">
+                    <span id="pdrbKpiLatestVal" class="text-2xl sm:text-3xl font-black text-[#012b6a] tracking-tight tabular-nums">-</span>
+                    <span id="pdrbKpiLatestDelta" class="text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 tabular-nums">-</span>
                   </div>
-                  <div id="pdrbKpiLatestSub" class="text-[11px] font-semibold text-slate-500 truncate mt-0.5">{pdrb_latest_period_id}</div>
+                  <div id="pdrbKpiLatestSub" class="text-xs font-semibold text-slate-500 truncate mt-1">{pdrb_latest_period_id}</div>
                 </div>
               </div>
 
-              <!-- KPI 2: Pertumbuhan Tahunan Terakhir -->
-              <div class="bg-white border border-slate-200/90 rounded-2xl p-3.5 sm:p-4 shadow-2xs flex flex-col justify-between min-h-[104px]">
-                <div class="flex items-center justify-between gap-1">
-                  <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 leading-tight">Tahunan Terakhir</span>
-                  <span class="w-7 h-7 rounded-lg bg-indigo-50 text-indigo-700 flex items-center justify-center text-xs font-black shrink-0">🗓️</span>
+              <!-- KPI 2: Pertumbuhan Ekonomi Provinsi Sulawesi Tenggara -->
+              <div class="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-2xs flex flex-col justify-between min-h-[108px]">
+                <div class="flex items-center justify-between gap-2">
+                  <span id="pdrbKpiSultraLabel" class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 leading-tight">Pertumbuhan Ekonomi • Provinsi Sulawesi Tenggara</span>
+                  <span class="w-7 h-7 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center text-xs font-black shrink-0">🏛️</span>
                 </div>
                 <div class="my-1.5">
-                  <div id="pdrbKpiAnnualVal" class="text-xl sm:text-2xl font-black text-indigo-950 tracking-tight tabular-nums">-</div>
-                  <div id="pdrbKpiAnnualSub" class="text-[11px] font-semibold text-slate-500 truncate mt-0.5">Tahunan 2025</div>
-                </div>
-              </div>
-
-              <!-- KPI 3: Tertinggi Se-Sultra -->
-              <div class="bg-white border border-slate-200/90 rounded-2xl p-3.5 sm:p-4 shadow-2xs flex flex-col justify-between min-h-[104px]">
-                <div class="flex items-center justify-between gap-1">
-                  <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 leading-tight">Tertinggi Se-Sultra</span>
-                  <span class="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center text-xs font-black shrink-0">↗</span>
-                </div>
-                <div class="my-1.5">
-                  <div id="pdrbKpiMaxVal" class="text-xl sm:text-2xl font-black text-emerald-700 tracking-tight tabular-nums">-</div>
-                  <div id="pdrbKpiMaxRegion" class="text-[11px] font-bold text-slate-700 truncate mt-0.5">-</div>
-                </div>
-              </div>
-
-              <!-- KPI 4: Terendah Se-Sultra -->
-              <div class="bg-white border border-slate-200/90 rounded-2xl p-3.5 sm:p-4 shadow-2xs flex flex-col justify-between min-h-[104px]">
-                <div class="flex items-center justify-between gap-1">
-                  <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 leading-tight">Terendah Se-Sultra</span>
-                  <span class="w-7 h-7 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center text-xs font-black shrink-0">↘</span>
-                </div>
-                <div class="my-1.5">
-                  <div id="pdrbKpiMinVal" class="text-xl sm:text-2xl font-black text-amber-700 tracking-tight tabular-nums">-</div>
-                  <div id="pdrbKpiMinRegion" class="text-[11px] font-bold text-slate-700 truncate mt-0.5">-</div>
+                  <div class="flex items-baseline gap-2.5 flex-wrap">
+                    <span id="pdrbKpiSultraVal" class="text-2xl sm:text-3xl font-black text-amber-700 tracking-tight tabular-nums">-</span>
+                    <span id="pdrbKpiSultraDelta" class="text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 tabular-nums">-</span>
+                  </div>
+                  <div id="pdrbKpiSultraSub" class="text-xs font-semibold text-slate-500 truncate mt-1">PDRB Pengeluaran • {pdrb_latest_period_id}</div>
                 </div>
               </div>
             </div>
@@ -3376,7 +3344,6 @@ html_content = f"""<!DOCTYPE html>
                   <option value="2026" selected>2026</option>
                   <option value="2025">2025</option>
                   <option value="2024">2024</option>
-                  <option value="2023">2023</option>
                 </select>
               </div>
             </div>
@@ -10666,44 +10633,54 @@ html_content = f"""<!DOCTYPE html>
       return `${{sign}}${{num.toFixed(2).replace(".", ",")}}%`;
     }}
 
+    const PDRB_MIN_YEAR = 2024;
+    const PDRB_REGION_ORDER = [
+      7471, // Kota Kendari
+      7472, // Kota Baubau
+      7406, // Kab. Bombana
+      7401, // Kab. Buton
+      7415, // Kab. Buton Selatan
+      7414, // Kab. Buton Tengah
+      7409, // Kab. Buton Utara
+      7404, // Kab. Kolaka
+      7411, // Kab. Kolaka Timur
+      7408, // Kab. Kolaka Utara
+      7403, // Kab. Konawe
+      7412, // Kab. Konawe Kepulauan
+      7405, // Kab. Konawe Selatan
+      7410, // Kab. Konawe Utara
+      7402, // Kab. Muna
+      7413, // Kab. Muna Barat
+      7407  // Kab. Wakatobi
+    ];
+
+    function getOrderedPdrbRegions() {{
+      if (typeof BPS_PDRB_DATA === "undefined" || !BPS_PDRB_DATA || !Array.isArray(BPS_PDRB_DATA.regions)) return [];
+      const rankOf = (code) => {{
+        const idx = PDRB_REGION_ORDER.indexOf(Number(code));
+        return idx === -1 ? 999 : idx;
+      }};
+      return [...BPS_PDRB_DATA.regions].sort((a, b) => rankOf(a.code) - rankOf(b.code));
+    }}
+
     function initPdrbFilters() {{
       if (typeof BPS_PDRB_DATA === "undefined" || !BPS_PDRB_DATA || !Array.isArray(BPS_PDRB_DATA.regions)) return;
-      const regions = BPS_PDRB_DATA.regions;
+      const orderedRegions = getOrderedPdrbRegions();
       const selReg = document.getElementById("pdrbFilterRegion");
       if (selReg && selReg.options.length === 0) {{
-        regions.forEach(r => {{
+        orderedRegions.forEach(r => {{
           const opt = document.createElement("option");
           opt.value = String(r.code);
           opt.textContent = r.nama;
           if (r.code === 7471) opt.selected = true; // Default: Kota Kendari
           selReg.appendChild(opt);
         }});
-      }}
-
-      const selCmp = document.getElementById("pdrbCompareRegion");
-      if (selCmp && selCmp.options.length === 0) {{
-        const optAvg = document.createElement("option");
-        optAvg.value = "avg";
-        optAvg.textContent = "Rata-rata 17 Kab/Kota";
-        optAvg.selected = true;
-        selCmp.appendChild(optAvg);
-
-        const optNone = document.createElement("option");
-        optNone.value = "none";
-        optNone.textContent = "Tanpa Pembanding";
-        selCmp.appendChild(optNone);
-
-        regions.forEach(r => {{
-          const opt = document.createElement("option");
-          opt.value = String(r.code);
-          opt.textContent = r.nama;
-          selCmp.appendChild(opt);
-        }});
+        selReg.value = "7471";
       }}
 
       const selRank = document.getElementById("pdrbRankPeriod");
       if (selRank && selRank.options.length === 0) {{
-        const qs = [...(BPS_PDRB_DATA.quarters || [])].reverse();
+        const qs = [...(BPS_PDRB_DATA.quarters || [])].filter(q => Number(q.tahun) >= PDRB_MIN_YEAR).reverse();
         qs.forEach((q, idx) => {{
           const opt = document.createElement("option");
           opt.value = "Q:" + q.key;
@@ -10711,7 +10688,7 @@ html_content = f"""<!DOCTYPE html>
           if (idx === 0) opt.selected = true;
           selRank.appendChild(opt);
         }});
-        const yrs = [...(BPS_PDRB_DATA.annual_years || [])].reverse();
+        const yrs = [...(BPS_PDRB_DATA.annual_years || [])].filter(yr => Number(yr) >= PDRB_MIN_YEAR).reverse();
         yrs.forEach(yr => {{
           const opt = document.createElement("option");
           opt.value = "A:" + String(yr);
@@ -10723,7 +10700,9 @@ html_content = f"""<!DOCTYPE html>
       const footEl = document.getElementById("pdrbFootnoteBar");
       if (footEl && BPS_PDRB_DATA.metadata) {{
         const note = BPS_PDRB_DATA.metadata.catatan || "";
-        footEl.innerHTML = `<strong>Sumber:</strong> ${{escapeBeritaHtml(BPS_PDRB_DATA.metadata.sumber || "BPS Provinsi Sulawesi Tenggara")}} (Tabel Seri 2010)${{note ? ` &bull; <span class="text-slate-600">${{escapeBeritaHtml(note)}}</span>` : ""}}`;
+        const expUrl = BPS_PDRB_DATA.metadata.pdrb_pengeluaran_url || "";
+        const expLink = expUrl ? ` &bull; Pembanding: <a href="${{escapeBeritaHtml(expUrl)}}" target="_blank" rel="noopener noreferrer" class="underline text-[#012b6a] hover:text-blue-800 font-bold">PDRB Pengeluaran Sultra (y-o-y)</a>` : "";
+        footEl.innerHTML = `<strong>Sumber:</strong> ${{escapeBeritaHtml(BPS_PDRB_DATA.metadata.sumber || "BPS Provinsi Sulawesi Tenggara")}} (Tabel Seri 2010)${{expLink}}${{note ? ` &bull; <span class="text-slate-600">${{escapeBeritaHtml(note)}}</span>` : ""}}`;
       }}
     }}
 
@@ -10758,8 +10737,9 @@ html_content = f"""<!DOCTYPE html>
       const isAnnual = pdrbPeriodMode === "annual";
       let points = [];
       if (isAnnual) {{
-        const years = (BPS_PDRB_DATA.annual_years || []).filter(y => yearFilter === "all" || String(y) === String(yearFilter));
-        const finalYears = years.length > 0 ? years : (BPS_PDRB_DATA.annual_years || []);
+        const validYears = (BPS_PDRB_DATA.annual_years || []).filter(y => Number(y) >= PDRB_MIN_YEAR);
+        const years = validYears.filter(y => yearFilter === "all" || String(y) === String(yearFilter));
+        const finalYears = years.length > 0 ? years : validYears;
         points = finalYears.map(yr => {{
           const k = String(yr);
           return {{
@@ -10771,7 +10751,7 @@ html_content = f"""<!DOCTYPE html>
           }};
         }}).filter(p => p.val !== null && p.val !== undefined);
       }} else {{
-        const quarters = (BPS_PDRB_DATA.quarters || []).filter(q => yearFilter === "all" || String(q.tahun) === String(yearFilter));
+        const quarters = (BPS_PDRB_DATA.quarters || []).filter(q => Number(q.tahun) >= PDRB_MIN_YEAR && (yearFilter === "all" || String(q.tahun) === String(yearFilter)));
         points = quarters.map(q => ({{
           key: q.key,
           label: yearFilter === "all" ? q.label_sumbu : `TW ${{["", "I", "II", "III", "IV"][q.triwulan]}}`,
@@ -10799,10 +10779,10 @@ html_content = f"""<!DOCTYPE html>
       }}
 
       const W = 940;
-      const H = 310;
-      const padL = 52;
-      const padR = 24;
-      const padT = 32;
+      const H = 325;
+      const padL = 28;
+      const padR = 28;
+      const padT = 36;
       const padB = 46;
       const plotW = W - padL - padR;
       const plotH = H - padT - padB;
@@ -10816,14 +10796,14 @@ html_content = f"""<!DOCTYPE html>
       let minV = Math.min(...allVals);
       let maxV = Math.max(...allVals);
       const span = Math.max(2, maxV - minV);
-      minV = minV < 0 ? Math.floor(minV - span * 0.14) : 0;
-      maxV = Math.ceil(maxV + span * 0.18);
+      minV = minV < 0 ? Math.floor(minV - span * 0.16) : 0;
+      maxV = Math.ceil(maxV + span * 0.22);
       if (maxV <= minV) maxV = minV + 5;
 
       const yOf = (v) => padT + ((maxV - v) / (maxV - minV)) * plotH;
       const yZero = yOf(0);
 
-      // Grid lines (5 steps)
+      // Grid lines (5 steps, tanpa label persentase sumbu Y agar bersih dan tidak menabrak angka titik)
       const ticks = 5;
       let gridSvg = "";
       for (let i = 0; i <= ticks; i++) {{
@@ -10832,7 +10812,6 @@ html_content = f"""<!DOCTYPE html>
         const isZeroLine = Math.abs(tv) < 0.01;
         gridSvg += `
           <line x1="${{padL}}" y1="${{ty.toFixed(1)}}" x2="${{W - padR}}" y2="${{ty.toFixed(1)}}" stroke="${{isZeroLine ? '#94a3b8' : '#e2e8f0'}}" stroke-width="${{isZeroLine ? '1.3' : '1'}}" ${{isZeroLine ? '' : 'stroke-dasharray="3,3"'}} />
-          <text x="${{padL - 8}}" y="${{(ty + 3.5).toFixed(1)}}" text-anchor="end" font-size="10.5" font-weight="700" fill="#64748b">${{tv.toFixed(1).replace(".", ",")}}%</text>
         `;
       }}
       if (minV < 0 && maxV > 0) {{
@@ -10908,21 +10887,41 @@ html_content = f"""<!DOCTYPE html>
         // Primary line
         bodySvg += `<path d="${{linePath}}" fill="none" stroke="#012b6a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />`;
 
-        // Points, data labels, and X-axis labels
+        // Points, collision-aware data labels (both Region & PDRB Pengeluaran Sultra), and X-axis labels
         points.forEach((p, i) => {{
           const cx = xOf(i);
           const cy = yOf(p.val);
           const isNeg = p.val < 0;
           const ptColor = isNeg ? "#e11d48" : "#012b6a";
-          const lblY = isNeg ? (cy + 16) : (cy - 10);
-          const cmpTitle = (cmpObj && p.cmpVal !== null && p.cmpVal !== undefined)
+          const hasCmpPt = Boolean(cmpObj && p.cmpVal !== null && p.cmpVal !== undefined);
+          const cmpY = hasCmpPt ? yOf(p.cmpVal) : null;
+
+          let lblY = isNeg ? (cy + 16) : (cy - 10);
+          let cmpLblY = hasCmpPt ? (p.cmpVal < 0 ? (cmpY + 16) : (cmpY - 10)) : null;
+
+          if (hasCmpPt && Math.abs(lblY - cmpLblY) < 16) {{
+            if (cy <= cmpY) {{
+              lblY = cy - 10;
+              cmpLblY = Math.max(cmpY + 15, lblY + 16);
+            }} else {{
+              cmpLblY = cmpY - 10;
+              lblY = Math.max(cy + 15, cmpLblY + 16);
+            }}
+          }}
+          lblY = Math.max(14, Math.min(H - 30, lblY));
+          if (cmpLblY !== null) {{
+            cmpLblY = Math.max(14, Math.min(H - 30, cmpLblY));
+          }}
+
+          const cmpTitle = hasCmpPt
             ? ` | ${{cmpObj.nama}}: ${{formatPdrbPct(p.cmpVal, true)}}`
             : "";
           bodySvg += `
             <circle cx="${{cx.toFixed(1)}}" cy="${{cy.toFixed(1)}}" r="4.8" fill="#ffffff" stroke="${{ptColor}}" stroke-width="2.6">
               <title>${{escapeBeritaHtml(regionObj.nama)}} (${{p.fullLabel}}): ${{formatPdrbPct(p.val, true)}}${{escapeBeritaHtml(cmpTitle)}}</title>
             </circle>
-            <text x="${{cx.toFixed(1)}}" y="${{lblY.toFixed(1)}}" text-anchor="middle" font-size="10" font-weight="800" fill="${{ptColor}}">${{p.val.toFixed(2).replace(".", ",")}}</text>
+            <text x="${{cx.toFixed(1)}}" y="${{lblY.toFixed(1)}}" text-anchor="middle" font-size="10" font-weight="800" fill="${{ptColor}}" paint-order="stroke" stroke="#f8fafc" stroke-width="3" stroke-linejoin="round">${{p.val.toFixed(2).replace(".", ",")}}</text>
+            ${{hasCmpPt ? `<text x="${{cx.toFixed(1)}}" y="${{cmpLblY.toFixed(1)}}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#b45309" paint-order="stroke" stroke="#f8fafc" stroke-width="3" stroke-linejoin="round">${{p.cmpVal.toFixed(2).replace(".", ",")}}</text>` : ""}}
             <text x="${{cx.toFixed(1)}}" y="${{H - 14}}" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">${{escapeBeritaHtml(p.label)}}</text>
           `;
         }});
@@ -10961,15 +10960,13 @@ html_content = f"""<!DOCTYPE html>
 
       const maxAbs = Math.max(1, ...rows.map(r => Math.abs(r.val)));
       container.innerHTML = rows.map((r, idx) => {{
-        const isSel = r.code === selectedCode;
         const pctWidth = Math.max(4, (Math.abs(r.val) / maxAbs) * 100);
-        const barColor = r.val < 0 ? "bg-rose-500" : (isSel ? "bg-[#0093dd]" : "bg-[#012b6a]");
-        const rowBg = isSel ? "bg-blue-50/90 border-blue-300" : "bg-white hover:bg-slate-50 border-slate-100";
-        const txtCls = r.val < 0 ? "text-rose-700" : (isSel ? "text-[#012b6a]" : "text-slate-900");
+        const barColor = r.val < 0 ? "bg-rose-500" : "bg-[#012b6a]";
+        const txtCls = r.val < 0 ? "text-rose-700" : "text-slate-900";
         return `
-          <button type="button" onclick="selectPdrbRegionFromList('${{r.code}}')" class="w-full text-left flex items-center gap-2.5 sm:gap-3 px-2.5 py-1.5 rounded-xl border ${{rowBg}} transition cursor-pointer group">
+          <button type="button" onclick="selectPdrbRegionFromList('${{r.code}}')" class="w-full text-left flex items-center gap-2.5 sm:gap-3 px-2.5 py-1.5 rounded-xl border bg-white hover:bg-slate-50 border-slate-100 transition cursor-pointer group">
             <span class="font-mono text-[11px] font-black text-slate-400 w-5 text-center shrink-0">${{idx + 1}}</span>
-            <span class="text-xs font-extrabold ${{isSel ? 'text-[#012b6a]' : 'text-slate-800 group-hover:text-[#012b6a]'}} w-36 sm:w-44 truncate shrink-0">${{escapeBeritaHtml(r.nama)}}</span>
+            <span class="text-xs font-bold text-slate-800 group-hover:text-slate-950 w-36 sm:w-44 truncate shrink-0">${{escapeBeritaHtml(r.nama)}}</span>
             <div class="flex-1 h-4 bg-slate-100 rounded-full overflow-hidden">
               <div class="h-full ${{barColor}} rounded-full transition-all duration-300" style="width: ${{pctWidth.toFixed(1)}}%"></div>
             </div>
@@ -10994,17 +10991,16 @@ html_content = f"""<!DOCTYPE html>
         return `<span class="${{cls}} tabular-nums">${{v.toFixed(2).replace(".", ",")}}</span>`;
       }};
 
-      const bodyRows = BPS_PDRB_DATA.regions.map((r, idx) => {{
-        const isSel = r.code === selectedCode;
+      const bodyRows = getOrderedPdrbRegions().map((r, idx) => {{
         const q1 = r.quarterly ? r.quarterly[`${{yr}}-Q1`] : null;
         const q2 = r.quarterly ? r.quarterly[`${{yr}}-Q2`] : null;
         const q3 = r.quarterly ? r.quarterly[`${{yr}}-Q3`] : null;
         const q4 = r.quarterly ? r.quarterly[`${{yr}}-Q4`] : null;
         const ann = r.annual ? r.annual[yr] : null;
         return `
-          <tr onclick="selectPdrbRegionFromList('${{r.code}}')" class="${{isSel ? 'bg-blue-50/80' : 'hover:bg-slate-50'}} transition cursor-pointer">
+          <tr onclick="selectPdrbRegionFromList('${{r.code}}')" class="hover:bg-slate-50 transition cursor-pointer">
             <td class="py-2.5 px-3 text-center text-slate-400 font-mono font-bold text-xs">${{idx + 1}}</td>
-            <td class="py-2.5 px-3 font-extrabold ${{isSel ? 'text-[#012b6a]' : 'text-slate-900'}} text-xs whitespace-nowrap">${{escapeBeritaHtml(r.nama)}}</td>
+            <td class="py-2.5 px-3 font-bold text-slate-800 text-xs whitespace-nowrap">${{escapeBeritaHtml(r.nama)}}</td>
             <td class="py-2.5 px-3 text-right text-xs">${{fmtCell(q1)}}</td>
             <td class="py-2.5 px-3 text-right text-xs">${{fmtCell(q2)}}</td>
             <td class="py-2.5 px-3 text-right text-xs">${{fmtCell(q3)}}</td>
@@ -11041,61 +11037,82 @@ html_content = f"""<!DOCTYPE html>
       const regions = BPS_PDRB_DATA.regions;
       const meta = BPS_PDRB_DATA.metadata || {{}};
       const selReg = document.getElementById("pdrbFilterRegion");
-      const selCmp = document.getElementById("pdrbCompareRegion");
       const selYr = document.getElementById("pdrbFilterYear");
 
       const regCode = selReg && selReg.value ? Number(selReg.value) : 7471;
       const regionObj = regions.find(r => r.code === regCode) || regions[0];
 
-      const cmpVal = selCmp ? selCmp.value : "avg";
-      let cmpObj = null;
-      if (cmpVal === "avg" && BPS_PDRB_DATA.avg_17_kabkota) {{
-        cmpObj = BPS_PDRB_DATA.avg_17_kabkota;
-      }} else if (cmpVal && cmpVal !== "none" && Number(cmpVal) !== regionObj.code) {{
-        cmpObj = regions.find(r => r.code === Number(cmpVal)) || null;
-      }}
+      // Default permanen pembanding: PDRB Pengeluaran Provinsi Sulawesi Tenggara
+      const cmpObj = BPS_PDRB_DATA.sultra_pdrb_pengeluaran || null;
 
       const yearFilter = selYr && selYr.value ? selYr.value : "all";
 
-      // Update 4 KPI Cards
+      // Update 2 Kartu KPI (Kab/Kota Terpilih vs Provinsi Sulawesi Tenggara)
+      const elLatestLabel = document.getElementById("pdrbKpiLatestLabel");
       const elLatestVal = document.getElementById("pdrbKpiLatestVal");
       const elLatestDelta = document.getElementById("pdrbKpiLatestDelta");
       const elLatestSub = document.getElementById("pdrbKpiLatestSub");
-      const elAnnualVal = document.getElementById("pdrbKpiAnnualVal");
-      const elAnnualSub = document.getElementById("pdrbKpiAnnualSub");
-      const elMaxVal = document.getElementById("pdrbKpiMaxVal");
-      const elMaxReg = document.getElementById("pdrbKpiMaxRegion");
-      const elMinVal = document.getElementById("pdrbKpiMinVal");
-      const elMinReg = document.getElementById("pdrbKpiMinRegion");
+      const elSultraVal = document.getElementById("pdrbKpiSultraVal");
+      const elSultraDelta = document.getElementById("pdrbKpiSultraDelta");
+      const elSultraSub = document.getElementById("pdrbKpiSultraSub");
 
-      if (elLatestVal) elLatestVal.textContent = formatPdrbPct(regionObj.latest_q_val, true);
-      if (elLatestSub) elLatestSub.textContent = `${{regionObj.nama}} • ${{meta.periode_terkini_label || ""}}`;
-      if (elLatestDelta) {{
-        if (regionObj.delta_q !== null && regionObj.delta_q !== undefined) {{
-          const d = Number(regionObj.delta_q);
+      const applyDeltaBadge = (el, curVal, prevVal) => {{
+        if (!el) return;
+        if (curVal !== null && curVal !== undefined && prevVal !== null && prevVal !== undefined) {{
+          const d = Number((curVal - prevVal).toFixed(2));
           const arrow = d > 0 ? "▲" : (d < 0 ? "▼" : "▬");
-          elLatestDelta.textContent = `${{arrow}} ${{d > 0 ? "+" : ""}}${{d.toFixed(2).replace(".", ",")}} pp`;
-          elLatestDelta.className = d > 0
-            ? "text-[10.5px] font-extrabold px-1.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 tabular-nums"
+          el.textContent = `${{arrow}} ${{d > 0 ? "+" : ""}}${{d.toFixed(2).replace(".", ",")}} pp`;
+          el.className = d > 0
+            ? "text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 tabular-nums"
             : (d < 0
-              ? "text-[10.5px] font-extrabold px-1.5 py-0.5 rounded-md bg-rose-50 text-rose-700 border border-rose-200 tabular-nums"
-              : "text-[10.5px] font-extrabold px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-600 tabular-nums");
+              ? "text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-rose-50 text-rose-700 border border-rose-200 tabular-nums"
+              : "text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 tabular-nums");
         }} else {{
-          elLatestDelta.textContent = "-";
+          el.textContent = "-";
+          el.className = "text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-slate-100 text-slate-500 tabular-nums";
+        }}
+      }};
+
+      const allQs = BPS_PDRB_DATA.quarters || [];
+      const allYears = BPS_PDRB_DATA.annual_years || [];
+      let regCur = null, regPrev = null, sulCur = null, sulPrev = null, periodLbl = meta.periode_terkini_label || "-";
+
+      if (pdrbPeriodMode === "annual") {{
+        const validYrs = allYears.filter(y => Number(y) >= PDRB_MIN_YEAR);
+        const matchYrs = validYrs.filter(y => yearFilter === "all" || String(y) === String(yearFilter));
+        const activeYr = matchYrs.length > 0 ? matchYrs[matchYrs.length - 1] : (validYrs[validYrs.length - 1] || null);
+        if (activeYr !== null) {{
+          const curK = String(activeYr);
+          const prevK = String(activeYr - 1);
+          periodLbl = `Tahunan ${{curK}}`;
+          regCur = regionObj.annual ? regionObj.annual[curK] : null;
+          regPrev = regionObj.annual ? regionObj.annual[prevK] : null;
+          sulCur = cmpObj && cmpObj.annual ? cmpObj.annual[curK] : null;
+          sulPrev = cmpObj && cmpObj.annual ? cmpObj.annual[prevK] : null;
+        }}
+      }} else {{
+        const validQs = allQs.filter(q => Number(q.tahun) >= PDRB_MIN_YEAR);
+        const matchQs = validQs.filter(q => yearFilter === "all" || String(q.tahun) === String(yearFilter));
+        const activeQ = matchQs.length > 0 ? matchQs[matchQs.length - 1] : (validQs[validQs.length - 1] || null);
+        if (activeQ) {{
+          const qIdx = allQs.findIndex(q => q.key === activeQ.key);
+          const prevQ = qIdx > 0 ? allQs[qIdx - 1] : null;
+          periodLbl = activeQ.label_lengkap;
+          regCur = regionObj.quarterly ? regionObj.quarterly[activeQ.key] : null;
+          regPrev = (prevQ && regionObj.quarterly) ? regionObj.quarterly[prevQ.key] : null;
+          sulCur = (cmpObj && cmpObj.quarterly) ? cmpObj.quarterly[activeQ.key] : null;
+          sulPrev = (prevQ && cmpObj && cmpObj.quarterly) ? cmpObj.quarterly[prevQ.key] : null;
         }}
       }}
-      if (elAnnualVal) elAnnualVal.textContent = formatPdrbPct(regionObj.latest_annual_val, true);
-      if (elAnnualSub) elAnnualSub.textContent = `${{regionObj.nama}} • Tahunan ${{meta.tahun_tahunan_terkini || 2025}}`;
 
-      const rankedLatest = regions.filter(r => r.latest_q_val !== null && r.latest_q_val !== undefined).sort((a, b) => b.latest_q_val - a.latest_q_val);
-      if (rankedLatest.length > 0) {{
-        const topR = rankedLatest[0];
-        const botR = rankedLatest[rankedLatest.length - 1];
-        if (elMaxVal) elMaxVal.textContent = formatPdrbPct(topR.latest_q_val, true);
-        if (elMaxReg) elMaxReg.textContent = `${{topR.nama}} (${{meta.periode_terkini_label || ""}})`;
-        if (elMinVal) elMinVal.textContent = formatPdrbPct(botR.latest_q_val, true);
-        if (elMinReg) elMinReg.textContent = `${{botR.nama}} (${{meta.periode_terkini_label || ""}})`;
-      }}
+      if (elLatestLabel) elLatestLabel.textContent = `Pertumbuhan Ekonomi • ${{regionObj.nama}}`;
+      if (elLatestVal) elLatestVal.textContent = formatPdrbPct(regCur, true);
+      if (elLatestSub) elLatestSub.textContent = `${{regionObj.nama}} • ${{periodLbl}}`;
+      applyDeltaBadge(elLatestDelta, regCur, regPrev);
+
+      if (elSultraVal) elSultraVal.textContent = formatPdrbPct(sulCur, true);
+      if (elSultraSub) elSultraSub.textContent = `PDRB Pengeluaran • ${{periodLbl}}`;
+      applyDeltaBadge(elSultraDelta, sulCur, sulPrev);
 
       renderPdrbTrendChart(regionObj, cmpObj, yearFilter);
       renderPdrbRankingChart();
