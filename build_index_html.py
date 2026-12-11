@@ -3346,9 +3346,6 @@ html_content = f"""<!DOCTYPE html>
             <div id="pdrbTableContainer" class="overflow-x-auto">
               <!-- Rendered dynamically via renderPdrbOfficialTable() -->
             </div>
-            <div id="pdrbFootnoteBar" class="px-4 sm:px-5 py-3 bg-slate-50/70 border-t border-slate-200/80 text-[11px] text-slate-500 font-medium">
-              Sumber: Badan Pusat Statistik (BPS) Provinsi Sulawesi Tenggara (Tabel Seri 2010, var 627).
-            </div>
           </div>
 
         </section>
@@ -10689,14 +10686,6 @@ html_content = f"""<!DOCTYPE html>
         }});
         if (sortedYrs.length > 0) selRankYr.value = String(sortedYrs[0]);
         syncPdrbRankQuarterOptions();
-      }}
-
-      const footEl = document.getElementById("pdrbFootnoteBar");
-      if (footEl && BPS_PDRB_DATA.metadata) {{
-        const note = BPS_PDRB_DATA.metadata.catatan || "";
-        const expUrl = BPS_PDRB_DATA.metadata.pdrb_pengeluaran_url || "";
-        const expLink = expUrl ? ` &bull; Pembanding: <a href="${{escapeBeritaHtml(expUrl)}}" target="_blank" rel="noopener noreferrer" class="underline text-[#012b6a] hover:text-blue-800 font-bold">PDRB Pengeluaran Sultra (y-o-y)</a>` : "";
-        footEl.innerHTML = `<strong>Sumber:</strong> ${{escapeBeritaHtml(BPS_PDRB_DATA.metadata.sumber || "BPS Provinsi Sulawesi Tenggara")}} (Tabel Seri 2010)${{expLink}}${{note ? ` &bull; <span class="text-slate-600">${{escapeBeritaHtml(note)}}</span>` : ""}}`;
       }}
     }}
 
