@@ -3205,15 +3205,6 @@ html_content = f"""<!DOCTYPE html>
                   <span class="text-slate-500 font-medium">Rilis BPS Sultra:</span>
                   <strong id="pdrbTopUpdateTimestamp" class="text-slate-900 font-black">{pdrb_last_update_id}</strong>
                 </div>
-                <a
-                  href="{pdrb_bps_url}"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex items-center gap-1 px-3 py-1 rounded-xl bg-[#012b6a] hover:bg-blue-900 text-white text-[11px] sm:text-xs font-bold shadow-xs transition shrink-0"
-                >
-                  <span>Tabel Resmi BPS</span>
-                  <span aria-hidden="true">↗</span>
-                </a>
               </div>
             </div>
 
@@ -3316,9 +3307,6 @@ html_content = f"""<!DOCTYPE html>
                 <h3 class="font-extrabold text-slate-900 text-sm md:text-base leading-snug">
                   Perbandingan Pertumbuhan Ekonomi 17 Kabupaten/Kota Se-Sultra (y-on-y, %)
                 </h3>
-                <p class="text-xs text-slate-500 mt-0.5">
-                  Klik salah satu Kabupaten/Kota untuk melihat tren perkembangannya pada grafik di atas.
-                </p>
               </div>
               <div class="flex flex-wrap items-center gap-2 shrink-0">
                 <div class="flex items-center gap-1.5">
