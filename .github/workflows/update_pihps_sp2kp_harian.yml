@@ -1,0 +1,69 @@
+name: Auto-Update Harian PIHPS BI & SP2KP Kemendag
+
+on:
+  schedule:
+    # Jalan otomatis setiap hari kerja (Senin - Jumat) pukul 13:00 WITA (05:00 UTC)
+    - cron: '0 5 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-pihps-sp2kp-harian
+  cancel-in-progress: false
+
+env:
+  TZ: Asia/Makassar
+
+jobs:
+  update-prices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Jalankan pipeline update PIHPS BI, SP2KP, MH-WMA, & build index.html
+        run: python3 scraper/run_daily_pihps_sp2kp_pipeline.py
+
+      - name: Commit dan publikasikan pembaruan ke GitHub (auto-deploy Vercel)
+        run: |
+          DATA_FILES=(
+            data/pihps_sultra_all.json
+            data/pihps_daily_lookup.json
+            data/pihps_daily_cities_2024_2026.json
+            data/bi_daily_jul_oct_2026.json
+            data/bi_daily_2024_2026.json
+            data/bi_pihps_weekly.json
+            data/daily_realization_tracking.json
+            data/sp2kp_daily_sultra.json
+            data/ews_alps_matrix.json
+            data/alps_17_kabkota.json
+            index.html
+          )
+
+          if git diff --quiet -- "${DATA_FILES[@]}"; then
+            echo "Tidak ada perubahan pada dataset PIHPS/SP2KP maupun index.html."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "${DATA_FILES[@]}"
+          SUMMARY=$(python3 -c '
+          import json
+          p = json.load(open("data/pihps_sultra_all.json")).get("metadata", {}).get("tanggal_terkini_bi", "-")
+          s = json.load(open("data/sp2kp_daily_sultra.json")).get("metadata", {}).get("tanggal_terkini_id", "-")
+          print(f"PIHPS {p} & SP2KP {s}")
+          ')
+          git commit -m "chore(data): perbarui otomatis PIHPS & SP2KP - ${SUMMARY}"
+          git pull --rebase origin main
+          git push origin main
