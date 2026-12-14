@@ -71,19 +71,20 @@ def main():
 
     py = sys.executable
 
-    # 1-3: Scraping sumber resmi (toleransi jika salah satu sementara lambat/maintenance)
-    ok_pihps = run_step("1/6 Tarik PIHPS Bank Indonesia (4 tipe pasar)", [py, "scraper/sync_live_pihps_bi.py"], required=False)
-    ok_hist = run_step("2/6 Tarik deret harian PIHPS BI (inkremental 45 hari)", [py, "scraper/fetch_pihps_daily_history.py", "--incremental"], required=False)
-    ok_sp2kp = run_step("3/6 Tarik SP2KP Kemendag RI (17 Kab/Kota)", [py, "scraper/sp2kp_daily_scraper.py"], required=False)
+    # 1-3b: Scraping sumber resmi (toleransi jika salah satu sementara lambat/maintenance)
+    ok_pihps = run_step("1/7 Tarik PIHPS Bank Indonesia (4 tipe pasar)", [py, "scraper/sync_live_pihps_bi.py"], required=False)
+    ok_hist = run_step("2/7 Tarik deret harian PIHPS BI (inkremental 45 hari)", [py, "scraper/fetch_pihps_daily_history.py", "--incremental"], required=False)
+    ok_sp2kp = run_step("3/7 Tarik SP2KP Kemendag RI (17 Kab/Kota)", [py, "scraper/sp2kp_daily_scraper.py"], required=False)
+    run_step("4/7 Tarik Harga Emas Indonesia & Dunia (harga-emas.org)", [py, "scraper/scrape_harga_emas.py"], required=False)
 
     if not ok_pihps and not ok_sp2kp:
         print("\n[ERROR] Baik PIHPS BI maupun SP2KP Kemendag gagal dihubungi. Membatalkan kompilasi.")
         sys.exit(1)
 
-    # 4-6: Hitung ulang analitik MH-WMA / ALPS / Kuadran Pangan dan kompilasi ulang index.html
-    run_step("4/6 Hitung ulang Matriks EWS ALPS Bank Indonesia", [py, "scraper/generate_ews_alps_data.py"], required=True)
-    run_step("5/6 Hitung ulang MH-WMA 17 Kab/Kota & Kuadran Pangan", [py, "scraper/generate_alps_17_kabkota.py"], required=True)
-    run_step("6/6 Kompilasi ulang index.html", [py, "build_index_html.py"], required=True)
+    # 5-7: Hitung ulang analitik MH-WMA / ALPS / Kuadran Pangan dan kompilasi ulang index.html
+    run_step("5/7 Hitung ulang Matriks EWS ALPS Bank Indonesia", [py, "scraper/generate_ews_alps_data.py"], required=True)
+    run_step("6/7 Hitung ulang MH-WMA 17 Kab/Kota & Kuadran Pangan", [py, "scraper/generate_alps_17_kabkota.py"], required=True)
+    run_step("7/7 Kompilasi ulang index.html", [py, "build_index_html.py"], required=True)
 
     after_pihps, after_sp2kp, after_days = read_snapshot()
     print("\n" + "=" * 72)
