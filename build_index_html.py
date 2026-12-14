@@ -854,7 +854,7 @@ html_content = f"""<!DOCTYPE html>
           <span class="nav-label-lock whitespace-nowrap" data-label="Perkembangan Inflasi">Perkembangan Inflasi</span>
         </button>
 
-        <!-- 3. Informasi Harga (Dropdown Sub Menu: Harga Komoditas, Deteksi Lonjakan Harga, Kuadran Pangan) -->
+        <!-- 3. Informasi Pangan (Dropdown Sub Menu: Harga Komoditas, Deteksi Lonjakan Harga, Kuadran Pangan) -->
         <div id="navDropdownWrap_harga" class="relative h-full flex items-center">
           <button 
             id="navBtn_harga" 
@@ -865,13 +865,13 @@ html_content = f"""<!DOCTYPE html>
             onclick="toggleNavDropdown('harga', event)" 
             class="top-nav-tab-btn h-full px-2 flex items-center justify-center gap-1 text-[12px] font-bold text-white/85 hover:text-white border-b-[3px] border-transparent hover:border-white/50 transition-colors cursor-pointer select-none whitespace-nowrap"
           >
-            <span class="nav-label-lock whitespace-nowrap" data-label="Informasi Harga">Informasi Harga</span>
+            <span class="nav-label-lock whitespace-nowrap" data-label="Informasi Pangan">Informasi Pangan</span>
             <svg id="navChevron_harga" class="w-3.5 h-3.5 transition-transform duration-150 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path>
             </svg>
           </button>
 
-          <!-- Dropdown Menu Panel: Informasi Harga -->
+          <!-- Dropdown Menu Panel: Informasi Pangan -->
           <div id="navDropdownMenu_harga" role="menu" class="hidden absolute top-full left-0 mt-1.5 w-56 bg-white rounded-xl shadow-xl border border-slate-200/90 py-1.5 z-50">
             <button
               id="navSubBtn_komoditas"
@@ -921,7 +921,7 @@ html_content = f"""<!DOCTYPE html>
           </button>
 
           <!-- Dropdown Menu Panel: Lainnya -->
-          <div id="navDropdownMenu_lainnya" role="menu" class="hidden absolute top-full right-0 mt-1.5 w-52 bg-white rounded-xl shadow-xl border border-slate-200/90 py-1.5 z-50">
+          <div id="navDropdownMenu_lainnya" role="menu" class="hidden absolute top-full right-0 mt-1.5 w-56 bg-white rounded-xl shadow-xl border border-slate-200/90 py-1.5 z-50">
             <button
               id="navSubBtn_berita"
               type="button"
@@ -939,6 +939,15 @@ html_content = f"""<!DOCTYPE html>
               class="w-full text-left px-3.5 py-2.5 text-xs font-bold text-slate-700 hover:bg-blue-50/80 hover:text-[#012b6a] transition flex items-center gap-2 cursor-pointer"
             >
               <span>Pertumbuhan Ekonomi</span>
+            </button>
+            <button
+              id="navSubBtn_emas"
+              type="button"
+              role="menuitem"
+              onclick="selectNavSubTab('emas')"
+              class="w-full text-left px-3.5 py-2.5 text-xs font-bold text-slate-700 hover:bg-blue-50/80 hover:text-[#012b6a] transition flex items-center gap-2 cursor-pointer"
+            >
+              <span>Pergerakan Harga Emas</span>
             </button>
           </div>
         </div>
@@ -997,10 +1006,10 @@ html_content = f"""<!DOCTYPE html>
           <span>Perkembangan Inflasi</span>
         </button>
 
-        <!-- 3. Informasi Harga (Expandable Sub Menu) -->
+        <!-- 3. Informasi Pangan (Expandable Sub Menu) -->
         <div class="space-y-1">
           <button id="mobileNavBtn_harga" type="button" aria-expanded="false" aria-controls="mobileSubmenu_harga" onclick="toggleMobileSubmenu('harga')" class="w-full text-left py-2.5 px-3 rounded-xl text-sm font-semibold text-white/90 hover:text-white hover:bg-white/10 gap-2 flex items-center justify-start cursor-pointer">
-            <span>Informasi Harga</span>
+            <span>Informasi Pangan</span>
             <svg id="mobileChevron_harga" class="w-3.5 h-3.5 transition-transform duration-150 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path>
             </svg>
@@ -1032,6 +1041,9 @@ html_content = f"""<!DOCTYPE html>
             </button>
             <button id="mobileNavBtn_ekonomi" type="button" onclick="selectMobileDashboardTab('ekonomi')" class="w-full text-left py-2 px-3 rounded-xl text-sm font-semibold text-white/85 hover:text-white hover:bg-white/10 flex items-center justify-start cursor-pointer">
               <span>Pertumbuhan Ekonomi</span>
+            </button>
+            <button id="mobileNavBtn_emas" type="button" onclick="selectMobileDashboardTab('emas')" class="w-full text-left py-2 px-3 rounded-xl text-sm font-semibold text-white/85 hover:text-white hover:bg-white/10 flex items-center justify-start cursor-pointer">
+              <span>Pergerakan Harga Emas</span>
             </button>
           </div>
         </div>
@@ -3348,6 +3360,34 @@ html_content = f"""<!DOCTYPE html>
             </div>
           </div>
 
+        </section>
+
+        <!-- ================= SUB MENU LAINNYA 3: PERGERAKAN HARGA EMAS ================= -->
+        <section id="tabContent_emas" class="hidden space-y-6 w-full min-w-0">
+          <div class="bg-white border border-slate-200/80 rounded-2xl p-6 sm:p-8 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
+              <div>
+                <h2 class="font-extrabold text-slate-900 text-base md:text-lg leading-snug">
+                  Pergerakan Harga Emas
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                  Pemantauan tren pergerakan harga emas dan dampaknya terhadap inflasi kelompok perawatan pribadi &amp; jasa lainnya.
+                </p>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold self-start sm:self-auto shrink-0">
+                <span>Segera Hadir</span>
+              </span>
+            </div>
+            <div class="py-12 text-center space-y-2">
+              <div class="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-200/80 text-amber-600 flex items-center justify-center mx-auto text-xl font-black">
+                🪙
+              </div>
+              <p class="text-sm font-bold text-slate-800">Modul Pergerakan Harga Emas Siap Diintegrasikan</p>
+              <p class="text-xs text-slate-500 max-w-md mx-auto">
+                Tentukan sumber acuan harga emas yang diinginkan (misalnya Logam Mulia Antam, Galeri 24 Pegadaian, atau harga emas dunia) untuk menampilkan grafik tren &amp; tabel harian di sini.
+              </p>
+            </div>
+          </div>
         </section>
 
       </main>
@@ -9152,10 +9192,10 @@ html_content = f"""<!DOCTYPE html>
       window.scrollTo(0, 0);
       document.documentElement.scrollTop = 0;
       document.body.scrollTop = 0;
-      const tabs = ["ews", "inflasi", "komoditas", "alps", "kuadran", "berita", "ekonomi"];
+      const tabs = ["ews", "inflasi", "komoditas", "alps", "kuadran", "berita", "ekonomi", "emas"];
       const dropdownGroups = {{
         harga: ["komoditas", "alps", "kuadran"],
-        lainnya: ["berita", "ekonomi"]
+        lainnya: ["berita", "ekonomi", "emas"]
       }};
 
       tabs.forEach(t => {{
@@ -9186,7 +9226,7 @@ html_content = f"""<!DOCTYPE html>
         }}
       }});
 
-      // Update status aktif tombol induk dropdown ("Informasi Harga" & "Lainnya") beserta sub-menu
+      // Update status aktif tombol induk dropdown ("Informasi Pangan" & "Lainnya") beserta sub-menu
       Object.entries(dropdownGroups).forEach(([groupKey, subTabs]) => {{
         const isGroupActive = subTabs.includes(tabId);
         const parentBtn = document.getElementById("navBtn_" + groupKey);
@@ -11157,7 +11197,7 @@ html_content = f"""<!DOCTYPE html>
         if (hash.startsWith("ews-")) {{
           switchDashboardTab("ews");
         }} else {{
-          const initialTab = ["ews", "inflasi", "komoditas", "alps", "kuadran", "berita", "ekonomi"].includes(hash) ? hash : "ews";
+          const initialTab = ["ews", "inflasi", "komoditas", "alps", "kuadran", "berita", "ekonomi", "emas"].includes(hash) ? hash : "ews";
           switchDashboardTab(initialTab);
         }}
         renderAlps17MatrixModule();
