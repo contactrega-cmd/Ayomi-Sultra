@@ -16,7 +16,9 @@ import json
 import time
 import urllib.request
 import urllib.parse
-from datetime import datetime, date, timedelta
+from datetime import datetime, date, timedelta, timezone
+
+WITA_TZ = timezone(timedelta(hours=8))
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR = os.path.join(BASE_DIR, "data")
@@ -110,21 +112,36 @@ def sort_ddmmyyyy(date_keys):
     )
 
 
-def run_backfill(start_date=date(2024, 1, 1), end_date=None):
+def run_backfill(start_date=date(2024, 1, 1), end_date=None, incremental=False):
+    now_wita = datetime.now(WITA_TZ)
     if end_date is None:
-        end_date = datetime.now().date()
+        end_date = now_wita.date()
 
     os.makedirs(DATA_DIR, exist_ok=True)
+    data_harian = {
+        c["name"]: {comm: {} for comm in COMMODITIES_10}
+        for c in CITIES
+    }
+
+    if incremental and os.path.exists(OUT_PATH):
+        try:
+            with open(OUT_PATH, "r", encoding="utf-8") as ef:
+                existing = json.load(ef).get("data_harian", {})
+            for c in CITIES:
+                cn = c["name"]
+                for comm in COMMODITIES_10:
+                    if cn in existing and comm in existing[cn]:
+                        data_harian[cn][comm] = dict(existing[cn][comm])
+            start_date = max(date(2024, 1, 1), end_date - timedelta(days=45))
+            print(f"[INCREMENTAL] Memuat histori eksisting & menarik 45 hari terakhir ({start_date.isoformat()} s.d. {end_date.isoformat()})")
+        except Exception as exc:
+            print(f"[WARN] Gagal memuat histori eksisting ({exc}), beralih ke backfill penuh.")
+
     chunks = generate_quarter_chunks(start_date, end_date)
     print("=" * 85)
     print("BACKFILL DATA HARIAN EMPIRIS PIHPS BI (KENDARI, BAU-BAU, PROVINSI SULTRA)")
     print(f"Periode: {start_date.isoformat()} s.d. {end_date.isoformat()} ({len(chunks)} blok ~2 bulan/blok)")
     print("=" * 85)
-
-    data_harian = {
-        c["name"]: {comm: {} for comm in COMMODITIES_10}
-        for c in CITIES
-    }
 
     for city in CITIES:
         cid = city["id"]
@@ -190,13 +207,16 @@ def run_backfill(start_date=date(2024, 1, 1), end_date=None):
             print(f"  - {comm:<15}: {len(keys):>3} hari ({first_d} s.d. {last_d})")
 
     sorted_all_dates = sort_ddmmyyyy(all_dates_set)
+    if not sorted_all_dates:
+        print("[ABORT] Tidak ada data harian valid yang terkumpul. Mempertahankan berkas eksisting.")
+        sys.exit(1)
     out_payload = {
         "metadata": {
             "sumber": "PIHPS Nasional - Bank Indonesia (GetGridDataDaerah, Pasar Tradisional, Harian Empiris)",
             "periode_mulai": sorted_all_dates[0] if sorted_all_dates else "-",
             "periode_selesai": sorted_all_dates[-1] if sorted_all_dates else "-",
             "total_tanggal_unik": len(sorted_all_dates),
-            "waktu_ekstraksi": datetime.now().isoformat(),
+            "waktu_ekstraksi": datetime.now(WITA_TZ).isoformat(),
         },
         "summary": summary,
         "data_harian": data_harian,
@@ -212,4 +232,5 @@ def run_backfill(start_date=date(2024, 1, 1), end_date=None):
 
 
 if __name__ == "__main__":
-    run_backfill()
+    inc = "--incremental" in sys.argv
+    run_backfill(incremental=inc)

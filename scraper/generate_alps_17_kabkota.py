@@ -17,7 +17,9 @@ Sumber Data Harian Empiris (2024 - 2026):
 import os
 import sys
 import json
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
+
+WITA_TZ = timezone(timedelta(hours=8))
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR = os.path.join(BASE_DIR, "data")
@@ -818,7 +820,7 @@ def generate_alps_17_matrix():
             "sumber_data": "PIHPS Bank Indonesia (Kota Kendari & Kota Baubau) & SP2KP Kemendag RI (15 Kabupaten)",
             "tanggal_mulai": first_date_str,
             "tanggal_terkini": latest_date_str,
-            "waktu_generate": datetime.now().isoformat(),
+            "waktu_generate": datetime.now(WITA_TZ).isoformat(),
         },
         "summary": summary,
         "commodities": COMMODITIES_10,

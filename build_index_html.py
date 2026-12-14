@@ -2,7 +2,7 @@ import json
 import os
 import datetime
 
-BASE_DIR = "/Users/regaprasetyo/.gemini/antigravity/scratch/ews-inflasi-dashboard"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(BASE_DIR, "data")
 
 PIHPS_JSON_PATH = os.path.join(DATA_DIR, "pihps_sultra_all.json")
@@ -11181,8 +11181,11 @@ html_content = f"""<!DOCTYPE html>
 with open(OUTPUT_HTML_PATH, "w", encoding="utf-8") as f:
     f.write(html_content)
 
-with open(ARTIFACT_HTML_PATH, "w", encoding="utf-8") as f:
-    f.write(html_content)
-
-print(f"Successfully generated clean index.html at {OUTPUT_HTML_PATH}")
-print(f"Successfully updated artifact dashboard at {ARTIFACT_HTML_PATH}")
+if os.path.isdir(os.path.dirname(ARTIFACT_HTML_PATH)):
+    with open(ARTIFACT_HTML_PATH, "w", encoding="utf-8") as f:
+        f.write(html_content)
+    print(f"Successfully generated clean index.html at {OUTPUT_HTML_PATH}")
+    print(f"Successfully updated artifact dashboard at {ARTIFACT_HTML_PATH}")
+else:
+    print(f"Successfully generated clean index.html at {OUTPUT_HTML_PATH}")
+    print("Skipped local artifact dashboard copy (running in cloud/CI environment)")

@@ -7,9 +7,11 @@ import os
 import json
 import ssl
 import time
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
+
+WITA_TZ = timezone(timedelta(hours=8))
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR = os.path.join(BASE_DIR, "data")
@@ -133,7 +135,7 @@ def fetch_variant_data(vid, start_date="2024-01-01", end_date=None, max_retries=
         return []
     
     if not end_date:
-        end_date = datetime.now().strftime("%Y-%m-%d")
+        end_date = datetime.now(WITA_TZ).strftime("%Y-%m-%d")
     
     ctx = ssl.create_default_context()
     ctx.check_hostname = False
@@ -190,7 +192,7 @@ def iso_to_id_date(iso_str):
 
 def run_scraper(start_date="2026-10-01", end_date=None):
     if not end_date:
-        end_date = datetime.now().strftime("%Y-%m-%d")
+        end_date = datetime.now(WITA_TZ).strftime("%Y-%m-%d")
     print(f"Memulai scraping SP2KP Sulawesi Tenggara ({start_date} s.d. {end_date})...")
     t0 = time.time()
 
@@ -225,6 +227,11 @@ def run_scraper(start_date="2026-10-01", end_date=None):
             retried = fetch_variant_data(vid, start_date, end_date, max_retries=3)
             raw_results[vid] = retried
             print(f"  ✓ Selesai coba ulang varian ID {vid:2d}: {len(retried)} wilayah tercakup")
+
+    # Pastikan minimal ada 1 varian yang berhasil ditarik agar tidak menimpa dataset saat server Kemendag offline
+    if not any(raw_results.values()):
+        print("[ABORT] Seluruh permintaan API SP2KP kosong/gagal. Mempertahankan dataset eksisting tanpa menimpa.")
+        sys.exit(1)
 
     # Susun struktur SP2KP Daily Lookup per Wilayah -> Komoditas -> Tanggal (DD/MM/YYYY)
     # Muat data eksisting terlebih dahulu agar riwayat data historis tetap terjaga utuh
@@ -330,7 +337,7 @@ def run_scraper(start_date="2026-10-01", end_date=None):
             "periode_selesai": actual_latest_iso,
             "tanggal_terkini": actual_latest_iso,
             "tanggal_terkini_id": tgl_terkini_id,
-            "waktu_ekstraksi": time.strftime("%Y-%m-%dT%H:%M:%S"),
+            "waktu_ekstraksi": datetime.now(WITA_TZ).strftime("%Y-%m-%dT%H:%M:%S+08:00"),
             "total_wilayah": len(KAB_KOTA_LIST),
             "total_komoditas": len(COMMODITY_CONFIG)
         },

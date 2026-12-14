@@ -30,8 +30,13 @@ import json
 import time
 import urllib.request
 import urllib.parse
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 import shutil
+
+WITA_TZ = timezone(timedelta(hours=8))
+
+def now_wita():
+    return datetime.now(WITA_TZ)
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if BASE_DIR not in sys.path:
@@ -160,7 +165,7 @@ def sync_pihps_data():
     print("=" * 85)
     print("MEMULAI SCRAPING LIVE PIHPS RESMI BANK INDONESIA (PROVINSI SULAWESI TENGGARA)")
     print(f"Sumber: {BASE_URL}")
-    print(f"Waktu Eksekusi: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+    print(f"Waktu Eksekusi: {now_wita().strftime('%Y-%m-%d %H:%M:%S')} WITA")
     print("=" * 85)
 
     # 1. Baca master dataset yang sudah ada untuk mempertahankan deret historis bulanan 2024-2026
@@ -189,7 +194,7 @@ def sync_pihps_data():
             '01/07/2026', '03/08/2026', '01/09/2026', '01/10/2026'
         ]
 
-    today = datetime.now()
+    today = now_wita()
     curr_month_key = today.strftime("01/%m/%Y")
     month_label = format_date_key_to_month_label(curr_month_key)
     if curr_month_key not in ordered_date_keys:
@@ -351,7 +356,7 @@ def sync_pihps_data():
 
             time.sleep(0.4)
 
-    now = datetime.now()
+    now = now_wita()
     if now.weekday() == 5:
         def_target_dt = now - timedelta(days=1)
     elif now.weekday() == 6:
@@ -365,20 +370,8 @@ def sync_pihps_data():
     if sorted_daily_dates:
         latest_published_date = sorted_daily_dates[-1]
     else:
-        print("[WARN] Tidak ada tanggal survei rilis resmi yang didapat dari live API. Menggunakan tanggal terakhir yang sah.")
-        if os.path.exists(master_path):
-            with open(master_path, "r", encoding="utf-8") as f:
-                old_m = json.load(f)
-            existing_oct_dates = [d for d in old_m.get("metadata", {}).get("daftar_tanggal_harian_oktober", [])]
-            if existing_oct_dates:
-                latest_published_date = existing_oct_dates[-1]
-                sorted_daily_dates = existing_oct_dates
-            else:
-                latest_published_date = "15/10/2026"
-                sorted_daily_dates = ["01/10/2026", "02/10/2026", "05/10/2026", "06/10/2026", "07/10/2026", "08/10/2026", "09/10/2026", "12/10/2026", "13/10/2026", "14/10/2026", "15/10/2026"]
-        else:
-            latest_published_date = "14/10/2026"
-            sorted_daily_dates = ["01/10/2026", "02/10/2026", "05/10/2026", "06/10/2026", "07/10/2026", "08/10/2026", "09/10/2026", "12/10/2026", "13/10/2026", "14/10/2026"]
+        print("[ABORT] Tidak ada tanggal survei rilis resmi yang didapat dari live API BI. Mempertahankan dataset eksisting tanpa menimpa.")
+        return False
 
     # Filter agar seluruh record hanya menyajikan tanggal survei yang telah resmi dirilis
     for rec in all_records:
@@ -403,7 +396,7 @@ def sync_pihps_data():
     print(f"  Daging Ayam : {da_sultra.get('30/10/2026')} (30 Okt) | {da_sultra.get('02/11/2026')} (02 Nov)")
 
     # 3. Simpan pihps_sultra_all.json
-    now_dt = datetime.now()
+    now_dt = now_wita()
     bulan_indo = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"]
     waktu_pembaruan_id = f"{now_dt.day} {bulan_indo[now_dt.month - 1]} {now_dt.year}, {now_dt.strftime('%H:%M')} WITA"
     try:
@@ -567,4 +560,6 @@ def sync_pihps_data():
     }
 
 if __name__ == "__main__":
-    sync_pihps_data()
+    ok = sync_pihps_data()
+    if not ok:
+        sys.exit(1)

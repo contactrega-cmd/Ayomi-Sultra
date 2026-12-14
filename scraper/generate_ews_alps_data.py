@@ -17,6 +17,7 @@ import xml.etree.ElementTree as ET
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR = os.path.join(BASE_DIR, "data")
 SRC_EXCEL = os.path.join(BASE_DIR, "Jangan Diotakatik Kertas Kerja Inflasi TD 2022_Project Integrasi_FPKP ok.xlsx")
+FPKP_CACHE_PATH = os.path.join(DATA_DIR, "fpkp_excel_cache.json")
 PIHPS_ALL_PATH = os.path.join(DATA_DIR, "pihps_sultra_all.json")
 OUT_EWS_PATH = os.path.join(DATA_DIR, "ews_alps_matrix.json")
 
@@ -301,7 +302,18 @@ def extract_excel_inflation_data():
     dari berkas Excel Jangan Diotakatik Kertas Kerja Inflasi TD 2022_Project Integrasi_FPKP ok.xlsx
     """
     if not os.path.exists(SRC_EXCEL):
-        print(f"[ERROR] Berkas {SRC_EXCEL} tidak ditemukan!")
+        if os.path.exists(FPKP_CACHE_PATH):
+            print(f"[INFO] Berkas Excel FPKP tidak tersedia di lingkungan cloud; memuat cache resmi dari {FPKP_CACHE_PATH}")
+            with open(FPKP_CACHE_PATH, "r", encoding="utf-8") as cf:
+                cached = json.load(cf)
+            return (
+                cached.get("andil_data", {}),
+                cached.get("mtm_data", {}),
+                cached.get("bobot_data", {}),
+                cached.get("top5_per_city", {}),
+                cached.get("vf_raw_items", []),
+            )
+        print(f"[ERROR] Berkas {SRC_EXCEL} maupun cache {FPKP_CACHE_PATH} tidak ditemukan!")
         sys.exit(1)
 
     with zipfile.ZipFile(SRC_EXCEL, "r") as z:
@@ -430,6 +442,19 @@ def extract_excel_inflation_data():
                     "andil_pct_str": f"{andil:+.2f}%" if abs(andil) >= 0.01 else f"{andil:+.4f}%"
                 })
             top5_per_city[cid] = items
+
+    # Simpan cache JSON ringan agar pipeline harian di GitHub Actions berjalan 100% identik tanpa berkas .xlsx
+    try:
+        with open(FPKP_CACHE_PATH, "w", encoding="utf-8") as cf:
+            json.dump({
+                "andil_data": andil_data,
+                "mtm_data": mtm_data,
+                "bobot_data": bobot_data,
+                "top5_per_city": top5_per_city,
+                "vf_raw_items": vf_raw_items,
+            }, cf, ensure_ascii=False, indent=2)
+    except Exception as exc:
+        print(f"[WARN] Gagal menulis cache FPKP {FPKP_CACHE_PATH}: {exc}")
 
     return andil_data, mtm_data, bobot_data, top5_per_city, vf_raw_items
 
