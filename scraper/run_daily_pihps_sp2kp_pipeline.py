@@ -5,9 +5,10 @@ Menjalankan seluruh rantai pembaruan data harga pangan dan kompilasi dashboard A
   1. PIHPS Bank Indonesia (4 tipe pasar, 3 wilayah, 31 komoditas) -> sync_live_pihps_bi.py
   2. Deret Harian Empiris PIHPS BI (inkremental 45 hari terakhir) -> fetch_pihps_daily_history.py --incremental
   3. SP2KP Kementerian Perdagangan RI (17 Kab/Kota se-Sultra)     -> sp2kp_daily_scraper.py
-  4. Matriks EWS ALPS Bank Indonesia (memakai cache FPKP di CI)   -> generate_ews_alps_data.py
-  5. Matriks MH-WMA 17 Kab/Kota & Kuadran Pangan                  -> generate_alps_17_kabkota.py
-  6. Kompilasi ulang index.html                                   -> build_index_html.py
+  4. Indikator Moneter Bank Indonesia (BI-Rate, Inflasi, JISDOR)  -> scrape_bi_moneter.py --incremental
+  5. Matriks EWS ALPS Bank Indonesia (memakai cache FPKP di CI)   -> generate_ews_alps_data.py
+  6. Matriks MH-WMA 17 Kab/Kota & Kuadran Pangan                  -> generate_alps_17_kabkota.py
+  7. Kompilasi ulang index.html                                   -> build_index_html.py
 
 Aman dijalankan baik di Mac lokal maupun di GitHub Actions (Ubuntu Linux).
 """
@@ -71,14 +72,14 @@ def main():
 
     py = sys.executable
 
-    # 1-3b: Scraping sumber resmi (toleransi jika salah satu sementara lambat/maintenance)
+    # 1-4: Scraping sumber resmi (toleransi jika salah satu sementara lambat/maintenance)
     ok_pihps = run_step("1/7 Tarik PIHPS Bank Indonesia (4 tipe pasar)", [py, "scraper/sync_live_pihps_bi.py"], required=False)
     ok_hist = run_step("2/7 Tarik deret harian PIHPS BI (inkremental 45 hari)", [py, "scraper/fetch_pihps_daily_history.py", "--incremental"], required=False)
     ok_sp2kp = run_step("3/7 Tarik SP2KP Kemendag RI (17 Kab/Kota)", [py, "scraper/sp2kp_daily_scraper.py"], required=False)
-    run_step("4/7 Tarik Harga Emas Indonesia & Dunia (harga-emas.org)", [py, "scraper/scrape_harga_emas.py"], required=False)
+    ok_moneter = run_step("4/7 Tarik Indikator Moneter BI (inkremental)", [py, "scraper/scrape_bi_moneter.py", "--incremental"], required=False)
 
-    if not ok_pihps and not ok_sp2kp:
-        print("\n[ERROR] Baik PIHPS BI maupun SP2KP Kemendag gagal dihubungi. Membatalkan kompilasi.")
+    if not ok_pihps and not ok_sp2kp and not ok_moneter:
+        print("\n[ERROR] Seluruh sumber data resmi gagal dihubungi. Membatalkan kompilasi.")
         sys.exit(1)
 
     # 5-7: Hitung ulang analitik MH-WMA / ALPS / Kuadran Pangan dan kompilasi ulang index.html

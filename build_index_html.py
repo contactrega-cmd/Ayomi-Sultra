@@ -112,14 +112,6 @@ pdrb_last_update_id = bps_pdrb_data.get("metadata", {}).get("last_update_id", "-
 pdrb_latest_period_id = bps_pdrb_data.get("metadata", {}).get("periode_terkini_label", "-")
 pdrb_bps_url = bps_pdrb_data.get("metadata", {}).get("bps_url", "https://sultra.bps.go.id/id/statistics-table/2/NjI3IzI=/-seri-2010--laju-pertumbuhan--y-on-y--pdrb-menurut-kabupaten-kota--persen-.html")
 
-HARGA_EMAS_JSON_PATH = os.path.join(DATA_DIR, "harga_emas.json")
-harga_emas_data = {"metadata": {}, "current": {}, "spot_table": [], "denominations": [], "history": []}
-if os.path.exists(HARGA_EMAS_JSON_PATH):
-    with open(HARGA_EMAS_JSON_PATH, "r", encoding="utf-8") as f:
-        harga_emas_data = json.load(f)
-harga_emas_str = json.dumps(harga_emas_data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-emas_last_update_id = harga_emas_data.get("metadata", {}).get("updated_at_wita_id", "-")
-
 ALPS_17_TAB_HTML_PATH = os.path.join(BASE_DIR, "templates", "alps_17_tab.html")
 alps_17_tab_html = ""
 if os.path.exists(ALPS_17_TAB_HTML_PATH):
@@ -143,6 +135,26 @@ kuadran_pangan_module_js = ""
 if os.path.exists(KUADRAN_MODULE_JS_PATH):
     with open(KUADRAN_MODULE_JS_PATH, "r", encoding="utf-8") as f:
         kuadran_pangan_module_js = f.read()
+
+BI_MONETER_JSON_PATH = os.path.join(DATA_DIR, "bi_moneter_2024_2026.json")
+bi_moneter_data = {"updated_at": "-", "source": "Bank Indonesia", "bi_rate": {"series": []}, "inflasi_nasional": {"series": []}, "jisdor": {"series": []}}
+if os.path.exists(BI_MONETER_JSON_PATH):
+    with open(BI_MONETER_JSON_PATH, "r", encoding="utf-8") as f:
+        bi_moneter_data = json.load(f)
+bi_moneter_str = json.dumps(bi_moneter_data, ensure_ascii=False, separators=(',', ':')).replace("</", "<\\/")
+bi_moneter_updated_at = bi_moneter_data.get("updated_at", "-")
+
+BI_MONETER_TAB_HTML_PATH = os.path.join(BASE_DIR, "templates", "bi_moneter_tab.html")
+bi_moneter_tab_html = ""
+if os.path.exists(BI_MONETER_TAB_HTML_PATH):
+    with open(BI_MONETER_TAB_HTML_PATH, "r", encoding="utf-8") as f:
+        bi_moneter_tab_html = f.read().replace("__BI_MONETER_UPDATED_AT__", str(bi_moneter_updated_at))
+
+BI_MONETER_MODULE_JS_PATH = os.path.join(BASE_DIR, "templates", "bi_moneter_module.js")
+bi_moneter_module_js = ""
+if os.path.exists(BI_MONETER_MODULE_JS_PATH):
+    with open(BI_MONETER_MODULE_JS_PATH, "r", encoding="utf-8") as f:
+        bi_moneter_module_js = f.read()
 
 PIHPS_DAILY_LOOKUP_PATH = os.path.join(DATA_DIR, "pihps_daily_lookup.json")
 daily_lookup_data = {}
@@ -822,6 +834,25 @@ html_content = f"""<!DOCTYPE html>
         max-width: calc(100vw - 64px);
       }}
     }}
+    /* Global Running Text / Executive Data Ticker */
+    @keyframes ayomiTickerScroll {{
+      0% {{ transform: translate3d(0, 0, 0); }}
+      100% {{ transform: translate3d(-50%, 0, 0); }}
+    }}
+    .ayomi-ticker-track {{
+      display: flex;
+      width: max-content;
+      will-change: transform;
+      animation: ayomiTickerScroll 65s linear infinite;
+    }}
+    .ayomi-ticker-wrap:hover .ayomi-ticker-track {{
+      animation-play-state: paused;
+    }}
+    @media (prefers-reduced-motion: reduce) {{
+      .ayomi-ticker-track {{
+        animation: none;
+      }}
+    }}
   </style>
 </head>
 <body class="dashboard-ultra-light-bg text-slate-800 font-sans antialiased min-h-screen flex flex-col">
@@ -929,7 +960,7 @@ html_content = f"""<!DOCTYPE html>
           </button>
 
           <!-- Dropdown Menu Panel: Lainnya -->
-          <div id="navDropdownMenu_lainnya" role="menu" class="hidden absolute top-full right-0 mt-1.5 w-56 bg-white rounded-xl shadow-xl border border-slate-200/90 py-1.5 z-50">
+          <div id="navDropdownMenu_lainnya" role="menu" class="hidden absolute top-full right-0 mt-1.5 w-60 bg-white rounded-xl shadow-xl border border-slate-200/90 py-1.5 z-50">
             <button
               id="navSubBtn_berita"
               type="button"
@@ -949,13 +980,13 @@ html_content = f"""<!DOCTYPE html>
               <span>Pertumbuhan Ekonomi</span>
             </button>
             <button
-              id="navSubBtn_emas"
+              id="navSubBtn_moneter"
               type="button"
               role="menuitem"
-              onclick="selectNavSubTab('emas')"
+              onclick="selectNavSubTab('moneter')"
               class="w-full text-left px-3.5 py-2.5 text-xs font-bold text-slate-700 hover:bg-blue-50/80 hover:text-[#012b6a] transition flex items-center gap-2 cursor-pointer"
             >
-              <span>Pergerakan Harga Emas</span>
+              <span>Perkembangan Indikator Moneter</span>
             </button>
           </div>
         </div>
@@ -1050,14 +1081,29 @@ html_content = f"""<!DOCTYPE html>
             <button id="mobileNavBtn_ekonomi" type="button" onclick="selectMobileDashboardTab('ekonomi')" class="w-full text-left py-2 px-3 rounded-xl text-sm font-semibold text-white/85 hover:text-white hover:bg-white/10 flex items-center justify-start cursor-pointer">
               <span>Pertumbuhan Ekonomi</span>
             </button>
-            <button id="mobileNavBtn_emas" type="button" onclick="selectMobileDashboardTab('emas')" class="w-full text-left py-2 px-3 rounded-xl text-sm font-semibold text-white/85 hover:text-white hover:bg-white/10 flex items-center justify-start cursor-pointer">
-              <span>Pergerakan Harga Emas</span>
+            <button id="mobileNavBtn_moneter" type="button" onclick="selectMobileDashboardTab('moneter')" class="w-full text-left py-2 px-3 rounded-xl text-sm font-semibold text-white/85 hover:text-white hover:bg-white/10 flex items-center justify-start cursor-pointer">
+              <span>Perkembangan Indikator Moneter</span>
             </button>
           </div>
         </div>
       </div>
     </div>
   </header>
+
+  <!-- ================= GLOBAL RUNNING TEXT (RINGKASAN DATA TERKINI LINTAS TAB) ================= -->
+  <div id="globalRunningTicker" class="w-full bg-white/95 border-b border-slate-200/90 shadow-2xs relative z-30">
+    <div class="w-full max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 h-9 flex items-center gap-2.5 overflow-hidden">
+      <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#012b6a] text-white text-[10px] font-extrabold uppercase tracking-wider shrink-0 shadow-2xs">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>DATA TERKINI</span>
+      </div>
+      <div class="ayomi-ticker-wrap flex-1 min-w-0 overflow-hidden relative">
+        <div id="globalTickerTrack" class="ayomi-ticker-track items-center text-xs font-semibold text-slate-700">
+          <!-- Populated dynamically via renderGlobalRunningTicker() -->
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- ================= MAIN CONTENT AREA (FULL WIDTH) ================= -->
   <div class="flex-1 w-full min-w-0 p-3 sm:p-5 md:p-6 lg:p-8 space-y-6 overflow-x-hidden max-w-full">
@@ -3370,171 +3416,9 @@ html_content = f"""<!DOCTYPE html>
 
         </section>
 
-        <!-- ================= SUB MENU LAINNYA 3: PERGERAKAN HARGA EMAS ================= -->
-        <section id="tabContent_emas" class="hidden space-y-6 w-full min-w-0">
-
-          <!-- KARTU 1: HEADER, 4 KPI & GRAFIK TREN HARGA EMAS -->
-          <div class="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-5 md:p-6 shadow-sm space-y-5">
-            <!-- Header Modul -->
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
-              <div>
-                <h2 class="font-extrabold text-slate-900 text-base md:text-lg leading-snug">
-                  Pergerakan Harga Emas (IDR/Gram &amp; Spot Dunia)
-                </h2>
-              </div>
-              <div class="flex items-center gap-2 flex-wrap self-start sm:self-auto shrink-0 max-w-full">
-                <div class="inline-flex flex-wrap items-center gap-x-1.5 gap-y-0.5 px-2.5 sm:px-3 py-1 rounded-xl bg-slate-100 border border-slate-200/90 text-slate-700 font-semibold shadow-xs text-[11px] sm:text-xs max-w-full">
-                  <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
-                  <span class="text-slate-500 font-medium">Diperbarui:</span>
-                  <strong id="emasTopUpdateTimestamp" class="text-slate-900 font-black">{emas_last_update_id}</strong>
-                </div>
-                <button
-                  id="btnRefreshEmas"
-                  type="button"
-                  onclick="fetchLiveHargaEmas(true)"
-                  class="inline-flex items-center gap-1 px-3 py-1 rounded-xl bg-[#012b6a] hover:bg-blue-900 text-white text-[11px] sm:text-xs font-bold shadow-xs transition cursor-pointer shrink-0"
-                >
-                  <span aria-hidden="true">↻</span>
-                  <span>Muat Ulang</span>
-                </button>
-              </div>
-            </div>
-
-            <!-- 4 Kartu KPI Ringkasan Emas -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-3.5">
-              <!-- KPI 1: Harga Beli 1 Gram -->
-              <div class="bg-white border border-slate-200/90 rounded-2xl p-4 shadow-2xs flex flex-col justify-between min-h-[108px]">
-                <div class="flex items-center justify-between gap-1.5">
-                  <span class="text-[10.5px] font-extrabold uppercase tracking-wider text-slate-500 leading-tight">Harga Beli (1 Gram)</span>
-                  <span class="w-7 h-7 rounded-lg bg-blue-50 text-[#012b6a] flex items-center justify-center text-xs font-black shrink-0">🪙</span>
-                </div>
-                <div class="my-1.5">
-                  <div class="flex items-baseline gap-2 flex-wrap">
-                    <span id="emasKpiSellVal" class="text-xl sm:text-2xl font-black text-[#012b6a] tracking-tight tabular-nums">-</span>
-                    <span id="emasKpiSellDelta" class="text-[10.5px] font-extrabold px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-600 tabular-nums">-</span>
-                  </div>
-                  <div id="emasKpiSellSub" class="text-[11px] font-semibold text-slate-500 truncate mt-1">-</div>
-                </div>
-              </div>
-
-              <!-- KPI 2: Harga Buyback 1 Gram -->
-              <div class="bg-white border border-slate-200/90 rounded-2xl p-4 shadow-2xs flex flex-col justify-between min-h-[108px]">
-                <div class="flex items-center justify-between gap-1.5">
-                  <span class="text-[10.5px] font-extrabold uppercase tracking-wider text-slate-500 leading-tight">Harga Buyback (1 Gram)</span>
-                  <span class="w-7 h-7 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center text-xs font-black shrink-0">↺</span>
-                </div>
-                <div class="my-1.5">
-                  <div id="emasKpiBuyVal" class="text-xl sm:text-2xl font-black text-amber-700 tracking-tight tabular-nums">-</div>
-                  <div id="emasKpiBuySub" class="text-[11px] font-semibold text-slate-500 truncate mt-1">Harga jual kembali per gram</div>
-                </div>
-              </div>
-
-              <!-- KPI 3: Spot Emas Dunia -->
-              <div class="bg-white border border-slate-200/90 rounded-2xl p-4 shadow-2xs flex flex-col justify-between min-h-[108px]">
-                <div class="flex items-center justify-between gap-1.5">
-                  <span class="text-[10.5px] font-extrabold uppercase tracking-wider text-slate-500 leading-tight">Spot Dunia (IDR/gr)</span>
-                  <span class="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center text-xs font-black shrink-0">🌐</span>
-                </div>
-                <div class="my-1.5">
-                  <div class="flex items-baseline gap-2 flex-wrap">
-                    <span id="emasKpiSpotVal" class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight tabular-nums">-</span>
-                    <span id="emasKpiSpotDelta" class="text-[10.5px] font-extrabold px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-600 tabular-nums">-</span>
-                  </div>
-                  <div id="emasKpiSpotSub" class="text-[11px] font-semibold text-slate-500 truncate mt-1">-</div>
-                </div>
-              </div>
-
-              <!-- KPI 4: LM Antam & Pegadaian 1 Gram -->
-              <div class="bg-white border border-slate-200/90 rounded-2xl p-4 shadow-2xs flex flex-col justify-between min-h-[108px]">
-                <div class="flex items-center justify-between gap-1.5">
-                  <span class="text-[10.5px] font-extrabold uppercase tracking-wider text-slate-500 leading-tight">LM Antam (1 Gram)</span>
-                  <span class="w-7 h-7 rounded-lg bg-yellow-50 text-yellow-700 flex items-center justify-center text-xs font-black shrink-0">🏅</span>
-                </div>
-                <div class="my-1.5">
-                  <div id="emasKpiAntamVal" class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight tabular-nums">-</div>
-                  <div id="emasKpiAntamSub" class="text-[11px] font-semibold text-slate-500 truncate mt-1">-</div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Grafik Tren Historis Harga Emas -->
-            <div class="bg-slate-50/70 border border-slate-200/90 rounded-2xl p-4 sm:p-5 space-y-3.5">
-              <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
-                <div class="space-y-1">
-                  <h3 id="emasTrendChartTitle" class="font-extrabold text-slate-900 text-sm">
-                    Grafik Pergerakan Harga Emas (Rp/Gram)
-                  </h3>
-                  <div id="emasRangeSummary" class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-semibold text-slate-500">
-                    <!-- Populated via JS -->
-                  </div>
-                </div>
-                <div class="flex flex-wrap items-center gap-2">
-                  <div class="inline-flex items-center p-1 bg-white rounded-xl border border-slate-200 shadow-2xs gap-0.5">
-                    <button type="button" id="btnEmasRange_1m" onclick="setEmasRangeMode('1m')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer">1 Bln</button>
-                    <button type="button" id="btnEmasRange_3m" onclick="setEmasRangeMode('3m')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer">3 Bln</button>
-                    <button type="button" id="btnEmasRange_6m" onclick="setEmasRangeMode('6m')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer">6 Bln</button>
-                    <button type="button" id="btnEmasRange_1y" onclick="setEmasRangeMode('1y')" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-[#012b6a] text-white shadow-2xs transition cursor-pointer">1 Thn</button>
-                    <button type="button" id="btnEmasRange_3y" onclick="setEmasRangeMode('3y')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer">3 Thn</button>
-                    <button type="button" id="btnEmasRange_5y" onclick="setEmasRangeMode('5y')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer">5 Thn</button>
-                  </div>
-                </div>
-              </div>
-
-              <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-slate-600">
-                <div class="flex flex-wrap items-center gap-4">
-                  <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-0.5 bg-[#012b6a] inline-block rounded"></span><span>Harga Beli (Rp/gr)</span></span>
-                  <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-0.5 border-t-2 border-dashed border-amber-500 inline-block"></span><span>Harga Buyback (Rp/gr)</span></span>
-                </div>
-                <span id="emasHoverReadout" class="text-[11px] font-bold text-slate-500 tabular-nums">Arahkan kursor pada grafik untuk melihat detail harian</span>
-              </div>
-
-              <div id="emasTrendChartContainer" class="relative w-full overflow-x-auto">
-                <!-- SVG rendered dynamically via renderEmasTrendChart() -->
-              </div>
-            </div>
-          </div>
-
-          <!-- KARTU 2 & 3: TABEL PECAHAN ANTAM/PEGADAIAN & SPOT DUNIA / PERFORMA -->
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-            <!-- Kiri: Tabel Pecahan Antam & Pegadaian -->
-            <div class="bg-white border border-slate-200/80 rounded-2xl shadow-sm overflow-hidden flex flex-col">
-              <div class="px-4 sm:px-5 py-3.5 bg-slate-50/80 border-b border-slate-200/80">
-                <h3 class="font-extrabold text-slate-900 text-sm">
-                  Daftar Harga Emas Batangan (Antam &amp; Pegadaian)
-                </h3>
-              </div>
-              <div id="emasDenomTableContainer" class="overflow-x-auto flex-1">
-                <!-- Populated via JS -->
-              </div>
-              <div id="emasDenomFooter" class="px-4 sm:px-5 py-2.5 bg-slate-50/70 border-t border-slate-200/80 text-[11px] text-slate-500 font-medium">
-                Sumber: Harga-Emas.org
-              </div>
-            </div>
-
-            <!-- Kanan: Spot Dunia & Performa Multi-Periode -->
-            <div class="space-y-5">
-              <div class="bg-white border border-slate-200/80 rounded-2xl shadow-sm overflow-hidden">
-                <div class="px-4 sm:px-5 py-3.5 bg-slate-50/80 border-b border-slate-200/80">
-                  <h3 class="font-extrabold text-slate-900 text-sm">
-                    Harga Spot Emas Dunia (USD &amp; IDR)
-                  </h3>
-                </div>
-                <div id="emasSpotTableContainer" class="overflow-x-auto">
-                  <!-- Populated via JS -->
-                </div>
-              </div>
-
-              <div class="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-5 shadow-sm space-y-3">
-                <h3 class="font-extrabold text-slate-900 text-sm">
-                  Performa Perubahan Harga Emas (IDR/Gram)
-                </h3>
-                <div id="emasPerfGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                  <!-- Populated via JS -->
-                </div>
-              </div>
-            </div>
-          </div>
-
+        <!-- ================= SUB MENU LAINNYA 3: PERKEMBANGAN INDIKATOR MONETER ================= -->
+        <section id="tabContent_moneter" class="hidden space-y-6 w-full min-w-0">
+{bi_moneter_tab_html}
         </section>
 
       </main>
@@ -3607,13 +3491,10 @@ html_content = f"""<!DOCTYPE html>
     const ALPS_17_DATA = {alps_17_str};
     let BLOOMBERG_NEWS_DATA = {bloomberg_news_str};
     const BPS_PDRB_DATA = {bps_pdrb_str};
+    const BI_MONETER_DATA = {bi_moneter_str};
     let lastBeritaLiveFetchMs = 0;
     let activeBeritaSourceFilter = "all";
     let pdrbPeriodMode = "quarterly"; // "quarterly" | "annual"
-    let HARGA_EMAS_DATA = {harga_emas_str};
-    let emasRangeMode = "1y"; // "1m" | "3m" | "6m" | "1y" | "3y" | "5y"
-    let emasLiveFetching = false;
-    let emasActiveSeries = [];
 
     let viewMode = 1; // 1 = 10 Utama
     let chartFrequency = "daily"; // "daily" | "weekly" | "monthly"
@@ -9343,10 +9224,10 @@ html_content = f"""<!DOCTYPE html>
       window.scrollTo(0, 0);
       document.documentElement.scrollTop = 0;
       document.body.scrollTop = 0;
-      const tabs = ["ews", "inflasi", "komoditas", "alps", "kuadran", "berita", "ekonomi", "emas"];
+      const tabs = ["ews", "inflasi", "komoditas", "alps", "kuadran", "berita", "ekonomi", "moneter"];
       const dropdownGroups = {{
         harga: ["komoditas", "alps", "kuadran"],
-        lainnya: ["berita", "ekonomi", "emas"]
+        lainnya: ["berita", "ekonomi", "moneter"]
       }};
 
       tabs.forEach(t => {{
@@ -9452,16 +9333,13 @@ html_content = f"""<!DOCTYPE html>
         }} catch (err) {{
           console.error("Error in renderPertumbuhanEkonomiModule:", err);
         }}
-      }} else if (tabId === "emas") {{
+      }} else if (tabId === "moneter") {{
         try {{
-          if (typeof renderHargaEmasModule === "function") {{
-            renderHargaEmasModule();
-          }}
-          if (typeof fetchLiveHargaEmas === "function") {{
-            fetchLiveHargaEmas(false);
+          if (typeof renderIndikatorMoneterModule === "function") {{
+            renderIndikatorMoneterModule();
           }}
         }} catch (err) {{
-          console.error("Error in renderHargaEmasModule:", err);
+          console.error("Error in renderIndikatorMoneterModule:", err);
         }}
       }}
 
@@ -10632,6 +10510,8 @@ html_content = f"""<!DOCTYPE html>
 
 {kuadran_pangan_module_js}
 
+{bi_moneter_module_js}
+
     function escapeBeritaHtml(str) {{
       return String(str || "")
         .replace(/&/g, "&amp;")
@@ -11344,382 +11224,140 @@ html_content = f"""<!DOCTYPE html>
     }}
 
     // ==========================================
-    // MODUL PERGERAKAN HARGA EMAS (HARGA-EMAS.ORG)
+    // GLOBAL RUNNING TEXT (RINGKASAN DATA TERKINI LINTAS TAB)
     // ==========================================
-    function formatEmasRupiah(val, decimals = 0) {{
-      if (val === null || val === undefined || isNaN(Number(val))) return "-";
-      const n = Number(val);
-      return "Rp " + n.toLocaleString("id-ID", {{ minimumFractionDigits: decimals, maximumFractionDigits: decimals }});
-    }}
+    function renderGlobalRunningTicker() {{
+      const track = document.getElementById("globalTickerTrack");
+      if (!track) return;
 
-    function formatEmasUsd(val) {{
-      if (val === null || val === undefined || isNaN(Number(val))) return "-";
-      return "$" + Number(val).toLocaleString("id-ID", {{ minimumFractionDigits: 2, maximumFractionDigits: 2 }});
-    }}
+      const items = [];
+      const addItem = (tag, tagCls, text, tabId) => {{
+        items.push(`
+          <button type="button" onclick="switchDashboardTab('${{tabId}}')" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md hover:bg-slate-100 transition cursor-pointer whitespace-nowrap shrink-0">
+            <span class="px-1.5 py-0.5 rounded text-[9.5px] font-extrabold uppercase tracking-wider ${{tagCls}}">${{tag}}</span>
+            <span class="text-slate-700 font-semibold">${{text}}</span>
+          </button>
+          <span class="text-slate-300 mx-1.5 select-none shrink-0" aria-hidden="true">&bull;</span>
+        `);
+      }};
 
-    function formatEmasDateIndo(isoStr, shortYear = false) {{
-      if (!isoStr || isoStr.length < 10) return isoStr || "-";
-      const parts = isoStr.slice(0, 10).split("-");
-      const mShort = ["", "Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
-      const y = shortYear ? ("'" + parts[0].slice(2)) : parts[0];
-      return `${{parseInt(parts[2], 10)}} ${{mShort[parseInt(parts[1], 10)] || parts[1]}} ${{y}}`;
-    }}
-
-    function setEmasRangeMode(mode) {{
-      const valid = ["1m", "3m", "6m", "1y", "3y", "5y"];
-      if (!valid.includes(mode)) return;
-      emasRangeMode = mode;
-      valid.forEach(m => {{
-        const btn = document.getElementById("btnEmasRange_" + m);
-        if (!btn) return;
-        btn.className = (m === mode)
-          ? "px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-[#012b6a] text-white shadow-2xs transition cursor-pointer"
-          : "px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer";
-      }});
-      renderEmasTrendChart();
-    }}
-
-    function onEmasChartMouseMove(evt) {{
-      const svg = evt && evt.currentTarget;
-      if (!svg || !Array.isArray(emasActiveSeries) || emasActiveSeries.length < 2) return;
-      const rect = svg.getBoundingClientRect ? svg.getBoundingClientRect() : null;
-      if (!rect || !rect.width) return;
-      const relX = ((evt.clientX - rect.left) / rect.width) * 940;
-      const padL = 64, padR = 24, plotW = 940 - padL - padR;
-      const ratio = Math.max(0, Math.min(1, (relX - padL) / plotW));
-      const idx = Math.round(ratio * (emasActiveSeries.length - 1));
-      const pt = emasActiveSeries[idx];
-      if (!pt) return;
-
-      const xLine = document.getElementById("emasCrosshairLine");
-      const dotSell = document.getElementById("emasCrosshairSell");
-      const dotBuy = document.getElementById("emasCrosshairBuy");
-      const readout = document.getElementById("emasHoverReadout");
-      if (xLine) {{ xLine.setAttribute("x1", pt.x.toFixed(1)); xLine.setAttribute("x2", pt.x.toFixed(1)); xLine.setAttribute("opacity", "1"); }}
-      if (dotSell) {{ dotSell.setAttribute("cx", pt.x.toFixed(1)); dotSell.setAttribute("cy", pt.ySell.toFixed(1)); dotSell.setAttribute("opacity", "1"); }}
-      if (dotBuy) {{ dotBuy.setAttribute("cx", pt.x.toFixed(1)); dotBuy.setAttribute("cy", pt.yBuy.toFixed(1)); dotBuy.setAttribute("opacity", "1"); }}
-      if (readout) {{
-        readout.innerHTML = `<span class="text-slate-700">${{formatEmasDateIndo(pt.d)}}</span> &bull; Beli: <strong class="text-[#012b6a]">${{formatEmasRupiah(pt.sell)}}</strong> &bull; Buyback: <strong class="text-amber-700">${{formatEmasRupiah(pt.buy)}}</strong>`;
-      }}
-    }}
-
-    function onEmasChartMouseLeave() {{
-      ["emasCrosshairLine", "emasCrosshairSell", "emasCrosshairBuy"].forEach(id => {{
-        const el = document.getElementById(id);
-        if (el) el.setAttribute("opacity", "0");
-      }});
-      const readout = document.getElementById("emasHoverReadout");
-      if (readout) readout.textContent = "Arahkan kursor pada grafik untuk melihat detail harian";
-    }}
-
-    function renderEmasTrendChart() {{
-      const container = document.getElementById("emasTrendChartContainer");
-      const summaryEl = document.getElementById("emasRangeSummary");
-      if (!container || !HARGA_EMAS_DATA || !Array.isArray(HARGA_EMAS_DATA.history) || HARGA_EMAS_DATA.history.length === 0) return;
-
-      const hist = HARGA_EMAS_DATA.history;
-      const daysMap = {{ "1m": 30, "3m": 90, "6m": 180, "1y": 365, "3y": 1095, "5y": 99999 }};
-      const maxDays = daysMap[emasRangeMode] || 365;
-      const lastIso = hist[hist.length - 1].d;
-      const lastMs = Date.parse(lastIso + "T00:00:00Z");
-      const cutoffMs = lastMs - maxDays * 86400000;
-      const filtered = maxDays >= 99999
-        ? hist
-        : hist.filter(p => Date.parse(p.d + "T00:00:00Z") >= cutoffMs);
-      const series = filtered.length >= 2 ? filtered : hist.slice(-30);
-
-      // Ringkasan High / Low / Perubahan periode
-      const sells = series.map(p => p.sell);
-      const hi = Math.max(...sells);
-      const lo = Math.min(...sells);
-      const firstP = series[0].sell;
-      const lastP = series[series.length - 1].sell;
-      const chgPct = firstP > 0 ? ((lastP - firstP) / firstP) * 100 : 0;
-      const chgCls = chgPct > 0 ? "text-emerald-700" : (chgPct < 0 ? "text-rose-700" : "text-slate-600");
-      if (summaryEl) {{
-        summaryEl.innerHTML = `
-          <span>Periode: <strong class="text-slate-800">${{formatEmasDateIndo(series[0].d)}} – ${{formatEmasDateIndo(series[series.length - 1].d)}}</strong></span>
-          <span>&bull; Tertinggi: <strong class="text-emerald-700 tabular-nums">${{formatEmasRupiah(hi)}}</strong></span>
-          <span>&bull; Terendah: <strong class="text-rose-700 tabular-nums">${{formatEmasRupiah(lo)}}</strong></span>
-          <span>&bull; Perubahan: <strong class="${{chgCls}} tabular-nums">${{chgPct >= 0 ? "+" : ""}}${{chgPct.toFixed(2).replace(".", ",")}}%</strong></span>
-        `;
-      }}
-
-      const W = 940, H = 310, padL = 64, padR = 24, padT = 22, padB = 40;
-      const plotW = W - padL - padR;
-      const plotH = H - padT - padB;
-
-      const allVals = [];
-      series.forEach(p => {{ allVals.push(p.sell, p.buy); }});
-      let minV = Math.min(...allVals);
-      let maxV = Math.max(...allVals);
-      const span = Math.max(50000, maxV - minV);
-      minV = Math.floor((minV - span * 0.08) / 10000) * 10000;
-      maxV = Math.ceil((maxV + span * 0.08) / 10000) * 10000;
-      if (maxV <= minV) maxV = minV + 100000;
-
-      const xOf = (i) => padL + (series.length > 1 ? (i / (series.length - 1)) * plotW : 0);
-      const yOf = (v) => padT + ((maxV - v) / (maxV - minV)) * plotH;
-
-      emasActiveSeries = series.map((p, i) => ({{
-        d: p.d,
-        sell: p.sell,
-        buy: p.buy,
-        x: xOf(i),
-        ySell: yOf(p.sell),
-        yBuy: yOf(p.buy)
-      }}));
-
-      // Grid horizontal (5 garis)
-      let gridSvg = "";
-      for (let i = 0; i <= 4; i++) {{
-        const tv = minV + ((maxV - minV) * i) / 4;
-        const ty = yOf(tv);
-        const lbl = tv >= 1000000
-          ? `Rp ${{(tv / 1000000).toFixed(2).replace(".", ",")}} jt`
-          : `Rp ${{Math.round(tv / 1000)}} rb`;
-        gridSvg += `
-          <line x1="${{padL}}" y1="${{ty.toFixed(1)}}" x2="${{W - padR}}" y2="${{ty.toFixed(1)}}" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3" />
-          <text x="${{padL - 8}}" y="${{(ty + 3.5).toFixed(1)}}" text-anchor="end" font-size="10" font-weight="700" fill="#64748b">${{lbl}}</text>
-        `;
-      }}
-
-      // Downsample path points gently if > 320 points for silky SVG rendering while preserving first/last
-      const step = Math.max(1, Math.floor(emasActiveSeries.length / 260));
-      const drawPts = [];
-      for (let i = 0; i < emasActiveSeries.length; i += step) drawPts.push(emasActiveSeries[i]);
-      if (drawPts[drawPts.length - 1] !== emasActiveSeries[emasActiveSeries.length - 1]) {{
-        drawPts.push(emasActiveSeries[emasActiveSeries.length - 1]);
-      }}
-
-      const sellPath = drawPts.map((p, i) => `${{i === 0 ? "M" : "L"}} ${{p.x.toFixed(1)}} ${{p.ySell.toFixed(1)}}`).join(" ");
-      const buyPath = drawPts.map((p, i) => `${{i === 0 ? "M" : "L"}} ${{p.x.toFixed(1)}} ${{p.yBuy.toFixed(1)}}`).join(" ");
-      const areaPath = `${{sellPath}} L ${{drawPts[drawPts.length - 1].x.toFixed(1)}} ${{(H - padB).toFixed(1)}} L ${{drawPts[0].x.toFixed(1)}} ${{(H - padB).toFixed(1)}} Z`;
-
-      // X-axis ticks (6 evenly spaced dates)
-      const xTickCount = 6;
-      let xTicksSvg = "";
-      for (let t = 0; t < xTickCount; t++) {{
-        const idx = Math.round((t / (xTickCount - 1)) * (emasActiveSeries.length - 1));
-        const pt = emasActiveSeries[idx];
-        const anchor = t === 0 ? "start" : (t === xTickCount - 1 ? "end" : "middle");
-        xTicksSvg += `<text x="${{pt.x.toFixed(1)}}" y="${{H - 14}}" text-anchor="${{anchor}}" font-size="10" font-weight="700" fill="#475569">${{formatEmasDateIndo(pt.d, true)}}</text>`;
-      }}
-
-      const lastPt = emasActiveSeries[emasActiveSeries.length - 1];
-      container.innerHTML = `
-        <svg viewBox="0 0 ${{W}} ${{H}}" class="w-full min-w-[600px] h-auto select-none cursor-crosshair" role="img" aria-label="Grafik Pergerakan Harga Emas IDR per Gram" onmousemove="onEmasChartMouseMove(event)" onmouseleave="onEmasChartMouseLeave()">
-          <defs>
-            <linearGradient id="emasAreaGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#012b6a" stop-opacity="0.18" />
-              <stop offset="100%" stop-color="#012b6a" stop-opacity="0.01" />
-            </linearGradient>
-          </defs>
-          ${{gridSvg}}
-          <path d="${{areaPath}}" fill="url(#emasAreaGrad)" />
-          <path d="${{buyPath}}" fill="none" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="5,4" stroke-linecap="round" stroke-linejoin="round" />
-          <path d="${{sellPath}}" fill="none" stroke="#012b6a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-          <circle cx="${{lastPt.x.toFixed(1)}}" cy="${{lastPt.ySell.toFixed(1)}}" r="4.5" fill="#ffffff" stroke="#012b6a" stroke-width="2.5">
-            <title>Harga Beli (${{formatEmasDateIndo(lastPt.d)}}): ${{formatEmasRupiah(lastPt.sell)}}</title>
-          </circle>
-          <circle cx="${{lastPt.x.toFixed(1)}}" cy="${{lastPt.yBuy.toFixed(1)}}" r="3.5" fill="#ffffff" stroke="#f59e0b" stroke-width="2">
-            <title>Harga Buyback (${{formatEmasDateIndo(lastPt.d)}}): ${{formatEmasRupiah(lastPt.buy)}}</title>
-          </circle>
-          <line id="emasCrosshairLine" x1="0" y1="${{padT}}" x2="0" y2="${{H - padB}}" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3" opacity="0" />
-          <circle id="emasCrosshairSell" cx="0" cy="0" r="5" fill="#012b6a" stroke="#ffffff" stroke-width="2" opacity="0" />
-          <circle id="emasCrosshairBuy" cx="0" cy="0" r="4" fill="#f59e0b" stroke="#ffffff" stroke-width="2" opacity="0" />
-          ${{xTicksSvg}}
-        </svg>
-      `;
-    }}
-
-    function renderEmasTables() {{
-      const denomEl = document.getElementById("emasDenomTableContainer");
-      const denomFoot = document.getElementById("emasDenomFooter");
-      const spotEl = document.getElementById("emasSpotTableContainer");
-      const perfEl = document.getElementById("emasPerfGrid");
-      if (!HARGA_EMAS_DATA) return;
-
-      const denoms = HARGA_EMAS_DATA.denominations || [];
-      if (denomEl) {{
-        const rows = denoms.map(d => `
-          <tr class="hover:bg-slate-50 transition">
-            <td class="py-2.5 px-4 font-bold text-slate-800 text-xs whitespace-nowrap">${{escapeBeritaHtml(d.label)}}</td>
-            <td class="py-2.5 px-4 text-right font-bold text-slate-900 text-xs tabular-nums whitespace-nowrap">${{formatEmasRupiah(d.antam)}}</td>
-            <td class="py-2.5 px-4 text-right font-bold text-slate-700 text-xs tabular-nums whitespace-nowrap">${{formatEmasRupiah(d.pegadaian)}}</td>
-          </tr>
-        `).join("");
-        denomEl.innerHTML = `
-          <table class="w-full text-left border-collapse text-xs">
-            <thead>
-              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
-                <th class="py-2.5 px-4">Berat</th>
-                <th class="py-2.5 px-4 text-right">Antam (Rp)</th>
-                <th class="py-2.5 px-4 text-right">Pegadaian (Rp)</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-100">${{rows}}</tbody>
-          </table>
-        `;
-      }}
-      if (denomFoot && HARGA_EMAS_DATA.metadata) {{
-        const notes = [HARGA_EMAS_DATA.metadata.antam_note, HARGA_EMAS_DATA.metadata.pegadaian_note].filter(Boolean);
-        denomFoot.textContent = notes.length ? notes.join(" • ") : "Sumber: Harga-Emas.org";
-      }}
-
-      const spots = HARGA_EMAS_DATA.spot_table || [];
-      if (spotEl) {{
-        const fmtDelta = (val, isUsd) => {{
-          if (val === null || val === undefined) return "";
-          const n = Number(val);
-          const cls = n > 0 ? "text-emerald-700" : (n < 0 ? "text-rose-700" : "text-slate-500");
-          const s = n > 0 ? "+" : "";
-          const txt = isUsd
-            ? `${{s}}${{n.toLocaleString("id-ID", {{ minimumFractionDigits: 2, maximumFractionDigits: 2 }})}}`
-            : `${{s}}${{Math.round(n).toLocaleString("id-ID")}}`;
-          return `<span class="block text-[10.5px] font-bold ${{cls}} tabular-nums">(${{txt}})</span>`;
-        }};
-        const rows = spots.map(s => `
-          <tr class="hover:bg-slate-50 transition">
-            <td class="py-2.5 px-4 font-bold text-slate-800 text-xs whitespace-nowrap">${{escapeBeritaHtml(s.satuan)}}</td>
-            <td class="py-2.5 px-4 text-right font-bold text-slate-900 text-xs tabular-nums whitespace-nowrap">${{formatEmasUsd(s.usd)}}${{fmtDelta(s.usd_delta, true)}}</td>
-            <td class="py-2.5 px-4 text-right font-bold text-slate-900 text-xs tabular-nums whitespace-nowrap">${{formatEmasRupiah(Math.round(s.idr))}}${{fmtDelta(s.idr_delta, false)}}</td>
-          </tr>
-        `).join("");
-        spotEl.innerHTML = `
-          <table class="w-full text-left border-collapse text-xs">
-            <thead>
-              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
-                <th class="py-2.5 px-4">Satuan</th>
-                <th class="py-2.5 px-4 text-right">USD</th>
-                <th class="py-2.5 px-4 text-right">IDR</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-100">${{rows}}</tbody>
-          </table>
-        `;
-      }}
-
-      const pc = (HARGA_EMAS_DATA.current && HARGA_EMAS_DATA.current.price_changes) || {{}};
-      if (perfEl) {{
-        const items = [
-          ["1 Hari", pc["1d"]],
-          ["1 Minggu", pc["1w"]],
-          ["1 Bulan", pc["1m"]],
-          ["6 Bulan", pc["6m"]],
-          ["1 Tahun", pc["1y"]],
-          ["3 Tahun", pc["3y"]],
-          ["5 Tahun", pc["5y"]]
-        ];
-        perfEl.innerHTML = items.map(([lbl, v]) => {{
-          const has = v !== null && v !== undefined && !isNaN(Number(v));
-          const n = has ? Number(v) : 0;
-          const cls = !has ? "bg-slate-50 border-slate-200 text-slate-500"
-            : (n > 0 ? "bg-emerald-50/70 border-emerald-200 text-emerald-700"
-              : (n < 0 ? "bg-rose-50/70 border-rose-200 text-rose-700" : "bg-slate-50 border-slate-200 text-slate-700"));
-          const valStr = has ? `${{n > 0 ? "+" : ""}}${{n.toFixed(2).replace(".", ",")}}%` : "-";
-          return `
-            <div class="rounded-xl border p-2.5 text-center ${{cls}}">
-              <div class="text-[10px] font-bold uppercase tracking-wider opacity-80">${{lbl}}</div>
-              <div class="text-sm font-black mt-0.5 tabular-nums">${{valStr}}</div>
-            </div>
-          `;
-        }}).join("");
-      }}
-    }}
-
-    function renderHargaEmasModule() {{
-      if (typeof HARGA_EMAS_DATA === "undefined" || !HARGA_EMAS_DATA || !HARGA_EMAS_DATA.current) return;
-      const cur = HARGA_EMAS_DATA.current;
-      const meta = HARGA_EMAS_DATA.metadata || {{}};
-
-      const tsEl = document.getElementById("emasTopUpdateTimestamp");
-      if (tsEl && meta.updated_at_wita_id) tsEl.textContent = meta.updated_at_wita_id;
-
-      const elSellVal = document.getElementById("emasKpiSellVal");
-      const elSellDelta = document.getElementById("emasKpiSellDelta");
-      const elSellSub = document.getElementById("emasKpiSellSub");
-      const elBuyVal = document.getElementById("emasKpiBuyVal");
-      const elSpotVal = document.getElementById("emasKpiSpotVal");
-      const elSpotDelta = document.getElementById("emasKpiSpotDelta");
-      const elSpotSub = document.getElementById("emasKpiSpotSub");
-      const elAntamVal = document.getElementById("emasKpiAntamVal");
-      const elAntamSub = document.getElementById("emasKpiAntamSub");
-
-      if (elSellVal) elSellVal.textContent = formatEmasRupiah(cur.sell_1g);
-      if (elSellSub) elSellSub.textContent = `Spread Buyback: ${{formatEmasRupiah(cur.spread_1g)}}/gr`;
-      if (elSellDelta) {{
-        const d1 = cur.price_changes ? cur.price_changes["1d"] : null;
-        if (d1 !== null && d1 !== undefined) {{
-          const n = Number(d1);
-          const arrow = n > 0 ? "▲" : (n < 0 ? "▼" : "▬");
-          elSellDelta.textContent = `${{arrow}} ${{n > 0 ? "+" : ""}}${{n.toFixed(2).replace(".", ",")}}%`;
-          elSellDelta.className = n > 0
-            ? "text-[10.5px] font-extrabold px-1.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 tabular-nums"
-            : (n < 0
-              ? "text-[10.5px] font-extrabold px-1.5 py-0.5 rounded-md bg-rose-50 text-rose-700 border border-rose-200 tabular-nums"
-              : "text-[10.5px] font-extrabold px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-600 tabular-nums");
+      // 1. Ringkasan Inflasi Sultra (BPS)
+      if (typeof DISAGREGASI_DATA !== "undefined" && DISAGREGASI_DATA && Array.isArray(DISAGREGASI_DATA.kartu_ringkasan)) {{
+        const meta = DISAGREGASI_DATA.metadata || {{}};
+        const periode = meta.periode_lengkap || meta.periode_terkini || "";
+        const umum = DISAGREGASI_DATA.kartu_ringkasan.find(k => k.key === "umum");
+        const ci = DISAGREGASI_DATA.kartu_ringkasan.find(k => k.key === "ci");
+        const vf = DISAGREGASI_DATA.kartu_ringkasan.find(k => k.key === "vf");
+        const fmtPct = (v) => (v !== null && v !== undefined) ? `${{v > 0 ? "+" : ""}}${{Number(v).toFixed(2).replace(".", ",")}}%` : "-";
+        if (umum) {{
+          addItem(
+            "INFLASI",
+            "bg-indigo-50 text-indigo-700 border border-indigo-200/80",
+            `Sultra (${{escapeBeritaHtml(periode)}}): <strong class="text-slate-900">YoY ${{fmtPct(umum.yoy_terkini)}}</strong> &middot; MtM <strong class="text-slate-900">${{fmtPct(umum.mtm_terkini)}}</strong>`,
+            "inflasi"
+          );
+        }}
+        if (ci && vf) {{
+          addItem(
+            "INFLASI",
+            "bg-indigo-50 text-indigo-700 border border-indigo-200/80",
+            `Inti (CI) <strong class="text-slate-900">${{fmtPct(ci.yoy_terkini)}}</strong> &middot; Gejolak Pangan (VF) <strong class="text-rose-700">${{fmtPct(vf.yoy_terkini)}}</strong>`,
+            "inflasi"
+          );
         }}
       }}
-      if (elBuyVal) elBuyVal.textContent = formatEmasRupiah(cur.buy_1g);
-      if (elSpotVal) elSpotVal.textContent = formatEmasRupiah(Math.round(cur.spot_idr_gram || 0));
-      if (elSpotDelta) {{
-        const sd = cur.spot_idr_gram_delta;
-        if (sd !== null && sd !== undefined) {{
-          const n = Number(sd);
-          const arrow = n > 0 ? "▲" : (n < 0 ? "▼" : "▬");
-          elSpotDelta.textContent = `${{arrow}} ${{n > 0 ? "+" : ""}}${{Math.round(n).toLocaleString("id-ID")}}`;
-          elSpotDelta.className = n > 0
-            ? "text-[10.5px] font-extrabold px-1.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 tabular-nums"
-            : (n < 0
-              ? "text-[10.5px] font-extrabold px-1.5 py-0.5 rounded-md bg-rose-50 text-rose-700 border border-rose-200 tabular-nums"
-              : "text-[10.5px] font-extrabold px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-600 tabular-nums");
-        }}
-      }}
-      if (elSpotSub) {{
-        const kursTxt = cur.kurs_usd_idr ? ` • Kurs Rp ${{cur.kurs_usd_idr.toLocaleString("id-ID")}}` : "";
-        elSpotSub.textContent = `${{formatEmasUsd(cur.spot_usd_oz)}}/oz${{kursTxt}}`;
-      }}
-      if (elAntamVal) elAntamVal.textContent = formatEmasRupiah(cur.antam_1g);
-      if (elAntamSub) elAntamSub.textContent = `Pegadaian (1 gr): ${{formatEmasRupiah(cur.pegadaian_1g)}}`;
 
-      renderEmasTrendChart();
-      renderEmasTables();
-    }}
+      // 2. Ringkasan Pertumbuhan Ekonomi / PDRB (BPS Sultra)
+      if (typeof BPS_PDRB_DATA !== "undefined" && BPS_PDRB_DATA && BPS_PDRB_DATA.sultra_pdrb_pengeluaran) {{
+        const pMeta = BPS_PDRB_DATA.metadata || {{}};
+        const qKey = pMeta.periode_terkini_key || "2026-Q3";
+        const qLbl = (pMeta.periode_terkini_label || qKey).replace("Triwulan ", "TW ");
+        const sulVal = BPS_PDRB_DATA.sultra_pdrb_pengeluaran.quarterly ? BPS_PDRB_DATA.sultra_pdrb_pengeluaran.quarterly[qKey] : null;
+        const kendari = (BPS_PDRB_DATA.regions || []).find(r => r.code === 7471);
+        const topReg = [...(BPS_PDRB_DATA.regions || [])]
+          .filter(r => r.latest_q_val !== null && r.latest_q_val !== undefined)
+          .sort((a, b) => b.latest_q_val - a.latest_q_val)[0];
+        if (sulVal !== null && sulVal !== undefined) {{
+          const kValTxt = (kendari && kendari.latest_q_val !== null && kendari.latest_q_val !== undefined)
+            ? ` &middot; Kota Kendari <strong class="text-slate-900">${{formatPdrbPct(kendari.latest_q_val, true)}}</strong>`
+            : "";
+          const topTxt = topReg
+            ? ` &middot; Tertinggi: ${{escapeBeritaHtml(topReg.nama)}} <strong class="text-emerald-700">${{formatPdrbPct(topReg.latest_q_val, true)}}</strong>`
+            : "";
+          addItem(
+            "PDRB",
+            "bg-emerald-50 text-emerald-700 border border-emerald-200/80",
+            `Sultra (${{escapeBeritaHtml(qLbl)}}): <strong class="text-slate-900">${{formatPdrbPct(sulVal, true)}} (y-on-y)</strong>${{kValTxt}}${{topTxt}}`,
+            "ekonomi"
+          );
+        }}
+      }}
 
-    async function fetchLiveHargaEmas(force = false) {{
-      if (emasLiveFetching || typeof fetch !== "function") return;
-      if (typeof window !== "undefined" && window.location && window.location.protocol === "file:") return;
-      emasLiveFetching = true;
-      const btn = document.getElementById("btnRefreshEmas");
-      if (btn && force) {{
-        btn.disabled = true;
-        btn.classList.add("opacity-70");
-      }}
-      try {{
-        const ts = Date.now();
-        const endpoints = force
-          ? [`/api/emas?force=1&t=${{ts}}`, `./data/harga_emas.json?t=${{ts}}`]
-          : [`/api/emas?t=${{ts}}`, `./data/harga_emas.json?t=${{ts}}`];
-        for (const url of endpoints) {{
-          try {{
-            const resp = await fetch(url, {{ cache: "no-store" }});
-            if (!resp.ok) continue;
-            const live = await resp.json();
-            if (live && live.current && Array.isArray(live.history) && live.history.length > 0) {{
-              HARGA_EMAS_DATA = live;
-              renderHargaEmasModule();
-              break;
-            }}
-          }} catch (_) {{}}
+      // 3. Ringkasan Indikator Moneter (Bank Indonesia: BI-Rate, Inflasi Nasional, JISDOR)
+      if (typeof BI_MONETER_DATA !== "undefined" && BI_MONETER_DATA) {{
+        const br = BI_MONETER_DATA.bi_rate && BI_MONETER_DATA.bi_rate.latest;
+        const inf = BI_MONETER_DATA.inflasi_nasional && BI_MONETER_DATA.inflasi_nasional.latest;
+        const js = BI_MONETER_DATA.jisdor && BI_MONETER_DATA.jisdor.latest;
+        const monParts = [];
+        if (br && br.rate !== undefined) {{
+          monParts.push(`BI-Rate <strong class="text-slate-900">${{Number(br.rate).toFixed(2).replace(".", ",")}}%</strong>`);
         }}
-      }} finally {{
-        emasLiveFetching = false;
-        if (btn) {{
-          btn.disabled = false;
-          btn.classList.remove("opacity-70");
+        if (inf && inf.yoy !== undefined) {{
+          monParts.push(`Inflasi Nasional <strong class="text-slate-900">${{Number(inf.yoy).toFixed(2).replace(".", ",")}}% YoY</strong> (${{escapeBeritaHtml(inf.label || "")}})`);
+        }}
+        if (js && js.rate !== undefined) {{
+          monParts.push(`JISDOR <strong class="text-slate-900">Rp ${{Math.round(Number(js.rate)).toLocaleString("id-ID")}}</strong> (${{escapeBeritaHtml(js.short_label || "")}})`);
+        }}
+        if (monParts.length > 0) {{
+          addItem(
+            "MONETER",
+            "bg-amber-50 text-amber-800 border border-amber-200/80",
+            monParts.join(" &middot; "),
+            "moneter"
+          );
         }}
       }}
+
+      // 4. Ringkasan Harga Pangan Utama (PIHPS Pasar Tradisional Sultra)
+      if (typeof PIHPS_DATA !== "undefined" && PIHPS_DATA && Array.isArray(PIHPS_DATA.data)) {{
+        const latestBi = (PIHPS_DATA.metadata && PIHPS_DATA.metadata.tanggal_terkini_bi) || "";
+        const sultraTrad = PIHPS_DATA.data.filter(r => r.kategori_id === 1 && r.level === 1 && String(r.kota_id || "") === "");
+        const orderedNames = ["Beras", "Cabai Rawit", "Cabai Merah", "Bawang Merah", "Bawang Putih", "Daging Ayam", "Telur Ayam", "Minyak Goreng", "Gula Pasir", "Daging Sapi"];
+        const panganParts = [];
+        orderedNames.forEach(nm => {{
+          const rec = sultraTrad.find(r => r.komoditas === nm);
+          if (!rec || !rec.harga_harian_terkini) return;
+          let p = rec.harga_harian_terkini[latestBi];
+          if (p === null || p === undefined) {{
+            const vals = Object.values(rec.harga_harian_terkini).filter(v => v !== null && v !== undefined && v > 0);
+            p = vals.length ? vals[vals.length - 1] : null;
+          }}
+          if (p && p > 0) {{
+            panganParts.push(`${{escapeBeritaHtml(nm)}} <strong class="text-slate-900">Rp ${{Math.round(Number(p)).toLocaleString("id-ID")}}</strong>`);
+          }}
+        }});
+        if (panganParts.length > 0) {{
+          const dateTag = latestBi ? ` (${{escapeBeritaHtml(latestBi)}})` : "";
+          addItem(
+            "PANGAN",
+            "bg-sky-50 text-[#012b6a] border border-sky-200/90",
+            `PIHPS Sultra${{dateTag}}: ${{panganParts.slice(0, 5).join(" &middot; ")}}`,
+            "komoditas"
+          );
+          if (panganParts.length > 5) {{
+            addItem(
+              "PANGAN",
+              "bg-sky-50 text-[#012b6a] border border-sky-200/90",
+              `${{panganParts.slice(5).join(" &middot; ")}}`,
+              "komoditas"
+            );
+          }}
+        }}
+      }}
+
+      if (items.length === 0) return;
+      const chunkHtml = items.join("");
+      track.innerHTML = `<div class="flex items-center shrink-0">${{chunkHtml}}</div><div class="flex items-center shrink-0" aria-hidden="true">${{chunkHtml}}</div>`;
     }}
 
     function initDashboard() {{
@@ -11733,13 +11371,14 @@ html_content = f"""<!DOCTYPE html>
         renderKanalBeritaModule();
         fetchLiveKanalBerita(false);
         renderPertumbuhanEkonomiModule();
-        renderHargaEmasModule();
+        renderIndikatorMoneterModule();
+        renderGlobalRunningTicker();
 
         const hash = window.location.hash ? window.location.hash.substring(1) : "";
         if (hash.startsWith("ews-")) {{
           switchDashboardTab("ews");
         }} else {{
-          const initialTab = ["ews", "inflasi", "komoditas", "alps", "kuadran", "berita", "ekonomi", "emas"].includes(hash) ? hash : "ews";
+          const initialTab = ["ews", "inflasi", "komoditas", "alps", "kuadran", "berita", "ekonomi", "moneter"].includes(hash) ? hash : "ews";
           switchDashboardTab(initialTab);
         }}
         renderAlps17MatrixModule();

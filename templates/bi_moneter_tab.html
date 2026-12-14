@@ -1,0 +1,154 @@
+          <!-- Header Utama Perkembangan Indikator Moneter -->
+          <div class="bg-white border border-slate-200/80 rounded-2xl p-5 sm:p-6 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h2 class="font-extrabold text-slate-900 text-base md:text-lg leading-snug">
+                  Perkembangan Indikator Moneter Bank Indonesia
+                </h2>
+                <p class="text-xs text-slate-500 mt-1">
+                  Data resmi Bank Indonesia sejak Januari 2024 mencakup <strong>BI-Rate</strong>, <strong>Inflasi Nasional (YoY)</strong>, dan <strong>Jakarta Interbank Spot Dollar Rate (JISDOR)</strong>.
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto shrink-0">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-200/80 text-[#012b6a] text-[11px] font-extrabold">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#0093dd]"></span>
+                  <span>Sumber: Bank Indonesia</span>
+                </span>
+                <span id="moneterLastUpdateBadge" class="inline-flex items-center px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-600 text-[11px] font-bold">
+                  Pembaruan: __BI_MONETER_UPDATED_AT__
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3 Kartu KPI Ringkasan Indikator Moneter -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- KPI 1: BI-Rate -->
+            <div class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-sm hover:shadow-md transition relative overflow-hidden">
+              <div class="absolute top-0 left-0 right-0 h-1 bg-[#012b6a]"></div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">BI-Rate</span>
+                <a href="https://www.bi.go.id/id/statistik/indikator/bi-rate.aspx" target="_blank" rel="noopener noreferrer" class="text-[10.5px] font-bold text-[#0093dd] hover:underline">bi.go.id ↗</a>
+              </div>
+              <div class="mt-2.5 flex items-baseline gap-2">
+                <span id="moneterKpiBiRateVal" class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">-</span>
+              </div>
+              <div class="mt-2.5 flex flex-wrap items-center gap-2">
+                <span id="moneterKpiBiRateDelta" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600 border border-slate-200">-</span>
+              </div>
+              <div id="moneterKpiBiRateDate" class="mt-2 text-[11px] font-semibold text-slate-400">-</div>
+            </div>
+
+            <!-- KPI 2: Inflasi Nasional (YoY) -->
+            <div class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-sm hover:shadow-md transition relative overflow-hidden">
+              <div class="absolute top-0 left-0 right-0 h-1 bg-[#0093dd]"></div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Inflasi Nasional (YoY)</span>
+                <a href="https://www.bi.go.id/id/statistik/indikator/data-inflasi.aspx" target="_blank" rel="noopener noreferrer" class="text-[10.5px] font-bold text-[#0093dd] hover:underline">bi.go.id ↗</a>
+              </div>
+              <div class="mt-2.5 flex items-baseline gap-2">
+                <span id="moneterKpiInflasiVal" class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">-</span>
+                <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-2 py-0.5 rounded-full">Sasaran 2,5 ± 1%</span>
+              </div>
+              <div class="mt-2.5 flex flex-wrap items-center gap-2">
+                <span id="moneterKpiInflasiDelta" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600 border border-slate-200">-</span>
+              </div>
+              <div id="moneterKpiInflasiDate" class="mt-2 text-[11px] font-semibold text-slate-400">-</div>
+            </div>
+
+            <!-- KPI 3: Kurs JISDOR (USD/IDR) -->
+            <div class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-sm hover:shadow-md transition relative overflow-hidden">
+              <div class="absolute top-0 left-0 right-0 h-1 bg-sky-500"></div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Kurs JISDOR (USD/IDR)</span>
+                <a href="https://www.bi.go.id/id/statistik/informasi-kurs/jisdor/default.aspx" target="_blank" rel="noopener noreferrer" class="text-[10.5px] font-bold text-[#0093dd] hover:underline">bi.go.id ↗</a>
+              </div>
+              <div class="mt-2.5 flex items-baseline gap-2">
+                <span id="moneterKpiJisdorVal" class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">-</span>
+              </div>
+              <div class="mt-2.5 flex flex-wrap items-center gap-2">
+                <span id="moneterKpiJisdorDelta" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600 border border-slate-200">-</span>
+              </div>
+              <div id="moneterKpiJisdorDate" class="mt-2 text-[11px] font-semibold text-slate-400">-</div>
+            </div>
+          </div>
+
+          <!-- PANEL 1: BI-RATE (2024 - 2026) -->
+          <div class="bg-white border border-slate-200/80 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+              <div>
+                <h3 class="font-extrabold text-slate-900 text-base md:text-lg leading-snug">
+                  1. Perkembangan BI-Rate (Suku Bunga Acuan)
+                </h3>
+                <p class="text-xs text-slate-500 mt-0.5">
+                  Keputusan Rapat Dewan Gubernur (RDG) Bank Indonesia sejak Januari 2024 (%).
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button type="button" id="btnMoneterBiRate_all" onclick="setMoneterBiRateYear('all')" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-[#012b6a] text-white shadow-2xs transition cursor-pointer">Semua (2024–2026)</button>
+                <button type="button" id="btnMoneterBiRate_2026" onclick="setMoneterBiRateYear('2026')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer">2026</button>
+                <button type="button" id="btnMoneterBiRate_2025" onclick="setMoneterBiRateYear('2025')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer">2025</button>
+                <button type="button" id="btnMoneterBiRate_2024" onclick="setMoneterBiRateYear('2024')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer">2024</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+              <div id="moneterBiRateChart" class="lg:col-span-8 w-full min-w-0"></div>
+              <div class="lg:col-span-4 w-full min-w-0 border border-slate-200/80 rounded-xl overflow-hidden">
+                <div id="moneterBiRateTable" class="max-h-72 overflow-y-auto overflow-x-auto"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL 2: INFLASI NASIONAL (YoY, 2024 - 2026) -->
+          <div class="bg-white border border-slate-200/80 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+              <div>
+                <h3 class="font-extrabold text-slate-900 text-base md:text-lg leading-snug">
+                  2. Perkembangan Inflasi Nasional (Year-on-Year)
+                </h3>
+                <p class="text-xs text-slate-500 mt-0.5">
+                  Realisasi Inflasi IHK Nasional (% YoY) dibandingkan koridor sasaran inflasi Bank Indonesia 2,5 ± 1%.
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button type="button" id="btnMoneterInflasi_all" onclick="setMoneterInflasiYear('all')" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-[#012b6a] text-white shadow-2xs transition cursor-pointer">Semua (2024–2026)</button>
+                <button type="button" id="btnMoneterInflasi_2026" onclick="setMoneterInflasiYear('2026')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer">2026</button>
+                <button type="button" id="btnMoneterInflasi_2025" onclick="setMoneterInflasiYear('2025')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer">2025</button>
+                <button type="button" id="btnMoneterInflasi_2024" onclick="setMoneterInflasiYear('2024')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer">2024</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+              <div id="moneterInflasiChart" class="lg:col-span-8 w-full min-w-0"></div>
+              <div class="lg:col-span-4 w-full min-w-0 border border-slate-200/80 rounded-xl overflow-hidden">
+                <div id="moneterInflasiTable" class="max-h-72 overflow-y-auto overflow-x-auto"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL 3: JAKARTA INTERBANK SPOT DOLLAR RATE (JISDOR, 2024 - 2026) -->
+          <div class="bg-white border border-slate-200/80 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+              <div>
+                <h3 class="font-extrabold text-slate-900 text-base md:text-lg leading-snug">
+                  3. Jakarta Interbank Spot Dollar Rate (JISDOR)
+                </h3>
+                <p class="text-xs text-slate-500 mt-0.5">
+                  Kurs referensi harian USD/IDR publikasi Bank Indonesia berdasarkan transaksi spot antarbank (Rp/USD).
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button type="button" id="btnMoneterJisdor_1m" onclick="setMoneterJisdorRange('1m')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer">1 Bln</button>
+                <button type="button" id="btnMoneterJisdor_3m" onclick="setMoneterJisdorRange('3m')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer">3 Bln</button>
+                <button type="button" id="btnMoneterJisdor_6m" onclick="setMoneterJisdorRange('6m')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer">6 Bln</button>
+                <button type="button" id="btnMoneterJisdor_1y" onclick="setMoneterJisdorRange('1y')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer">1 Thn</button>
+                <button type="button" id="btnMoneterJisdor_all" onclick="setMoneterJisdorRange('all')" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-[#012b6a] text-white shadow-2xs transition cursor-pointer">Semua (2024–2026)</button>
+              </div>
+            </div>
+            <div id="moneterJisdorStats" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+              <div id="moneterJisdorChart" class="lg:col-span-8 w-full min-w-0"></div>
+              <div class="lg:col-span-4 w-full min-w-0 border border-slate-200/80 rounded-xl overflow-hidden">
+                <div id="moneterJisdorTable" class="max-h-80 overflow-y-auto overflow-x-auto"></div>
+              </div>
+            </div>
+          </div>

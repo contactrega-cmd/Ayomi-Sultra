@@ -1,0 +1,7024 @@
+{
+  "updated_at": "2026-12-14 17:02 WITA",
+  "updated_at_iso": "2026-12-14T17:02:59.672124+08:00",
+  "source": "Bank Indonesia (www.bi.go.id)",
+  "range_start": "2024-01-01",
+  "bi_rate": {
+    "name": "BI-Rate",
+    "unit": "%",
+    "source_url": "https://www.bi.go.id/id/statistik/indikator/bi-rate.aspx",
+    "count": 36,
+    "latest": {
+      "date": "2026-11-18",
+      "label": "18 November 2026",
+      "short_label": "18 Nov 2026",
+      "year": 2026,
+      "rate": 6.0,
+      "delta": 0.25
+    },
+    "previous": {
+      "date": "2026-10-21",
+      "label": "21 Oktober 2026",
+      "short_label": "21 Okt 2026",
+      "year": 2026,
+      "rate": 5.75,
+      "delta": 0.0
+    },
+    "series": [
+      {
+        "date": "2024-01-17",
+        "label": "17 Januari 2024",
+        "short_label": "17 Jan 2024",
+        "year": 2024,
+        "rate": 6.0,
+        "delta": 0.0
+      },
+      {
+        "date": "2024-02-21",
+        "label": "21 Februari 2024",
+        "short_label": "21 Feb 2024",
+        "year": 2024,
+        "rate": 6.0,
+        "delta": 0.0
+      },
+      {
+        "date": "2024-03-20",
+        "label": "20 Maret 2024",
+        "short_label": "20 Mar 2024",
+        "year": 2024,
+        "rate": 6.0,
+        "delta": 0.0
+      },
+      {
+        "date": "2024-04-24",
+        "label": "24 April 2024",
+        "short_label": "24 Apr 2024",
+        "year": 2024,
+        "rate": 6.25,
+        "delta": 0.25
+      },
+      {
+        "date": "2024-05-22",
+        "label": "22 Mei 2024",
+        "short_label": "22 Mei 2024",
+        "year": 2024,
+        "rate": 6.25,
+        "delta": 0.0
+      },
+      {
+        "date": "2024-06-20",
+        "label": "20 Juni 2024",
+        "short_label": "20 Jun 2024",
+        "year": 2024,
+        "rate": 6.25,
+        "delta": 0.0
+      },
+      {
+        "date": "2024-07-17",
+        "label": "17 Juli 2024",
+        "short_label": "17 Jul 2024",
+        "year": 2024,
+        "rate": 6.25,
+        "delta": 0.0
+      },
+      {
+        "date": "2024-08-21",
+        "label": "21 Agustus 2024",
+        "short_label": "21 Agu 2024",
+        "year": 2024,
+        "rate": 6.25,
+        "delta": 0.0
+      },
+      {
+        "date": "2024-09-18",
+        "label": "18 September 2024",
+        "short_label": "18 Sep 2024",
+        "year": 2024,
+        "rate": 6.0,
+        "delta": -0.25
+      },
+      {
+        "date": "2024-10-16",
+        "label": "16 Oktober 2024",
+        "short_label": "16 Okt 2024",
+        "year": 2024,
+        "rate": 6.0,
+        "delta": 0.0
+      },
+      {
+        "date": "2024-11-20",
+        "label": "20 November 2024",
+        "short_label": "20 Nov 2024",
+        "year": 2024,
+        "rate": 6.0,
+        "delta": 0.0
+      },
+      {
+        "date": "2024-12-18",
+        "label": "18 Desember 2024",
+        "short_label": "18 Des 2024",
+        "year": 2024,
+        "rate": 6.0,
+        "delta": 0.0
+      },
+      {
+        "date": "2025-01-15",
+        "label": "15 Januari 2025",
+        "short_label": "15 Jan 2025",
+        "year": 2025,
+        "rate": 5.75,
+        "delta": -0.25
+      },
+      {
+        "date": "2025-02-19",
+        "label": "19 Februari 2025",
+        "short_label": "19 Feb 2025",
+        "year": 2025,
+        "rate": 5.75,
+        "delta": 0.0
+      },
+      {
+        "date": "2025-03-19",
+        "label": "19 Maret 2025",
+        "short_label": "19 Mar 2025",
+        "year": 2025,
+        "rate": 5.75,
+        "delta": 0.0
+      },
+      {
+        "date": "2025-04-23",
+        "label": "23 April 2025",
+        "short_label": "23 Apr 2025",
+        "year": 2025,
+        "rate": 5.75,
+        "delta": 0.0
+      },
+      {
+        "date": "2025-05-21",
+        "label": "21 Mei 2025",
+        "short_label": "21 Mei 2025",
+        "year": 2025,
+        "rate": 5.5,
+        "delta": -0.25
+      },
+      {
+        "date": "2025-06-18",
+        "label": "18 Juni 2025",
+        "short_label": "18 Jun 2025",
+        "year": 2025,
+        "rate": 5.5,
+        "delta": 0.0
+      },
+      {
+        "date": "2025-07-16",
+        "label": "16 Juli 2025",
+        "short_label": "16 Jul 2025",
+        "year": 2025,
+        "rate": 5.25,
+        "delta": -0.25
+      },
+      {
+        "date": "2025-08-20",
+        "label": "20 Agustus 2025",
+        "short_label": "20 Agu 2025",
+        "year": 2025,
+        "rate": 5.0,
+        "delta": -0.25
+      },
+      {
+        "date": "2025-09-17",
+        "label": "17 September 2025",
+        "short_label": "17 Sep 2025",
+        "year": 2025,
+        "rate": 4.75,
+        "delta": -0.25
+      },
+      {
+        "date": "2025-10-22",
+        "label": "22 Oktober 2025",
+        "short_label": "22 Okt 2025",
+        "year": 2025,
+        "rate": 4.75,
+        "delta": 0.0
+      },
+      {
+        "date": "2025-11-19",
+        "label": "19 November 2025",
+        "short_label": "19 Nov 2025",
+        "year": 2025,
+        "rate": 4.75,
+        "delta": 0.0
+      },
+      {
+        "date": "2025-12-17",
+        "label": "17 Desember 2025",
+        "short_label": "17 Des 2025",
+        "year": 2025,
+        "rate": 4.75,
+        "delta": 0.0
+      },
+      {
+        "date": "2026-01-21",
+        "label": "21 Januari 2026",
+        "short_label": "21 Jan 2026",
+        "year": 2026,
+        "rate": 4.75,
+        "delta": 0.0
+      },
+      {
+        "date": "2026-02-19",
+        "label": "19 Februari 2026",
+        "short_label": "19 Feb 2026",
+        "year": 2026,
+        "rate": 4.75,
+        "delta": 0.0
+      },
+      {
+        "date": "2026-03-17",
+        "label": "17 Maret 2026",
+        "short_label": "17 Mar 2026",
+        "year": 2026,
+        "rate": 4.75,
+        "delta": 0.0
+      },
+      {
+        "date": "2026-04-22",
+        "label": "22 April 2026",
+        "short_label": "22 Apr 2026",
+        "year": 2026,
+        "rate": 4.75,
+        "delta": 0.0
+      },
+      {
+        "date": "2026-05-20",
+        "label": "20 Mei 2026",
+        "short_label": "20 Mei 2026",
+        "year": 2026,
+        "rate": 5.25,
+        "delta": 0.5
+      },
+      {
+        "date": "2026-06-09",
+        "label": "9 Juni 2026",
+        "short_label": "9 Jun 2026",
+        "year": 2026,
+        "rate": 5.5,
+        "delta": 0.25
+      },
+      {
+        "date": "2026-06-18",
+        "label": "18 Juni 2026",
+        "short_label": "18 Jun 2026",
+        "year": 2026,
+        "rate": 5.75,
+        "delta": 0.25
+      },
+      {
+        "date": "2026-07-22",
+        "label": "22 Juli 2026",
+        "short_label": "22 Jul 2026",
+        "year": 2026,
+        "rate": 5.75,
+        "delta": 0.0
+      },
+      {
+        "date": "2026-08-19",
+        "label": "19 Agustus 2026",
+        "short_label": "19 Agu 2026",
+        "year": 2026,
+        "rate": 5.75,
+        "delta": 0.0
+      },
+      {
+        "date": "2026-09-23",
+        "label": "23 September 2026",
+        "short_label": "23 Sep 2026",
+        "year": 2026,
+        "rate": 5.75,
+        "delta": 0.0
+      },
+      {
+        "date": "2026-10-21",
+        "label": "21 Oktober 2026",
+        "short_label": "21 Okt 2026",
+        "year": 2026,
+        "rate": 5.75,
+        "delta": 0.0
+      },
+      {
+        "date": "2026-11-18",
+        "label": "18 November 2026",
+        "short_label": "18 Nov 2026",
+        "year": 2026,
+        "rate": 6.0,
+        "delta": 0.25
+      }
+    ]
+  },
+  "inflasi_nasional": {
+    "name": "Inflasi Nasional (YoY)",
+    "unit": "%",
+    "target_low": 1.5,
+    "target_high": 3.5,
+    "target_label": "2,5 ± 1%",
+    "source_url": "https://www.bi.go.id/id/statistik/indikator/data-inflasi.aspx",
+    "count": 35,
+    "latest": {
+      "ym": "2026-11",
+      "label": "November 2026",
+      "short_label": "Nov 26",
+      "year": 2026,
+      "month": 11,
+      "yoy": 3.01,
+      "delta": -0.22
+    },
+    "previous": {
+      "ym": "2026-10",
+      "label": "Oktober 2026",
+      "short_label": "Okt 26",
+      "year": 2026,
+      "month": 10,
+      "yoy": 3.23,
+      "delta": -0.05
+    },
+    "series": [
+      {
+        "ym": "2024-01",
+        "label": "Januari 2024",
+        "short_label": "Jan 24",
+        "year": 2024,
+        "month": 1,
+        "yoy": 2.57,
+        "delta": -0.04
+      },
+      {
+        "ym": "2024-02",
+        "label": "Februari 2024",
+        "short_label": "Feb 24",
+        "year": 2024,
+        "month": 2,
+        "yoy": 2.75,
+        "delta": 0.18
+      },
+      {
+        "ym": "2024-03",
+        "label": "Maret 2024",
+        "short_label": "Mar 24",
+        "year": 2024,
+        "month": 3,
+        "yoy": 3.05,
+        "delta": 0.3
+      },
+      {
+        "ym": "2024-04",
+        "label": "April 2024",
+        "short_label": "Apr 24",
+        "year": 2024,
+        "month": 4,
+        "yoy": 3.0,
+        "delta": -0.05
+      },
+      {
+        "ym": "2024-05",
+        "label": "Mei 2024",
+        "short_label": "Mei 24",
+        "year": 2024,
+        "month": 5,
+        "yoy": 2.84,
+        "delta": -0.16
+      },
+      {
+        "ym": "2024-06",
+        "label": "Juni 2024",
+        "short_label": "Jun 24",
+        "year": 2024,
+        "month": 6,
+        "yoy": 2.51,
+        "delta": -0.33
+      },
+      {
+        "ym": "2024-07",
+        "label": "Juli 2024",
+        "short_label": "Jul 24",
+        "year": 2024,
+        "month": 7,
+        "yoy": 2.13,
+        "delta": -0.38
+      },
+      {
+        "ym": "2024-08",
+        "label": "Agustus 2024",
+        "short_label": "Agu 24",
+        "year": 2024,
+        "month": 8,
+        "yoy": 2.12,
+        "delta": -0.01
+      },
+      {
+        "ym": "2024-09",
+        "label": "September 2024",
+        "short_label": "Sep 24",
+        "year": 2024,
+        "month": 9,
+        "yoy": 1.84,
+        "delta": -0.28
+      },
+      {
+        "ym": "2024-10",
+        "label": "Oktober 2024",
+        "short_label": "Okt 24",
+        "year": 2024,
+        "month": 10,
+        "yoy": 1.71,
+        "delta": -0.13
+      },
+      {
+        "ym": "2024-11",
+        "label": "November 2024",
+        "short_label": "Nov 24",
+        "year": 2024,
+        "month": 11,
+        "yoy": 1.55,
+        "delta": -0.16
+      },
+      {
+        "ym": "2024-12",
+        "label": "Desember 2024",
+        "short_label": "Des 24",
+        "year": 2024,
+        "month": 12,
+        "yoy": 1.57,
+        "delta": 0.02
+      },
+      {
+        "ym": "2025-01",
+        "label": "Januari 2025",
+        "short_label": "Jan 25",
+        "year": 2025,
+        "month": 1,
+        "yoy": 0.76,
+        "delta": -0.81
+      },
+      {
+        "ym": "2025-02",
+        "label": "Februari 2025",
+        "short_label": "Feb 25",
+        "year": 2025,
+        "month": 2,
+        "yoy": -0.09,
+        "delta": -0.85
+      },
+      {
+        "ym": "2025-03",
+        "label": "Maret 2025",
+        "short_label": "Mar 25",
+        "year": 2025,
+        "month": 3,
+        "yoy": 1.03,
+        "delta": 1.12
+      },
+      {
+        "ym": "2025-04",
+        "label": "April 2025",
+        "short_label": "Apr 25",
+        "year": 2025,
+        "month": 4,
+        "yoy": 1.95,
+        "delta": 0.92
+      },
+      {
+        "ym": "2025-05",
+        "label": "Mei 2025",
+        "short_label": "Mei 25",
+        "year": 2025,
+        "month": 5,
+        "yoy": 1.6,
+        "delta": -0.35
+      },
+      {
+        "ym": "2025-06",
+        "label": "Juni 2025",
+        "short_label": "Jun 25",
+        "year": 2025,
+        "month": 6,
+        "yoy": 1.87,
+        "delta": 0.27
+      },
+      {
+        "ym": "2025-07",
+        "label": "Juli 2025",
+        "short_label": "Jul 25",
+        "year": 2025,
+        "month": 7,
+        "yoy": 2.37,
+        "delta": 0.5
+      },
+      {
+        "ym": "2025-08",
+        "label": "Agustus 2025",
+        "short_label": "Agu 25",
+        "year": 2025,
+        "month": 8,
+        "yoy": 2.31,
+        "delta": -0.06
+      },
+      {
+        "ym": "2025-09",
+        "label": "September 2025",
+        "short_label": "Sep 25",
+        "year": 2025,
+        "month": 9,
+        "yoy": 2.65,
+        "delta": 0.34
+      },
+      {
+        "ym": "2025-10",
+        "label": "Oktober 2025",
+        "short_label": "Okt 25",
+        "year": 2025,
+        "month": 10,
+        "yoy": 2.86,
+        "delta": 0.21
+      },
+      {
+        "ym": "2025-11",
+        "label": "November 2025",
+        "short_label": "Nov 25",
+        "year": 2025,
+        "month": 11,
+        "yoy": 2.72,
+        "delta": -0.14
+      },
+      {
+        "ym": "2025-12",
+        "label": "Desember 2025",
+        "short_label": "Des 25",
+        "year": 2025,
+        "month": 12,
+        "yoy": 2.92,
+        "delta": 0.2
+      },
+      {
+        "ym": "2026-01",
+        "label": "Januari 2026",
+        "short_label": "Jan 26",
+        "year": 2026,
+        "month": 1,
+        "yoy": 3.55,
+        "delta": 0.63
+      },
+      {
+        "ym": "2026-02",
+        "label": "Februari 2026",
+        "short_label": "Feb 26",
+        "year": 2026,
+        "month": 2,
+        "yoy": 4.76,
+        "delta": 1.21
+      },
+      {
+        "ym": "2026-03",
+        "label": "Maret 2026",
+        "short_label": "Mar 26",
+        "year": 2026,
+        "month": 3,
+        "yoy": 3.48,
+        "delta": -1.28
+      },
+      {
+        "ym": "2026-04",
+        "label": "April 2026",
+        "short_label": "Apr 26",
+        "year": 2026,
+        "month": 4,
+        "yoy": 2.42,
+        "delta": -1.06
+      },
+      {
+        "ym": "2026-05",
+        "label": "Mei 2026",
+        "short_label": "Mei 26",
+        "year": 2026,
+        "month": 5,
+        "yoy": 3.08,
+        "delta": 0.66
+      },
+      {
+        "ym": "2026-06",
+        "label": "Juni 2026",
+        "short_label": "Jun 26",
+        "year": 2026,
+        "month": 6,
+        "yoy": 3.34,
+        "delta": 0.26
+      },
+      {
+        "ym": "2026-07",
+        "label": "Juli 2026",
+        "short_label": "Jul 26",
+        "year": 2026,
+        "month": 7,
+        "yoy": 2.88,
+        "delta": -0.46
+      },
+      {
+        "ym": "2026-08",
+        "label": "Agustus 2026",
+        "short_label": "Agu 26",
+        "year": 2026,
+        "month": 8,
+        "yoy": 3.19,
+        "delta": 0.31
+      },
+      {
+        "ym": "2026-09",
+        "label": "September 2026",
+        "short_label": "Sep 26",
+        "year": 2026,
+        "month": 9,
+        "yoy": 3.28,
+        "delta": 0.09
+      },
+      {
+        "ym": "2026-10",
+        "label": "Oktober 2026",
+        "short_label": "Okt 26",
+        "year": 2026,
+        "month": 10,
+        "yoy": 3.23,
+        "delta": -0.05
+      },
+      {
+        "ym": "2026-11",
+        "label": "November 2026",
+        "short_label": "Nov 26",
+        "year": 2026,
+        "month": 11,
+        "yoy": 3.01,
+        "delta": -0.22
+      }
+    ]
+  },
+  "jisdor": {
+    "name": "Jakarta Interbank Spot Dollar Rate (JISDOR)",
+    "unit": "Rp/USD",
+    "source_url": "https://www.bi.go.id/id/statistik/informasi-kurs/jisdor/default.aspx",
+    "count": 704,
+    "latest": {
+      "date": "2026-12-14",
+      "label": "14 Desember 2026",
+      "short_label": "14 Des 2026",
+      "year": 2026,
+      "rate": 18421.0,
+      "delta": -2.0,
+      "delta_pct": -0.01
+    },
+    "previous": {
+      "date": "2026-12-11",
+      "label": "11 Desember 2026",
+      "short_label": "11 Des 2026",
+      "year": 2026,
+      "rate": 18423.0,
+      "delta": 36.0,
+      "delta_pct": 0.2
+    },
+    "series": [
+      {
+        "date": "2024-01-02",
+        "label": "2 Januari 2024",
+        "short_label": "2 Jan 2024",
+        "year": 2024,
+        "rate": 15473.0,
+        "delta": 0.0,
+        "delta_pct": 0.0
+      },
+      {
+        "date": "2024-01-03",
+        "label": "3 Januari 2024",
+        "short_label": "3 Jan 2024",
+        "year": 2024,
+        "rate": 15495.0,
+        "delta": 22.0,
+        "delta_pct": 0.14
+      },
+      {
+        "date": "2024-01-04",
+        "label": "4 Januari 2024",
+        "short_label": "4 Jan 2024",
+        "year": 2024,
+        "rate": 15525.0,
+        "delta": 30.0,
+        "delta_pct": 0.19
+      },
+      {
+        "date": "2024-01-05",
+        "label": "5 Januari 2024",
+        "short_label": "5 Jan 2024",
+        "year": 2024,
+        "rate": 15518.0,
+        "delta": -7.0,
+        "delta_pct": -0.05
+      },
+      {
+        "date": "2024-01-08",
+        "label": "8 Januari 2024",
+        "short_label": "8 Jan 2024",
+        "year": 2024,
+        "rate": 15522.0,
+        "delta": 4.0,
+        "delta_pct": 0.03
+      },
+      {
+        "date": "2024-01-09",
+        "label": "9 Januari 2024",
+        "short_label": "9 Jan 2024",
+        "year": 2024,
+        "rate": 15518.0,
+        "delta": -4.0,
+        "delta_pct": -0.03
+      },
+      {
+        "date": "2024-01-10",
+        "label": "10 Januari 2024",
+        "short_label": "10 Jan 2024",
+        "year": 2024,
+        "rate": 15568.0,
+        "delta": 50.0,
+        "delta_pct": 0.32
+      },
+      {
+        "date": "2024-01-11",
+        "label": "11 Januari 2024",
+        "short_label": "11 Jan 2024",
+        "year": 2024,
+        "rate": 15558.0,
+        "delta": -10.0,
+        "delta_pct": -0.06
+      },
+      {
+        "date": "2024-01-12",
+        "label": "12 Januari 2024",
+        "short_label": "12 Jan 2024",
+        "year": 2024,
+        "rate": 15559.0,
+        "delta": 1.0,
+        "delta_pct": 0.01
+      },
+      {
+        "date": "2024-01-15",
+        "label": "15 Januari 2024",
+        "short_label": "15 Jan 2024",
+        "year": 2024,
+        "rate": 15555.0,
+        "delta": -4.0,
+        "delta_pct": -0.03
+      },
+      {
+        "date": "2024-01-16",
+        "label": "16 Januari 2024",
+        "short_label": "16 Jan 2024",
+        "year": 2024,
+        "rate": 15592.0,
+        "delta": 37.0,
+        "delta_pct": 0.24
+      },
+      {
+        "date": "2024-01-17",
+        "label": "17 Januari 2024",
+        "short_label": "17 Jan 2024",
+        "year": 2024,
+        "rate": 15639.0,
+        "delta": 47.0,
+        "delta_pct": 0.3
+      },
+      {
+        "date": "2024-01-18",
+        "label": "18 Januari 2024",
+        "short_label": "18 Jan 2024",
+        "year": 2024,
+        "rate": 15630.0,
+        "delta": -9.0,
+        "delta_pct": -0.06
+      },
+      {
+        "date": "2024-01-19",
+        "label": "19 Januari 2024",
+        "short_label": "19 Jan 2024",
+        "year": 2024,
+        "rate": 15628.0,
+        "delta": -2.0,
+        "delta_pct": -0.01
+      },
+      {
+        "date": "2024-01-22",
+        "label": "22 Januari 2024",
+        "short_label": "22 Jan 2024",
+        "year": 2024,
+        "rate": 15627.0,
+        "delta": -1.0,
+        "delta_pct": -0.01
+      },
+      {
+        "date": "2024-01-23",
+        "label": "23 Januari 2024",
+        "short_label": "23 Jan 2024",
+        "year": 2024,
+        "rate": 15656.0,
+        "delta": 29.0,
+        "delta_pct": 0.19
+      },
+      {
+        "date": "2024-01-24",
+        "label": "24 Januari 2024",
+        "short_label": "24 Jan 2024",
+        "year": 2024,
+        "rate": 15719.0,
+        "delta": 63.0,
+        "delta_pct": 0.4
+      },
+      {
+        "date": "2024-01-25",
+        "label": "25 Januari 2024",
+        "short_label": "25 Jan 2024",
+        "year": 2024,
+        "rate": 15767.0,
+        "delta": 48.0,
+        "delta_pct": 0.31
+      },
+      {
+        "date": "2024-01-26",
+        "label": "26 Januari 2024",
+        "short_label": "26 Jan 2024",
+        "year": 2024,
+        "rate": 15829.0,
+        "delta": 62.0,
+        "delta_pct": 0.39
+      },
+      {
+        "date": "2024-01-29",
+        "label": "29 Januari 2024",
+        "short_label": "29 Jan 2024",
+        "year": 2024,
+        "rate": 15825.0,
+        "delta": -4.0,
+        "delta_pct": -0.03
+      },
+      {
+        "date": "2024-01-30",
+        "label": "30 Januari 2024",
+        "short_label": "30 Jan 2024",
+        "year": 2024,
+        "rate": 15796.0,
+        "delta": -29.0,
+        "delta_pct": -0.18
+      },
+      {
+        "date": "2024-01-31",
+        "label": "31 Januari 2024",
+        "short_label": "31 Jan 2024",
+        "year": 2024,
+        "rate": 15803.0,
+        "delta": 7.0,
+        "delta_pct": 0.04
+      },
+      {
+        "date": "2024-02-01",
+        "label": "1 Februari 2024",
+        "short_label": "1 Feb 2024",
+        "year": 2024,
+        "rate": 15775.0,
+        "delta": -28.0,
+        "delta_pct": -0.18
+      },
+      {
+        "date": "2024-02-02",
+        "label": "2 Februari 2024",
+        "short_label": "2 Feb 2024",
+        "year": 2024,
+        "rate": 15688.0,
+        "delta": -87.0,
+        "delta_pct": -0.55
+      },
+      {
+        "date": "2024-02-05",
+        "label": "5 Februari 2024",
+        "short_label": "5 Feb 2024",
+        "year": 2024,
+        "rate": 15705.0,
+        "delta": 17.0,
+        "delta_pct": 0.11
+      },
+      {
+        "date": "2024-02-06",
+        "label": "6 Februari 2024",
+        "short_label": "6 Feb 2024",
+        "year": 2024,
+        "rate": 15734.0,
+        "delta": 29.0,
+        "delta_pct": 0.18
+      },
+      {
+        "date": "2024-02-07",
+        "label": "7 Februari 2024",
+        "short_label": "7 Feb 2024",
+        "year": 2024,
+        "rate": 15685.0,
+        "delta": -49.0,
+        "delta_pct": -0.31
+      },
+      {
+        "date": "2024-02-12",
+        "label": "12 Februari 2024",
+        "short_label": "12 Feb 2024",
+        "year": 2024,
+        "rate": 15612.0,
+        "delta": -73.0,
+        "delta_pct": -0.47
+      },
+      {
+        "date": "2024-02-13",
+        "label": "13 Februari 2024",
+        "short_label": "13 Feb 2024",
+        "year": 2024,
+        "rate": 15585.0,
+        "delta": -27.0,
+        "delta_pct": -0.17
+      },
+      {
+        "date": "2024-02-15",
+        "label": "15 Februari 2024",
+        "short_label": "15 Feb 2024",
+        "year": 2024,
+        "rate": 15606.0,
+        "delta": 21.0,
+        "delta_pct": 0.13
+      },
+      {
+        "date": "2024-02-16",
+        "label": "16 Februari 2024",
+        "short_label": "16 Feb 2024",
+        "year": 2024,
+        "rate": 15654.0,
+        "delta": 48.0,
+        "delta_pct": 0.31
+      },
+      {
+        "date": "2024-02-19",
+        "label": "19 Februari 2024",
+        "short_label": "19 Feb 2024",
+        "year": 2024,
+        "rate": 15630.0,
+        "delta": -24.0,
+        "delta_pct": -0.15
+      },
+      {
+        "date": "2024-02-20",
+        "label": "20 Februari 2024",
+        "short_label": "20 Feb 2024",
+        "year": 2024,
+        "rate": 15659.0,
+        "delta": 29.0,
+        "delta_pct": 0.19
+      },
+      {
+        "date": "2024-02-21",
+        "label": "21 Februari 2024",
+        "short_label": "21 Feb 2024",
+        "year": 2024,
+        "rate": 15658.0,
+        "delta": -1.0,
+        "delta_pct": -0.01
+      },
+      {
+        "date": "2024-02-22",
+        "label": "22 Februari 2024",
+        "short_label": "22 Feb 2024",
+        "year": 2024,
+        "rate": 15630.0,
+        "delta": -28.0,
+        "delta_pct": -0.18
+      },
+      {
+        "date": "2024-02-23",
+        "label": "23 Februari 2024",
+        "short_label": "23 Feb 2024",
+        "year": 2024,
+        "rate": 15589.0,
+        "delta": -41.0,
+        "delta_pct": -0.26
+      },
+      {
+        "date": "2024-02-26",
+        "label": "26 Februari 2024",
+        "short_label": "26 Feb 2024",
+        "year": 2024,
+        "rate": 15635.0,
+        "delta": 46.0,
+        "delta_pct": 0.3
+      },
+      {
+        "date": "2024-02-27",
+        "label": "27 Februari 2024",
+        "short_label": "27 Feb 2024",
+        "year": 2024,
+        "rate": 15655.0,
+        "delta": 20.0,
+        "delta_pct": 0.13
+      },
+      {
+        "date": "2024-02-28",
+        "label": "28 Februari 2024",
+        "short_label": "28 Feb 2024",
+        "year": 2024,
+        "rate": 15673.0,
+        "delta": 18.0,
+        "delta_pct": 0.11
+      },
+      {
+        "date": "2024-02-29",
+        "label": "29 Februari 2024",
+        "short_label": "29 Feb 2024",
+        "year": 2024,
+        "rate": 15715.0,
+        "delta": 42.0,
+        "delta_pct": 0.27
+      },
+      {
+        "date": "2024-03-01",
+        "label": "1 Maret 2024",
+        "short_label": "1 Mar 2024",
+        "year": 2024,
+        "rate": 15696.0,
+        "delta": -19.0,
+        "delta_pct": -0.12
+      },
+      {
+        "date": "2024-03-04",
+        "label": "4 Maret 2024",
+        "short_label": "4 Mar 2024",
+        "year": 2024,
+        "rate": 15723.0,
+        "delta": 27.0,
+        "delta_pct": 0.17
+      },
+      {
+        "date": "2024-03-05",
+        "label": "5 Maret 2024",
+        "short_label": "5 Mar 2024",
+        "year": 2024,
+        "rate": 15756.0,
+        "delta": 33.0,
+        "delta_pct": 0.21
+      },
+      {
+        "date": "2024-03-06",
+        "label": "6 Maret 2024",
+        "short_label": "6 Mar 2024",
+        "year": 2024,
+        "rate": 15723.0,
+        "delta": -33.0,
+        "delta_pct": -0.21
+      },
+      {
+        "date": "2024-03-07",
+        "label": "7 Maret 2024",
+        "short_label": "7 Mar 2024",
+        "year": 2024,
+        "rate": 15658.0,
+        "delta": -65.0,
+        "delta_pct": -0.41
+      },
+      {
+        "date": "2024-03-08",
+        "label": "8 Maret 2024",
+        "short_label": "8 Mar 2024",
+        "year": 2024,
+        "rate": 15603.0,
+        "delta": -55.0,
+        "delta_pct": -0.35
+      },
+      {
+        "date": "2024-03-13",
+        "label": "13 Maret 2024",
+        "short_label": "13 Mar 2024",
+        "year": 2024,
+        "rate": 15576.0,
+        "delta": -27.0,
+        "delta_pct": -0.17
+      },
+      {
+        "date": "2024-03-14",
+        "label": "14 Maret 2024",
+        "short_label": "14 Mar 2024",
+        "year": 2024,
+        "rate": 15582.0,
+        "delta": 6.0,
+        "delta_pct": 0.04
+      },
+      {
+        "date": "2024-03-15",
+        "label": "15 Maret 2024",
+        "short_label": "15 Mar 2024",
+        "year": 2024,
+        "rate": 15624.0,
+        "delta": 42.0,
+        "delta_pct": 0.27
+      },
+      {
+        "date": "2024-03-18",
+        "label": "18 Maret 2024",
+        "short_label": "18 Mar 2024",
+        "year": 2024,
+        "rate": 15672.0,
+        "delta": 48.0,
+        "delta_pct": 0.31
+      },
+      {
+        "date": "2024-03-19",
+        "label": "19 Maret 2024",
+        "short_label": "19 Mar 2024",
+        "year": 2024,
+        "rate": 15712.0,
+        "delta": 40.0,
+        "delta_pct": 0.26
+      },
+      {
+        "date": "2024-03-20",
+        "label": "20 Maret 2024",
+        "short_label": "20 Mar 2024",
+        "year": 2024,
+        "rate": 15727.0,
+        "delta": 15.0,
+        "delta_pct": 0.1
+      },
+      {
+        "date": "2024-03-21",
+        "label": "21 Maret 2024",
+        "short_label": "21 Mar 2024",
+        "year": 2024,
+        "rate": 15662.0,
+        "delta": -65.0,
+        "delta_pct": -0.41
+      },
+      {
+        "date": "2024-03-22",
+        "label": "22 Maret 2024",
+        "short_label": "22 Mar 2024",
+        "year": 2024,
+        "rate": 15773.0,
+        "delta": 111.0,
+        "delta_pct": 0.71
+      },
+      {
+        "date": "2024-03-25",
+        "label": "25 Maret 2024",
+        "short_label": "25 Mar 2024",
+        "year": 2024,
+        "rate": 15795.0,
+        "delta": 22.0,
+        "delta_pct": 0.14
+      },
+      {
+        "date": "2024-03-26",
+        "label": "26 Maret 2024",
+        "short_label": "26 Mar 2024",
+        "year": 2024,
+        "rate": 15797.0,
+        "delta": 2.0,
+        "delta_pct": 0.01
+      },
+      {
+        "date": "2024-03-27",
+        "label": "27 Maret 2024",
+        "short_label": "27 Mar 2024",
+        "year": 2024,
+        "rate": 15853.0,
+        "delta": 56.0,
+        "delta_pct": 0.35
+      },
+      {
+        "date": "2024-03-28",
+        "label": "28 Maret 2024",
+        "short_label": "28 Mar 2024",
+        "year": 2024,
+        "rate": 15873.0,
+        "delta": 20.0,
+        "delta_pct": 0.13
+      },
+      {
+        "date": "2024-04-01",
+        "label": "1 April 2024",
+        "short_label": "1 Apr 2024",
+        "year": 2024,
+        "rate": 15909.0,
+        "delta": 36.0,
+        "delta_pct": 0.23
+      },
+      {
+        "date": "2024-04-02",
+        "label": "2 April 2024",
+        "short_label": "2 Apr 2024",
+        "year": 2024,
+        "rate": 15934.0,
+        "delta": 25.0,
+        "delta_pct": 0.16
+      },
+      {
+        "date": "2024-04-03",
+        "label": "3 April 2024",
+        "short_label": "3 Apr 2024",
+        "year": 2024,
+        "rate": 15923.0,
+        "delta": -11.0,
+        "delta_pct": -0.07
+      },
+      {
+        "date": "2024-04-04",
+        "label": "4 April 2024",
+        "short_label": "4 Apr 2024",
+        "year": 2024,
+        "rate": 15907.0,
+        "delta": -16.0,
+        "delta_pct": -0.1
+      },
+      {
+        "date": "2024-04-05",
+        "label": "5 April 2024",
+        "short_label": "5 Apr 2024",
+        "year": 2024,
+        "rate": 15873.0,
+        "delta": -34.0,
+        "delta_pct": -0.21
+      },
+      {
+        "date": "2024-04-16",
+        "label": "16 April 2024",
+        "short_label": "16 Apr 2024",
+        "year": 2024,
+        "rate": 16176.0,
+        "delta": 303.0,
+        "delta_pct": 1.91
+      },
+      {
+        "date": "2024-04-17",
+        "label": "17 April 2024",
+        "short_label": "17 Apr 2024",
+        "year": 2024,
+        "rate": 16240.0,
+        "delta": 64.0,
+        "delta_pct": 0.4
+      },
+      {
+        "date": "2024-04-18",
+        "label": "18 April 2024",
+        "short_label": "18 Apr 2024",
+        "year": 2024,
+        "rate": 16177.0,
+        "delta": -63.0,
+        "delta_pct": -0.39
+      },
+      {
+        "date": "2024-04-19",
+        "label": "19 April 2024",
+        "short_label": "19 Apr 2024",
+        "year": 2024,
+        "rate": 16280.0,
+        "delta": 103.0,
+        "delta_pct": 0.64
+      },
+      {
+        "date": "2024-04-22",
+        "label": "22 April 2024",
+        "short_label": "22 Apr 2024",
+        "year": 2024,
+        "rate": 16224.0,
+        "delta": -56.0,
+        "delta_pct": -0.34
+      },
+      {
+        "date": "2024-04-23",
+        "label": "23 April 2024",
+        "short_label": "23 Apr 2024",
+        "year": 2024,
+        "rate": 16244.0,
+        "delta": 20.0,
+        "delta_pct": 0.12
+      },
+      {
+        "date": "2024-04-24",
+        "label": "24 April 2024",
+        "short_label": "24 Apr 2024",
+        "year": 2024,
+        "rate": 16161.0,
+        "delta": -83.0,
+        "delta_pct": -0.51
+      },
+      {
+        "date": "2024-04-25",
+        "label": "25 April 2024",
+        "short_label": "25 Apr 2024",
+        "year": 2024,
+        "rate": 16208.0,
+        "delta": 47.0,
+        "delta_pct": 0.29
+      },
+      {
+        "date": "2024-04-26",
+        "label": "26 April 2024",
+        "short_label": "26 Apr 2024",
+        "year": 2024,
+        "rate": 16222.0,
+        "delta": 14.0,
+        "delta_pct": 0.09
+      },
+      {
+        "date": "2024-04-29",
+        "label": "29 April 2024",
+        "short_label": "29 Apr 2024",
+        "year": 2024,
+        "rate": 16249.0,
+        "delta": 27.0,
+        "delta_pct": 0.17
+      },
+      {
+        "date": "2024-04-30",
+        "label": "30 April 2024",
+        "short_label": "30 Apr 2024",
+        "year": 2024,
+        "rate": 16276.0,
+        "delta": 27.0,
+        "delta_pct": 0.17
+      },
+      {
+        "date": "2024-05-02",
+        "label": "2 Mei 2024",
+        "short_label": "2 Mei 2024",
+        "year": 2024,
+        "rate": 16202.0,
+        "delta": -74.0,
+        "delta_pct": -0.45
+      },
+      {
+        "date": "2024-05-03",
+        "label": "3 Mei 2024",
+        "short_label": "3 Mei 2024",
+        "year": 2024,
+        "rate": 16094.0,
+        "delta": -108.0,
+        "delta_pct": -0.67
+      },
+      {
+        "date": "2024-05-06",
+        "label": "6 Mei 2024",
+        "short_label": "6 Mei 2024",
+        "year": 2024,
+        "rate": 16025.0,
+        "delta": -69.0,
+        "delta_pct": -0.43
+      },
+      {
+        "date": "2024-05-07",
+        "label": "7 Mei 2024",
+        "short_label": "7 Mei 2024",
+        "year": 2024,
+        "rate": 16054.0,
+        "delta": 29.0,
+        "delta_pct": 0.18
+      },
+      {
+        "date": "2024-05-08",
+        "label": "8 Mei 2024",
+        "short_label": "8 Mei 2024",
+        "year": 2024,
+        "rate": 16081.0,
+        "delta": 27.0,
+        "delta_pct": 0.17
+      },
+      {
+        "date": "2024-05-13",
+        "label": "13 Mei 2024",
+        "short_label": "13 Mei 2024",
+        "year": 2024,
+        "rate": 16085.0,
+        "delta": 4.0,
+        "delta_pct": 0.02
+      },
+      {
+        "date": "2024-05-14",
+        "label": "14 Mei 2024",
+        "short_label": "14 Mei 2024",
+        "year": 2024,
+        "rate": 16131.0,
+        "delta": 46.0,
+        "delta_pct": 0.29
+      },
+      {
+        "date": "2024-05-15",
+        "label": "15 Mei 2024",
+        "short_label": "15 Mei 2024",
+        "year": 2024,
+        "rate": 16070.0,
+        "delta": -61.0,
+        "delta_pct": -0.38
+      },
+      {
+        "date": "2024-05-16",
+        "label": "16 Mei 2024",
+        "short_label": "16 Mei 2024",
+        "year": 2024,
+        "rate": 15944.0,
+        "delta": -126.0,
+        "delta_pct": -0.78
+      },
+      {
+        "date": "2024-05-17",
+        "label": "17 Mei 2024",
+        "short_label": "17 Mei 2024",
+        "year": 2024,
+        "rate": 15978.0,
+        "delta": 34.0,
+        "delta_pct": 0.21
+      },
+      {
+        "date": "2024-05-20",
+        "label": "20 Mei 2024",
+        "short_label": "20 Mei 2024",
+        "year": 2024,
+        "rate": 15980.0,
+        "delta": 2.0,
+        "delta_pct": 0.01
+      },
+      {
+        "date": "2024-05-21",
+        "label": "21 Mei 2024",
+        "short_label": "21 Mei 2024",
+        "year": 2024,
+        "rate": 16024.0,
+        "delta": 44.0,
+        "delta_pct": 0.28
+      },
+      {
+        "date": "2024-05-22",
+        "label": "22 Mei 2024",
+        "short_label": "22 Mei 2024",
+        "year": 2024,
+        "rate": 15995.0,
+        "delta": -29.0,
+        "delta_pct": -0.18
+      },
+      {
+        "date": "2024-05-27",
+        "label": "27 Mei 2024",
+        "short_label": "27 Mei 2024",
+        "year": 2024,
+        "rate": 16064.0,
+        "delta": 69.0,
+        "delta_pct": 0.43
+      },
+      {
+        "date": "2024-05-28",
+        "label": "28 Mei 2024",
+        "short_label": "28 Mei 2024",
+        "year": 2024,
+        "rate": 16095.0,
+        "delta": 31.0,
+        "delta_pct": 0.19
+      },
+      {
+        "date": "2024-05-29",
+        "label": "29 Mei 2024",
+        "short_label": "29 Mei 2024",
+        "year": 2024,
+        "rate": 16160.0,
+        "delta": 65.0,
+        "delta_pct": 0.4
+      },
+      {
+        "date": "2024-05-30",
+        "label": "30 Mei 2024",
+        "short_label": "30 Mei 2024",
+        "year": 2024,
+        "rate": 16253.0,
+        "delta": 93.0,
+        "delta_pct": 0.58
+      },
+      {
+        "date": "2024-05-31",
+        "label": "31 Mei 2024",
+        "short_label": "31 Mei 2024",
+        "year": 2024,
+        "rate": 16251.0,
+        "delta": -2.0,
+        "delta_pct": -0.01
+      },
+      {
+        "date": "2024-06-03",
+        "label": "3 Juni 2024",
+        "short_label": "3 Jun 2024",
+        "year": 2024,
+        "rate": 16225.0,
+        "delta": -26.0,
+        "delta_pct": -0.16
+      },
+      {
+        "date": "2024-06-04",
+        "label": "4 Juni 2024",
+        "short_label": "4 Jun 2024",
+        "year": 2024,
+        "rate": 16220.0,
+        "delta": -5.0,
+        "delta_pct": -0.03
+      },
+      {
+        "date": "2024-06-05",
+        "label": "5 Juni 2024",
+        "short_label": "5 Jun 2024",
+        "year": 2024,
+        "rate": 16282.0,
+        "delta": 62.0,
+        "delta_pct": 0.38
+      },
+      {
+        "date": "2024-06-06",
+        "label": "6 Juni 2024",
+        "short_label": "6 Jun 2024",
+        "year": 2024,
+        "rate": 16279.0,
+        "delta": -3.0,
+        "delta_pct": -0.02
+      },
+      {
+        "date": "2024-06-07",
+        "label": "7 Juni 2024",
+        "short_label": "7 Jun 2024",
+        "year": 2024,
+        "rate": 16218.0,
+        "delta": -61.0,
+        "delta_pct": -0.37
+      },
+      {
+        "date": "2024-06-10",
+        "label": "10 Juni 2024",
+        "short_label": "10 Jun 2024",
+        "year": 2024,
+        "rate": 16290.0,
+        "delta": 72.0,
+        "delta_pct": 0.44
+      },
+      {
+        "date": "2024-06-11",
+        "label": "11 Juni 2024",
+        "short_label": "11 Jun 2024",
+        "year": 2024,
+        "rate": 16295.0,
+        "delta": 5.0,
+        "delta_pct": 0.03
+      },
+      {
+        "date": "2024-06-12",
+        "label": "12 Juni 2024",
+        "short_label": "12 Jun 2024",
+        "year": 2024,
+        "rate": 16297.0,
+        "delta": 2.0,
+        "delta_pct": 0.01
+      },
+      {
+        "date": "2024-06-13",
+        "label": "13 Juni 2024",
+        "short_label": "13 Jun 2024",
+        "year": 2024,
+        "rate": 16286.0,
+        "delta": -11.0,
+        "delta_pct": -0.07
+      },
+      {
+        "date": "2024-06-14",
+        "label": "14 Juni 2024",
+        "short_label": "14 Jun 2024",
+        "year": 2024,
+        "rate": 16374.0,
+        "delta": 88.0,
+        "delta_pct": 0.54
+      },
+      {
+        "date": "2024-06-19",
+        "label": "19 Juni 2024",
+        "short_label": "19 Jun 2024",
+        "year": 2024,
+        "rate": 16368.0,
+        "delta": -6.0,
+        "delta_pct": -0.04
+      },
+      {
+        "date": "2024-06-20",
+        "label": "20 Juni 2024",
+        "short_label": "20 Jun 2024",
+        "year": 2024,
+        "rate": 16420.0,
+        "delta": 52.0,
+        "delta_pct": 0.32
+      },
+      {
+        "date": "2024-06-21",
+        "label": "21 Juni 2024",
+        "short_label": "21 Jun 2024",
+        "year": 2024,
+        "rate": 16458.0,
+        "delta": 38.0,
+        "delta_pct": 0.23
+      },
+      {
+        "date": "2024-06-24",
+        "label": "24 Juni 2024",
+        "short_label": "24 Jun 2024",
+        "year": 2024,
+        "rate": 16431.0,
+        "delta": -27.0,
+        "delta_pct": -0.16
+      },
+      {
+        "date": "2024-06-25",
+        "label": "25 Juni 2024",
+        "short_label": "25 Jun 2024",
+        "year": 2024,
+        "rate": 16379.0,
+        "delta": -52.0,
+        "delta_pct": -0.32
+      },
+      {
+        "date": "2024-06-26",
+        "label": "26 Juni 2024",
+        "short_label": "26 Jun 2024",
+        "year": 2024,
+        "rate": 16435.0,
+        "delta": 56.0,
+        "delta_pct": 0.34
+      },
+      {
+        "date": "2024-06-27",
+        "label": "27 Juni 2024",
+        "short_label": "27 Jun 2024",
+        "year": 2024,
+        "rate": 16421.0,
+        "delta": -14.0,
+        "delta_pct": -0.09
+      },
+      {
+        "date": "2024-06-28",
+        "label": "28 Juni 2024",
+        "short_label": "28 Jun 2024",
+        "year": 2024,
+        "rate": 16394.0,
+        "delta": -27.0,
+        "delta_pct": -0.16
+      },
+      {
+        "date": "2024-07-01",
+        "label": "1 Juli 2024",
+        "short_label": "1 Jul 2024",
+        "year": 2024,
+        "rate": 16355.0,
+        "delta": -39.0,
+        "delta_pct": -0.24
+      },
+      {
+        "date": "2024-07-02",
+        "label": "2 Juli 2024",
+        "short_label": "2 Jul 2024",
+        "year": 2024,
+        "rate": 16384.0,
+        "delta": 29.0,
+        "delta_pct": 0.18
+      },
+      {
+        "date": "2024-07-03",
+        "label": "3 Juli 2024",
+        "short_label": "3 Jul 2024",
+        "year": 2024,
+        "rate": 16387.0,
+        "delta": 3.0,
+        "delta_pct": 0.02
+      },
+      {
+        "date": "2024-07-04",
+        "label": "4 Juli 2024",
+        "short_label": "4 Jul 2024",
+        "year": 2024,
+        "rate": 16341.0,
+        "delta": -46.0,
+        "delta_pct": -0.28
+      },
+      {
+        "date": "2024-07-05",
+        "label": "5 Juli 2024",
+        "short_label": "5 Jul 2024",
+        "year": 2024,
+        "rate": 16312.0,
+        "delta": -29.0,
+        "delta_pct": -0.18
+      },
+      {
+        "date": "2024-07-08",
+        "label": "8 Juli 2024",
+        "short_label": "8 Jul 2024",
+        "year": 2024,
+        "rate": 16265.0,
+        "delta": -47.0,
+        "delta_pct": -0.29
+      },
+      {
+        "date": "2024-07-09",
+        "label": "9 Juli 2024",
+        "short_label": "9 Jul 2024",
+        "year": 2024,
+        "rate": 16281.0,
+        "delta": 16.0,
+        "delta_pct": 0.1
+      },
+      {
+        "date": "2024-07-10",
+        "label": "10 Juli 2024",
+        "short_label": "10 Jul 2024",
+        "year": 2024,
+        "rate": 16256.0,
+        "delta": -25.0,
+        "delta_pct": -0.15
+      },
+      {
+        "date": "2024-07-11",
+        "label": "11 Juli 2024",
+        "short_label": "11 Jul 2024",
+        "year": 2024,
+        "rate": 16200.0,
+        "delta": -56.0,
+        "delta_pct": -0.34
+      },
+      {
+        "date": "2024-07-12",
+        "label": "12 Juli 2024",
+        "short_label": "12 Jul 2024",
+        "year": 2024,
+        "rate": 16154.0,
+        "delta": -46.0,
+        "delta_pct": -0.28
+      },
+      {
+        "date": "2024-07-15",
+        "label": "15 Juli 2024",
+        "short_label": "15 Jul 2024",
+        "year": 2024,
+        "rate": 16174.0,
+        "delta": 20.0,
+        "delta_pct": 0.12
+      },
+      {
+        "date": "2024-07-16",
+        "label": "16 Juli 2024",
+        "short_label": "16 Jul 2024",
+        "year": 2024,
+        "rate": 16203.0,
+        "delta": 29.0,
+        "delta_pct": 0.18
+      },
+      {
+        "date": "2024-07-17",
+        "label": "17 Juli 2024",
+        "short_label": "17 Jul 2024",
+        "year": 2024,
+        "rate": 16129.0,
+        "delta": -74.0,
+        "delta_pct": -0.46
+      },
+      {
+        "date": "2024-07-18",
+        "label": "18 Juli 2024",
+        "short_label": "18 Jul 2024",
+        "year": 2024,
+        "rate": 16160.0,
+        "delta": 31.0,
+        "delta_pct": 0.19
+      },
+      {
+        "date": "2024-07-19",
+        "label": "19 Juli 2024",
+        "short_label": "19 Jul 2024",
+        "year": 2024,
+        "rate": 16199.0,
+        "delta": 39.0,
+        "delta_pct": 0.24
+      },
+      {
+        "date": "2024-07-22",
+        "label": "22 Juli 2024",
+        "short_label": "22 Jul 2024",
+        "year": 2024,
+        "rate": 16228.0,
+        "delta": 29.0,
+        "delta_pct": 0.18
+      },
+      {
+        "date": "2024-07-23",
+        "label": "23 Juli 2024",
+        "short_label": "23 Jul 2024",
+        "year": 2024,
+        "rate": 16204.0,
+        "delta": -24.0,
+        "delta_pct": -0.15
+      },
+      {
+        "date": "2024-07-24",
+        "label": "24 Juli 2024",
+        "short_label": "24 Jul 2024",
+        "year": 2024,
+        "rate": 16224.0,
+        "delta": 20.0,
+        "delta_pct": 0.12
+      },
+      {
+        "date": "2024-07-25",
+        "label": "25 Juli 2024",
+        "short_label": "25 Jul 2024",
+        "year": 2024,
+        "rate": 16268.0,
+        "delta": 44.0,
+        "delta_pct": 0.27
+      },
+      {
+        "date": "2024-07-26",
+        "label": "26 Juli 2024",
+        "short_label": "26 Jul 2024",
+        "year": 2024,
+        "rate": 16294.0,
+        "delta": 26.0,
+        "delta_pct": 0.16
+      },
+      {
+        "date": "2024-07-29",
+        "label": "29 Juli 2024",
+        "short_label": "29 Jul 2024",
+        "year": 2024,
+        "rate": 16286.0,
+        "delta": -8.0,
+        "delta_pct": -0.05
+      },
+      {
+        "date": "2024-07-30",
+        "label": "30 Juli 2024",
+        "short_label": "30 Jul 2024",
+        "year": 2024,
+        "rate": 16320.0,
+        "delta": 34.0,
+        "delta_pct": 0.21
+      },
+      {
+        "date": "2024-07-31",
+        "label": "31 Juli 2024",
+        "short_label": "31 Jul 2024",
+        "year": 2024,
+        "rate": 16294.0,
+        "delta": -26.0,
+        "delta_pct": -0.16
+      },
+      {
+        "date": "2024-08-01",
+        "label": "1 Agustus 2024",
+        "short_label": "1 Agu 2024",
+        "year": 2024,
+        "rate": 16243.0,
+        "delta": -51.0,
+        "delta_pct": -0.31
+      },
+      {
+        "date": "2024-08-02",
+        "label": "2 Agustus 2024",
+        "short_label": "2 Agu 2024",
+        "year": 2024,
+        "rate": 16234.0,
+        "delta": -9.0,
+        "delta_pct": -0.06
+      },
+      {
+        "date": "2024-08-05",
+        "label": "5 Agustus 2024",
+        "short_label": "5 Agu 2024",
+        "year": 2024,
+        "rate": 16154.0,
+        "delta": -80.0,
+        "delta_pct": -0.49
+      },
+      {
+        "date": "2024-08-06",
+        "label": "6 Agustus 2024",
+        "short_label": "6 Agu 2024",
+        "year": 2024,
+        "rate": 16183.0,
+        "delta": 29.0,
+        "delta_pct": 0.18
+      },
+      {
+        "date": "2024-08-07",
+        "label": "7 Agustus 2024",
+        "short_label": "7 Agu 2024",
+        "year": 2024,
+        "rate": 16100.0,
+        "delta": -83.0,
+        "delta_pct": -0.51
+      },
+      {
+        "date": "2024-08-08",
+        "label": "8 Agustus 2024",
+        "short_label": "8 Agu 2024",
+        "year": 2024,
+        "rate": 15952.0,
+        "delta": -148.0,
+        "delta_pct": -0.92
+      },
+      {
+        "date": "2024-08-09",
+        "label": "9 Agustus 2024",
+        "short_label": "9 Agu 2024",
+        "year": 2024,
+        "rate": 15914.0,
+        "delta": -38.0,
+        "delta_pct": -0.24
+      },
+      {
+        "date": "2024-08-12",
+        "label": "12 Agustus 2024",
+        "short_label": "12 Agu 2024",
+        "year": 2024,
+        "rate": 15963.0,
+        "delta": 49.0,
+        "delta_pct": 0.31
+      },
+      {
+        "date": "2024-08-13",
+        "label": "13 Agustus 2024",
+        "short_label": "13 Agu 2024",
+        "year": 2024,
+        "rate": 15885.0,
+        "delta": -78.0,
+        "delta_pct": -0.49
+      },
+      {
+        "date": "2024-08-14",
+        "label": "14 Agustus 2024",
+        "short_label": "14 Agu 2024",
+        "year": 2024,
+        "rate": 15691.0,
+        "delta": -194.0,
+        "delta_pct": -1.22
+      },
+      {
+        "date": "2024-08-15",
+        "label": "15 Agustus 2024",
+        "short_label": "15 Agu 2024",
+        "year": 2024,
+        "rate": 15687.0,
+        "delta": -4.0,
+        "delta_pct": -0.03
+      },
+      {
+        "date": "2024-08-16",
+        "label": "16 Agustus 2024",
+        "short_label": "16 Agu 2024",
+        "year": 2024,
+        "rate": 15716.0,
+        "delta": 29.0,
+        "delta_pct": 0.18
+      },
+      {
+        "date": "2024-08-19",
+        "label": "19 Agustus 2024",
+        "short_label": "19 Agu 2024",
+        "year": 2024,
+        "rate": 15591.0,
+        "delta": -125.0,
+        "delta_pct": -0.8
+      },
+      {
+        "date": "2024-08-20",
+        "label": "20 Agustus 2024",
+        "short_label": "20 Agu 2024",
+        "year": 2024,
+        "rate": 15480.0,
+        "delta": -111.0,
+        "delta_pct": -0.71
+      },
+      {
+        "date": "2024-08-21",
+        "label": "21 Agustus 2024",
+        "short_label": "21 Agu 2024",
+        "year": 2024,
+        "rate": 15456.0,
+        "delta": -24.0,
+        "delta_pct": -0.16
+      },
+      {
+        "date": "2024-08-22",
+        "label": "22 Agustus 2024",
+        "short_label": "22 Agu 2024",
+        "year": 2024,
+        "rate": 15579.0,
+        "delta": 123.0,
+        "delta_pct": 0.8
+      },
+      {
+        "date": "2024-08-23",
+        "label": "23 Agustus 2024",
+        "short_label": "23 Agu 2024",
+        "year": 2024,
+        "rate": 15554.0,
+        "delta": -25.0,
+        "delta_pct": -0.16
+      },
+      {
+        "date": "2024-08-26",
+        "label": "26 Agustus 2024",
+        "short_label": "26 Agu 2024",
+        "year": 2024,
+        "rate": 15380.0,
+        "delta": -174.0,
+        "delta_pct": -1.12
+      },
+      {
+        "date": "2024-08-27",
+        "label": "27 Agustus 2024",
+        "short_label": "27 Agu 2024",
+        "year": 2024,
+        "rate": 15509.0,
+        "delta": 129.0,
+        "delta_pct": 0.84
+      },
+      {
+        "date": "2024-08-28",
+        "label": "28 Agustus 2024",
+        "short_label": "28 Agu 2024",
+        "year": 2024,
+        "rate": 15476.0,
+        "delta": -33.0,
+        "delta_pct": -0.21
+      },
+      {
+        "date": "2024-08-29",
+        "label": "29 Agustus 2024",
+        "short_label": "29 Agu 2024",
+        "year": 2024,
+        "rate": 15409.0,
+        "delta": -67.0,
+        "delta_pct": -0.43
+      },
+      {
+        "date": "2024-08-30",
+        "label": "30 Agustus 2024",
+        "short_label": "30 Agu 2024",
+        "year": 2024,
+        "rate": 15473.0,
+        "delta": 64.0,
+        "delta_pct": 0.42
+      },
+      {
+        "date": "2024-09-02",
+        "label": "2 September 2024",
+        "short_label": "2 Sep 2024",
+        "year": 2024,
+        "rate": 15536.0,
+        "delta": 63.0,
+        "delta_pct": 0.41
+      },
+      {
+        "date": "2024-09-03",
+        "label": "3 September 2024",
+        "short_label": "3 Sep 2024",
+        "year": 2024,
+        "rate": 15557.0,
+        "delta": 21.0,
+        "delta_pct": 0.14
+      },
+      {
+        "date": "2024-09-04",
+        "label": "4 September 2024",
+        "short_label": "4 Sep 2024",
+        "year": 2024,
+        "rate": 15490.0,
+        "delta": -67.0,
+        "delta_pct": -0.43
+      },
+      {
+        "date": "2024-09-05",
+        "label": "5 September 2024",
+        "short_label": "5 Sep 2024",
+        "year": 2024,
+        "rate": 15410.0,
+        "delta": -80.0,
+        "delta_pct": -0.52
+      },
+      {
+        "date": "2024-09-06",
+        "label": "6 September 2024",
+        "short_label": "6 Sep 2024",
+        "year": 2024,
+        "rate": 15372.0,
+        "delta": -38.0,
+        "delta_pct": -0.25
+      },
+      {
+        "date": "2024-09-09",
+        "label": "9 September 2024",
+        "short_label": "9 Sep 2024",
+        "year": 2024,
+        "rate": 15446.0,
+        "delta": 74.0,
+        "delta_pct": 0.48
+      },
+      {
+        "date": "2024-09-10",
+        "label": "10 September 2024",
+        "short_label": "10 Sep 2024",
+        "year": 2024,
+        "rate": 15447.0,
+        "delta": 1.0,
+        "delta_pct": 0.01
+      },
+      {
+        "date": "2024-09-11",
+        "label": "11 September 2024",
+        "short_label": "11 Sep 2024",
+        "year": 2024,
+        "rate": 15415.0,
+        "delta": -32.0,
+        "delta_pct": -0.21
+      },
+      {
+        "date": "2024-09-12",
+        "label": "12 September 2024",
+        "short_label": "12 Sep 2024",
+        "year": 2024,
+        "rate": 15421.0,
+        "delta": 6.0,
+        "delta_pct": 0.04
+      },
+      {
+        "date": "2024-09-13",
+        "label": "13 September 2024",
+        "short_label": "13 Sep 2024",
+        "year": 2024,
+        "rate": 15405.0,
+        "delta": -16.0,
+        "delta_pct": -0.1
+      },
+      {
+        "date": "2024-09-17",
+        "label": "17 September 2024",
+        "short_label": "17 Sep 2024",
+        "year": 2024,
+        "rate": 15338.0,
+        "delta": -67.0,
+        "delta_pct": -0.43
+      },
+      {
+        "date": "2024-09-18",
+        "label": "18 September 2024",
+        "short_label": "18 Sep 2024",
+        "year": 2024,
+        "rate": 15350.0,
+        "delta": 12.0,
+        "delta_pct": 0.08
+      },
+      {
+        "date": "2024-09-19",
+        "label": "19 September 2024",
+        "short_label": "19 Sep 2024",
+        "year": 2024,
+        "rate": 15287.0,
+        "delta": -63.0,
+        "delta_pct": -0.41
+      },
+      {
+        "date": "2024-09-20",
+        "label": "20 September 2024",
+        "short_label": "20 Sep 2024",
+        "year": 2024,
+        "rate": 15100.0,
+        "delta": -187.0,
+        "delta_pct": -1.22
+      },
+      {
+        "date": "2024-09-23",
+        "label": "23 September 2024",
+        "short_label": "23 Sep 2024",
+        "year": 2024,
+        "rate": 15191.0,
+        "delta": 91.0,
+        "delta_pct": 0.6
+      },
+      {
+        "date": "2024-09-24",
+        "label": "24 September 2024",
+        "short_label": "24 Sep 2024",
+        "year": 2024,
+        "rate": 15186.0,
+        "delta": -5.0,
+        "delta_pct": -0.03
+      },
+      {
+        "date": "2024-09-25",
+        "label": "25 September 2024",
+        "short_label": "25 Sep 2024",
+        "year": 2024,
+        "rate": 15092.0,
+        "delta": -94.0,
+        "delta_pct": -0.62
+      },
+      {
+        "date": "2024-09-26",
+        "label": "26 September 2024",
+        "short_label": "26 Sep 2024",
+        "year": 2024,
+        "rate": 15171.0,
+        "delta": 79.0,
+        "delta_pct": 0.52
+      },
+      {
+        "date": "2024-09-27",
+        "label": "27 September 2024",
+        "short_label": "27 Sep 2024",
+        "year": 2024,
+        "rate": 15138.0,
+        "delta": -33.0,
+        "delta_pct": -0.22
+      },
+      {
+        "date": "2024-09-30",
+        "label": "30 September 2024",
+        "short_label": "30 Sep 2024",
+        "year": 2024,
+        "rate": 15144.0,
+        "delta": 6.0,
+        "delta_pct": 0.04
+      },
+      {
+        "date": "2024-10-01",
+        "label": "1 Oktober 2024",
+        "short_label": "1 Okt 2024",
+        "year": 2024,
+        "rate": 15204.0,
+        "delta": 60.0,
+        "delta_pct": 0.4
+      },
+      {
+        "date": "2024-10-02",
+        "label": "2 Oktober 2024",
+        "short_label": "2 Okt 2024",
+        "year": 2024,
+        "rate": 15247.0,
+        "delta": 43.0,
+        "delta_pct": 0.28
+      },
+      {
+        "date": "2024-10-03",
+        "label": "3 Oktober 2024",
+        "short_label": "3 Okt 2024",
+        "year": 2024,
+        "rate": 15394.0,
+        "delta": 147.0,
+        "delta_pct": 0.96
+      },
+      {
+        "date": "2024-10-04",
+        "label": "4 Oktober 2024",
+        "short_label": "4 Okt 2024",
+        "year": 2024,
+        "rate": 15495.0,
+        "delta": 101.0,
+        "delta_pct": 0.66
+      },
+      {
+        "date": "2024-10-07",
+        "label": "7 Oktober 2024",
+        "short_label": "7 Okt 2024",
+        "year": 2024,
+        "rate": 15680.0,
+        "delta": 185.0,
+        "delta_pct": 1.19
+      },
+      {
+        "date": "2024-10-08",
+        "label": "8 Oktober 2024",
+        "short_label": "8 Okt 2024",
+        "year": 2024,
+        "rate": 15671.0,
+        "delta": -9.0,
+        "delta_pct": -0.06
+      },
+      {
+        "date": "2024-10-09",
+        "label": "9 Oktober 2024",
+        "short_label": "9 Okt 2024",
+        "year": 2024,
+        "rate": 15607.0,
+        "delta": -64.0,
+        "delta_pct": -0.41
+      },
+      {
+        "date": "2024-10-10",
+        "label": "10 Oktober 2024",
+        "short_label": "10 Okt 2024",
+        "year": 2024,
+        "rate": 15658.0,
+        "delta": 51.0,
+        "delta_pct": 0.33
+      },
+      {
+        "date": "2024-10-11",
+        "label": "11 Oktober 2024",
+        "short_label": "11 Okt 2024",
+        "year": 2024,
+        "rate": 15609.0,
+        "delta": -49.0,
+        "delta_pct": -0.31
+      },
+      {
+        "date": "2024-10-14",
+        "label": "14 Oktober 2024",
+        "short_label": "14 Okt 2024",
+        "year": 2024,
+        "rate": 15581.0,
+        "delta": -28.0,
+        "delta_pct": -0.18
+      },
+      {
+        "date": "2024-10-15",
+        "label": "15 Oktober 2024",
+        "short_label": "15 Okt 2024",
+        "year": 2024,
+        "rate": 15555.0,
+        "delta": -26.0,
+        "delta_pct": -0.17
+      },
+      {
+        "date": "2024-10-16",
+        "label": "16 Oktober 2024",
+        "short_label": "16 Okt 2024",
+        "year": 2024,
+        "rate": 15536.0,
+        "delta": -19.0,
+        "delta_pct": -0.12
+      },
+      {
+        "date": "2024-10-17",
+        "label": "17 Oktober 2024",
+        "short_label": "17 Okt 2024",
+        "year": 2024,
+        "rate": 15516.0,
+        "delta": -20.0,
+        "delta_pct": -0.13
+      },
+      {
+        "date": "2024-10-18",
+        "label": "18 Oktober 2024",
+        "short_label": "18 Okt 2024",
+        "year": 2024,
+        "rate": 15466.0,
+        "delta": -50.0,
+        "delta_pct": -0.32
+      },
+      {
+        "date": "2024-10-21",
+        "label": "21 Oktober 2024",
+        "short_label": "21 Okt 2024",
+        "year": 2024,
+        "rate": 15465.0,
+        "delta": -1.0,
+        "delta_pct": -0.01
+      },
+      {
+        "date": "2024-10-22",
+        "label": "22 Oktober 2024",
+        "short_label": "22 Okt 2024",
+        "year": 2024,
+        "rate": 15560.0,
+        "delta": 95.0,
+        "delta_pct": 0.61
+      },
+      {
+        "date": "2024-10-23",
+        "label": "23 Oktober 2024",
+        "short_label": "23 Okt 2024",
+        "year": 2024,
+        "rate": 15620.0,
+        "delta": 60.0,
+        "delta_pct": 0.39
+      },
+      {
+        "date": "2024-10-24",
+        "label": "24 Oktober 2024",
+        "short_label": "24 Okt 2024",
+        "year": 2024,
+        "rate": 15593.0,
+        "delta": -27.0,
+        "delta_pct": -0.17
+      },
+      {
+        "date": "2024-10-25",
+        "label": "25 Oktober 2024",
+        "short_label": "25 Okt 2024",
+        "year": 2024,
+        "rate": 15629.0,
+        "delta": 36.0,
+        "delta_pct": 0.23
+      },
+      {
+        "date": "2024-10-28",
+        "label": "28 Oktober 2024",
+        "short_label": "28 Okt 2024",
+        "year": 2024,
+        "rate": 15729.0,
+        "delta": 100.0,
+        "delta_pct": 0.64
+      },
+      {
+        "date": "2024-10-29",
+        "label": "29 Oktober 2024",
+        "short_label": "29 Okt 2024",
+        "year": 2024,
+        "rate": 15760.0,
+        "delta": 31.0,
+        "delta_pct": 0.2
+      },
+      {
+        "date": "2024-10-30",
+        "label": "30 Oktober 2024",
+        "short_label": "30 Okt 2024",
+        "year": 2024,
+        "rate": 15732.0,
+        "delta": -28.0,
+        "delta_pct": -0.18
+      },
+      {
+        "date": "2024-10-31",
+        "label": "31 Oktober 2024",
+        "short_label": "31 Okt 2024",
+        "year": 2024,
+        "rate": 15705.0,
+        "delta": -27.0,
+        "delta_pct": -0.17
+      },
+      {
+        "date": "2024-11-01",
+        "label": "1 November 2024",
+        "short_label": "1 Nov 2024",
+        "year": 2024,
+        "rate": 15723.0,
+        "delta": 18.0,
+        "delta_pct": 0.11
+      },
+      {
+        "date": "2024-11-04",
+        "label": "4 November 2024",
+        "short_label": "4 Nov 2024",
+        "year": 2024,
+        "rate": 15751.0,
+        "delta": 28.0,
+        "delta_pct": 0.18
+      },
+      {
+        "date": "2024-11-05",
+        "label": "5 November 2024",
+        "short_label": "5 Nov 2024",
+        "year": 2024,
+        "rate": 15766.0,
+        "delta": 15.0,
+        "delta_pct": 0.1
+      },
+      {
+        "date": "2024-11-06",
+        "label": "6 November 2024",
+        "short_label": "6 Nov 2024",
+        "year": 2024,
+        "rate": 15840.0,
+        "delta": 74.0,
+        "delta_pct": 0.47
+      },
+      {
+        "date": "2024-11-07",
+        "label": "7 November 2024",
+        "short_label": "7 Nov 2024",
+        "year": 2024,
+        "rate": 15767.0,
+        "delta": -73.0,
+        "delta_pct": -0.46
+      },
+      {
+        "date": "2024-11-08",
+        "label": "8 November 2024",
+        "short_label": "8 Nov 2024",
+        "year": 2024,
+        "rate": 15671.0,
+        "delta": -96.0,
+        "delta_pct": -0.61
+      },
+      {
+        "date": "2024-11-11",
+        "label": "11 November 2024",
+        "short_label": "11 Nov 2024",
+        "year": 2024,
+        "rate": 15677.0,
+        "delta": 6.0,
+        "delta_pct": 0.04
+      },
+      {
+        "date": "2024-11-12",
+        "label": "12 November 2024",
+        "short_label": "12 Nov 2024",
+        "year": 2024,
+        "rate": 15771.0,
+        "delta": 94.0,
+        "delta_pct": 0.6
+      },
+      {
+        "date": "2024-11-13",
+        "label": "13 November 2024",
+        "short_label": "13 Nov 2024",
+        "year": 2024,
+        "rate": 15782.0,
+        "delta": 11.0,
+        "delta_pct": 0.07
+      },
+      {
+        "date": "2024-11-14",
+        "label": "14 November 2024",
+        "short_label": "14 Nov 2024",
+        "year": 2024,
+        "rate": 15873.0,
+        "delta": 91.0,
+        "delta_pct": 0.58
+      },
+      {
+        "date": "2024-11-15",
+        "label": "15 November 2024",
+        "short_label": "15 Nov 2024",
+        "year": 2024,
+        "rate": 15888.0,
+        "delta": 15.0,
+        "delta_pct": 0.09
+      },
+      {
+        "date": "2024-11-18",
+        "label": "18 November 2024",
+        "short_label": "18 Nov 2024",
+        "year": 2024,
+        "rate": 15848.0,
+        "delta": -40.0,
+        "delta_pct": -0.25
+      },
+      {
+        "date": "2024-11-19",
+        "label": "19 November 2024",
+        "short_label": "19 Nov 2024",
+        "year": 2024,
+        "rate": 15816.0,
+        "delta": -32.0,
+        "delta_pct": -0.2
+      },
+      {
+        "date": "2024-11-20",
+        "label": "20 November 2024",
+        "short_label": "20 Nov 2024",
+        "year": 2024,
+        "rate": 15858.0,
+        "delta": 42.0,
+        "delta_pct": 0.27
+      },
+      {
+        "date": "2024-11-21",
+        "label": "21 November 2024",
+        "short_label": "21 Nov 2024",
+        "year": 2024,
+        "rate": 15942.0,
+        "delta": 84.0,
+        "delta_pct": 0.53
+      },
+      {
+        "date": "2024-11-22",
+        "label": "22 November 2024",
+        "short_label": "22 Nov 2024",
+        "year": 2024,
+        "rate": 15911.0,
+        "delta": -31.0,
+        "delta_pct": -0.19
+      },
+      {
+        "date": "2024-11-25",
+        "label": "25 November 2024",
+        "short_label": "25 Nov 2024",
+        "year": 2024,
+        "rate": 15864.0,
+        "delta": -47.0,
+        "delta_pct": -0.3
+      },
+      {
+        "date": "2024-11-26",
+        "label": "26 November 2024",
+        "short_label": "26 Nov 2024",
+        "year": 2024,
+        "rate": 15930.0,
+        "delta": 66.0,
+        "delta_pct": 0.42
+      },
+      {
+        "date": "2024-11-28",
+        "label": "28 November 2024",
+        "short_label": "28 Nov 2024",
+        "year": 2024,
+        "rate": 15864.0,
+        "delta": -66.0,
+        "delta_pct": -0.41
+      },
+      {
+        "date": "2024-11-29",
+        "label": "29 November 2024",
+        "short_label": "29 Nov 2024",
+        "year": 2024,
+        "rate": 15856.0,
+        "delta": -8.0,
+        "delta_pct": -0.05
+      },
+      {
+        "date": "2024-12-02",
+        "label": "2 Desember 2024",
+        "short_label": "2 Des 2024",
+        "year": 2024,
+        "rate": 15905.0,
+        "delta": 49.0,
+        "delta_pct": 0.31
+      },
+      {
+        "date": "2024-12-03",
+        "label": "3 Desember 2024",
+        "short_label": "3 Des 2024",
+        "year": 2024,
+        "rate": 15950.0,
+        "delta": 45.0,
+        "delta_pct": 0.28
+      },
+      {
+        "date": "2024-12-04",
+        "label": "4 Desember 2024",
+        "short_label": "4 Des 2024",
+        "year": 2024,
+        "rate": 15957.0,
+        "delta": 7.0,
+        "delta_pct": 0.04
+      },
+      {
+        "date": "2024-12-05",
+        "label": "5 Desember 2024",
+        "short_label": "5 Des 2024",
+        "year": 2024,
+        "rate": 15892.0,
+        "delta": -65.0,
+        "delta_pct": -0.41
+      },
+      {
+        "date": "2024-12-06",
+        "label": "6 Desember 2024",
+        "short_label": "6 Des 2024",
+        "year": 2024,
+        "rate": 15848.0,
+        "delta": -44.0,
+        "delta_pct": -0.28
+      },
+      {
+        "date": "2024-12-09",
+        "label": "9 Desember 2024",
+        "short_label": "9 Des 2024",
+        "year": 2024,
+        "rate": 15861.0,
+        "delta": 13.0,
+        "delta_pct": 0.08
+      },
+      {
+        "date": "2024-12-10",
+        "label": "10 Desember 2024",
+        "short_label": "10 Des 2024",
+        "year": 2024,
+        "rate": 15874.0,
+        "delta": 13.0,
+        "delta_pct": 0.08
+      },
+      {
+        "date": "2024-12-11",
+        "label": "11 Desember 2024",
+        "short_label": "11 Des 2024",
+        "year": 2024,
+        "rate": 15905.0,
+        "delta": 31.0,
+        "delta_pct": 0.2
+      },
+      {
+        "date": "2024-12-12",
+        "label": "12 Desember 2024",
+        "short_label": "12 Des 2024",
+        "year": 2024,
+        "rate": 15939.0,
+        "delta": 34.0,
+        "delta_pct": 0.21
+      },
+      {
+        "date": "2024-12-13",
+        "label": "13 Desember 2024",
+        "short_label": "13 Des 2024",
+        "year": 2024,
+        "rate": 15987.0,
+        "delta": 48.0,
+        "delta_pct": 0.3
+      },
+      {
+        "date": "2024-12-16",
+        "label": "16 Desember 2024",
+        "short_label": "16 Des 2024",
+        "year": 2024,
+        "rate": 16019.0,
+        "delta": 32.0,
+        "delta_pct": 0.2
+      },
+      {
+        "date": "2024-12-17",
+        "label": "17 Desember 2024",
+        "short_label": "17 Des 2024",
+        "year": 2024,
+        "rate": 16050.0,
+        "delta": 31.0,
+        "delta_pct": 0.19
+      },
+      {
+        "date": "2024-12-18",
+        "label": "18 Desember 2024",
+        "short_label": "18 Des 2024",
+        "year": 2024,
+        "rate": 16100.0,
+        "delta": 50.0,
+        "delta_pct": 0.31
+      },
+      {
+        "date": "2024-12-19",
+        "label": "19 Desember 2024",
+        "short_label": "19 Des 2024",
+        "year": 2024,
+        "rate": 16277.0,
+        "delta": 177.0,
+        "delta_pct": 1.1
+      },
+      {
+        "date": "2024-12-20",
+        "label": "20 Desember 2024",
+        "short_label": "20 Des 2024",
+        "year": 2024,
+        "rate": 16270.0,
+        "delta": -7.0,
+        "delta_pct": -0.04
+      },
+      {
+        "date": "2024-12-23",
+        "label": "23 Desember 2024",
+        "short_label": "23 Des 2024",
+        "year": 2024,
+        "rate": 16159.0,
+        "delta": -111.0,
+        "delta_pct": -0.68
+      },
+      {
+        "date": "2024-12-24",
+        "label": "24 Desember 2024",
+        "short_label": "24 Des 2024",
+        "year": 2024,
+        "rate": 16208.0,
+        "delta": 49.0,
+        "delta_pct": 0.3
+      },
+      {
+        "date": "2024-12-27",
+        "label": "27 Desember 2024",
+        "short_label": "27 Des 2024",
+        "year": 2024,
+        "rate": 16251.0,
+        "delta": 43.0,
+        "delta_pct": 0.27
+      },
+      {
+        "date": "2024-12-30",
+        "label": "30 Desember 2024",
+        "short_label": "30 Des 2024",
+        "year": 2024,
+        "rate": 16162.0,
+        "delta": -89.0,
+        "delta_pct": -0.55
+      },
+      {
+        "date": "2024-12-31",
+        "label": "31 Desember 2024",
+        "short_label": "31 Des 2024",
+        "year": 2024,
+        "rate": 16157.0,
+        "delta": -5.0,
+        "delta_pct": -0.03
+      },
+      {
+        "date": "2025-01-02",
+        "label": "2 Januari 2025",
+        "short_label": "2 Jan 2025",
+        "year": 2025,
+        "rate": 16236.0,
+        "delta": 79.0,
+        "delta_pct": 0.49
+      },
+      {
+        "date": "2025-01-03",
+        "label": "3 Januari 2025",
+        "short_label": "3 Jan 2025",
+        "year": 2025,
+        "rate": 16217.0,
+        "delta": -19.0,
+        "delta_pct": -0.12
+      },
+      {
+        "date": "2025-01-06",
+        "label": "6 Januari 2025",
+        "short_label": "6 Jan 2025",
+        "year": 2025,
+        "rate": 16193.0,
+        "delta": -24.0,
+        "delta_pct": -0.15
+      },
+      {
+        "date": "2025-01-07",
+        "label": "7 Januari 2025",
+        "short_label": "7 Jan 2025",
+        "year": 2025,
+        "rate": 16169.0,
+        "delta": -24.0,
+        "delta_pct": -0.15
+      },
+      {
+        "date": "2025-01-08",
+        "label": "8 Januari 2025",
+        "short_label": "8 Jan 2025",
+        "year": 2025,
+        "rate": 16201.0,
+        "delta": 32.0,
+        "delta_pct": 0.2
+      },
+      {
+        "date": "2025-01-09",
+        "label": "9 Januari 2025",
+        "short_label": "9 Jan 2025",
+        "year": 2025,
+        "rate": 16238.0,
+        "delta": 37.0,
+        "delta_pct": 0.23
+      },
+      {
+        "date": "2025-01-10",
+        "label": "10 Januari 2025",
+        "short_label": "10 Jan 2025",
+        "year": 2025,
+        "rate": 16194.0,
+        "delta": -44.0,
+        "delta_pct": -0.27
+      },
+      {
+        "date": "2025-01-13",
+        "label": "13 Januari 2025",
+        "short_label": "13 Jan 2025",
+        "year": 2025,
+        "rate": 16281.0,
+        "delta": 87.0,
+        "delta_pct": 0.54
+      },
+      {
+        "date": "2025-01-14",
+        "label": "14 Januari 2025",
+        "short_label": "14 Jan 2025",
+        "year": 2025,
+        "rate": 16265.0,
+        "delta": -16.0,
+        "delta_pct": -0.1
+      },
+      {
+        "date": "2025-01-15",
+        "label": "15 Januari 2025",
+        "short_label": "15 Jan 2025",
+        "year": 2025,
+        "rate": 16311.0,
+        "delta": 46.0,
+        "delta_pct": 0.28
+      },
+      {
+        "date": "2025-01-16",
+        "label": "16 Januari 2025",
+        "short_label": "16 Jan 2025",
+        "year": 2025,
+        "rate": 16378.0,
+        "delta": 67.0,
+        "delta_pct": 0.41
+      },
+      {
+        "date": "2025-01-17",
+        "label": "17 Januari 2025",
+        "short_label": "17 Jan 2025",
+        "year": 2025,
+        "rate": 16373.0,
+        "delta": -5.0,
+        "delta_pct": -0.03
+      },
+      {
+        "date": "2025-01-20",
+        "label": "20 Januari 2025",
+        "short_label": "20 Jan 2025",
+        "year": 2025,
+        "rate": 16372.0,
+        "delta": -1.0,
+        "delta_pct": -0.01
+      },
+      {
+        "date": "2025-01-21",
+        "label": "21 Januari 2025",
+        "short_label": "21 Jan 2025",
+        "year": 2025,
+        "rate": 16331.0,
+        "delta": -41.0,
+        "delta_pct": -0.25
+      },
+      {
+        "date": "2025-01-22",
+        "label": "22 Januari 2025",
+        "short_label": "22 Jan 2025",
+        "year": 2025,
+        "rate": 16327.0,
+        "delta": -4.0,
+        "delta_pct": -0.02
+      },
+      {
+        "date": "2025-01-23",
+        "label": "23 Januari 2025",
+        "short_label": "23 Jan 2025",
+        "year": 2025,
+        "rate": 16276.0,
+        "delta": -51.0,
+        "delta_pct": -0.31
+      },
+      {
+        "date": "2025-01-24",
+        "label": "24 Januari 2025",
+        "short_label": "24 Jan 2025",
+        "year": 2025,
+        "rate": 16200.0,
+        "delta": -76.0,
+        "delta_pct": -0.47
+      },
+      {
+        "date": "2025-01-30",
+        "label": "30 Januari 2025",
+        "short_label": "30 Jan 2025",
+        "year": 2025,
+        "rate": 16259.0,
+        "delta": 59.0,
+        "delta_pct": 0.36
+      },
+      {
+        "date": "2025-01-31",
+        "label": "31 Januari 2025",
+        "short_label": "31 Jan 2025",
+        "year": 2025,
+        "rate": 16312.0,
+        "delta": 53.0,
+        "delta_pct": 0.33
+      },
+      {
+        "date": "2025-02-03",
+        "label": "3 Februari 2025",
+        "short_label": "3 Feb 2025",
+        "year": 2025,
+        "rate": 16453.0,
+        "delta": 141.0,
+        "delta_pct": 0.86
+      },
+      {
+        "date": "2025-02-04",
+        "label": "4 Februari 2025",
+        "short_label": "4 Feb 2025",
+        "year": 2025,
+        "rate": 16365.0,
+        "delta": -88.0,
+        "delta_pct": -0.53
+      },
+      {
+        "date": "2025-02-05",
+        "label": "5 Februari 2025",
+        "short_label": "5 Feb 2025",
+        "year": 2025,
+        "rate": 16308.0,
+        "delta": -57.0,
+        "delta_pct": -0.35
+      },
+      {
+        "date": "2025-02-06",
+        "label": "6 Februari 2025",
+        "short_label": "6 Feb 2025",
+        "year": 2025,
+        "rate": 16330.0,
+        "delta": 22.0,
+        "delta_pct": 0.13
+      },
+      {
+        "date": "2025-02-07",
+        "label": "7 Februari 2025",
+        "short_label": "7 Feb 2025",
+        "year": 2025,
+        "rate": 16325.0,
+        "delta": -5.0,
+        "delta_pct": -0.03
+      },
+      {
+        "date": "2025-02-10",
+        "label": "10 Februari 2025",
+        "short_label": "10 Feb 2025",
+        "year": 2025,
+        "rate": 16350.0,
+        "delta": 25.0,
+        "delta_pct": 0.15
+      },
+      {
+        "date": "2025-02-11",
+        "label": "11 Februari 2025",
+        "short_label": "11 Feb 2025",
+        "year": 2025,
+        "rate": 16380.0,
+        "delta": 30.0,
+        "delta_pct": 0.18
+      },
+      {
+        "date": "2025-02-12",
+        "label": "12 Februari 2025",
+        "short_label": "12 Feb 2025",
+        "year": 2025,
+        "rate": 16364.0,
+        "delta": -16.0,
+        "delta_pct": -0.1
+      },
+      {
+        "date": "2025-02-13",
+        "label": "13 Februari 2025",
+        "short_label": "13 Feb 2025",
+        "year": 2025,
+        "rate": 16365.0,
+        "delta": 1.0,
+        "delta_pct": 0.01
+      },
+      {
+        "date": "2025-02-14",
+        "label": "14 Februari 2025",
+        "short_label": "14 Feb 2025",
+        "year": 2025,
+        "rate": 16285.0,
+        "delta": -80.0,
+        "delta_pct": -0.49
+      },
+      {
+        "date": "2025-02-17",
+        "label": "17 Februari 2025",
+        "short_label": "17 Feb 2025",
+        "year": 2025,
+        "rate": 16208.0,
+        "delta": -77.0,
+        "delta_pct": -0.47
+      },
+      {
+        "date": "2025-02-18",
+        "label": "18 Februari 2025",
+        "short_label": "18 Feb 2025",
+        "year": 2025,
+        "rate": 16275.0,
+        "delta": 67.0,
+        "delta_pct": 0.41
+      },
+      {
+        "date": "2025-02-19",
+        "label": "19 Februari 2025",
+        "short_label": "19 Feb 2025",
+        "year": 2025,
+        "rate": 16357.0,
+        "delta": 82.0,
+        "delta_pct": 0.5
+      },
+      {
+        "date": "2025-02-20",
+        "label": "20 Februari 2025",
+        "short_label": "20 Feb 2025",
+        "year": 2025,
+        "rate": 16344.0,
+        "delta": -13.0,
+        "delta_pct": -0.08
+      },
+      {
+        "date": "2025-02-21",
+        "label": "21 Februari 2025",
+        "short_label": "21 Feb 2025",
+        "year": 2025,
+        "rate": 16300.0,
+        "delta": -44.0,
+        "delta_pct": -0.27
+      },
+      {
+        "date": "2025-02-24",
+        "label": "24 Februari 2025",
+        "short_label": "24 Feb 2025",
+        "year": 2025,
+        "rate": 16303.0,
+        "delta": 3.0,
+        "delta_pct": 0.02
+      },
+      {
+        "date": "2025-02-25",
+        "label": "25 Februari 2025",
+        "short_label": "25 Feb 2025",
+        "year": 2025,
+        "rate": 16316.0,
+        "delta": 13.0,
+        "delta_pct": 0.08
+      },
+      {
+        "date": "2025-02-26",
+        "label": "26 Februari 2025",
+        "short_label": "26 Feb 2025",
+        "year": 2025,
+        "rate": 16387.0,
+        "delta": 71.0,
+        "delta_pct": 0.44
+      },
+      {
+        "date": "2025-02-27",
+        "label": "27 Februari 2025",
+        "short_label": "27 Feb 2025",
+        "year": 2025,
+        "rate": 16431.0,
+        "delta": 44.0,
+        "delta_pct": 0.27
+      },
+      {
+        "date": "2025-02-28",
+        "label": "28 Februari 2025",
+        "short_label": "28 Feb 2025",
+        "year": 2025,
+        "rate": 16575.0,
+        "delta": 144.0,
+        "delta_pct": 0.88
+      },
+      {
+        "date": "2025-03-03",
+        "label": "3 Maret 2025",
+        "short_label": "3 Mar 2025",
+        "year": 2025,
+        "rate": 16506.0,
+        "delta": -69.0,
+        "delta_pct": -0.42
+      },
+      {
+        "date": "2025-03-04",
+        "label": "4 Maret 2025",
+        "short_label": "4 Mar 2025",
+        "year": 2025,
+        "rate": 16443.0,
+        "delta": -63.0,
+        "delta_pct": -0.38
+      },
+      {
+        "date": "2025-03-05",
+        "label": "5 Maret 2025",
+        "short_label": "5 Mar 2025",
+        "year": 2025,
+        "rate": 16371.0,
+        "delta": -72.0,
+        "delta_pct": -0.44
+      },
+      {
+        "date": "2025-03-06",
+        "label": "6 Maret 2025",
+        "short_label": "6 Mar 2025",
+        "year": 2025,
+        "rate": 16315.0,
+        "delta": -56.0,
+        "delta_pct": -0.34
+      },
+      {
+        "date": "2025-03-07",
+        "label": "7 Maret 2025",
+        "short_label": "7 Mar 2025",
+        "year": 2025,
+        "rate": 16336.0,
+        "delta": 21.0,
+        "delta_pct": 0.13
+      },
+      {
+        "date": "2025-03-10",
+        "label": "10 Maret 2025",
+        "short_label": "10 Mar 2025",
+        "year": 2025,
+        "rate": 16326.0,
+        "delta": -10.0,
+        "delta_pct": -0.06
+      },
+      {
+        "date": "2025-03-11",
+        "label": "11 Maret 2025",
+        "short_label": "11 Mar 2025",
+        "year": 2025,
+        "rate": 16430.0,
+        "delta": 104.0,
+        "delta_pct": 0.64
+      },
+      {
+        "date": "2025-03-12",
+        "label": "12 Maret 2025",
+        "short_label": "12 Mar 2025",
+        "year": 2025,
+        "rate": 16453.0,
+        "delta": 23.0,
+        "delta_pct": 0.14
+      },
+      {
+        "date": "2025-03-13",
+        "label": "13 Maret 2025",
+        "short_label": "13 Mar 2025",
+        "year": 2025,
+        "rate": 16428.0,
+        "delta": -25.0,
+        "delta_pct": -0.15
+      },
+      {
+        "date": "2025-03-14",
+        "label": "14 Maret 2025",
+        "short_label": "14 Mar 2025",
+        "year": 2025,
+        "rate": 16392.0,
+        "delta": -36.0,
+        "delta_pct": -0.22
+      },
+      {
+        "date": "2025-03-17",
+        "label": "17 Maret 2025",
+        "short_label": "17 Mar 2025",
+        "year": 2025,
+        "rate": 16379.0,
+        "delta": -13.0,
+        "delta_pct": -0.08
+      },
+      {
+        "date": "2025-03-18",
+        "label": "18 Maret 2025",
+        "short_label": "18 Mar 2025",
+        "year": 2025,
+        "rate": 16432.0,
+        "delta": 53.0,
+        "delta_pct": 0.32
+      },
+      {
+        "date": "2025-03-19",
+        "label": "19 Maret 2025",
+        "short_label": "19 Mar 2025",
+        "year": 2025,
+        "rate": 16528.0,
+        "delta": 96.0,
+        "delta_pct": 0.58
+      },
+      {
+        "date": "2025-03-20",
+        "label": "20 Maret 2025",
+        "short_label": "20 Mar 2025",
+        "year": 2025,
+        "rate": 16481.0,
+        "delta": -47.0,
+        "delta_pct": -0.28
+      },
+      {
+        "date": "2025-03-21",
+        "label": "21 Maret 2025",
+        "short_label": "21 Mar 2025",
+        "year": 2025,
+        "rate": 16501.0,
+        "delta": 20.0,
+        "delta_pct": 0.12
+      },
+      {
+        "date": "2025-03-24",
+        "label": "24 Maret 2025",
+        "short_label": "24 Mar 2025",
+        "year": 2025,
+        "rate": 16561.0,
+        "delta": 60.0,
+        "delta_pct": 0.36
+      },
+      {
+        "date": "2025-03-25",
+        "label": "25 Maret 2025",
+        "short_label": "25 Mar 2025",
+        "year": 2025,
+        "rate": 16622.0,
+        "delta": 61.0,
+        "delta_pct": 0.37
+      },
+      {
+        "date": "2025-03-26",
+        "label": "26 Maret 2025",
+        "short_label": "26 Mar 2025",
+        "year": 2025,
+        "rate": 16588.0,
+        "delta": -34.0,
+        "delta_pct": -0.2
+      },
+      {
+        "date": "2025-03-27",
+        "label": "27 Maret 2025",
+        "short_label": "27 Mar 2025",
+        "year": 2025,
+        "rate": 16566.0,
+        "delta": -22.0,
+        "delta_pct": -0.13
+      },
+      {
+        "date": "2025-04-08",
+        "label": "8 April 2025",
+        "short_label": "8 Apr 2025",
+        "year": 2025,
+        "rate": 16849.0,
+        "delta": 283.0,
+        "delta_pct": 1.71
+      },
+      {
+        "date": "2025-04-09",
+        "label": "9 April 2025",
+        "short_label": "9 Apr 2025",
+        "year": 2025,
+        "rate": 16943.0,
+        "delta": 94.0,
+        "delta_pct": 0.56
+      },
+      {
+        "date": "2025-04-10",
+        "label": "10 April 2025",
+        "short_label": "10 Apr 2025",
+        "year": 2025,
+        "rate": 16779.0,
+        "delta": -164.0,
+        "delta_pct": -0.97
+      },
+      {
+        "date": "2025-04-11",
+        "label": "11 April 2025",
+        "short_label": "11 Apr 2025",
+        "year": 2025,
+        "rate": 16805.0,
+        "delta": 26.0,
+        "delta_pct": 0.15
+      },
+      {
+        "date": "2025-04-14",
+        "label": "14 April 2025",
+        "short_label": "14 Apr 2025",
+        "year": 2025,
+        "rate": 16773.0,
+        "delta": -32.0,
+        "delta_pct": -0.19
+      },
+      {
+        "date": "2025-04-15",
+        "label": "15 April 2025",
+        "short_label": "15 Apr 2025",
+        "year": 2025,
+        "rate": 16815.0,
+        "delta": 42.0,
+        "delta_pct": 0.25
+      },
+      {
+        "date": "2025-04-16",
+        "label": "16 April 2025",
+        "short_label": "16 Apr 2025",
+        "year": 2025,
+        "rate": 16845.0,
+        "delta": 30.0,
+        "delta_pct": 0.18
+      },
+      {
+        "date": "2025-04-17",
+        "label": "17 April 2025",
+        "short_label": "17 Apr 2025",
+        "year": 2025,
+        "rate": 16833.0,
+        "delta": -12.0,
+        "delta_pct": -0.07
+      },
+      {
+        "date": "2025-04-21",
+        "label": "21 April 2025",
+        "short_label": "21 Apr 2025",
+        "year": 2025,
+        "rate": 16808.0,
+        "delta": -25.0,
+        "delta_pct": -0.15
+      },
+      {
+        "date": "2025-04-22",
+        "label": "22 April 2025",
+        "short_label": "22 Apr 2025",
+        "year": 2025,
+        "rate": 16862.0,
+        "delta": 54.0,
+        "delta_pct": 0.32
+      },
+      {
+        "date": "2025-04-23",
+        "label": "23 April 2025",
+        "short_label": "23 Apr 2025",
+        "year": 2025,
+        "rate": 16880.0,
+        "delta": 18.0,
+        "delta_pct": 0.11
+      },
+      {
+        "date": "2025-04-24",
+        "label": "24 April 2025",
+        "short_label": "24 Apr 2025",
+        "year": 2025,
+        "rate": 16884.0,
+        "delta": 4.0,
+        "delta_pct": 0.02
+      },
+      {
+        "date": "2025-04-25",
+        "label": "25 April 2025",
+        "short_label": "25 Apr 2025",
+        "year": 2025,
+        "rate": 16829.0,
+        "delta": -55.0,
+        "delta_pct": -0.33
+      },
+      {
+        "date": "2025-04-28",
+        "label": "28 April 2025",
+        "short_label": "28 Apr 2025",
+        "year": 2025,
+        "rate": 16862.0,
+        "delta": 33.0,
+        "delta_pct": 0.2
+      },
+      {
+        "date": "2025-04-29",
+        "label": "29 April 2025",
+        "short_label": "29 Apr 2025",
+        "year": 2025,
+        "rate": 16787.0,
+        "delta": -75.0,
+        "delta_pct": -0.44
+      },
+      {
+        "date": "2025-04-30",
+        "label": "30 April 2025",
+        "short_label": "30 Apr 2025",
+        "year": 2025,
+        "rate": 16679.0,
+        "delta": -108.0,
+        "delta_pct": -0.64
+      },
+      {
+        "date": "2025-05-02",
+        "label": "2 Mei 2025",
+        "short_label": "2 Mei 2025",
+        "year": 2025,
+        "rate": 16493.0,
+        "delta": -186.0,
+        "delta_pct": -1.12
+      },
+      {
+        "date": "2025-05-05",
+        "label": "5 Mei 2025",
+        "short_label": "5 Mei 2025",
+        "year": 2025,
+        "rate": 16421.0,
+        "delta": -72.0,
+        "delta_pct": -0.44
+      },
+      {
+        "date": "2025-05-06",
+        "label": "6 Mei 2025",
+        "short_label": "6 Mei 2025",
+        "year": 2025,
+        "rate": 16472.0,
+        "delta": 51.0,
+        "delta_pct": 0.31
+      },
+      {
+        "date": "2025-05-07",
+        "label": "7 Mei 2025",
+        "short_label": "7 Mei 2025",
+        "year": 2025,
+        "rate": 16533.0,
+        "delta": 61.0,
+        "delta_pct": 0.37
+      },
+      {
+        "date": "2025-05-08",
+        "label": "8 Mei 2025",
+        "short_label": "8 Mei 2025",
+        "year": 2025,
+        "rate": 16497.0,
+        "delta": -36.0,
+        "delta_pct": -0.22
+      },
+      {
+        "date": "2025-05-09",
+        "label": "9 Mei 2025",
+        "short_label": "9 Mei 2025",
+        "year": 2025,
+        "rate": 16532.0,
+        "delta": 35.0,
+        "delta_pct": 0.21
+      },
+      {
+        "date": "2025-05-14",
+        "label": "14 Mei 2025",
+        "short_label": "14 Mei 2025",
+        "year": 2025,
+        "rate": 16568.0,
+        "delta": 36.0,
+        "delta_pct": 0.22
+      },
+      {
+        "date": "2025-05-15",
+        "label": "15 Mei 2025",
+        "short_label": "15 Mei 2025",
+        "year": 2025,
+        "rate": 16535.0,
+        "delta": -33.0,
+        "delta_pct": -0.2
+      },
+      {
+        "date": "2025-05-16",
+        "label": "16 Mei 2025",
+        "short_label": "16 Mei 2025",
+        "year": 2025,
+        "rate": 16424.0,
+        "delta": -111.0,
+        "delta_pct": -0.67
+      },
+      {
+        "date": "2025-05-19",
+        "label": "19 Mei 2025",
+        "short_label": "19 Mei 2025",
+        "year": 2025,
+        "rate": 16455.0,
+        "delta": 31.0,
+        "delta_pct": 0.19
+      },
+      {
+        "date": "2025-05-20",
+        "label": "20 Mei 2025",
+        "short_label": "20 Mei 2025",
+        "year": 2025,
+        "rate": 16406.0,
+        "delta": -49.0,
+        "delta_pct": -0.3
+      },
+      {
+        "date": "2025-05-21",
+        "label": "21 Mei 2025",
+        "short_label": "21 Mei 2025",
+        "year": 2025,
+        "rate": 16413.0,
+        "delta": 7.0,
+        "delta_pct": 0.04
+      },
+      {
+        "date": "2025-05-22",
+        "label": "22 Mei 2025",
+        "short_label": "22 Mei 2025",
+        "year": 2025,
+        "rate": 16313.0,
+        "delta": -100.0,
+        "delta_pct": -0.61
+      },
+      {
+        "date": "2025-05-23",
+        "label": "23 Mei 2025",
+        "short_label": "23 Mei 2025",
+        "year": 2025,
+        "rate": 16289.0,
+        "delta": -24.0,
+        "delta_pct": -0.15
+      },
+      {
+        "date": "2025-05-26",
+        "label": "26 Mei 2025",
+        "short_label": "26 Mei 2025",
+        "year": 2025,
+        "rate": 16207.0,
+        "delta": -82.0,
+        "delta_pct": -0.5
+      },
+      {
+        "date": "2025-05-27",
+        "label": "27 Mei 2025",
+        "short_label": "27 Mei 2025",
+        "year": 2025,
+        "rate": 16255.0,
+        "delta": 48.0,
+        "delta_pct": 0.3
+      },
+      {
+        "date": "2025-05-28",
+        "label": "28 Mei 2025",
+        "short_label": "28 Mei 2025",
+        "year": 2025,
+        "rate": 16300.0,
+        "delta": 45.0,
+        "delta_pct": 0.28
+      },
+      {
+        "date": "2025-06-02",
+        "label": "2 Juni 2025",
+        "short_label": "2 Jun 2025",
+        "year": 2025,
+        "rate": 16297.0,
+        "delta": -3.0,
+        "delta_pct": -0.02
+      },
+      {
+        "date": "2025-06-03",
+        "label": "3 Juni 2025",
+        "short_label": "3 Jun 2025",
+        "year": 2025,
+        "rate": 16288.0,
+        "delta": -9.0,
+        "delta_pct": -0.06
+      },
+      {
+        "date": "2025-06-04",
+        "label": "4 Juni 2025",
+        "short_label": "4 Jun 2025",
+        "year": 2025,
+        "rate": 16305.0,
+        "delta": 17.0,
+        "delta_pct": 0.1
+      },
+      {
+        "date": "2025-06-05",
+        "label": "5 Juni 2025",
+        "short_label": "5 Jun 2025",
+        "year": 2025,
+        "rate": 16277.0,
+        "delta": -28.0,
+        "delta_pct": -0.17
+      },
+      {
+        "date": "2025-06-10",
+        "label": "10 Juni 2025",
+        "short_label": "10 Jun 2025",
+        "year": 2025,
+        "rate": 16276.0,
+        "delta": -1.0,
+        "delta_pct": -0.01
+      },
+      {
+        "date": "2025-06-11",
+        "label": "11 Juni 2025",
+        "short_label": "11 Jun 2025",
+        "year": 2025,
+        "rate": 16265.0,
+        "delta": -11.0,
+        "delta_pct": -0.07
+      },
+      {
+        "date": "2025-06-12",
+        "label": "12 Juni 2025",
+        "short_label": "12 Jun 2025",
+        "year": 2025,
+        "rate": 16237.0,
+        "delta": -28.0,
+        "delta_pct": -0.17
+      },
+      {
+        "date": "2025-06-13",
+        "label": "13 Juni 2025",
+        "short_label": "13 Jun 2025",
+        "year": 2025,
+        "rate": 16293.0,
+        "delta": 56.0,
+        "delta_pct": 0.34
+      },
+      {
+        "date": "2025-06-16",
+        "label": "16 Juni 2025",
+        "short_label": "16 Jun 2025",
+        "year": 2025,
+        "rate": 16296.0,
+        "delta": 3.0,
+        "delta_pct": 0.02
+      },
+      {
+        "date": "2025-06-17",
+        "label": "17 Juni 2025",
+        "short_label": "17 Jun 2025",
+        "year": 2025,
+        "rate": 16281.0,
+        "delta": -15.0,
+        "delta_pct": -0.09
+      },
+      {
+        "date": "2025-06-18",
+        "label": "18 Juni 2025",
+        "short_label": "18 Jun 2025",
+        "year": 2025,
+        "rate": 16319.0,
+        "delta": 38.0,
+        "delta_pct": 0.23
+      },
+      {
+        "date": "2025-06-19",
+        "label": "19 Juni 2025",
+        "short_label": "19 Jun 2025",
+        "year": 2025,
+        "rate": 16378.0,
+        "delta": 59.0,
+        "delta_pct": 0.36
+      },
+      {
+        "date": "2025-06-20",
+        "label": "20 Juni 2025",
+        "short_label": "20 Jun 2025",
+        "year": 2025,
+        "rate": 16399.0,
+        "delta": 21.0,
+        "delta_pct": 0.13
+      },
+      {
+        "date": "2025-06-23",
+        "label": "23 Juni 2025",
+        "short_label": "23 Jun 2025",
+        "year": 2025,
+        "rate": 16484.0,
+        "delta": 85.0,
+        "delta_pct": 0.52
+      },
+      {
+        "date": "2025-06-24",
+        "label": "24 Juni 2025",
+        "short_label": "24 Jun 2025",
+        "year": 2025,
+        "rate": 16370.0,
+        "delta": -114.0,
+        "delta_pct": -0.69
+      },
+      {
+        "date": "2025-06-25",
+        "label": "25 Juni 2025",
+        "short_label": "25 Jun 2025",
+        "year": 2025,
+        "rate": 16292.0,
+        "delta": -78.0,
+        "delta_pct": -0.48
+      },
+      {
+        "date": "2025-06-26",
+        "label": "26 Juni 2025",
+        "short_label": "26 Jun 2025",
+        "year": 2025,
+        "rate": 16233.0,
+        "delta": -59.0,
+        "delta_pct": -0.36
+      },
+      {
+        "date": "2025-06-30",
+        "label": "30 Juni 2025",
+        "short_label": "30 Jun 2025",
+        "year": 2025,
+        "rate": 16231.0,
+        "delta": -2.0,
+        "delta_pct": -0.01
+      },
+      {
+        "date": "2025-07-01",
+        "label": "1 Juli 2025",
+        "short_label": "1 Jul 2025",
+        "year": 2025,
+        "rate": 16192.0,
+        "delta": -39.0,
+        "delta_pct": -0.24
+      },
+      {
+        "date": "2025-07-02",
+        "label": "2 Juli 2025",
+        "short_label": "2 Jul 2025",
+        "year": 2025,
+        "rate": 16236.0,
+        "delta": 44.0,
+        "delta_pct": 0.27
+      },
+      {
+        "date": "2025-07-03",
+        "label": "3 Juli 2025",
+        "short_label": "3 Jul 2025",
+        "year": 2025,
+        "rate": 16209.0,
+        "delta": -27.0,
+        "delta_pct": -0.17
+      },
+      {
+        "date": "2025-07-04",
+        "label": "4 Juli 2025",
+        "short_label": "4 Jul 2025",
+        "year": 2025,
+        "rate": 16204.0,
+        "delta": -5.0,
+        "delta_pct": -0.03
+      },
+      {
+        "date": "2025-07-07",
+        "label": "7 Juli 2025",
+        "short_label": "7 Jul 2025",
+        "year": 2025,
+        "rate": 16237.0,
+        "delta": 33.0,
+        "delta_pct": 0.2
+      },
+      {
+        "date": "2025-07-08",
+        "label": "8 Juli 2025",
+        "short_label": "8 Jul 2025",
+        "year": 2025,
+        "rate": 16238.0,
+        "delta": 1.0,
+        "delta_pct": 0.01
+      },
+      {
+        "date": "2025-07-09",
+        "label": "9 Juli 2025",
+        "short_label": "9 Jul 2025",
+        "year": 2025,
+        "rate": 16254.0,
+        "delta": 16.0,
+        "delta_pct": 0.1
+      },
+      {
+        "date": "2025-07-10",
+        "label": "10 Juli 2025",
+        "short_label": "10 Jul 2025",
+        "year": 2025,
+        "rate": 16220.0,
+        "delta": -34.0,
+        "delta_pct": -0.21
+      },
+      {
+        "date": "2025-07-11",
+        "label": "11 Juli 2025",
+        "short_label": "11 Jul 2025",
+        "year": 2025,
+        "rate": 16221.0,
+        "delta": 1.0,
+        "delta_pct": 0.01
+      },
+      {
+        "date": "2025-07-14",
+        "label": "14 Juli 2025",
+        "short_label": "14 Jul 2025",
+        "year": 2025,
+        "rate": 16247.0,
+        "delta": 26.0,
+        "delta_pct": 0.16
+      },
+      {
+        "date": "2025-07-15",
+        "label": "15 Juli 2025",
+        "short_label": "15 Jul 2025",
+        "year": 2025,
+        "rate": 16281.0,
+        "delta": 34.0,
+        "delta_pct": 0.21
+      },
+      {
+        "date": "2025-07-16",
+        "label": "16 Juli 2025",
+        "short_label": "16 Jul 2025",
+        "year": 2025,
+        "rate": 16288.0,
+        "delta": 7.0,
+        "delta_pct": 0.04
+      },
+      {
+        "date": "2025-07-17",
+        "label": "17 Juli 2025",
+        "short_label": "17 Jul 2025",
+        "year": 2025,
+        "rate": 16329.0,
+        "delta": 41.0,
+        "delta_pct": 0.25
+      },
+      {
+        "date": "2025-07-18",
+        "label": "18 Juli 2025",
+        "short_label": "18 Jul 2025",
+        "year": 2025,
+        "rate": 16301.0,
+        "delta": -28.0,
+        "delta_pct": -0.17
+      },
+      {
+        "date": "2025-07-21",
+        "label": "21 Juli 2025",
+        "short_label": "21 Jul 2025",
+        "year": 2025,
+        "rate": 16330.0,
+        "delta": 29.0,
+        "delta_pct": 0.18
+      },
+      {
+        "date": "2025-07-22",
+        "label": "22 Juli 2025",
+        "short_label": "22 Jul 2025",
+        "year": 2025,
+        "rate": 16307.0,
+        "delta": -23.0,
+        "delta_pct": -0.14
+      },
+      {
+        "date": "2025-07-23",
+        "label": "23 Juli 2025",
+        "short_label": "23 Jul 2025",
+        "year": 2025,
+        "rate": 16298.0,
+        "delta": -9.0,
+        "delta_pct": -0.06
+      },
+      {
+        "date": "2025-07-24",
+        "label": "24 Juli 2025",
+        "short_label": "24 Jul 2025",
+        "year": 2025,
+        "rate": 16283.0,
+        "delta": -15.0,
+        "delta_pct": -0.09
+      },
+      {
+        "date": "2025-07-25",
+        "label": "25 Juli 2025",
+        "short_label": "25 Jul 2025",
+        "year": 2025,
+        "rate": 16325.0,
+        "delta": 42.0,
+        "delta_pct": 0.26
+      },
+      {
+        "date": "2025-07-28",
+        "label": "28 Juli 2025",
+        "short_label": "28 Jul 2025",
+        "year": 2025,
+        "rate": 16341.0,
+        "delta": 16.0,
+        "delta_pct": 0.1
+      },
+      {
+        "date": "2025-07-29",
+        "label": "29 Juli 2025",
+        "short_label": "29 Jul 2025",
+        "year": 2025,
+        "rate": 16399.0,
+        "delta": 58.0,
+        "delta_pct": 0.35
+      },
+      {
+        "date": "2025-07-30",
+        "label": "30 Juli 2025",
+        "short_label": "30 Jul 2025",
+        "year": 2025,
+        "rate": 16387.0,
+        "delta": -12.0,
+        "delta_pct": -0.07
+      },
+      {
+        "date": "2025-07-31",
+        "label": "31 Juli 2025",
+        "short_label": "31 Jul 2025",
+        "year": 2025,
+        "rate": 16459.0,
+        "delta": 72.0,
+        "delta_pct": 0.44
+      },
+      {
+        "date": "2025-08-01",
+        "label": "1 Agustus 2025",
+        "short_label": "1 Agu 2025",
+        "year": 2025,
+        "rate": 16494.0,
+        "delta": 35.0,
+        "delta_pct": 0.21
+      },
+      {
+        "date": "2025-08-04",
+        "label": "4 Agustus 2025",
+        "short_label": "4 Agu 2025",
+        "year": 2025,
+        "rate": 16388.0,
+        "delta": -106.0,
+        "delta_pct": -0.64
+      },
+      {
+        "date": "2025-08-05",
+        "label": "5 Agustus 2025",
+        "short_label": "5 Agu 2025",
+        "year": 2025,
+        "rate": 16388.0,
+        "delta": 0.0,
+        "delta_pct": 0.0
+      },
+      {
+        "date": "2025-08-06",
+        "label": "6 Agustus 2025",
+        "short_label": "6 Agu 2025",
+        "year": 2025,
+        "rate": 16379.0,
+        "delta": -9.0,
+        "delta_pct": -0.05
+      },
+      {
+        "date": "2025-08-07",
+        "label": "7 Agustus 2025",
+        "short_label": "7 Agu 2025",
+        "year": 2025,
+        "rate": 16312.0,
+        "delta": -67.0,
+        "delta_pct": -0.41
+      },
+      {
+        "date": "2025-08-08",
+        "label": "8 Agustus 2025",
+        "short_label": "8 Agu 2025",
+        "year": 2025,
+        "rate": 16299.0,
+        "delta": -13.0,
+        "delta_pct": -0.08
+      },
+      {
+        "date": "2025-08-11",
+        "label": "11 Agustus 2025",
+        "short_label": "11 Agu 2025",
+        "year": 2025,
+        "rate": 16253.0,
+        "delta": -46.0,
+        "delta_pct": -0.28
+      },
+      {
+        "date": "2025-08-12",
+        "label": "12 Agustus 2025",
+        "short_label": "12 Agu 2025",
+        "year": 2025,
+        "rate": 16298.0,
+        "delta": 45.0,
+        "delta_pct": 0.28
+      },
+      {
+        "date": "2025-08-13",
+        "label": "13 Agustus 2025",
+        "short_label": "13 Agu 2025",
+        "year": 2025,
+        "rate": 16237.0,
+        "delta": -61.0,
+        "delta_pct": -0.37
+      },
+      {
+        "date": "2025-08-14",
+        "label": "14 Agustus 2025",
+        "short_label": "14 Agu 2025",
+        "year": 2025,
+        "rate": 16109.0,
+        "delta": -128.0,
+        "delta_pct": -0.79
+      },
+      {
+        "date": "2025-08-15",
+        "label": "15 Agustus 2025",
+        "short_label": "15 Agu 2025",
+        "year": 2025,
+        "rate": 16162.0,
+        "delta": 53.0,
+        "delta_pct": 0.33
+      },
+      {
+        "date": "2025-08-19",
+        "label": "19 Agustus 2025",
+        "short_label": "19 Agu 2025",
+        "year": 2025,
+        "rate": 16241.0,
+        "delta": 79.0,
+        "delta_pct": 0.49
+      },
+      {
+        "date": "2025-08-20",
+        "label": "20 Agustus 2025",
+        "short_label": "20 Agu 2025",
+        "year": 2025,
+        "rate": 16291.0,
+        "delta": 50.0,
+        "delta_pct": 0.31
+      },
+      {
+        "date": "2025-08-21",
+        "label": "21 Agustus 2025",
+        "short_label": "21 Agu 2025",
+        "year": 2025,
+        "rate": 16283.0,
+        "delta": -8.0,
+        "delta_pct": -0.05
+      },
+      {
+        "date": "2025-08-22",
+        "label": "22 Agustus 2025",
+        "short_label": "22 Agu 2025",
+        "year": 2025,
+        "rate": 16340.0,
+        "delta": 57.0,
+        "delta_pct": 0.35
+      },
+      {
+        "date": "2025-08-25",
+        "label": "25 Agustus 2025",
+        "short_label": "25 Agu 2025",
+        "year": 2025,
+        "rate": 16255.0,
+        "delta": -85.0,
+        "delta_pct": -0.52
+      },
+      {
+        "date": "2025-08-26",
+        "label": "26 Agustus 2025",
+        "short_label": "26 Agu 2025",
+        "year": 2025,
+        "rate": 16277.0,
+        "delta": 22.0,
+        "delta_pct": 0.14
+      },
+      {
+        "date": "2025-08-27",
+        "label": "27 Agustus 2025",
+        "short_label": "27 Agu 2025",
+        "year": 2025,
+        "rate": 16355.0,
+        "delta": 78.0,
+        "delta_pct": 0.48
+      },
+      {
+        "date": "2025-08-28",
+        "label": "28 Agustus 2025",
+        "short_label": "28 Agu 2025",
+        "year": 2025,
+        "rate": 16356.0,
+        "delta": 1.0,
+        "delta_pct": 0.01
+      },
+      {
+        "date": "2025-08-29",
+        "label": "29 Agustus 2025",
+        "short_label": "29 Agu 2025",
+        "year": 2025,
+        "rate": 16461.0,
+        "delta": 105.0,
+        "delta_pct": 0.64
+      },
+      {
+        "date": "2025-09-01",
+        "label": "1 September 2025",
+        "short_label": "1 Sep 2025",
+        "year": 2025,
+        "rate": 16463.0,
+        "delta": 2.0,
+        "delta_pct": 0.01
+      },
+      {
+        "date": "2025-09-02",
+        "label": "2 September 2025",
+        "short_label": "2 Sep 2025",
+        "year": 2025,
+        "rate": 16418.0,
+        "delta": -45.0,
+        "delta_pct": -0.27
+      },
+      {
+        "date": "2025-09-03",
+        "label": "3 September 2025",
+        "short_label": "3 Sep 2025",
+        "year": 2025,
+        "rate": 16424.0,
+        "delta": 6.0,
+        "delta_pct": 0.04
+      },
+      {
+        "date": "2025-09-04",
+        "label": "4 September 2025",
+        "short_label": "4 Sep 2025",
+        "year": 2025,
+        "rate": 16438.0,
+        "delta": 14.0,
+        "delta_pct": 0.09
+      },
+      {
+        "date": "2025-09-08",
+        "label": "8 September 2025",
+        "short_label": "8 Sep 2025",
+        "year": 2025,
+        "rate": 16348.0,
+        "delta": -90.0,
+        "delta_pct": -0.55
+      },
+      {
+        "date": "2025-09-09",
+        "label": "9 September 2025",
+        "short_label": "9 Sep 2025",
+        "year": 2025,
+        "rate": 16462.0,
+        "delta": 114.0,
+        "delta_pct": 0.7
+      },
+      {
+        "date": "2025-09-10",
+        "label": "10 September 2025",
+        "short_label": "10 Sep 2025",
+        "year": 2025,
+        "rate": 16457.0,
+        "delta": -5.0,
+        "delta_pct": -0.03
+      },
+      {
+        "date": "2025-09-11",
+        "label": "11 September 2025",
+        "short_label": "11 Sep 2025",
+        "year": 2025,
+        "rate": 16468.0,
+        "delta": 11.0,
+        "delta_pct": 0.07
+      },
+      {
+        "date": "2025-09-12",
+        "label": "12 September 2025",
+        "short_label": "12 Sep 2025",
+        "year": 2025,
+        "rate": 16391.0,
+        "delta": -77.0,
+        "delta_pct": -0.47
+      },
+      {
+        "date": "2025-09-15",
+        "label": "15 September 2025",
+        "short_label": "15 Sep 2025",
+        "year": 2025,
+        "rate": 16405.0,
+        "delta": 14.0,
+        "delta_pct": 0.09
+      },
+      {
+        "date": "2025-09-16",
+        "label": "16 September 2025",
+        "short_label": "16 Sep 2025",
+        "year": 2025,
+        "rate": 16385.0,
+        "delta": -20.0,
+        "delta_pct": -0.12
+      },
+      {
+        "date": "2025-09-17",
+        "label": "17 September 2025",
+        "short_label": "17 Sep 2025",
+        "year": 2025,
+        "rate": 16430.0,
+        "delta": 45.0,
+        "delta_pct": 0.27
+      },
+      {
+        "date": "2025-09-18",
+        "label": "18 September 2025",
+        "short_label": "18 Sep 2025",
+        "year": 2025,
+        "rate": 16498.0,
+        "delta": 68.0,
+        "delta_pct": 0.41
+      },
+      {
+        "date": "2025-09-19",
+        "label": "19 September 2025",
+        "short_label": "19 Sep 2025",
+        "year": 2025,
+        "rate": 16578.0,
+        "delta": 80.0,
+        "delta_pct": 0.48
+      },
+      {
+        "date": "2025-09-22",
+        "label": "22 September 2025",
+        "short_label": "22 Sep 2025",
+        "year": 2025,
+        "rate": 16607.0,
+        "delta": 29.0,
+        "delta_pct": 0.17
+      },
+      {
+        "date": "2025-09-23",
+        "label": "23 September 2025",
+        "short_label": "23 Sep 2025",
+        "year": 2025,
+        "rate": 16636.0,
+        "delta": 29.0,
+        "delta_pct": 0.17
+      },
+      {
+        "date": "2025-09-24",
+        "label": "24 September 2025",
+        "short_label": "24 Sep 2025",
+        "year": 2025,
+        "rate": 16680.0,
+        "delta": 44.0,
+        "delta_pct": 0.26
+      },
+      {
+        "date": "2025-09-25",
+        "label": "25 September 2025",
+        "short_label": "25 Sep 2025",
+        "year": 2025,
+        "rate": 16752.0,
+        "delta": 72.0,
+        "delta_pct": 0.43
+      },
+      {
+        "date": "2025-09-26",
+        "label": "26 September 2025",
+        "short_label": "26 Sep 2025",
+        "year": 2025,
+        "rate": 16775.0,
+        "delta": 23.0,
+        "delta_pct": 0.14
+      },
+      {
+        "date": "2025-09-29",
+        "label": "29 September 2025",
+        "short_label": "29 Sep 2025",
+        "year": 2025,
+        "rate": 16680.0,
+        "delta": -95.0,
+        "delta_pct": -0.57
+      },
+      {
+        "date": "2025-09-30",
+        "label": "30 September 2025",
+        "short_label": "30 Sep 2025",
+        "year": 2025,
+        "rate": 16692.0,
+        "delta": 12.0,
+        "delta_pct": 0.07
+      },
+      {
+        "date": "2025-10-01",
+        "label": "1 Oktober 2025",
+        "short_label": "1 Okt 2025",
+        "year": 2025,
+        "rate": 16680.0,
+        "delta": -12.0,
+        "delta_pct": -0.07
+      },
+      {
+        "date": "2025-10-02",
+        "label": "2 Oktober 2025",
+        "short_label": "2 Okt 2025",
+        "year": 2025,
+        "rate": 16612.0,
+        "delta": -68.0,
+        "delta_pct": -0.41
+      },
+      {
+        "date": "2025-10-03",
+        "label": "3 Oktober 2025",
+        "short_label": "3 Okt 2025",
+        "year": 2025,
+        "rate": 16611.0,
+        "delta": -1.0,
+        "delta_pct": -0.01
+      },
+      {
+        "date": "2025-10-06",
+        "label": "6 Oktober 2025",
+        "short_label": "6 Okt 2025",
+        "year": 2025,
+        "rate": 16598.0,
+        "delta": -13.0,
+        "delta_pct": -0.08
+      },
+      {
+        "date": "2025-10-07",
+        "label": "7 Oktober 2025",
+        "short_label": "7 Okt 2025",
+        "year": 2025,
+        "rate": 16560.0,
+        "delta": -38.0,
+        "delta_pct": -0.23
+      },
+      {
+        "date": "2025-10-08",
+        "label": "8 Oktober 2025",
+        "short_label": "8 Okt 2025",
+        "year": 2025,
+        "rate": 16606.0,
+        "delta": 46.0,
+        "delta_pct": 0.28
+      },
+      {
+        "date": "2025-10-09",
+        "label": "9 Oktober 2025",
+        "short_label": "9 Okt 2025",
+        "year": 2025,
+        "rate": 16534.0,
+        "delta": -72.0,
+        "delta_pct": -0.43
+      },
+      {
+        "date": "2025-10-10",
+        "label": "10 Oktober 2025",
+        "short_label": "10 Okt 2025",
+        "year": 2025,
+        "rate": 16585.0,
+        "delta": 51.0,
+        "delta_pct": 0.31
+      },
+      {
+        "date": "2025-10-13",
+        "label": "13 Oktober 2025",
+        "short_label": "13 Okt 2025",
+        "year": 2025,
+        "rate": 16580.0,
+        "delta": -5.0,
+        "delta_pct": -0.03
+      },
+      {
+        "date": "2025-10-14",
+        "label": "14 Oktober 2025",
+        "short_label": "14 Okt 2025",
+        "year": 2025,
+        "rate": 16577.0,
+        "delta": -3.0,
+        "delta_pct": -0.02
+      },
+      {
+        "date": "2025-10-15",
+        "label": "15 Oktober 2025",
+        "short_label": "15 Okt 2025",
+        "year": 2025,
+        "rate": 16577.0,
+        "delta": 0.0,
+        "delta_pct": 0.0
+      },
+      {
+        "date": "2025-10-16",
+        "label": "16 Oktober 2025",
+        "short_label": "16 Okt 2025",
+        "year": 2025,
+        "rate": 16580.0,
+        "delta": 3.0,
+        "delta_pct": 0.02
+      },
+      {
+        "date": "2025-10-17",
+        "label": "17 Oktober 2025",
+        "short_label": "17 Okt 2025",
+        "year": 2025,
+        "rate": 16590.0,
+        "delta": 10.0,
+        "delta_pct": 0.06
+      },
+      {
+        "date": "2025-10-20",
+        "label": "20 Oktober 2025",
+        "short_label": "20 Okt 2025",
+        "year": 2025,
+        "rate": 16585.0,
+        "delta": -5.0,
+        "delta_pct": -0.03
+      },
+      {
+        "date": "2025-10-21",
+        "label": "21 Oktober 2025",
+        "short_label": "21 Okt 2025",
+        "year": 2025,
+        "rate": 16589.0,
+        "delta": 4.0,
+        "delta_pct": 0.02
+      },
+      {
+        "date": "2025-10-22",
+        "label": "22 Oktober 2025",
+        "short_label": "22 Okt 2025",
+        "year": 2025,
+        "rate": 16617.0,
+        "delta": 28.0,
+        "delta_pct": 0.17
+      },
+      {
+        "date": "2025-10-23",
+        "label": "23 Oktober 2025",
+        "short_label": "23 Okt 2025",
+        "year": 2025,
+        "rate": 16645.0,
+        "delta": 28.0,
+        "delta_pct": 0.17
+      },
+      {
+        "date": "2025-10-24",
+        "label": "24 Oktober 2025",
+        "short_label": "24 Okt 2025",
+        "year": 2025,
+        "rate": 16630.0,
+        "delta": -15.0,
+        "delta_pct": -0.09
+      },
+      {
+        "date": "2025-10-27",
+        "label": "27 Oktober 2025",
+        "short_label": "27 Okt 2025",
+        "year": 2025,
+        "rate": 16628.0,
+        "delta": -2.0,
+        "delta_pct": -0.01
+      },
+      {
+        "date": "2025-10-28",
+        "label": "28 Oktober 2025",
+        "short_label": "28 Okt 2025",
+        "year": 2025,
+        "rate": 16622.0,
+        "delta": -6.0,
+        "delta_pct": -0.04
+      },
+      {
+        "date": "2025-10-29",
+        "label": "29 Oktober 2025",
+        "short_label": "29 Okt 2025",
+        "year": 2025,
+        "rate": 16631.0,
+        "delta": 9.0,
+        "delta_pct": 0.05
+      },
+      {
+        "date": "2025-10-30",
+        "label": "30 Oktober 2025",
+        "short_label": "30 Okt 2025",
+        "year": 2025,
+        "rate": 16640.0,
+        "delta": 9.0,
+        "delta_pct": 0.05
+      },
+      {
+        "date": "2025-10-31",
+        "label": "31 Oktober 2025",
+        "short_label": "31 Okt 2025",
+        "year": 2025,
+        "rate": 16625.0,
+        "delta": -15.0,
+        "delta_pct": -0.09
+      },
+      {
+        "date": "2025-11-03",
+        "label": "3 November 2025",
+        "short_label": "3 Nov 2025",
+        "year": 2025,
+        "rate": 16664.0,
+        "delta": 39.0,
+        "delta_pct": 0.23
+      },
+      {
+        "date": "2025-11-04",
+        "label": "4 November 2025",
+        "short_label": "4 Nov 2025",
+        "year": 2025,
+        "rate": 16724.0,
+        "delta": 60.0,
+        "delta_pct": 0.36
+      },
+      {
+        "date": "2025-11-05",
+        "label": "5 November 2025",
+        "short_label": "5 Nov 2025",
+        "year": 2025,
+        "rate": 16729.0,
+        "delta": 5.0,
+        "delta_pct": 0.03
+      },
+      {
+        "date": "2025-11-06",
+        "label": "6 November 2025",
+        "short_label": "6 Nov 2025",
+        "year": 2025,
+        "rate": 16707.0,
+        "delta": -22.0,
+        "delta_pct": -0.13
+      },
+      {
+        "date": "2025-11-07",
+        "label": "7 November 2025",
+        "short_label": "7 Nov 2025",
+        "year": 2025,
+        "rate": 16704.0,
+        "delta": -3.0,
+        "delta_pct": -0.02
+      },
+      {
+        "date": "2025-11-10",
+        "label": "10 November 2025",
+        "short_label": "10 Nov 2025",
+        "year": 2025,
+        "rate": 16666.0,
+        "delta": -38.0,
+        "delta_pct": -0.23
+      },
+      {
+        "date": "2025-11-11",
+        "label": "11 November 2025",
+        "short_label": "11 Nov 2025",
+        "year": 2025,
+        "rate": 16698.0,
+        "delta": 32.0,
+        "delta_pct": 0.19
+      },
+      {
+        "date": "2025-11-12",
+        "label": "12 November 2025",
+        "short_label": "12 Nov 2025",
+        "year": 2025,
+        "rate": 16722.0,
+        "delta": 24.0,
+        "delta_pct": 0.14
+      },
+      {
+        "date": "2025-11-13",
+        "label": "13 November 2025",
+        "short_label": "13 Nov 2025",
+        "year": 2025,
+        "rate": 16732.0,
+        "delta": 10.0,
+        "delta_pct": 0.06
+      },
+      {
+        "date": "2025-11-14",
+        "label": "14 November 2025",
+        "short_label": "14 Nov 2025",
+        "year": 2025,
+        "rate": 16710.0,
+        "delta": -22.0,
+        "delta_pct": -0.13
+      },
+      {
+        "date": "2025-11-17",
+        "label": "17 November 2025",
+        "short_label": "17 Nov 2025",
+        "year": 2025,
+        "rate": 16734.0,
+        "delta": 24.0,
+        "delta_pct": 0.14
+      },
+      {
+        "date": "2025-11-18",
+        "label": "18 November 2025",
+        "short_label": "18 Nov 2025",
+        "year": 2025,
+        "rate": 16760.0,
+        "delta": 26.0,
+        "delta_pct": 0.16
+      },
+      {
+        "date": "2025-11-19",
+        "label": "19 November 2025",
+        "short_label": "19 Nov 2025",
+        "year": 2025,
+        "rate": 16732.0,
+        "delta": -28.0,
+        "delta_pct": -0.17
+      },
+      {
+        "date": "2025-11-20",
+        "label": "20 November 2025",
+        "short_label": "20 Nov 2025",
+        "year": 2025,
+        "rate": 16742.0,
+        "delta": 10.0,
+        "delta_pct": 0.06
+      },
+      {
+        "date": "2025-11-21",
+        "label": "21 November 2025",
+        "short_label": "21 Nov 2025",
+        "year": 2025,
+        "rate": 16719.0,
+        "delta": -23.0,
+        "delta_pct": -0.14
+      },
+      {
+        "date": "2025-11-24",
+        "label": "24 November 2025",
+        "short_label": "24 Nov 2025",
+        "year": 2025,
+        "rate": 16709.0,
+        "delta": -10.0,
+        "delta_pct": -0.06
+      },
+      {
+        "date": "2025-11-25",
+        "label": "25 November 2025",
+        "short_label": "25 Nov 2025",
+        "year": 2025,
+        "rate": 16667.0,
+        "delta": -42.0,
+        "delta_pct": -0.25
+      },
+      {
+        "date": "2025-11-26",
+        "label": "26 November 2025",
+        "short_label": "26 Nov 2025",
+        "year": 2025,
+        "rate": 16673.0,
+        "delta": 6.0,
+        "delta_pct": 0.04
+      },
+      {
+        "date": "2025-11-27",
+        "label": "27 November 2025",
+        "short_label": "27 Nov 2025",
+        "year": 2025,
+        "rate": 16644.0,
+        "delta": -29.0,
+        "delta_pct": -0.17
+      },
+      {
+        "date": "2025-11-28",
+        "label": "28 November 2025",
+        "short_label": "28 Nov 2025",
+        "year": 2025,
+        "rate": 16661.0,
+        "delta": 17.0,
+        "delta_pct": 0.1
+      },
+      {
+        "date": "2025-12-01",
+        "label": "1 Desember 2025",
+        "short_label": "1 Des 2025",
+        "year": 2025,
+        "rate": 16668.0,
+        "delta": 7.0,
+        "delta_pct": 0.04
+      },
+      {
+        "date": "2025-12-02",
+        "label": "2 Desember 2025",
+        "short_label": "2 Des 2025",
+        "year": 2025,
+        "rate": 16632.0,
+        "delta": -36.0,
+        "delta_pct": -0.22
+      },
+      {
+        "date": "2025-12-03",
+        "label": "3 Desember 2025",
+        "short_label": "3 Des 2025",
+        "year": 2025,
+        "rate": 16632.0,
+        "delta": 0.0,
+        "delta_pct": 0.0
+      },
+      {
+        "date": "2025-12-04",
+        "label": "4 Desember 2025",
+        "short_label": "4 Des 2025",
+        "year": 2025,
+        "rate": 16646.0,
+        "delta": 14.0,
+        "delta_pct": 0.08
+      },
+      {
+        "date": "2025-12-05",
+        "label": "5 Desember 2025",
+        "short_label": "5 Des 2025",
+        "year": 2025,
+        "rate": 16655.0,
+        "delta": 9.0,
+        "delta_pct": 0.05
+      },
+      {
+        "date": "2025-12-08",
+        "label": "8 Desember 2025",
+        "short_label": "8 Des 2025",
+        "year": 2025,
+        "rate": 16688.0,
+        "delta": 33.0,
+        "delta_pct": 0.2
+      },
+      {
+        "date": "2025-12-09",
+        "label": "9 Desember 2025",
+        "short_label": "9 Des 2025",
+        "year": 2025,
+        "rate": 16677.0,
+        "delta": -11.0,
+        "delta_pct": -0.07
+      },
+      {
+        "date": "2025-12-10",
+        "label": "10 Desember 2025",
+        "short_label": "10 Des 2025",
+        "year": 2025,
+        "rate": 16688.0,
+        "delta": 11.0,
+        "delta_pct": 0.07
+      },
+      {
+        "date": "2025-12-11",
+        "label": "11 Desember 2025",
+        "short_label": "11 Des 2025",
+        "year": 2025,
+        "rate": 16668.0,
+        "delta": -20.0,
+        "delta_pct": -0.12
+      },
+      {
+        "date": "2025-12-12",
+        "label": "12 Desember 2025",
+        "short_label": "12 Des 2025",
+        "year": 2025,
+        "rate": 16652.0,
+        "delta": -16.0,
+        "delta_pct": -0.1
+      },
+      {
+        "date": "2025-12-15",
+        "label": "15 Desember 2025",
+        "short_label": "15 Des 2025",
+        "year": 2025,
+        "rate": 16669.0,
+        "delta": 17.0,
+        "delta_pct": 0.1
+      },
+      {
+        "date": "2025-12-16",
+        "label": "16 Desember 2025",
+        "short_label": "16 Des 2025",
+        "year": 2025,
+        "rate": 16693.0,
+        "delta": 24.0,
+        "delta_pct": 0.14
+      },
+      {
+        "date": "2025-12-17",
+        "label": "17 Desember 2025",
+        "short_label": "17 Des 2025",
+        "year": 2025,
+        "rate": 16698.0,
+        "delta": 5.0,
+        "delta_pct": 0.03
+      },
+      {
+        "date": "2025-12-18",
+        "label": "18 Desember 2025",
+        "short_label": "18 Des 2025",
+        "year": 2025,
+        "rate": 16722.0,
+        "delta": 24.0,
+        "delta_pct": 0.14
+      },
+      {
+        "date": "2025-12-19",
+        "label": "19 Desember 2025",
+        "short_label": "19 Des 2025",
+        "year": 2025,
+        "rate": 16735.0,
+        "delta": 13.0,
+        "delta_pct": 0.08
+      },
+      {
+        "date": "2025-12-22",
+        "label": "22 Desember 2025",
+        "short_label": "22 Des 2025",
+        "year": 2025,
+        "rate": 16773.0,
+        "delta": 38.0,
+        "delta_pct": 0.23
+      },
+      {
+        "date": "2025-12-23",
+        "label": "23 Desember 2025",
+        "short_label": "23 Des 2025",
+        "year": 2025,
+        "rate": 16790.0,
+        "delta": 17.0,
+        "delta_pct": 0.1
+      },
+      {
+        "date": "2025-12-24",
+        "label": "24 Desember 2025",
+        "short_label": "24 Des 2025",
+        "year": 2025,
+        "rate": 16767.0,
+        "delta": -23.0,
+        "delta_pct": -0.14
+      },
+      {
+        "date": "2025-12-29",
+        "label": "29 Desember 2025",
+        "short_label": "29 Des 2025",
+        "year": 2025,
+        "rate": 16788.0,
+        "delta": 21.0,
+        "delta_pct": 0.13
+      },
+      {
+        "date": "2025-12-30",
+        "label": "30 Desember 2025",
+        "short_label": "30 Des 2025",
+        "year": 2025,
+        "rate": 16782.0,
+        "delta": -6.0,
+        "delta_pct": -0.04
+      },
+      {
+        "date": "2025-12-31",
+        "label": "31 Desember 2025",
+        "short_label": "31 Des 2025",
+        "year": 2025,
+        "rate": 16720.0,
+        "delta": -62.0,
+        "delta_pct": -0.37
+      },
+      {
+        "date": "2026-01-02",
+        "label": "2 Januari 2026",
+        "short_label": "2 Jan 2026",
+        "year": 2026,
+        "rate": 16725.0,
+        "delta": 5.0,
+        "delta_pct": 0.03
+      },
+      {
+        "date": "2026-01-05",
+        "label": "5 Januari 2026",
+        "short_label": "5 Jan 2026",
+        "year": 2026,
+        "rate": 16748.0,
+        "delta": 23.0,
+        "delta_pct": 0.14
+      },
+      {
+        "date": "2026-01-06",
+        "label": "6 Januari 2026",
+        "short_label": "6 Jan 2026",
+        "year": 2026,
+        "rate": 16762.0,
+        "delta": 14.0,
+        "delta_pct": 0.08
+      },
+      {
+        "date": "2026-01-07",
+        "label": "7 Januari 2026",
+        "short_label": "7 Jan 2026",
+        "year": 2026,
+        "rate": 16785.0,
+        "delta": 23.0,
+        "delta_pct": 0.14
+      },
+      {
+        "date": "2026-01-08",
+        "label": "8 Januari 2026",
+        "short_label": "8 Jan 2026",
+        "year": 2026,
+        "rate": 16801.0,
+        "delta": 16.0,
+        "delta_pct": 0.1
+      },
+      {
+        "date": "2026-01-09",
+        "label": "9 Januari 2026",
+        "short_label": "9 Jan 2026",
+        "year": 2026,
+        "rate": 16834.0,
+        "delta": 33.0,
+        "delta_pct": 0.2
+      },
+      {
+        "date": "2026-01-12",
+        "label": "12 Januari 2026",
+        "short_label": "12 Jan 2026",
+        "year": 2026,
+        "rate": 16853.0,
+        "delta": 19.0,
+        "delta_pct": 0.11
+      },
+      {
+        "date": "2026-01-13",
+        "label": "13 Januari 2026",
+        "short_label": "13 Jan 2026",
+        "year": 2026,
+        "rate": 16875.0,
+        "delta": 22.0,
+        "delta_pct": 0.13
+      },
+      {
+        "date": "2026-01-14",
+        "label": "14 Januari 2026",
+        "short_label": "14 Jan 2026",
+        "year": 2026,
+        "rate": 16871.0,
+        "delta": -4.0,
+        "delta_pct": -0.02
+      },
+      {
+        "date": "2026-01-15",
+        "label": "15 Januari 2026",
+        "short_label": "15 Jan 2026",
+        "year": 2026,
+        "rate": 16880.0,
+        "delta": 9.0,
+        "delta_pct": 0.05
+      },
+      {
+        "date": "2026-01-19",
+        "label": "19 Januari 2026",
+        "short_label": "19 Jan 2026",
+        "year": 2026,
+        "rate": 16935.0,
+        "delta": 55.0,
+        "delta_pct": 0.33
+      },
+      {
+        "date": "2026-01-20",
+        "label": "20 Januari 2026",
+        "short_label": "20 Jan 2026",
+        "year": 2026,
+        "rate": 16981.0,
+        "delta": 46.0,
+        "delta_pct": 0.27
+      },
+      {
+        "date": "2026-01-21",
+        "label": "21 Januari 2026",
+        "short_label": "21 Jan 2026",
+        "year": 2026,
+        "rate": 16963.0,
+        "delta": -18.0,
+        "delta_pct": -0.11
+      },
+      {
+        "date": "2026-01-22",
+        "label": "22 Januari 2026",
+        "short_label": "22 Jan 2026",
+        "year": 2026,
+        "rate": 16902.0,
+        "delta": -61.0,
+        "delta_pct": -0.36
+      },
+      {
+        "date": "2026-01-23",
+        "label": "23 Januari 2026",
+        "short_label": "23 Jan 2026",
+        "year": 2026,
+        "rate": 16838.0,
+        "delta": -64.0,
+        "delta_pct": -0.38
+      },
+      {
+        "date": "2026-01-26",
+        "label": "26 Januari 2026",
+        "short_label": "26 Jan 2026",
+        "year": 2026,
+        "rate": 16779.0,
+        "delta": -59.0,
+        "delta_pct": -0.35
+      },
+      {
+        "date": "2026-01-27",
+        "label": "27 Januari 2026",
+        "short_label": "27 Jan 2026",
+        "year": 2026,
+        "rate": 16801.0,
+        "delta": 22.0,
+        "delta_pct": 0.13
+      },
+      {
+        "date": "2026-01-28",
+        "label": "28 Januari 2026",
+        "short_label": "28 Jan 2026",
+        "year": 2026,
+        "rate": 16723.0,
+        "delta": -78.0,
+        "delta_pct": -0.46
+      },
+      {
+        "date": "2026-01-29",
+        "label": "29 Januari 2026",
+        "short_label": "29 Jan 2026",
+        "year": 2026,
+        "rate": 16786.0,
+        "delta": 63.0,
+        "delta_pct": 0.38
+      },
+      {
+        "date": "2026-01-30",
+        "label": "30 Januari 2026",
+        "short_label": "30 Jan 2026",
+        "year": 2026,
+        "rate": 16796.0,
+        "delta": 10.0,
+        "delta_pct": 0.06
+      },
+      {
+        "date": "2026-02-02",
+        "label": "2 Februari 2026",
+        "short_label": "2 Feb 2026",
+        "year": 2026,
+        "rate": 16800.0,
+        "delta": 4.0,
+        "delta_pct": 0.02
+      },
+      {
+        "date": "2026-02-03",
+        "label": "3 Februari 2026",
+        "short_label": "3 Feb 2026",
+        "year": 2026,
+        "rate": 16777.0,
+        "delta": -23.0,
+        "delta_pct": -0.14
+      },
+      {
+        "date": "2026-02-04",
+        "label": "4 Februari 2026",
+        "short_label": "4 Feb 2026",
+        "year": 2026,
+        "rate": 16775.0,
+        "delta": -2.0,
+        "delta_pct": -0.01
+      },
+      {
+        "date": "2026-02-05",
+        "label": "5 Februari 2026",
+        "short_label": "5 Feb 2026",
+        "year": 2026,
+        "rate": 16826.0,
+        "delta": 51.0,
+        "delta_pct": 0.3
+      },
+      {
+        "date": "2026-02-06",
+        "label": "6 Februari 2026",
+        "short_label": "6 Feb 2026",
+        "year": 2026,
+        "rate": 16887.0,
+        "delta": 61.0,
+        "delta_pct": 0.36
+      },
+      {
+        "date": "2026-02-09",
+        "label": "9 Februari 2026",
+        "short_label": "9 Feb 2026",
+        "year": 2026,
+        "rate": 16838.0,
+        "delta": -49.0,
+        "delta_pct": -0.29
+      },
+      {
+        "date": "2026-02-10",
+        "label": "10 Februari 2026",
+        "short_label": "10 Feb 2026",
+        "year": 2026,
+        "rate": 16799.0,
+        "delta": -39.0,
+        "delta_pct": -0.23
+      },
+      {
+        "date": "2026-02-11",
+        "label": "11 Februari 2026",
+        "short_label": "11 Feb 2026",
+        "year": 2026,
+        "rate": 16781.0,
+        "delta": -18.0,
+        "delta_pct": -0.11
+      },
+      {
+        "date": "2026-02-12",
+        "label": "12 Februari 2026",
+        "short_label": "12 Feb 2026",
+        "year": 2026,
+        "rate": 16826.0,
+        "delta": 45.0,
+        "delta_pct": 0.27
+      },
+      {
+        "date": "2026-02-13",
+        "label": "13 Februari 2026",
+        "short_label": "13 Feb 2026",
+        "year": 2026,
+        "rate": 16844.0,
+        "delta": 18.0,
+        "delta_pct": 0.11
+      },
+      {
+        "date": "2026-02-18",
+        "label": "18 Februari 2026",
+        "short_label": "18 Feb 2026",
+        "year": 2026,
+        "rate": 16884.0,
+        "delta": 40.0,
+        "delta_pct": 0.24
+      },
+      {
+        "date": "2026-02-19",
+        "label": "19 Februari 2026",
+        "short_label": "19 Feb 2026",
+        "year": 2026,
+        "rate": 16925.0,
+        "delta": 41.0,
+        "delta_pct": 0.24
+      },
+      {
+        "date": "2026-02-20",
+        "label": "20 Februari 2026",
+        "short_label": "20 Feb 2026",
+        "year": 2026,
+        "rate": 16885.0,
+        "delta": -40.0,
+        "delta_pct": -0.24
+      },
+      {
+        "date": "2026-02-23",
+        "label": "23 Februari 2026",
+        "short_label": "23 Feb 2026",
+        "year": 2026,
+        "rate": 16818.0,
+        "delta": -67.0,
+        "delta_pct": -0.4
+      },
+      {
+        "date": "2026-02-24",
+        "label": "24 Februari 2026",
+        "short_label": "24 Feb 2026",
+        "year": 2026,
+        "rate": 16830.0,
+        "delta": 12.0,
+        "delta_pct": 0.07
+      },
+      {
+        "date": "2026-02-25",
+        "label": "25 Februari 2026",
+        "short_label": "25 Feb 2026",
+        "year": 2026,
+        "rate": 16813.0,
+        "delta": -17.0,
+        "delta_pct": -0.1
+      },
+      {
+        "date": "2026-02-26",
+        "label": "26 Februari 2026",
+        "short_label": "26 Feb 2026",
+        "year": 2026,
+        "rate": 16758.0,
+        "delta": -55.0,
+        "delta_pct": -0.33
+      },
+      {
+        "date": "2026-02-27",
+        "label": "27 Februari 2026",
+        "short_label": "27 Feb 2026",
+        "year": 2026,
+        "rate": 16779.0,
+        "delta": 21.0,
+        "delta_pct": 0.13
+      },
+      {
+        "date": "2026-03-02",
+        "label": "2 Maret 2026",
+        "short_label": "2 Mar 2026",
+        "year": 2026,
+        "rate": 16848.0,
+        "delta": 69.0,
+        "delta_pct": 0.41
+      },
+      {
+        "date": "2026-03-03",
+        "label": "3 Maret 2026",
+        "short_label": "3 Mar 2026",
+        "year": 2026,
+        "rate": 16870.0,
+        "delta": 22.0,
+        "delta_pct": 0.13
+      },
+      {
+        "date": "2026-03-04",
+        "label": "4 Maret 2026",
+        "short_label": "4 Mar 2026",
+        "year": 2026,
+        "rate": 16911.0,
+        "delta": 41.0,
+        "delta_pct": 0.24
+      },
+      {
+        "date": "2026-03-05",
+        "label": "5 Maret 2026",
+        "short_label": "5 Mar 2026",
+        "year": 2026,
+        "rate": 16886.0,
+        "delta": -25.0,
+        "delta_pct": -0.15
+      },
+      {
+        "date": "2026-03-06",
+        "label": "6 Maret 2026",
+        "short_label": "6 Mar 2026",
+        "year": 2026,
+        "rate": 16919.0,
+        "delta": 33.0,
+        "delta_pct": 0.2
+      },
+      {
+        "date": "2026-03-09",
+        "label": "9 Maret 2026",
+        "short_label": "9 Mar 2026",
+        "year": 2026,
+        "rate": 16974.0,
+        "delta": 55.0,
+        "delta_pct": 0.33
+      },
+      {
+        "date": "2026-03-10",
+        "label": "10 Maret 2026",
+        "short_label": "10 Mar 2026",
+        "year": 2026,
+        "rate": 16879.0,
+        "delta": -95.0,
+        "delta_pct": -0.56
+      },
+      {
+        "date": "2026-03-11",
+        "label": "11 Maret 2026",
+        "short_label": "11 Mar 2026",
+        "year": 2026,
+        "rate": 16867.0,
+        "delta": -12.0,
+        "delta_pct": -0.07
+      },
+      {
+        "date": "2026-03-12",
+        "label": "12 Maret 2026",
+        "short_label": "12 Mar 2026",
+        "year": 2026,
+        "rate": 16899.0,
+        "delta": 32.0,
+        "delta_pct": 0.19
+      },
+      {
+        "date": "2026-03-13",
+        "label": "13 Maret 2026",
+        "short_label": "13 Mar 2026",
+        "year": 2026,
+        "rate": 16934.0,
+        "delta": 35.0,
+        "delta_pct": 0.21
+      },
+      {
+        "date": "2026-03-16",
+        "label": "16 Maret 2026",
+        "short_label": "16 Mar 2026",
+        "year": 2026,
+        "rate": 16990.0,
+        "delta": 56.0,
+        "delta_pct": 0.33
+      },
+      {
+        "date": "2026-03-17",
+        "label": "17 Maret 2026",
+        "short_label": "17 Mar 2026",
+        "year": 2026,
+        "rate": 16982.0,
+        "delta": -8.0,
+        "delta_pct": -0.05
+      },
+      {
+        "date": "2026-03-25",
+        "label": "25 Maret 2026",
+        "short_label": "25 Mar 2026",
+        "year": 2026,
+        "rate": 16905.0,
+        "delta": -77.0,
+        "delta_pct": -0.45
+      },
+      {
+        "date": "2026-03-26",
+        "label": "26 Maret 2026",
+        "short_label": "26 Mar 2026",
+        "year": 2026,
+        "rate": 16903.0,
+        "delta": -2.0,
+        "delta_pct": -0.01
+      },
+      {
+        "date": "2026-03-27",
+        "label": "27 Maret 2026",
+        "short_label": "27 Mar 2026",
+        "year": 2026,
+        "rate": 16957.0,
+        "delta": 54.0,
+        "delta_pct": 0.32
+      },
+      {
+        "date": "2026-03-30",
+        "label": "30 Maret 2026",
+        "short_label": "30 Mar 2026",
+        "year": 2026,
+        "rate": 16993.0,
+        "delta": 36.0,
+        "delta_pct": 0.21
+      },
+      {
+        "date": "2026-03-31",
+        "label": "31 Maret 2026",
+        "short_label": "31 Mar 2026",
+        "year": 2026,
+        "rate": 16999.0,
+        "delta": 6.0,
+        "delta_pct": 0.04
+      },
+      {
+        "date": "2026-04-01",
+        "label": "1 April 2026",
+        "short_label": "1 Apr 2026",
+        "year": 2026,
+        "rate": 17002.0,
+        "delta": 3.0,
+        "delta_pct": 0.02
+      },
+      {
+        "date": "2026-04-02",
+        "label": "2 April 2026",
+        "short_label": "2 Apr 2026",
+        "year": 2026,
+        "rate": 17015.0,
+        "delta": 13.0,
+        "delta_pct": 0.08
+      },
+      {
+        "date": "2026-04-06",
+        "label": "6 April 2026",
+        "short_label": "6 Apr 2026",
+        "year": 2026,
+        "rate": 17037.0,
+        "delta": 22.0,
+        "delta_pct": 0.13
+      },
+      {
+        "date": "2026-04-07",
+        "label": "7 April 2026",
+        "short_label": "7 Apr 2026",
+        "year": 2026,
+        "rate": 17092.0,
+        "delta": 55.0,
+        "delta_pct": 0.32
+      },
+      {
+        "date": "2026-04-08",
+        "label": "8 April 2026",
+        "short_label": "8 Apr 2026",
+        "year": 2026,
+        "rate": 17009.0,
+        "delta": -83.0,
+        "delta_pct": -0.49
+      },
+      {
+        "date": "2026-04-09",
+        "label": "9 April 2026",
+        "short_label": "9 Apr 2026",
+        "year": 2026,
+        "rate": 17082.0,
+        "delta": 73.0,
+        "delta_pct": 0.43
+      },
+      {
+        "date": "2026-04-10",
+        "label": "10 April 2026",
+        "short_label": "10 Apr 2026",
+        "year": 2026,
+        "rate": 17112.0,
+        "delta": 30.0,
+        "delta_pct": 0.18
+      },
+      {
+        "date": "2026-04-13",
+        "label": "13 April 2026",
+        "short_label": "13 Apr 2026",
+        "year": 2026,
+        "rate": 17122.0,
+        "delta": 10.0,
+        "delta_pct": 0.06
+      },
+      {
+        "date": "2026-04-14",
+        "label": "14 April 2026",
+        "short_label": "14 Apr 2026",
+        "year": 2026,
+        "rate": 17135.0,
+        "delta": 13.0,
+        "delta_pct": 0.08
+      },
+      {
+        "date": "2026-04-15",
+        "label": "15 April 2026",
+        "short_label": "15 Apr 2026",
+        "year": 2026,
+        "rate": 17141.0,
+        "delta": 6.0,
+        "delta_pct": 0.04
+      },
+      {
+        "date": "2026-04-16",
+        "label": "16 April 2026",
+        "short_label": "16 Apr 2026",
+        "year": 2026,
+        "rate": 17142.0,
+        "delta": 1.0,
+        "delta_pct": 0.01
+      },
+      {
+        "date": "2026-04-17",
+        "label": "17 April 2026",
+        "short_label": "17 Apr 2026",
+        "year": 2026,
+        "rate": 17189.0,
+        "delta": 47.0,
+        "delta_pct": 0.27
+      },
+      {
+        "date": "2026-04-20",
+        "label": "20 April 2026",
+        "short_label": "20 Apr 2026",
+        "year": 2026,
+        "rate": 17176.0,
+        "delta": -13.0,
+        "delta_pct": -0.08
+      },
+      {
+        "date": "2026-04-21",
+        "label": "21 April 2026",
+        "short_label": "21 Apr 2026",
+        "year": 2026,
+        "rate": 17142.0,
+        "delta": -34.0,
+        "delta_pct": -0.2
+      },
+      {
+        "date": "2026-04-22",
+        "label": "22 April 2026",
+        "short_label": "22 Apr 2026",
+        "year": 2026,
+        "rate": 17179.0,
+        "delta": 37.0,
+        "delta_pct": 0.22
+      },
+      {
+        "date": "2026-04-23",
+        "label": "23 April 2026",
+        "short_label": "23 Apr 2026",
+        "year": 2026,
+        "rate": 17308.0,
+        "delta": 129.0,
+        "delta_pct": 0.75
+      },
+      {
+        "date": "2026-04-24",
+        "label": "24 April 2026",
+        "short_label": "24 Apr 2026",
+        "year": 2026,
+        "rate": 17278.0,
+        "delta": -30.0,
+        "delta_pct": -0.17
+      },
+      {
+        "date": "2026-04-27",
+        "label": "27 April 2026",
+        "short_label": "27 Apr 2026",
+        "year": 2026,
+        "rate": 17227.0,
+        "delta": -51.0,
+        "delta_pct": -0.3
+      },
+      {
+        "date": "2026-04-28",
+        "label": "28 April 2026",
+        "short_label": "28 Apr 2026",
+        "year": 2026,
+        "rate": 17245.0,
+        "delta": 18.0,
+        "delta_pct": 0.1
+      },
+      {
+        "date": "2026-04-29",
+        "label": "29 April 2026",
+        "short_label": "29 Apr 2026",
+        "year": 2026,
+        "rate": 17324.0,
+        "delta": 79.0,
+        "delta_pct": 0.46
+      },
+      {
+        "date": "2026-04-30",
+        "label": "30 April 2026",
+        "short_label": "30 Apr 2026",
+        "year": 2026,
+        "rate": 17378.0,
+        "delta": 54.0,
+        "delta_pct": 0.31
+      },
+      {
+        "date": "2026-05-04",
+        "label": "4 Mei 2026",
+        "short_label": "4 Mei 2026",
+        "year": 2026,
+        "rate": 17368.0,
+        "delta": -10.0,
+        "delta_pct": -0.06
+      },
+      {
+        "date": "2026-05-05",
+        "label": "5 Mei 2026",
+        "short_label": "5 Mei 2026",
+        "year": 2026,
+        "rate": 17425.0,
+        "delta": 57.0,
+        "delta_pct": 0.33
+      },
+      {
+        "date": "2026-05-06",
+        "label": "6 Mei 2026",
+        "short_label": "6 Mei 2026",
+        "year": 2026,
+        "rate": 17405.0,
+        "delta": -20.0,
+        "delta_pct": -0.11
+      },
+      {
+        "date": "2026-05-07",
+        "label": "7 Mei 2026",
+        "short_label": "7 Mei 2026",
+        "year": 2026,
+        "rate": 17362.0,
+        "delta": -43.0,
+        "delta_pct": -0.25
+      },
+      {
+        "date": "2026-05-08",
+        "label": "8 Mei 2026",
+        "short_label": "8 Mei 2026",
+        "year": 2026,
+        "rate": 17375.0,
+        "delta": 13.0,
+        "delta_pct": 0.07
+      },
+      {
+        "date": "2026-05-11",
+        "label": "11 Mei 2026",
+        "short_label": "11 Mei 2026",
+        "year": 2026,
+        "rate": 17415.0,
+        "delta": 40.0,
+        "delta_pct": 0.23
+      },
+      {
+        "date": "2026-05-12",
+        "label": "12 Mei 2026",
+        "short_label": "12 Mei 2026",
+        "year": 2026,
+        "rate": 17514.0,
+        "delta": 99.0,
+        "delta_pct": 0.57
+      },
+      {
+        "date": "2026-05-13",
+        "label": "13 Mei 2026",
+        "short_label": "13 Mei 2026",
+        "year": 2026,
+        "rate": 17496.0,
+        "delta": -18.0,
+        "delta_pct": -0.1
+      },
+      {
+        "date": "2026-05-18",
+        "label": "18 Mei 2026",
+        "short_label": "18 Mei 2026",
+        "year": 2026,
+        "rate": 17666.0,
+        "delta": 170.0,
+        "delta_pct": 0.97
+      },
+      {
+        "date": "2026-05-19",
+        "label": "19 Mei 2026",
+        "short_label": "19 Mei 2026",
+        "year": 2026,
+        "rate": 17719.0,
+        "delta": 53.0,
+        "delta_pct": 0.3
+      },
+      {
+        "date": "2026-05-20",
+        "label": "20 Mei 2026",
+        "short_label": "20 Mei 2026",
+        "year": 2026,
+        "rate": 17685.0,
+        "delta": -34.0,
+        "delta_pct": -0.19
+      },
+      {
+        "date": "2026-05-21",
+        "label": "21 Mei 2026",
+        "short_label": "21 Mei 2026",
+        "year": 2026,
+        "rate": 17673.0,
+        "delta": -12.0,
+        "delta_pct": -0.07
+      },
+      {
+        "date": "2026-05-22",
+        "label": "22 Mei 2026",
+        "short_label": "22 Mei 2026",
+        "year": 2026,
+        "rate": 17717.0,
+        "delta": 44.0,
+        "delta_pct": 0.25
+      },
+      {
+        "date": "2026-05-25",
+        "label": "25 Mei 2026",
+        "short_label": "25 Mei 2026",
+        "year": 2026,
+        "rate": 17743.0,
+        "delta": 26.0,
+        "delta_pct": 0.15
+      },
+      {
+        "date": "2026-05-26",
+        "label": "26 Mei 2026",
+        "short_label": "26 Mei 2026",
+        "year": 2026,
+        "rate": 17789.0,
+        "delta": 46.0,
+        "delta_pct": 0.26
+      },
+      {
+        "date": "2026-05-29",
+        "label": "29 Mei 2026",
+        "short_label": "29 Mei 2026",
+        "year": 2026,
+        "rate": 17883.0,
+        "delta": 94.0,
+        "delta_pct": 0.53
+      },
+      {
+        "date": "2026-06-02",
+        "label": "2 Juni 2026",
+        "short_label": "2 Jun 2026",
+        "year": 2026,
+        "rate": 17863.0,
+        "delta": -20.0,
+        "delta_pct": -0.11
+      },
+      {
+        "date": "2026-06-03",
+        "label": "3 Juni 2026",
+        "short_label": "3 Jun 2026",
+        "year": 2026,
+        "rate": 17931.0,
+        "delta": 68.0,
+        "delta_pct": 0.38
+      },
+      {
+        "date": "2026-06-04",
+        "label": "4 Juni 2026",
+        "short_label": "4 Jun 2026",
+        "year": 2026,
+        "rate": 18039.0,
+        "delta": 108.0,
+        "delta_pct": 0.6
+      },
+      {
+        "date": "2026-06-05",
+        "label": "5 Juni 2026",
+        "short_label": "5 Jun 2026",
+        "year": 2026,
+        "rate": 18039.0,
+        "delta": 0.0,
+        "delta_pct": 0.0
+      },
+      {
+        "date": "2026-06-08",
+        "label": "8 Juni 2026",
+        "short_label": "8 Jun 2026",
+        "year": 2026,
+        "rate": 18171.0,
+        "delta": 132.0,
+        "delta_pct": 0.73
+      },
+      {
+        "date": "2026-06-09",
+        "label": "9 Juni 2026",
+        "short_label": "9 Jun 2026",
+        "year": 2026,
+        "rate": 18141.0,
+        "delta": -30.0,
+        "delta_pct": -0.17
+      },
+      {
+        "date": "2026-06-10",
+        "label": "10 Juni 2026",
+        "short_label": "10 Jun 2026",
+        "year": 2026,
+        "rate": 17971.0,
+        "delta": -170.0,
+        "delta_pct": -0.94
+      },
+      {
+        "date": "2026-06-11",
+        "label": "11 Juni 2026",
+        "short_label": "11 Jun 2026",
+        "year": 2026,
+        "rate": 17981.0,
+        "delta": 10.0,
+        "delta_pct": 0.06
+      },
+      {
+        "date": "2026-06-12",
+        "label": "12 Juni 2026",
+        "short_label": "12 Jun 2026",
+        "year": 2026,
+        "rate": 17921.0,
+        "delta": -60.0,
+        "delta_pct": -0.33
+      },
+      {
+        "date": "2026-06-15",
+        "label": "15 Juni 2026",
+        "short_label": "15 Jun 2026",
+        "year": 2026,
+        "rate": 17719.0,
+        "delta": -202.0,
+        "delta_pct": -1.13
+      },
+      {
+        "date": "2026-06-17",
+        "label": "17 Juni 2026",
+        "short_label": "17 Jun 2026",
+        "year": 2026,
+        "rate": 17753.0,
+        "delta": 34.0,
+        "delta_pct": 0.19
+      },
+      {
+        "date": "2026-06-18",
+        "label": "18 Juni 2026",
+        "short_label": "18 Jun 2026",
+        "year": 2026,
+        "rate": 17826.0,
+        "delta": 73.0,
+        "delta_pct": 0.41
+      },
+      {
+        "date": "2026-06-19",
+        "label": "19 Juni 2026",
+        "short_label": "19 Jun 2026",
+        "year": 2026,
+        "rate": 17826.0,
+        "delta": 0.0,
+        "delta_pct": 0.0
+      },
+      {
+        "date": "2026-06-22",
+        "label": "22 Juni 2026",
+        "short_label": "22 Jun 2026",
+        "year": 2026,
+        "rate": 17819.0,
+        "delta": -7.0,
+        "delta_pct": -0.04
+      },
+      {
+        "date": "2026-06-23",
+        "label": "23 Juni 2026",
+        "short_label": "23 Jun 2026",
+        "year": 2026,
+        "rate": 17868.0,
+        "delta": 49.0,
+        "delta_pct": 0.27
+      },
+      {
+        "date": "2026-06-24",
+        "label": "24 Juni 2026",
+        "short_label": "24 Jun 2026",
+        "year": 2026,
+        "rate": 17955.0,
+        "delta": 87.0,
+        "delta_pct": 0.49
+      },
+      {
+        "date": "2026-06-25",
+        "label": "25 Juni 2026",
+        "short_label": "25 Jun 2026",
+        "year": 2026,
+        "rate": 17942.0,
+        "delta": -13.0,
+        "delta_pct": -0.07
+      },
+      {
+        "date": "2026-06-26",
+        "label": "26 Juni 2026",
+        "short_label": "26 Jun 2026",
+        "year": 2026,
+        "rate": 17962.0,
+        "delta": 20.0,
+        "delta_pct": 0.11
+      },
+      {
+        "date": "2026-06-29",
+        "label": "29 Juni 2026",
+        "short_label": "29 Jun 2026",
+        "year": 2026,
+        "rate": 17856.0,
+        "delta": -106.0,
+        "delta_pct": -0.59
+      },
+      {
+        "date": "2026-06-30",
+        "label": "30 Juni 2026",
+        "short_label": "30 Jun 2026",
+        "year": 2026,
+        "rate": 17899.0,
+        "delta": 43.0,
+        "delta_pct": 0.24
+      },
+      {
+        "date": "2026-07-01",
+        "label": "1 Juli 2026",
+        "short_label": "1 Jul 2026",
+        "year": 2026,
+        "rate": 17961.0,
+        "delta": 62.0,
+        "delta_pct": 0.35
+      },
+      {
+        "date": "2026-07-02",
+        "label": "2 Juli 2026",
+        "short_label": "2 Jul 2026",
+        "year": 2026,
+        "rate": 17994.0,
+        "delta": 33.0,
+        "delta_pct": 0.18
+      },
+      {
+        "date": "2026-07-03",
+        "label": "3 Juli 2026",
+        "short_label": "3 Jul 2026",
+        "year": 2026,
+        "rate": 17960.0,
+        "delta": -34.0,
+        "delta_pct": -0.19
+      },
+      {
+        "date": "2026-07-06",
+        "label": "6 Juli 2026",
+        "short_label": "6 Jul 2026",
+        "year": 2026,
+        "rate": 17999.0,
+        "delta": 39.0,
+        "delta_pct": 0.22
+      },
+      {
+        "date": "2026-07-07",
+        "label": "7 Juli 2026",
+        "short_label": "7 Jul 2026",
+        "year": 2026,
+        "rate": 17988.0,
+        "delta": -11.0,
+        "delta_pct": -0.06
+      },
+      {
+        "date": "2026-07-08",
+        "label": "8 Juli 2026",
+        "short_label": "8 Jul 2026",
+        "year": 2026,
+        "rate": 18005.0,
+        "delta": 17.0,
+        "delta_pct": 0.09
+      },
+      {
+        "date": "2026-07-09",
+        "label": "9 Juli 2026",
+        "short_label": "9 Jul 2026",
+        "year": 2026,
+        "rate": 18090.0,
+        "delta": 85.0,
+        "delta_pct": 0.47
+      },
+      {
+        "date": "2026-07-10",
+        "label": "10 Juli 2026",
+        "short_label": "10 Jul 2026",
+        "year": 2026,
+        "rate": 18069.0,
+        "delta": -21.0,
+        "delta_pct": -0.12
+      },
+      {
+        "date": "2026-07-13",
+        "label": "13 Juli 2026",
+        "short_label": "13 Jul 2026",
+        "year": 2026,
+        "rate": 18131.0,
+        "delta": 62.0,
+        "delta_pct": 0.34
+      },
+      {
+        "date": "2026-07-14",
+        "label": "14 Juli 2026",
+        "short_label": "14 Jul 2026",
+        "year": 2026,
+        "rate": 18099.0,
+        "delta": -32.0,
+        "delta_pct": -0.18
+      },
+      {
+        "date": "2026-07-15",
+        "label": "15 Juli 2026",
+        "short_label": "15 Jul 2026",
+        "year": 2026,
+        "rate": 18064.0,
+        "delta": -35.0,
+        "delta_pct": -0.19
+      },
+      {
+        "date": "2026-07-16",
+        "label": "16 Juli 2026",
+        "short_label": "16 Jul 2026",
+        "year": 2026,
+        "rate": 18041.0,
+        "delta": -23.0,
+        "delta_pct": -0.13
+      },
+      {
+        "date": "2026-07-17",
+        "label": "17 Juli 2026",
+        "short_label": "17 Jul 2026",
+        "year": 2026,
+        "rate": 17944.0,
+        "delta": -97.0,
+        "delta_pct": -0.54
+      },
+      {
+        "date": "2026-07-20",
+        "label": "20 Juli 2026",
+        "short_label": "20 Jul 2026",
+        "year": 2026,
+        "rate": 17976.0,
+        "delta": 32.0,
+        "delta_pct": 0.18
+      },
+      {
+        "date": "2026-07-21",
+        "label": "21 Juli 2026",
+        "short_label": "21 Jul 2026",
+        "year": 2026,
+        "rate": 17909.0,
+        "delta": -67.0,
+        "delta_pct": -0.37
+      },
+      {
+        "date": "2026-07-22",
+        "label": "22 Juli 2026",
+        "short_label": "22 Jul 2026",
+        "year": 2026,
+        "rate": 17909.0,
+        "delta": 0.0,
+        "delta_pct": 0.0
+      },
+      {
+        "date": "2026-07-23",
+        "label": "23 Juli 2026",
+        "short_label": "23 Jul 2026",
+        "year": 2026,
+        "rate": 17915.0,
+        "delta": 6.0,
+        "delta_pct": 0.03
+      },
+      {
+        "date": "2026-07-24",
+        "label": "24 Juli 2026",
+        "short_label": "24 Jul 2026",
+        "year": 2026,
+        "rate": 17973.0,
+        "delta": 58.0,
+        "delta_pct": 0.32
+      },
+      {
+        "date": "2026-07-27",
+        "label": "27 Juli 2026",
+        "short_label": "27 Jul 2026",
+        "year": 2026,
+        "rate": 17995.0,
+        "delta": 22.0,
+        "delta_pct": 0.12
+      },
+      {
+        "date": "2026-07-28",
+        "label": "28 Juli 2026",
+        "short_label": "28 Jul 2026",
+        "year": 2026,
+        "rate": 18088.0,
+        "delta": 93.0,
+        "delta_pct": 0.52
+      },
+      {
+        "date": "2026-07-29",
+        "label": "29 Juli 2026",
+        "short_label": "29 Jul 2026",
+        "year": 2026,
+        "rate": 18087.0,
+        "delta": -1.0,
+        "delta_pct": -0.01
+      },
+      {
+        "date": "2026-07-30",
+        "label": "30 Juli 2026",
+        "short_label": "30 Jul 2026",
+        "year": 2026,
+        "rate": 18078.0,
+        "delta": -9.0,
+        "delta_pct": -0.05
+      },
+      {
+        "date": "2026-07-31",
+        "label": "31 Juli 2026",
+        "short_label": "31 Jul 2026",
+        "year": 2026,
+        "rate": 18058.0,
+        "delta": -20.0,
+        "delta_pct": -0.11
+      },
+      {
+        "date": "2026-08-03",
+        "label": "3 Agustus 2026",
+        "short_label": "3 Agu 2026",
+        "year": 2026,
+        "rate": 17991.0,
+        "delta": -67.0,
+        "delta_pct": -0.37
+      },
+      {
+        "date": "2026-08-04",
+        "label": "4 Agustus 2026",
+        "short_label": "4 Agu 2026",
+        "year": 2026,
+        "rate": 18037.0,
+        "delta": 46.0,
+        "delta_pct": 0.26
+      },
+      {
+        "date": "2026-08-05",
+        "label": "5 Agustus 2026",
+        "short_label": "5 Agu 2026",
+        "year": 2026,
+        "rate": 17937.0,
+        "delta": -100.0,
+        "delta_pct": -0.55
+      },
+      {
+        "date": "2026-08-06",
+        "label": "6 Agustus 2026",
+        "short_label": "6 Agu 2026",
+        "year": 2026,
+        "rate": 17919.0,
+        "delta": -18.0,
+        "delta_pct": -0.1
+      },
+      {
+        "date": "2026-08-07",
+        "label": "7 Agustus 2026",
+        "short_label": "7 Agu 2026",
+        "year": 2026,
+        "rate": 17913.0,
+        "delta": -6.0,
+        "delta_pct": -0.03
+      },
+      {
+        "date": "2026-08-10",
+        "label": "10 Agustus 2026",
+        "short_label": "10 Agu 2026",
+        "year": 2026,
+        "rate": 17795.0,
+        "delta": -118.0,
+        "delta_pct": -0.66
+      },
+      {
+        "date": "2026-08-11",
+        "label": "11 Agustus 2026",
+        "short_label": "11 Agu 2026",
+        "year": 2026,
+        "rate": 17824.0,
+        "delta": 29.0,
+        "delta_pct": 0.16
+      },
+      {
+        "date": "2026-08-12",
+        "label": "12 Agustus 2026",
+        "short_label": "12 Agu 2026",
+        "year": 2026,
+        "rate": 17876.0,
+        "delta": 52.0,
+        "delta_pct": 0.29
+      },
+      {
+        "date": "2026-08-13",
+        "label": "13 Agustus 2026",
+        "short_label": "13 Agu 2026",
+        "year": 2026,
+        "rate": 17882.0,
+        "delta": 6.0,
+        "delta_pct": 0.03
+      },
+      {
+        "date": "2026-08-14",
+        "label": "14 Agustus 2026",
+        "short_label": "14 Agu 2026",
+        "year": 2026,
+        "rate": 17836.0,
+        "delta": -46.0,
+        "delta_pct": -0.26
+      },
+      {
+        "date": "2026-08-18",
+        "label": "18 Agustus 2026",
+        "short_label": "18 Agu 2026",
+        "year": 2026,
+        "rate": 17856.0,
+        "delta": 20.0,
+        "delta_pct": 0.11
+      },
+      {
+        "date": "2026-08-19",
+        "label": "19 Agustus 2026",
+        "short_label": "19 Agu 2026",
+        "year": 2026,
+        "rate": 17844.0,
+        "delta": -12.0,
+        "delta_pct": -0.07
+      },
+      {
+        "date": "2026-08-20",
+        "label": "20 Agustus 2026",
+        "short_label": "20 Agu 2026",
+        "year": 2026,
+        "rate": 17779.0,
+        "delta": -65.0,
+        "delta_pct": -0.36
+      },
+      {
+        "date": "2026-08-21",
+        "label": "21 Agustus 2026",
+        "short_label": "21 Agu 2026",
+        "year": 2026,
+        "rate": 17705.0,
+        "delta": -74.0,
+        "delta_pct": -0.42
+      },
+      {
+        "date": "2026-08-24",
+        "label": "24 Agustus 2026",
+        "short_label": "24 Agu 2026",
+        "year": 2026,
+        "rate": 17703.0,
+        "delta": -2.0,
+        "delta_pct": -0.01
+      },
+      {
+        "date": "2026-08-26",
+        "label": "26 Agustus 2026",
+        "short_label": "26 Agu 2026",
+        "year": 2026,
+        "rate": 17717.0,
+        "delta": 14.0,
+        "delta_pct": 0.08
+      },
+      {
+        "date": "2026-08-27",
+        "label": "27 Agustus 2026",
+        "short_label": "27 Agu 2026",
+        "year": 2026,
+        "rate": 17762.0,
+        "delta": 45.0,
+        "delta_pct": 0.25
+      },
+      {
+        "date": "2026-08-28",
+        "label": "28 Agustus 2026",
+        "short_label": "28 Agu 2026",
+        "year": 2026,
+        "rate": 17703.0,
+        "delta": -59.0,
+        "delta_pct": -0.33
+      },
+      {
+        "date": "2026-08-31",
+        "label": "31 Agustus 2026",
+        "short_label": "31 Agu 2026",
+        "year": 2026,
+        "rate": 17746.0,
+        "delta": 43.0,
+        "delta_pct": 0.24
+      },
+      {
+        "date": "2026-09-01",
+        "label": "1 September 2026",
+        "short_label": "1 Sep 2026",
+        "year": 2026,
+        "rate": 17727.0,
+        "delta": -19.0,
+        "delta_pct": -0.11
+      },
+      {
+        "date": "2026-09-02",
+        "label": "2 September 2026",
+        "short_label": "2 Sep 2026",
+        "year": 2026,
+        "rate": 17770.0,
+        "delta": 43.0,
+        "delta_pct": 0.24
+      },
+      {
+        "date": "2026-09-03",
+        "label": "3 September 2026",
+        "short_label": "3 Sep 2026",
+        "year": 2026,
+        "rate": 17689.0,
+        "delta": -81.0,
+        "delta_pct": -0.46
+      },
+      {
+        "date": "2026-09-04",
+        "label": "4 September 2026",
+        "short_label": "4 Sep 2026",
+        "year": 2026,
+        "rate": 17636.0,
+        "delta": -53.0,
+        "delta_pct": -0.3
+      },
+      {
+        "date": "2026-09-07",
+        "label": "7 September 2026",
+        "short_label": "7 Sep 2026",
+        "year": 2026,
+        "rate": 17653.0,
+        "delta": 17.0,
+        "delta_pct": 0.1
+      },
+      {
+        "date": "2026-09-08",
+        "label": "8 September 2026",
+        "short_label": "8 Sep 2026",
+        "year": 2026,
+        "rate": 17618.0,
+        "delta": -35.0,
+        "delta_pct": -0.2
+      },
+      {
+        "date": "2026-09-09",
+        "label": "9 September 2026",
+        "short_label": "9 Sep 2026",
+        "year": 2026,
+        "rate": 17552.0,
+        "delta": -66.0,
+        "delta_pct": -0.37
+      },
+      {
+        "date": "2026-09-10",
+        "label": "10 September 2026",
+        "short_label": "10 Sep 2026",
+        "year": 2026,
+        "rate": 17536.0,
+        "delta": -16.0,
+        "delta_pct": -0.09
+      },
+      {
+        "date": "2026-09-11",
+        "label": "11 September 2026",
+        "short_label": "11 Sep 2026",
+        "year": 2026,
+        "rate": 17611.0,
+        "delta": 75.0,
+        "delta_pct": 0.43
+      },
+      {
+        "date": "2026-09-14",
+        "label": "14 September 2026",
+        "short_label": "14 Sep 2026",
+        "year": 2026,
+        "rate": 17635.0,
+        "delta": 24.0,
+        "delta_pct": 0.14
+      },
+      {
+        "date": "2026-09-15",
+        "label": "15 September 2026",
+        "short_label": "15 Sep 2026",
+        "year": 2026,
+        "rate": 17687.0,
+        "delta": 52.0,
+        "delta_pct": 0.29
+      },
+      {
+        "date": "2026-09-16",
+        "label": "16 September 2026",
+        "short_label": "16 Sep 2026",
+        "year": 2026,
+        "rate": 17712.0,
+        "delta": 25.0,
+        "delta_pct": 0.14
+      },
+      {
+        "date": "2026-09-17",
+        "label": "17 September 2026",
+        "short_label": "17 Sep 2026",
+        "year": 2026,
+        "rate": 17753.0,
+        "delta": 41.0,
+        "delta_pct": 0.23
+      },
+      {
+        "date": "2026-09-18",
+        "label": "18 September 2026",
+        "short_label": "18 Sep 2026",
+        "year": 2026,
+        "rate": 17745.0,
+        "delta": -8.0,
+        "delta_pct": -0.05
+      },
+      {
+        "date": "2026-09-21",
+        "label": "21 September 2026",
+        "short_label": "21 Sep 2026",
+        "year": 2026,
+        "rate": 17813.0,
+        "delta": 68.0,
+        "delta_pct": 0.38
+      },
+      {
+        "date": "2026-09-22",
+        "label": "22 September 2026",
+        "short_label": "22 Sep 2026",
+        "year": 2026,
+        "rate": 17883.0,
+        "delta": 70.0,
+        "delta_pct": 0.39
+      },
+      {
+        "date": "2026-09-23",
+        "label": "23 September 2026",
+        "short_label": "23 Sep 2026",
+        "year": 2026,
+        "rate": 17803.0,
+        "delta": -80.0,
+        "delta_pct": -0.45
+      },
+      {
+        "date": "2026-09-24",
+        "label": "24 September 2026",
+        "short_label": "24 Sep 2026",
+        "year": 2026,
+        "rate": 17898.0,
+        "delta": 95.0,
+        "delta_pct": 0.53
+      },
+      {
+        "date": "2026-09-25",
+        "label": "25 September 2026",
+        "short_label": "25 Sep 2026",
+        "year": 2026,
+        "rate": 17917.0,
+        "delta": 19.0,
+        "delta_pct": 0.11
+      },
+      {
+        "date": "2026-09-28",
+        "label": "28 September 2026",
+        "short_label": "28 Sep 2026",
+        "year": 2026,
+        "rate": 17965.0,
+        "delta": 48.0,
+        "delta_pct": 0.27
+      },
+      {
+        "date": "2026-09-29",
+        "label": "29 September 2026",
+        "short_label": "29 Sep 2026",
+        "year": 2026,
+        "rate": 17998.0,
+        "delta": 33.0,
+        "delta_pct": 0.18
+      },
+      {
+        "date": "2026-09-30",
+        "label": "30 September 2026",
+        "short_label": "30 Sep 2026",
+        "year": 2026,
+        "rate": 17877.0,
+        "delta": -121.0,
+        "delta_pct": -0.67
+      },
+      {
+        "date": "2026-10-01",
+        "label": "1 Oktober 2026",
+        "short_label": "1 Okt 2026",
+        "year": 2026,
+        "rate": 17937.0,
+        "delta": 60.0,
+        "delta_pct": 0.34
+      },
+      {
+        "date": "2026-10-02",
+        "label": "2 Oktober 2026",
+        "short_label": "2 Okt 2026",
+        "year": 2026,
+        "rate": 17898.0,
+        "delta": -39.0,
+        "delta_pct": -0.22
+      },
+      {
+        "date": "2026-10-05",
+        "label": "5 Oktober 2026",
+        "short_label": "5 Okt 2026",
+        "year": 2026,
+        "rate": 17917.0,
+        "delta": 19.0,
+        "delta_pct": 0.11
+      },
+      {
+        "date": "2026-10-06",
+        "label": "6 Oktober 2026",
+        "short_label": "6 Okt 2026",
+        "year": 2026,
+        "rate": 17910.0,
+        "delta": -7.0,
+        "delta_pct": -0.04
+      },
+      {
+        "date": "2026-10-07",
+        "label": "7 Oktober 2026",
+        "short_label": "7 Okt 2026",
+        "year": 2026,
+        "rate": 17880.0,
+        "delta": -30.0,
+        "delta_pct": -0.17
+      },
+      {
+        "date": "2026-10-08",
+        "label": "8 Oktober 2026",
+        "short_label": "8 Okt 2026",
+        "year": 2026,
+        "rate": 17890.0,
+        "delta": 10.0,
+        "delta_pct": 0.06
+      },
+      {
+        "date": "2026-10-09",
+        "label": "9 Oktober 2026",
+        "short_label": "9 Okt 2026",
+        "year": 2026,
+        "rate": 17884.0,
+        "delta": -6.0,
+        "delta_pct": -0.03
+      },
+      {
+        "date": "2026-10-12",
+        "label": "12 Oktober 2026",
+        "short_label": "12 Okt 2026",
+        "year": 2026,
+        "rate": 17899.0,
+        "delta": 15.0,
+        "delta_pct": 0.08
+      },
+      {
+        "date": "2026-10-13",
+        "label": "13 Oktober 2026",
+        "short_label": "13 Okt 2026",
+        "year": 2026,
+        "rate": 17930.0,
+        "delta": 31.0,
+        "delta_pct": 0.17
+      },
+      {
+        "date": "2026-10-14",
+        "label": "14 Oktober 2026",
+        "short_label": "14 Okt 2026",
+        "year": 2026,
+        "rate": 17898.0,
+        "delta": -32.0,
+        "delta_pct": -0.18
+      },
+      {
+        "date": "2026-10-15",
+        "label": "15 Oktober 2026",
+        "short_label": "15 Okt 2026",
+        "year": 2026,
+        "rate": 17948.0,
+        "delta": 50.0,
+        "delta_pct": 0.28
+      },
+      {
+        "date": "2026-10-16",
+        "label": "16 Oktober 2026",
+        "short_label": "16 Okt 2026",
+        "year": 2026,
+        "rate": 18052.0,
+        "delta": 104.0,
+        "delta_pct": 0.58
+      },
+      {
+        "date": "2026-10-19",
+        "label": "19 Oktober 2026",
+        "short_label": "19 Okt 2026",
+        "year": 2026,
+        "rate": 18050.0,
+        "delta": -2.0,
+        "delta_pct": -0.01
+      },
+      {
+        "date": "2026-10-20",
+        "label": "20 Oktober 2026",
+        "short_label": "20 Okt 2026",
+        "year": 2026,
+        "rate": 18006.0,
+        "delta": -44.0,
+        "delta_pct": -0.24
+      },
+      {
+        "date": "2026-10-21",
+        "label": "21 Oktober 2026",
+        "short_label": "21 Okt 2026",
+        "year": 2026,
+        "rate": 17986.0,
+        "delta": -20.0,
+        "delta_pct": -0.11
+      },
+      {
+        "date": "2026-10-22",
+        "label": "22 Oktober 2026",
+        "short_label": "22 Okt 2026",
+        "year": 2026,
+        "rate": 18047.0,
+        "delta": 61.0,
+        "delta_pct": 0.34
+      },
+      {
+        "date": "2026-10-23",
+        "label": "23 Oktober 2026",
+        "short_label": "23 Okt 2026",
+        "year": 2026,
+        "rate": 18069.0,
+        "delta": 22.0,
+        "delta_pct": 0.12
+      },
+      {
+        "date": "2026-10-26",
+        "label": "26 Oktober 2026",
+        "short_label": "26 Okt 2026",
+        "year": 2026,
+        "rate": 18116.0,
+        "delta": 47.0,
+        "delta_pct": 0.26
+      },
+      {
+        "date": "2026-10-27",
+        "label": "27 Oktober 2026",
+        "short_label": "27 Okt 2026",
+        "year": 2026,
+        "rate": 18139.0,
+        "delta": 23.0,
+        "delta_pct": 0.13
+      },
+      {
+        "date": "2026-10-28",
+        "label": "28 Oktober 2026",
+        "short_label": "28 Okt 2026",
+        "year": 2026,
+        "rate": 18183.0,
+        "delta": 44.0,
+        "delta_pct": 0.24
+      },
+      {
+        "date": "2026-10-29",
+        "label": "29 Oktober 2026",
+        "short_label": "29 Okt 2026",
+        "year": 2026,
+        "rate": 18128.0,
+        "delta": -55.0,
+        "delta_pct": -0.3
+      },
+      {
+        "date": "2026-10-30",
+        "label": "30 Oktober 2026",
+        "short_label": "30 Okt 2026",
+        "year": 2026,
+        "rate": 18138.0,
+        "delta": 10.0,
+        "delta_pct": 0.06
+      },
+      {
+        "date": "2026-11-02",
+        "label": "2 November 2026",
+        "short_label": "2 Nov 2026",
+        "year": 2026,
+        "rate": 18161.0,
+        "delta": 23.0,
+        "delta_pct": 0.13
+      },
+      {
+        "date": "2026-11-03",
+        "label": "3 November 2026",
+        "short_label": "3 Nov 2026",
+        "year": 2026,
+        "rate": 18148.0,
+        "delta": -13.0,
+        "delta_pct": -0.07
+      },
+      {
+        "date": "2026-11-04",
+        "label": "4 November 2026",
+        "short_label": "4 Nov 2026",
+        "year": 2026,
+        "rate": 18140.0,
+        "delta": -8.0,
+        "delta_pct": -0.04
+      },
+      {
+        "date": "2026-11-05",
+        "label": "5 November 2026",
+        "short_label": "5 Nov 2026",
+        "year": 2026,
+        "rate": 18094.0,
+        "delta": -46.0,
+        "delta_pct": -0.25
+      },
+      {
+        "date": "2026-11-06",
+        "label": "6 November 2026",
+        "short_label": "6 Nov 2026",
+        "year": 2026,
+        "rate": 18130.0,
+        "delta": 36.0,
+        "delta_pct": 0.2
+      },
+      {
+        "date": "2026-11-09",
+        "label": "9 November 2026",
+        "short_label": "9 Nov 2026",
+        "year": 2026,
+        "rate": 18103.0,
+        "delta": -27.0,
+        "delta_pct": -0.15
+      },
+      {
+        "date": "2026-11-10",
+        "label": "10 November 2026",
+        "short_label": "10 Nov 2026",
+        "year": 2026,
+        "rate": 18059.0,
+        "delta": -44.0,
+        "delta_pct": -0.24
+      },
+      {
+        "date": "2026-11-11",
+        "label": "11 November 2026",
+        "short_label": "11 Nov 2026",
+        "year": 2026,
+        "rate": 18154.0,
+        "delta": 95.0,
+        "delta_pct": 0.53
+      },
+      {
+        "date": "2026-11-12",
+        "label": "12 November 2026",
+        "short_label": "12 Nov 2026",
+        "year": 2026,
+        "rate": 18241.0,
+        "delta": 87.0,
+        "delta_pct": 0.48
+      },
+      {
+        "date": "2026-11-13",
+        "label": "13 November 2026",
+        "short_label": "13 Nov 2026",
+        "year": 2026,
+        "rate": 18218.0,
+        "delta": -23.0,
+        "delta_pct": -0.13
+      },
+      {
+        "date": "2026-11-16",
+        "label": "16 November 2026",
+        "short_label": "16 Nov 2026",
+        "year": 2026,
+        "rate": 18250.0,
+        "delta": 32.0,
+        "delta_pct": 0.18
+      },
+      {
+        "date": "2026-11-17",
+        "label": "17 November 2026",
+        "short_label": "17 Nov 2026",
+        "year": 2026,
+        "rate": 18264.0,
+        "delta": 14.0,
+        "delta_pct": 0.08
+      },
+      {
+        "date": "2026-11-18",
+        "label": "18 November 2026",
+        "short_label": "18 Nov 2026",
+        "year": 2026,
+        "rate": 18252.0,
+        "delta": -12.0,
+        "delta_pct": -0.07
+      },
+      {
+        "date": "2026-11-19",
+        "label": "19 November 2026",
+        "short_label": "19 Nov 2026",
+        "year": 2026,
+        "rate": 18269.0,
+        "delta": 17.0,
+        "delta_pct": 0.09
+      },
+      {
+        "date": "2026-11-20",
+        "label": "20 November 2026",
+        "short_label": "20 Nov 2026",
+        "year": 2026,
+        "rate": 18278.0,
+        "delta": 9.0,
+        "delta_pct": 0.05
+      },
+      {
+        "date": "2026-11-23",
+        "label": "23 November 2026",
+        "short_label": "23 Nov 2026",
+        "year": 2026,
+        "rate": 18223.0,
+        "delta": -55.0,
+        "delta_pct": -0.3
+      },
+      {
+        "date": "2026-11-24",
+        "label": "24 November 2026",
+        "short_label": "24 Nov 2026",
+        "year": 2026,
+        "rate": 18204.0,
+        "delta": -19.0,
+        "delta_pct": -0.1
+      },
+      {
+        "date": "2026-11-25",
+        "label": "25 November 2026",
+        "short_label": "25 Nov 2026",
+        "year": 2026,
+        "rate": 18303.0,
+        "delta": 99.0,
+        "delta_pct": 0.54
+      },
+      {
+        "date": "2026-11-26",
+        "label": "26 November 2026",
+        "short_label": "26 Nov 2026",
+        "year": 2026,
+        "rate": 18390.0,
+        "delta": 87.0,
+        "delta_pct": 0.48
+      },
+      {
+        "date": "2026-11-27",
+        "label": "27 November 2026",
+        "short_label": "27 Nov 2026",
+        "year": 2026,
+        "rate": 18375.0,
+        "delta": -15.0,
+        "delta_pct": -0.08
+      },
+      {
+        "date": "2026-11-30",
+        "label": "30 November 2026",
+        "short_label": "30 Nov 2026",
+        "year": 2026,
+        "rate": 18392.0,
+        "delta": 17.0,
+        "delta_pct": 0.09
+      },
+      {
+        "date": "2026-12-01",
+        "label": "1 Desember 2026",
+        "short_label": "1 Des 2026",
+        "year": 2026,
+        "rate": 18392.0,
+        "delta": 0.0,
+        "delta_pct": 0.0
+      },
+      {
+        "date": "2026-12-02",
+        "label": "2 Desember 2026",
+        "short_label": "2 Des 2026",
+        "year": 2026,
+        "rate": 18403.0,
+        "delta": 11.0,
+        "delta_pct": 0.06
+      },
+      {
+        "date": "2026-12-03",
+        "label": "3 Desember 2026",
+        "short_label": "3 Des 2026",
+        "year": 2026,
+        "rate": 18431.0,
+        "delta": 28.0,
+        "delta_pct": 0.15
+      },
+      {
+        "date": "2026-12-04",
+        "label": "4 Desember 2026",
+        "short_label": "4 Des 2026",
+        "year": 2026,
+        "rate": 18417.0,
+        "delta": -14.0,
+        "delta_pct": -0.08
+      },
+      {
+        "date": "2026-12-07",
+        "label": "7 Desember 2026",
+        "short_label": "7 Des 2026",
+        "year": 2026,
+        "rate": 18404.0,
+        "delta": -13.0,
+        "delta_pct": -0.07
+      },
+      {
+        "date": "2026-12-08",
+        "label": "8 Desember 2026",
+        "short_label": "8 Des 2026",
+        "year": 2026,
+        "rate": 18380.0,
+        "delta": -24.0,
+        "delta_pct": -0.13
+      },
+      {
+        "date": "2026-12-09",
+        "label": "9 Desember 2026",
+        "short_label": "9 Des 2026",
+        "year": 2026,
+        "rate": 18391.0,
+        "delta": 11.0,
+        "delta_pct": 0.06
+      },
+      {
+        "date": "2026-12-10",
+        "label": "10 Desember 2026",
+        "short_label": "10 Des 2026",
+        "year": 2026,
+        "rate": 18387.0,
+        "delta": -4.0,
+        "delta_pct": -0.02
+      },
+      {
+        "date": "2026-12-11",
+        "label": "11 Desember 2026",
+        "short_label": "11 Des 2026",
+        "year": 2026,
+        "rate": 18423.0,
+        "delta": 36.0,
+        "delta_pct": 0.2
+      },
+      {
+        "date": "2026-12-14",
+        "label": "14 Desember 2026",
+        "short_label": "14 Des 2026",
+        "year": 2026,
+        "rate": 18421.0,
+        "delta": -2.0,
+        "delta_pct": -0.01
+      }
+    ]
+  }
+}
