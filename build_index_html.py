@@ -2241,7 +2241,7 @@ html_content = f"""<!DOCTYPE html>
               <!-- HEADER MODUL DISAGREGASI INFLASI -->
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
                 <div>
-                  <h3 id="disagModuleTitle" class="font-extrabold text-slate-900 text-sm md:text-base leading-snug">
+                  <h3 id="disagModuleTitle" class="font-extrabold text-slate-900 text-base md:text-lg leading-snug">
                     Tren Disagregasi Inflasi: CI, AP, dan VF Pembentuk IHK Sultra
                   </h3>
                 </div>
@@ -2748,7 +2748,7 @@ html_content = f"""<!DOCTYPE html>
               
               <!-- HEADER MODUL SEBARAN HARGA -->
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
-                <h3 class="font-extrabold text-slate-900 text-sm md:text-base leading-snug">
+                <h3 class="font-extrabold text-slate-900 text-base md:text-lg leading-snug">
                   Sebaran Harga Komoditas Pangan Sulawesi Tenggara
                 </h3>
                 <div class="flex items-center gap-2 text-xs flex-wrap self-start sm:self-auto shrink-0 max-w-full">
