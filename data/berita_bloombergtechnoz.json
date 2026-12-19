@@ -6,33 +6,1008 @@
         "key": "bloombergtechnoz",
         "name": "Bloomberg Technoz",
         "url": "https://www.bloombergtechnoz.com",
-        "count": 23,
+        "count": 42,
         "status": "ok"
       },
       {
         "key": "cnbcindonesia",
         "name": "CNBC Indonesia",
         "url": "https://www.cnbcindonesia.com",
-        "count": 71,
+        "count": 100,
         "status": "ok"
       },
       {
         "key": "cnnindonesia",
         "name": "CNN Indonesia",
         "url": "https://www.cnnindonesia.com",
-        "count": 27,
+        "count": 37,
         "status": "ok"
       }
     ],
     "tanggal_berita": "2026-12-19",
     "tanggal_berita_id": "Sabtu, 19 Desember 2026",
-    "waktu_ekstraksi": "2026-12-19T17:51:27+08:00",
-    "waktu_pembaruan_id": "19 Desember 2026, 17:51 WITA",
-    "total_berita_hari_ini": 121
+    "waktu_ekstraksi": "2026-12-19T23:21:07+08:00",
+    "waktu_pembaruan_id": "19 Desember 2026, 23:21 WITA",
+    "total_berita_hari_ini": 179
   },
   "articles": [
     {
+      "id": "cnbcindonesia-1",
+      "title": "Potret Negara Kaya Minyak Dihantam Krisis Energi: Sekolah-Kantor Tutup",
+      "link": "https://www.cnbcindonesia.com/news/20261219204738-7-795672/potret-negara-kaya-minyak-dihantam-krisis-energi-sekolah-kantor-tutup",
+      "pub_date_iso": "2026-12-19T22:10:00+07:00",
+      "date_wib": "2026-12-19",
+      "date_id": "Sabtu, 19 Desember 2026",
+      "time_wib": "22:10 WIB",
+      "time_wita": "23:10 WITA",
+      "summary": "Kebijakan ini diambil di tengah krisis pasokan gas yang semakin memburuk akibat kerusakan infrastruktur imbas perang.",
+      "image_url": "https://awsimages.detik.net.id/visual/2026/12/19/iran-crisisenergy-1797687101975_169.jpeg?w=1200&q=90",
+      "source": "CNBC Indonesia",
+      "source_key": "cnbcindonesia",
+      "source_url": "https://www.cnbcindonesia.com"
+    },
+    {
+      "id": "cnbcindonesia-2",
+      "title": "Mengerikan! AS Jual Senjata Rp111 T ke Israel dan Tak Izin Kongres",
+      "link": "https://www.cnbcindonesia.com/news/20261219203226-4-795668/mengerikan-as-jual-senjata-rp111-t-ke-israel-dan-tak-izin-kongres",
+      "pub_date_iso": "2026-12-19T22:00:00+07:00",
+      "date_wib": "2026-12-19",
+      "date_id": "Sabtu, 19 Desember 2026",
+      "time_wib": "22:00 WIB",
+      "time_wita": "23:00 WITA",
+      "summary": "Gedung Putih setujui penjualan senjata US$ 6 miliar ke Israel, memicu kritik dari Senator Jeanne Shaheen.",
+      "image_url": "https://awsimages.detik.net.id/visual/2026/12/19/kolase-bendera-as-israel-ist-1797687775740_169.jpeg?w=1200&q=90",
+      "source": "CNBC Indonesia",
+      "source_key": "cnbcindonesia",
+      "source_url": "https://www.cnbcindonesia.com"
+    },
+    {
+      "id": "cnnindonesia-1",
+      "title": "Berdikari Puji Peran Wapres Amran dalam Hilirisasi Ayam Terintegrasi",
+      "link": "https://www.cnnindonesia.com/ekonomi/20261219210108-625-1440961/berdikari-puji-peran-wapres-amran-dalam-hilirisasi-ayam-terintegrasi",
+      "pub_date_iso": "2026-12-19T21:51:08+07:00",
+      "date_wib": "2026-12-19",
+      "date_id": "Sabtu, 19 Desember 2026",
+      "time_wib": "21:51 WIB",
+      "time_wita": "22:51 WITA",
+      "summary": "PT Berdikari apresiasi Andi Amran Sulaiman dalam program Hilirisasi Ayam Terintegrasi, fokus pada kesejahteraan peternak dan ketahanan pangan nasional.",
+      "image_url": "https://akcdn.detik.net.id/visual/2026/12/19/pt-berdikari-1797688850541_169.jpeg?w=360&q=90",
+      "source": "CNN Indonesia",
+      "source_key": "cnnindonesia",
+      "source_url": "https://www.cnnindonesia.com"
+    },
+    {
+      "id": "cnbcindonesia-3",
+      "title": "Bahaya! Kemnaker Ungkap Hilirisasi dan Pulau Jawa Langka Tenaga Kerja",
+      "link": "https://www.cnbcindonesia.com/news/20261219201009-4-795667/bahaya-kemnaker-ungkap-hilirisasi-pulau-jawa-langka-tenaga-kerja",
+      "pub_date_iso": "2026-12-19T21:45:00+07:00",
+      "date_wib": "2026-12-19",
+      "date_id": "Sabtu, 19 Desember 2026",
+      "time_wib": "21:45 WIB",
+      "time_wita": "22:45 WITA",
+      "summary": "Kemnaker identifikasi 159 jenis pekerjaan kritis untuk 2026. Pemetaan ini bertujuan memahami kebutuhan pasar kerja dan keterampilan yang diperlukan industri.",
+      "image_url": "https://awsimages.detik.net.id/visual/2026/12/19/kegiatan-diseminasi-dan-uji-publik-critical-occupation-list-col-2026-di-jakarta-jumat-18122026-dok-humas-kemnaker-1797676267781_169.jpeg?w=1200&q=90",
+      "source": "CNBC Indonesia",
+      "source_key": "cnbcindonesia",
+      "source_url": "https://www.cnbcindonesia.com"
+    },
+    {
+      "id": "cnbcindonesia-4",
+      "title": "Mencekam! Ekonomi Kuba Ambruk 12% Dihajar AS, Turis dan Tambang Kolaps",
+      "link": "https://www.cnbcindonesia.com/news/20261219203400-4-795669/mencekam-ekonomi-kuba-ambruk-12-dihajar-as-turis-tambang-kolaps",
+      "pub_date_iso": "2026-12-19T21:30:00+07:00",
+      "date_wib": "2026-12-19",
+      "date_id": "Sabtu, 19 Desember 2026",
+      "time_wib": "21:30 WIB",
+      "time_wita": "22:30 WITA",
+      "summary": "PDB Kuba diperkirakan menyusut 12% pada 2026 akibat tekanan AS. Sektor pariwisata dan produksi gula kolaps, memicu krisis ekonomi dan kemanusiaan.",
+      "image_url": "https://awsimages.detik.net.id/visual/2026/12/19/cuba-1797687993308_169.jpeg?w=1200&q=90",
+      "source": "CNBC Indonesia",
+      "source_key": "cnbcindonesia",
+      "source_url": "https://www.cnbcindonesia.com"
+    },
+    {
+      "id": "cnbcindonesia-5",
+      "title": "ICC Buru 2 Eks Petinggi Militer Venezuela Diduga Lakukan Dosa-Dosa Ini",
+      "link": "https://www.cnbcindonesia.com/news/20261219203807-4-795670/icc-buru-2-eks-petinggi-militer-venezuela-diduga-lakukan-dosa-dosa-ini",
+      "pub_date_iso": "2026-12-19T21:08:27+07:00",
+      "date_wib": "2026-12-19",
+      "date_id": "Sabtu, 19 Desember 2026",
+      "time_wib": "21:08 WIB",
+      "time_wita": "22:08 WITA",
+      "summary": "Mahkamah Pidana Internasional mengeluarkan surat perintah penangkapan untuk dua mantan pejabat Venezuela terkait kejahatan kemanusiaan.",
+      "image_url": "https://awsimages.detik.net.id/visual/2026/12/19/warcrimes-venezuelawarrants-1797673429037_169.jpeg?w=1200&q=90",
+      "source": "CNBC Indonesia",
+      "source_key": "cnbcindonesia",
+      "source_url": "https://www.cnbcindonesia.com"
+    },
+    {
+      "id": "cnnindonesia-2",
+      "title": "Freeport Tanam 9 Juta Bibit Mangrove demi Ketahanan Pesisir Indonesia",
+      "link": "https://www.cnnindonesia.com/ekonomi/20261219203111-625-1440955/freeport-tanam-9-juta-bibit-mangrove-demi-ketahanan-pesisir-indonesia",
+      "pub_date_iso": "2026-12-19T21:02:41+07:00",
+      "date_wib": "2026-12-19",
+      "date_id": "Sabtu, 19 Desember 2026",
+      "time_wib": "21:02 WIB",
+      "time_wita": "22:02 WITA",
+      "summary": "Freeport Indonesia menggelar penanaman 160.000 bibit mangrove di Indramayu, mendukung pemulihan ekosistem dan kesejahteraan masyarakat pesisir.",
+      "image_url": "https://akcdn.detik.net.id/visual/2026/12/19/freeport-indonesia-1797687332892_169.jpeg?w=360&q=90",
+      "source": "CNN Indonesia",
+      "source_key": "cnnindonesia",
+      "source_url": "https://www.cnnindonesia.com"
+    },
+    {
       "id": "bloombergtechnoz-1",
+      "title": "Pakar Usul Kenaikan BBM Subsidi Dua Tahap: Januari & April 2027",
+      "link": "https://www.bloombergtechnoz.com/detail-news/131160/pakar-usul-kenaikan-bbm-subsidi-dua-tahap-januari-april-2027",
+      "pub_date_iso": "2026-12-19T21:00:00+07:00",
+      "date_wib": "2026-12-19",
+      "date_id": "Sabtu, 19 Desember 2026",
+      "time_wib": "21:00 WIB",
+      "time_wita": "22:00 WITA",
+      "summary": "Pemerintah disarankan untuk membagi rencana kenaikan harga BBM bersubsidi dalam dua tahap pada 2027.",
+      "image_url": "https://images.bloombergtechnoz.com/data/2023/02/image-20230215131534.jpg",
+      "source": "Bloomberg Technoz",
+      "source_key": "bloombergtechnoz",
+      "source_url": "https://www.bloombergtechnoz.com"
+    },
+    {
+      "id": "cnbcindonesia-6",
+      "title": "Pulau Jawa Hati-Hati! BMKG Ingatkan Hujan Lebat Sampai Januari 2027",
+      "link": "https://www.cnbcindonesia.com/news/20261219193534-4-795665/pulau-jawa-hati-hati-bmkg-ingatkan-hujan-lebat-sampai-januari-2027",
+      "pub_date_iso": "2026-12-19T21:00:00+07:00",
+      "date_wib": "2026-12-19",
+      "date_id": "Sabtu, 19 Desember 2026",
+      "time_wib": "21:00 WIB",
+      "time_wita": "22:00 WITA",
+      "summary": "BMKG siapkan langkah antisipasi cuaca ekstrem dan gempa selama Nataru 2026-2027.",
+      "image_url": "https://awsimages.detik.net.id/visual/2026/12/19/puluhan-warga-melihat-ketinggian-air-kali-bekasi-di-bendung-bekasi-kota-bekasi-jawa-barat-jumat-18122026-1797623315252_169.jpeg?w=1200&q=90",
+      "source": "CNBC Indonesia",
+      "source_key": "cnbcindonesia",
+      "source_url": "https://www.cnbcindonesia.com"
+    },
+    {
+      "id": "cnbcindonesia-7",
+      "title": "Tragis! Pesawat Bawa 239 Orang 13 Tahun Hilang Misterius Terus Dicari",
+      "link": "https://www.cnbcindonesia.com/tech/20261219191116-37-795663/tragis-pesawat-bawa-239-orang-13-tahun-hilang-misterius-terus-dicari",
+      "pub_date_iso": "2026-12-19T21:00:00+07:00",
+      "date_wib": "2026-12-19",
+      "date_id": "Sabtu, 19 Desember 2026",
+      "time_wib": "21:00 WIB",
+      "time_wita": "22:00 WITA",
+      "summary": "Pencarian pesawat Malaysia Airlines MH370 dilanjutkan setelah 13 tahun. Kapal bawah laut mencari di Samudera Hindia untuk mengungkap misteri hilangnya pesawat.",
+      "image_url": "https://awsimages.detik.net.id/visual/2024/03/09/mh370-ap-photolai-seng-sin-file_169.jpeg?w=1200&q=90",
+      "source": "CNBC Indonesia",
+      "source_key": "cnbcindonesia",
+      "source_url": "https://www.cnbcindonesia.com"
+    },
+    {
+      "id": "cnnindonesia-3",
+      "title": "Belanja Kebutuhan Natal Terjangkau Cuma di Transmart Full Day Sale",
+      "link": "https://www.cnnindonesia.com/ekonomi/20261218105759-97-1440375/belanja-kebutuhan-natal-terjangkau-cuma-di-transmart-full-day-sale",
+      "pub_date_iso": "2026-12-19T21:00:00+07:00",
+      "date_wib": "2026-12-19",
+      "date_id": "Sabtu, 19 Desember 2026",
+      "time_wib": "21:00 WIB",
+      "time_wita": "22:00 WITA",
+      "summary": "Siap-siap, soalnya bakal ada Transmart Full Day Sale besok, Minggu (20/12), yang bawa diskon gede-gedean 50 persen plus 20 persen.",
+      "image_url": "https://akcdn.detik.net.id/visual/2025/01/02/kebutuhan-pokok-tidak-kena-ppn-12-9_169.jpeg?w=360&q=90",
+      "source": "CNN Indonesia",
+      "source_key": "cnnindonesia",
+      "source_url": "https://www.cnnindonesia.com"
+    },
+    {
+      "id": "cnbcindonesia-8",
+      "title": "Waspada! Gunung Merapi Muntahkan Awan Panas Guguran, Jarak Luncur 1 Km",
+      "link": "https://www.cnbcindonesia.com/news/20261219205037-4-795671/waspada-gunung-merapi-muntahkan-awan-panas-guguran-jarak-luncur-1-km",
+      "pub_date_iso": "2026-12-19T20:57:24+07:00",
+      "date_wib": "2026-12-19",
+      "date_id": "Sabtu, 19 Desember 2026",
+      "time_wib": "20:57 WIB",
+      "time_wita": "21:57 WITA",
+      "summary": "Gunung Merapi meluncurkan awan panas guguran sejauh 1.000 meter pada 19 Desember 2026. Masyarakat diimbau menjauhi daerah bahaya dan mematuhi rekomendasi resmi.",
+      "image_url": "https://awsimages.detik.net.id/visual/2026/12/19/gunung-merapi-1797687263171_169.png?w=1200&q=90",
+      "source": "CNBC Indonesia",
+      "source_key": "cnbcindonesia",
+      "source_url": "https://www.cnbcindonesia.com"
+    },
+    {
+      "id": "bloombergtechnoz-2",
+      "title": "Houthi Dapat Suplai Senjata via Djibouti, Dekat Pintu Militer AS",
+      "link": "https://www.bloombergtechnoz.com/detail-news/131169/houthi-dapat-suplai-senjata-via-djibouti-dekat-pintu-militer-as",
+      "pub_date_iso": "2026-12-19T20:45:00+07:00",
+      "date_wib": "2026-12-19",
+      "date_id": "Sabtu, 19 Desember 2026",
+      "time_wib": "20:45 WIB",
+      "time_wita": "21:45 WITA",
+      "summary": "Houthi Dapat Suplai Senjata via Houthi, Dekat Pintu Militer AS",
+      "image_url": "https://images.bloombergtechnoz.com/data/2026/12/image-20261219181838.jpg",
+      "source": "Bloomberg Technoz",
+      "source_key": "bloombergtechnoz",
+      "source_url": "https://www.bloombergtechnoz.com"
+    },
+    {
+      "id": "cnbcindonesia-9",
+      "title": "Sosok Menantu Pria Idaman di Korsel: Gaji Rp1,1 M dan Tinggi 178 Cm",
+      "link": "https://www.cnbcindonesia.com/lifestyle/20261219182905-33-795659/sosok-menantu-pria-idaman-di-korsel-gaji-rp11-m-tinggi-178-cm",
+      "pub_date_iso": "2026-12-19T20:45:00+07:00",
+      "date_wib": "2026-12-19",
+      "date_id": "Sabtu, 19 Desember 2026",
+      "time_wib": "20:45 WIB",
+      "time_wita": "21:45 WITA",
+      "summary": "Survei terbaru di Korsel mengungkap profil suami dan istri idaman. Kepribadian lebih penting dari kekayaan, meski ekspektasi finansial tetap tinggi.",
+      "image_url": "https://awsimages.detik.net.id/visual/2026/12/19/ilustrasi-pernikahan-korea-selatan-1797681162398_169.jpeg?w=1200&q=90",
+      "source": "CNBC Indonesia",
+      "source_key": "cnbcindonesia",
+      "source_url": "https://www.cnbcindonesia.com"
+    },
+    {
+      "id": "cnnindonesia-4",
+      "title": "Ekonom: Swasta Harus Jadi Penggerak Pertumbuhan Ekonomi RI 2027",
+      "link": "https://www.cnnindonesia.com/ekonomi/20261219200731-532-1440951/ekonom-swasta-harus-jadi-penggerak-pertumbuhan-ekonomi-ri-2027",
+      "pub_date_iso": "2026-12-19T20:35:33+07:00",
+      "date_wib": "2026-12-19",
+      "date_id": "Sabtu, 19 Desember 2026",
+      "time_wib": "20:35 WIB",
+      "time_wita": "21:35 WITA",
+      "summary": "Salah satu penyebab pertumbuhan ekonomi stagnan adalah normalisasi belanja pemerintah setelah mengalami peningkatan signifikan pada tahun ini.",
+      "image_url": "https://akcdn.detik.net.id/visual/2018/05/07/f95adbc2-2c3b-43c9-a467-4b9fd169dc3a_169.jpeg?w=360&q=90",
+      "source": "CNN Indonesia",
+      "source_key": "cnnindonesia",
+      "source_url": "https://www.cnnindonesia.com"
+    },
+    {
+      "id": "bloombergtechnoz-3",
+      "title": "Meski Ekspor Ketat, Harga Batu Bara Diproyeksi Tetap Kokoh 2027",
+      "link": "https://www.bloombergtechnoz.com/detail-news/131159/meski-ekspor-ketat-harga-batu-bara-diproyeksi-tetap-kokoh-2027",
+      "pub_date_iso": "2026-12-19T20:30:00+07:00",
+      "date_wib": "2026-12-19",
+      "date_id": "Sabtu, 19 Desember 2026",
+      "time_wib": "20:30 WIB",
+      "time_wita": "21:30 WITA",
+      "summary": "Tren harga batu bara diproyeksikan tetap stabil tinggi pada 2027, seiring adanya pengetatan pasokan dari Indonesia.",
+      "image_url": "https://images.bloombergtechnoz.com/data/2025/05/image-20250507081131.jpg",
+      "source": "Bloomberg Technoz",
+      "source_key": "bloombergtechnoz",
+      "source_url": "https://www.bloombergtechnoz.com"
+    },
+    {
+      "id": "cnbcindonesia-10",
+      "title": "Bisa Bahaya! Ternyata Olahraga di Momen-Momen Ini Tak Disarankan",
+      "link": "https://www.cnbcindonesia.com/lifestyle/20261219175113-33-795650/bisa-bahaya-ternyata-olahraga-di-momen-momen-ini-tak-disarankan",
+      "pub_date_iso": "2026-12-19T20:30:00+07:00",
+      "date_wib": "2026-12-19",
+      "date_id": "Sabtu, 19 Desember 2026",
+      "time_wib": "20:30 WIB",
+      "time_wita": "21:30 WITA",
+      "summary": "Olahraga penting untuk kesehatan, namun ada waktu yang sebaiknya dihindari. Temukan lima waktu terburuk untuk berolahraga agar tetap aman dan efektif.",
+      "image_url": "https://awsimages.detik.net.id/visual/2025/04/02/ilustrasi-lari-pagi-dok-freepik-1743578176338_169.jpeg?w=1200&q=90",
+      "source": "CNBC Indonesia",
+      "source_key": "cnbcindonesia",
+      "source_url": "https://www.cnbcindonesia.com"
+    },
+    {
+      "id": "cnbcindonesia-11",
+      "title": "RI Masih Impor Payung Miliaran Rupiah, dari Vietnam melonjak 6.000%",
+      "link": "https://www.cnbcindonesia.com/research/20261219143645-128-795625/ri-masih-impor-payung-miliaran-rupiah-dari-vietnam-melonjak-6000",
+      "pub_date_iso": "2026-12-19T20:23:32+07:00",
+      "date_wib": "2026-12-19",
+      "date_id": "Sabtu, 19 Desember 2026",
+      "time_wib": "20:23 WIB",
+      "time_wita": "21:23 WITA",
+      "summary": "nilai impor payung Indonesia dengan kode HS 660110 mencapai US$3,472 juta atau sekitar Rp 63,9 miliar",
+      "image_url": "https://awsimages.detik.net.id/visual/2024/06/04/sejumlah-pengendara-berteduh-saat-hujan-deras-dan-angin-kencang-di-kawasan-sudirman-jakarta-selasa-462024-4_169.jpeg?w=1200&q=90",
+      "source": "CNBC Indonesia",
+      "source_key": "cnbcindonesia",
+      "source_url": "https://www.cnbcindonesia.com"
+    },
+    {
+      "id": "bloombergtechnoz-4",
+      "title": "13 Ruas Tol Gratis Saat Libur Nataru, di Mana Saja?",
+      "link": "https://www.bloombergtechnoz.com/detail-news/131168/13-ruas-tol-gratis-saat-libur-nataru-di-mana-saja",
+      "pub_date_iso": "2026-12-19T20:15:00+07:00",
+      "date_wib": "2026-12-19",
+      "date_id": "Sabtu, 19 Desember 2026",
+      "time_wib": "20:15 WIB",
+      "time_wita": "21:15 WITA",
+      "summary": "Pemerintah akan membuka sejumlah ruas tol secara fungsional dan dapat dilintasi secara gratis selama periode Natal dan Tahun Baru (Nataru).",
+      "image_url": "https://images.bloombergtechnoz.com/data/2024/04/image-20240401100155.jpg",
+      "source": "Bloomberg Technoz",
+      "source_key": "bloombergtechnoz",
+      "source_url": "https://www.bloombergtechnoz.com"
+    },
+    {
+      "id": "cnbcindonesia-12",
+      "title": "Pegawai Indomaret-Alfamart Bisa Habis Usai Pengganti Muncul di China",
+      "link": "https://www.cnbcindonesia.com/tech/20261219180648-37-795658/pegawai-indomaret-alfamart-bisa-habis-usai-pengganti-muncul-di-china",
+      "pub_date_iso": "2026-12-19T20:15:00+07:00",
+      "date_wib": "2026-12-19",
+      "date_id": "Sabtu, 19 Desember 2026",
+      "time_wib": "20:15 WIB",
+      "time_wita": "21:15 WITA",
+      "summary": "Perkembangan otomatisasi dan AI mengancam pekerjaan konvensional. China luncurkan gerai ritel otonom pertama, Galbot G-1, untuk tingkatkan efisiensi layanan.",
+      "image_url": "https://awsimages.detik.net.id/visual/2025/09/23/toko-serba-ada-bertenaga-humanoid-pertama-di-dunia-dioperasikan-oleh-galbot-g1-1758602935873_169.png?w=1200&q=90",
+      "source": "CNBC Indonesia",
+      "source_key": "cnbcindonesia",
+      "source_url": "https://www.cnbcindonesia.com"
+    },
+    {
+      "id": "cnnindonesia-5",
+      "title": "Wapres Amran Pantau Harga Beras, Daging dan Cabai Jelang Nataru",
+      "link": "https://www.cnnindonesia.com/ekonomi/20261219190154-92-1440941/wapres-amran-pantau-harga-beras-daging-dan-cabai-jelang-nataru",
+      "pub_date_iso": "2026-12-19T20:10:00+07:00",
+      "date_wib": "2026-12-19",
+      "date_id": "Sabtu, 19 Desember 2026",
+      "time_wib": "20:10 WIB",
+      "time_wita": "21:10 WITA",
+      "summary": "Wapres Andi Amran Sulaiman memberikan perhatian khusus kepada sejumlah komoditas, di antaranya beras, daging ayam, telur, dan cabai jelang Nataru.",
+      "image_url": "https://akcdn.detik.net.id/visual/2026/12/18/wapres-amran-pimpin-rakor-pemulihan-pascakonflik-papua-1797568821361_169.jpeg?w=360&q=90",
+      "source": "CNN Indonesia",
+      "source_key": "cnnindonesia",
+      "source_url": "https://www.cnnindonesia.com"
+    },
+    {
+      "id": "bloombergtechnoz-5",
+      "title": "Wacana Kenaikan BBM Subsidi: Dilema Kas Pertamina & Beban Fiskal",
+      "link": "https://www.bloombergtechnoz.com/detail-news/131158/wacana-kenaikan-bbm-subsidi-dilema-kas-pertamina-beban-fiskal",
+      "pub_date_iso": "2026-12-19T20:00:00+07:00",
+      "date_wib": "2026-12-19",
+      "date_id": "Sabtu, 19 Desember 2026",
+      "time_wib": "20:00 WIB",
+      "time_wita": "21:00 WITA",
+      "summary": "Wacana pemerintah menyesuaikan harga bahan bakar minyak (BBM) bersubsidi pada awal 2027 menghadapi dilema kebijakan yang kian pelik.",
+      "image_url": "https://images.bloombergtechnoz.com/data/2026/03/image-20260331161348.jpeg",
+      "source": "Bloomberg Technoz",
+      "source_key": "bloombergtechnoz",
+      "source_url": "https://www.bloombergtechnoz.com"
+    },
+    {
+      "id": "cnnindonesia-6",
+      "title": "Serbu Kasur Rp500 Ribuan Cuma di Transmart Full Day Sale",
+      "link": "https://www.cnnindonesia.com/ekonomi/20261218111214-97-1440387/serbu-kasur-rp500-ribuan-cuma-di-transmart-full-day-sale",
+      "pub_date_iso": "2026-12-19T20:00:00+07:00",
+      "date_wib": "2026-12-19",
+      "date_id": "Sabtu, 19 Desember 2026",
+      "time_wib": "20:00 WIB",
+      "time_wita": "21:00 WITA",
+      "summary": "Siap-siap, soalnya bakal ada Transmart Full Day Sale besok, Minggu (20/12), yang bawa diskon gede-gedean 50 persen plus 20 persen.",
+      "image_url": "https://akcdn.detik.net.id/visual/2026/07/10/transmart-full-day-sale-1783668438327_169.jpeg?w=360&q=90",
+      "source": "CNN Indonesia",
+      "source_key": "cnnindonesia",
+      "source_url": "https://www.cnnindonesia.com"
+    },
+    {
+      "id": "cnbcindonesia-13",
+      "title": "Sejarah Banjir Jakarta dalam 19 Tahun, Kapan Paling Parah?",
+      "link": "https://www.cnbcindonesia.com/research/20261219195105-128-795666/sejarah-banjir-jakarta-dalam-19-tahun-kapan-paling-parah",
+      "pub_date_iso": "2026-12-19T19:59:55+07:00",
+      "date_wib": "2026-12-19",
+      "date_id": "Sabtu, 19 Desember 2026",
+      "time_wib": "19:59 WIB",
+      "time_wita": "20:59 WITA",
+      "summary": "hujan deras mengguyur DKI Jakarta dan wilayah penyangga pada Sabtu (19/12/2026).",
+      "image_url": "https://awsimages.detik.net.id/visual/2026/12/19/banjir-jakarta-1797675055848_169.png?w=1200&q=90",
+      "source": "CNBC Indonesia",
+      "source_key": "cnbcindonesia",
+      "source_url": "https://www.cnbcindonesia.com"
+    },
+    {
+      "id": "bloombergtechnoz-6",
+      "title": "Zelenskyy: Jepang Akan Beri Bantuan Dana US$3,5 Miliar ke Ukraina",
+      "link": "https://www.bloombergtechnoz.com/detail-news/131172/zelenskyy-jepang-akan-beri-bantuan-dana-us-3-5-miliar-ke-ukraina",
+      "pub_date_iso": "2026-12-19T19:50:00+07:00",
+      "date_wib": "2026-12-19",
+      "date_id": "Sabtu, 19 Desember 2026",
+      "time_wib": "19:50 WIB",
+      "time_wita": "20:50 WITA",
+      "summary": "Jepang akan memberikan tambahan dana sebesar US$3,5 miliar kepada Ukraina untuk program bantuan.",
+      "image_url": "https://images.bloombergtechnoz.com/data/2026/11/image-20261103185626.jpg",
+      "source": "Bloomberg Technoz",
+      "source_key": "bloombergtechnoz",
+      "source_url": "https://www.bloombergtechnoz.com"
+    },
+    {
+      "id": "cnbcindonesia-14",
+      "title": "Presiden-Wapres Ditangkap Saat Ibu Kota Negara Diserang Jelang Natal",
+      "link": "https://www.cnbcindonesia.com/entrepreneur/20261219110440-25-795607/presiden-wapres-ditangkap-saat-ibu-kota-negara-diserang-jelang-natal",
+      "pub_date_iso": "2026-12-19T19:45:00+07:00",
+      "date_wib": "2026-12-19",
+      "date_id": "Sabtu, 19 Desember 2026",
+      "time_wib": "19:45 WIB",
+      "time_wita": "20:45 WITA",
+      "summary": "Menjelang Natal, tragedi besar terjadi di dunia. Ibu kota negara ini diserang.",
+      "image_url": "https://awsimages.detik.net.id/visual/2025/09/28/tugu-jogja-foto-usman-hadidetikcom-1759047325594_169.png?w=1200&q=90",
+      "source": "CNBC Indonesia",
+      "source_key": "cnbcindonesia",
+      "source_url": "https://www.cnbcindonesia.com"
+    },
+    {
+      "id": "bloombergtechnoz-7",
+      "title": "China Perpanjang BMAD Karet terhadap AS, UE, dan Korsel",
+      "link": "https://www.bloombergtechnoz.com/detail-news/131164/china-perpanjang-bmad-karet-terhadap-as-ue-dan-korsel",
+      "pub_date_iso": "2026-12-19T19:40:00+07:00",
+      "date_wib": "2026-12-19",
+      "date_id": "Sabtu, 19 Desember 2026",
+      "time_wib": "19:40 WIB",
+      "time_wita": "20:40 WITA",
+      "summary": "China akan memperpanjang bea masuk antidumping (BMAD) atas produk karet dari AS, Korsel, dan UE.",
+      "image_url": "https://images.bloombergtechnoz.com/data/2023/04/image-20230428124950.jpg",
+      "source": "Bloomberg Technoz",
+      "source_key": "bloombergtechnoz",
+      "source_url": "https://www.bloombergtechnoz.com"
+    },
+    {
+      "id": "cnbcindonesia-15",
+      "title": "Tetangga RI Kekeringan Parah Sampai Perpanjang Status Darurat Bencana",
+      "link": "https://www.cnbcindonesia.com/news/20261219190013-4-795662/tetangga-ri-kekeringan-parah-sampai-perpanjang-status-darurat-bencana",
+      "pub_date_iso": "2026-12-19T19:38:00+07:00",
+      "date_wib": "2026-12-19",
+      "date_id": "Sabtu, 19 Desember 2026",
+      "time_wib": "19:38 WIB",
+      "time_wita": "20:38 WITA",
+      "summary": "Fiji menghadapi darurat kekeringan parah akibat El Nino, dengan 29 dari 44 sumber air kritis. PM Rabuka perpanjang status bencana hingga 16 Januari 2027.Int",
+      "image_url": "https://awsimages.detik.net.id/visual/2026/12/19/kekeringan-fiji-1797681844140_169.jpeg?w=1200&q=90",
+      "source": "CNBC Indonesia",
+      "source_key": "cnbcindonesia",
+      "source_url": "https://www.cnbcindonesia.com"
+    },
+    {
+      "id": "cnbcindonesia-16",
+      "title": "Pertamina Salurkan 400 Paket Perlengkapan Sekolah di Labuan Bajo",
+      "link": "https://www.cnbcindonesia.com/news/20261219192345-4-795664/pertamina-salurkan-400-paket-perlengkapan-sekolah-di-labuan-bajo",
+      "pub_date_iso": "2026-12-19T19:30:56+07:00",
+      "date_wib": "2026-12-19",
+      "date_id": "Sabtu, 19 Desember 2026",
+      "time_wib": "19:30 WIB",
+      "time_wita": "20:30 WITA",
+      "summary": "PT Pertamina luncurkan program TJSL di Labuan Bajo, menyalurkan 400 paket perlengkapan sekolah dan layanan ganti oli gratis untuk 170 warga prasejahtera.",
+      "image_url": "https://awsimages.detik.net.id/visual/2026/12/19/dok-pertamina-1797683296293_169.jpeg?w=1200&q=90",
+      "source": "CNBC Indonesia",
+      "source_key": "cnbcindonesia",
+      "source_url": "https://www.cnbcindonesia.com"
+    },
+    {
+      "id": "bloombergtechnoz-8",
+      "title": "Manuver Pengusaha Turisme Tarik Wisman Saat Rupiah Melemah",
+      "link": "https://www.bloombergtechnoz.com/detail-news/131153/manuver-pengusaha-turisme-tarik-wisman-saat-rupiah-melemah",
+      "pub_date_iso": "2026-12-19T19:30:00+07:00",
+      "date_wib": "2026-12-19",
+      "date_id": "Sabtu, 19 Desember 2026",
+      "time_wib": "19:30 WIB",
+      "time_wita": "20:30 WITA",
+      "summary": "GIPI mengungkapkan tengah mendorong peningkatan kunjungan wisatawan mancanegara (wisman) pada 2027, seiring dengan pelemahan nilai tukar rupiah.",
+      "image_url": "https://images.bloombergtechnoz.com/data/2023/05/image-20230505115503.jpg",
+      "source": "Bloomberg Technoz",
+      "source_key": "bloombergtechnoz",
+      "source_url": "https://www.bloombergtechnoz.com"
+    },
+    {
+      "id": "cnbcindonesia-17",
+      "title": "Turis Asing Bergerombol Cari Dukun ke Negara Ini-Sampai ke Gunung",
+      "link": "https://www.cnbcindonesia.com/lifestyle/20261219171434-33-795649/turis-asing-bergerombol-cari-dukun-ke-negara-ini-sampai-ke-gunung",
+      "pub_date_iso": "2026-12-19T19:30:00+07:00",
+      "date_wib": "2026-12-19",
+      "date_id": "Sabtu, 19 Desember 2026",
+      "time_wib": "19:30 WIB",
+      "time_wita": "20:30 WITA",
+      "summary": "Wisatawan asing kini tertarik pada shamanisme Korea, dengan lonjakan pemesanan tur hingga 138%. Temukan daya tarik spiritual ini di Seoul!",
+      "image_url": "https://awsimages.detik.net.id/visual/2026/12/19/dukun-shaman-1797675752476_169.jpeg?w=1200&q=90",
+      "source": "CNBC Indonesia",
+      "source_key": "cnbcindonesia",
+      "source_url": "https://www.cnbcindonesia.com"
+    },
+    {
+      "id": "bloombergtechnoz-9",
+      "title": "Per H-7 Natal, 176.606 Kendaraan Tercatat Keluar Jabotabek",
+      "link": "https://www.bloombergtechnoz.com/detail-news/131165/per-h-7-natal-176-606-kendaraan-tercatat-keluar-jabotabek",
+      "pub_date_iso": "2026-12-19T19:20:00+07:00",
+      "date_wib": "2026-12-19",
+      "date_id": "Sabtu, 19 Desember 2026",
+      "time_wib": "19:20 WIB",
+      "time_wita": "20:20 WITA",
+      "summary": "PT Jasa Marga (Persero) Tbk mencatat sebanyak 176.606 kendaraan meninggalkan wilayah Jabotabek pada H-7 Hari Raya Natal 2026 atau Jumat (18/12/2026).",
+      "image_url": "https://images.bloombergtechnoz.com/data/2023/04/image-20230419122427.jpg",
+      "source": "Bloomberg Technoz",
+      "source_key": "bloombergtechnoz",
+      "source_url": "https://www.bloombergtechnoz.com"
+    },
+    {
+      "id": "cnbcindonesia-18",
+      "title": "Ternyata Alat Ini Biang Kerok Gurita Serangan Siber Hantam Perusahaan",
+      "link": "https://www.cnbcindonesia.com/tech/20261219165219-37-795646/ternyata-alat-ini-biang-kerok-gurita-serangan-siber-hantam-perusahaan",
+      "pub_date_iso": "2026-12-19T19:15:00+07:00",
+      "date_wib": "2026-12-19",
+      "date_id": "Sabtu, 19 Desember 2026",
+      "time_wib": "19:15 WIB",
+      "time_wita": "20:15 WITA",
+      "summary": "Gelombang serangan siber global melonjak sejak November 2026, menghantam berbagai sektor, diduga akibat kemunculan alat baru.",
+      "image_url": "https://awsimages.detik.net.id/visual/2025/11/04/peta-baru-sumber-kejahatan-siber-dunia-ini-daftar-negaranya-1762251132866_169.jpeg?w=1200&q=90",
+      "source": "CNBC Indonesia",
+      "source_key": "cnbcindonesia",
+      "source_url": "https://www.cnbcindonesia.com"
+    },
+    {
+      "id": "bloombergtechnoz-10",
+      "title": "BNPB: 1 RT 2 Ruas Jalan Jakarta Terendam, Waspada Banjir Susulan",
+      "link": "https://www.bloombergtechnoz.com/detail-news/131171/bnpb-1-rt-2-ruas-jalan-jakarta-terendam-waspada-banjir-susulan",
+      "pub_date_iso": "2026-12-19T19:10:00+07:00",
+      "date_wib": "2026-12-19",
+      "date_id": "Sabtu, 19 Desember 2026",
+      "time_wib": "19:10 WIB",
+      "time_wita": "20:10 WITA",
+      "summary": "BNPB meminta masyarakat DKI Jakarta meningkatkan kewaspadaan terhadap potensi genangan susulan.",
+      "image_url": "https://images.bloombergtechnoz.com/data/2026/04/image-20260421160254.jpeg",
+      "source": "Bloomberg Technoz",
+      "source_key": "bloombergtechnoz",
+      "source_url": "https://www.bloombergtechnoz.com"
+    },
+    {
+      "id": "cnbcindonesia-19",
+      "title": "Detik-Detik PTDI Uji Coba Drone Tempur Baru SAKTI",
+      "link": "https://www.cnbcindonesia.com/news/20261219175519-7-795651/detik-detik-ptdi-uji-coba-drone-tempur-baru-sakti",
+      "pub_date_iso": "2026-12-19T19:08:00+07:00",
+      "date_wib": "2026-12-19",
+      "date_id": "Sabtu, 19 Desember 2026",
+      "time_wib": "19:08 WIB",
+      "time_wita": "20:08 WITA",
+      "summary": "Pengembangan wahana nirawak ini menjadi bagian dari upaya memperkuat kemandirian industri pertahanan nasional.",
+      "image_url": "https://awsimages.detik.net.id/visual/2026/12/19/drone-penyerang-sakti-1797677091849_169.png?w=1200&q=90",
+      "source": "CNBC Indonesia",
+      "source_key": "cnbcindonesia",
+      "source_url": "https://www.cnbcindonesia.com"
+    },
+    {
+      "id": "cnbcindonesia-20",
+      "title": "Bale by BTN Hadirkan Fitur Tabungan Emas hingga Reksa Dana",
+      "link": "https://www.cnbcindonesia.com/news/20261219183933-4-795661/bale-by-btn-hadirkan-fitur-tabungan-emas-hingga-reksa-dana",
+      "pub_date_iso": "2026-12-19T19:05:48+07:00",
+      "date_wib": "2026-12-19",
+      "date_id": "Sabtu, 19 Desember 2026",
+      "time_wib": "19:05 WIB",
+      "time_wita": "20:05 WITA",
+      "summary": "BTN luncurkan Bale by BTN dengan fitur Tabungan Emas, Multicurrency, dan Reksa Dana. Inovasi ini memudahkan transaksi dan investasi digital.",
+      "image_url": "https://awsimages.detik.net.id/visual/2026/12/19/dok-btn-1797681945752_169.png?w=1200&q=90",
+      "source": "CNBC Indonesia",
+      "source_key": "cnbcindonesia",
+      "source_url": "https://www.cnbcindonesia.com"
+    },
+    {
+      "id": "cnnindonesia-7",
+      "title": "Dukung Doral Declaration KTT G20, Prabowo Paparkan Langkah Ekonomi RI",
+      "link": "https://www.cnnindonesia.com/ekonomi/20261219183617-537-1440936/dukung-doral-declaration-ktt-g20-prabowo-paparkan-langkah-ekonomi-ri",
+      "pub_date_iso": "2026-12-19T19:02:17+07:00",
+      "date_wib": "2026-12-19",
+      "date_id": "Sabtu, 19 Desember 2026",
+      "time_wib": "19:02 WIB",
+      "time_wita": "20:02 WITA",
+      "summary": "Di KTT G20 2026, Prabowo memaparkan langkah reformasi ekonomi RI, termasuk memangkas 145 aturan distribusi pupuk, hingga membentuk Satuan Tugas Deregulasi.",
+      "image_url": "https://akcdn.detik.net.id/visual/2026/12/19/kemenko-perekonomian-1797680479981_169.png?w=360&q=90",
+      "source": "CNN Indonesia",
+      "source_key": "cnnindonesia",
+      "source_url": "https://www.cnnindonesia.com"
+    },
+    {
+      "id": "bloombergtechnoz-11",
+      "title": "Elektrifikasi 1 Juta Motor Ojol-Kurir Bisa Irit Subsidi BBM Rp5 T",
+      "link": "https://www.bloombergtechnoz.com/detail-news/131157/elektrifikasi-1-juta-motor-ojol-kurir-bisa-irit-subsidi-bbm-rp5-t",
+      "pub_date_iso": "2026-12-19T19:00:00+07:00",
+      "date_wib": "2026-12-19",
+      "date_id": "Sabtu, 19 Desember 2026",
+      "time_wib": "19:00 WIB",
+      "time_wita": "20:00 WITA",
+      "summary": "Elektrifikasi motor ojol dan kurir dinilai menjadi salah satu jalan keluar untuk meringankan beban subsidi dan kompensasi bahan bakar minyak (BBM).",
+      "image_url": "https://images.bloombergtechnoz.com/data/2023/02/image-20230224175200.jpg",
+      "source": "Bloomberg Technoz",
+      "source_key": "bloombergtechnoz",
+      "source_url": "https://www.bloombergtechnoz.com"
+    },
+    {
+      "id": "cnbcindonesia-21",
+      "title": "Waspada! Segera ke Dokter Jika Lidah Mendadak Putih-Sakit Kepala Terus",
+      "link": "https://www.cnbcindonesia.com/lifestyle/20261219162622-33-795644/waspada-segera-ke-dokter-jika-lidah-mendadak-putih-sakit-kepala-terus",
+      "pub_date_iso": "2026-12-19T19:00:00+07:00",
+      "date_wib": "2026-12-19",
+      "date_id": "Sabtu, 19 Desember 2026",
+      "time_wib": "19:00 WIB",
+      "time_wita": "20:00 WITA",
+      "summary": "Kesehatan usus berpengaruh pada berbagai fungsi tubuh, termasuk sakit kepala, kelelahan, dan kondisi kulit. Kenali gejala dan jaga mikrobioma Anda!",
+      "image_url": "https://awsimages.detik.net.id/visual/2026/12/14/ilustrasi-sakit-kepala-dok-mayapada-hospital-1797246415762_169.png?w=1200&q=90",
+      "source": "CNBC Indonesia",
+      "source_key": "cnbcindonesia",
+      "source_url": "https://www.cnbcindonesia.com"
+    },
+    {
+      "id": "cnnindonesia-8",
+      "title": "Sambut Natal dengan Belanja Elektronik Terjangkau, Cuma di Transmart",
+      "link": "https://www.cnnindonesia.com/ekonomi/20261218105308-97-1440373/sambut-natal-dengan-belanja-elektronik-terjangkau-cuma-di-transmart",
+      "pub_date_iso": "2026-12-19T19:00:00+07:00",
+      "date_wib": "2026-12-19",
+      "date_id": "Sabtu, 19 Desember 2026",
+      "time_wib": "19:00 WIB",
+      "time_wita": "20:00 WITA",
+      "summary": "Siap-siap, soalnya bakal ada Transmart Full Day Sale besok, Minggu (20/12), yang bawa diskon gede-gedean 50 persen plus 20 persen.",
+      "image_url": "https://akcdn.detik.net.id/visual/2024/01/28/transmart-full-day-sale-di-transmart-cibubur-2_169.jpeg?w=360&q=90",
+      "source": "CNN Indonesia",
+      "source_key": "cnnindonesia",
+      "source_url": "https://www.cnnindonesia.com"
+    },
+    {
+      "id": "bloombergtechnoz-12",
+      "title": "MRT Jakarta Batasi Akses Pengunjung Usai Blok M Hub Kebanjiran",
+      "link": "https://www.bloombergtechnoz.com/detail-news/131170/mrt-jakarta-batasi-akses-pengunjung-usai-blok-m-hub-kebanjiran",
+      "pub_date_iso": "2026-12-19T18:45:00+07:00",
+      "date_wib": "2026-12-19",
+      "date_id": "Sabtu, 19 Desember 2026",
+      "time_wib": "18:45 WIB",
+      "time_wita": "19:45 WITA",
+      "summary": "",
+      "image_url": "https://images.bloombergtechnoz.com/data/2025/04/image-20250421183843.jpeg",
+      "source": "Bloomberg Technoz",
+      "source_key": "bloombergtechnoz",
+      "source_url": "https://www.bloombergtechnoz.com"
+    },
+    {
+      "id": "cnbcindonesia-22",
+      "title": "Penampakan Petugas Berjibaku Evakuasi Jenazah Korban Longsor Maut Peru",
+      "link": "https://www.cnbcindonesia.com/news/20261219153736-7-795633/penampakan-petugas-berjibaku-evakuasi-jenazah-korban-longsor-maut-peru",
+      "pub_date_iso": "2026-12-19T18:45:00+07:00",
+      "date_wib": "2026-12-19",
+      "date_id": "Sabtu, 19 Desember 2026",
+      "time_wib": "18:45 WIB",
+      "time_wita": "19:45 WITA",
+      "summary": "Longsor terjadi setelah hujan deras mengguyur wilayah tersebut di tengah status darurat nasional.",
+      "image_url": "https://awsimages.detik.net.id/visual/2026/12/19/peru-weather-1797668628565_169.jpeg?w=1200&q=90",
+      "source": "CNBC Indonesia",
+      "source_key": "cnbcindonesia",
+      "source_url": "https://www.cnbcindonesia.com"
+    },
+    {
+      "id": "cnbcindonesia-23",
+      "title": "Pengumuman! Transjakarta Rute-Rute Ini Sudah Beroperasi Normal",
+      "link": "https://www.cnbcindonesia.com/news/20261219184040-4-795660/pengumuman-transjakarta-rute-rute-ini-sudah-beroperasi-normal",
+      "pub_date_iso": "2026-12-19T18:42:38+07:00",
+      "date_wib": "2026-12-19",
+      "date_id": "Sabtu, 19 Desember 2026",
+      "time_wib": "18:42 WIB",
+      "time_wita": "19:42 WITA",
+      "summary": "Transjakarta umumkan kembalinya operasional normal di beberapa rute setelah hujan lebat. Namun, beberapa rute masih mengalami pengalihan dan keterlambatan.",
+      "image_url": "https://awsimages.detik.net.id/visual/2026/12/19/bus-transjakarta-rute-s21-csw-ciputat-terjebak-banjir-di-kawasan-sebelum-perempatan-melawai-tangkapan-layar-instagram-1797680278975_169.png?w=1200&q=90",
+      "source": "CNBC Indonesia",
+      "source_key": "cnbcindonesia",
+      "source_url": "https://www.cnbcindonesia.com"
+    },
+    {
+      "id": "cnbcindonesia-24",
+      "title": "Besok Transmart Full Day Sale, TV LED-Kulkas Diskon Besar-besaran",
+      "link": "https://www.cnbcindonesia.com/news/20261219161122-4-795643/besok-transmart-full-day-sale-tv-led-kulkas-diskon-besar-besaran",
+      "pub_date_iso": "2026-12-19T18:38:00+07:00",
+      "date_wib": "2026-12-19",
+      "date_id": "Sabtu, 19 Desember 2026",
+      "time_wib": "18:38 WIB",
+      "time_wita": "19:38 WITA",
+      "summary": "Transmart menggelar Full Day Sale pada 20 Desember 2026, menawarkan diskon besar untuk elektronik dan sepeda listrik. Dapatkan harga spesial hingga 25%!",
+      "image_url": "https://awsimages.detik.net.id/visual/2024/12/08/penjualan-tv-led-di-transmart-cnbc-indonesiamartyasari-rizky-3_169.jpeg?w=1200&q=90",
+      "source": "CNBC Indonesia",
+      "source_key": "cnbcindonesia",
+      "source_url": "https://www.cnbcindonesia.com"
+    },
+    {
+      "id": "bloombergtechnoz-13",
+      "title": "63% Pertalite Tak Tepat Sasaran, Haruskah Harga Dinaikkan 2027?",
+      "link": "https://www.bloombergtechnoz.com/detail-news/131150/63-pertalite-tak-tepat-sasaran-haruskah-harga-dinaikkan-2027",
+      "pub_date_iso": "2026-12-19T18:30:00+07:00",
+      "date_wib": "2026-12-19",
+      "date_id": "Sabtu, 19 Desember 2026",
+      "time_wib": "18:30 WIB",
+      "time_wita": "19:30 WITA",
+      "summary": "Pemerintah diminta tidak serta-merta langsung menempuh jalan pintas menaikkan harga bahan bakar minyak (BBM) bersubsidi Pertalite.",
+      "image_url": "https://images.bloombergtechnoz.com/data/2026/07/image-20260717163355.jpg",
+      "source": "Bloomberg Technoz",
+      "source_key": "bloombergtechnoz",
+      "source_url": "https://www.bloombergtechnoz.com"
+    },
+    {
+      "id": "cnbcindonesia-25",
+      "title": "Amran Ungkap Arahan Terbaru Presiden Prabowo Soal Papua",
+      "link": "https://www.cnbcindonesia.com/news/20261219144726-4-795626/amran-ungkap-arahan-terbaru-presiden-prabowo-soal-papua",
+      "pub_date_iso": "2026-12-19T18:30:00+07:00",
+      "date_wib": "2026-12-19",
+      "date_id": "Sabtu, 19 Desember 2026",
+      "time_wib": "18:30 WIB",
+      "time_wita": "19:30 WITA",
+      "summary": "Wakil Presiden Amran Sulaiman mengungkapkan arahan Presiden Prabowo untuk pembangunan Papua.",
+      "image_url": "https://awsimages.detik.net.id/visual/2026/12/19/wakil-presiden-ri-amran-sulaiman-1797662486002_169.jpeg?w=1200&q=90",
+      "source": "CNBC Indonesia",
+      "source_key": "cnbcindonesia",
+      "source_url": "https://www.cnbcindonesia.com"
+    },
+    {
+      "id": "cnnindonesia-9",
+      "title": "Bank Mandiri Bidik Transaksi Global lewat Kartu Kredit Visa Infinite",
+      "link": "https://www.cnnindonesia.com/ekonomi/20261219175803-625-1440927/bank-mandiri-bidik-transaksi-global-lewat-kartu-kredit-visa-infinite",
+      "pub_date_iso": "2026-12-19T18:26:31+07:00",
+      "date_wib": "2026-12-19",
+      "date_id": "Sabtu, 19 Desember 2026",
+      "time_wib": "18:26 WIB",
+      "time_wita": "19:26 WITA",
+      "summary": "Bank Mandiri dan Visa luncurkan Kartu Kredit Visa Infinite, tawarkan kemudahan transaksi global bagi nasabah dan manfaat premium saat bepergian.",
+      "image_url": "https://akcdn.detik.net.id/visual/2026/12/19/bank-mandiri-1797678388518_169.jpeg?w=360&q=90",
+      "source": "CNN Indonesia",
+      "source_key": "cnnindonesia",
+      "source_url": "https://www.cnnindonesia.com"
+    },
+    {
+      "id": "cnbcindonesia-26",
+      "title": "Krisis Gula Eropa Makin Parah, Produksi Anjlok Terendah 40 Tahun",
+      "link": "https://www.cnbcindonesia.com/research/20261219140503-128-795623/krisis-gula-eropa-makin-parah-produksi-anjlok-terendah-40-tahun",
+      "pub_date_iso": "2026-12-19T18:15:03+07:00",
+      "date_wib": "2026-12-19",
+      "date_id": "Sabtu, 19 Desember 2026",
+      "time_wib": "18:15 WIB",
+      "time_wita": "19:15 WITA",
+      "summary": "Industri gula Eropa tengah menghadapi krisis serius.",
+      "image_url": "https://awsimages.detik.net.id/visual/2026/12/14/ilustrasi-gula-1797227180121_169.jpeg?w=1200&q=90",
+      "source": "CNBC Indonesia",
+      "source_key": "cnbcindonesia",
+      "source_url": "https://www.cnbcindonesia.com"
+    },
+    {
+      "id": "bloombergtechnoz-14",
+      "title": "Update Pintu Air Saat Jakarta Digenang Banjir: Karet Siaga II",
+      "link": "https://www.bloombergtechnoz.com/detail-news/131167/update-pintu-air-saat-jakarta-digenang-banjir-karet-siaga-ii",
+      "pub_date_iso": "2026-12-19T18:15:00+07:00",
+      "date_wib": "2026-12-19",
+      "date_id": "Sabtu, 19 Desember 2026",
+      "time_wib": "18:15 WIB",
+      "time_wita": "19:15 WITA",
+      "summary": "Badan Penanggulangan Bencana Daerah (BPBD) Provinsi DKI Jakarta mencatat kenaikan tinggi muka air (TMA) di sejumlah pintu air utama.",
+      "image_url": "https://images.bloombergtechnoz.com/data/2024/11/image-20241108152328.jpeg",
+      "source": "Bloomberg Technoz",
+      "source_key": "bloombergtechnoz",
+      "source_url": "https://www.bloombergtechnoz.com"
+    },
+    {
+      "id": "cnbcindonesia-27",
+      "title": "Video: Ekspansi SPKLU Swasta, Persoalan Lahan dan Pasokan Listrik Aman?",
+      "link": "https://www.cnbcindonesia.com/market/20261210173801-19-793050/video-ekspansi-spklu-swasta-persoalan-lahan-pasokan-listrik-aman",
+      "pub_date_iso": "2026-12-19T18:00:22+07:00",
+      "date_wib": "2026-12-19",
+      "date_id": "Sabtu, 19 Desember 2026",
+      "time_wib": "18:00 WIB",
+      "time_wita": "19:00 WITA",
+      "summary": "Ekspansi Bisnis SPKLU Swasta, Perosalan Lahan dan Pasokan Listrik Apa Kabar?",
+      "image_url": "https://awsimages.detik.net.id/visual/2026/12/10/ekspansi-bisnis-spklu-swasta-perosalan-lahan-pasokan-listrik-apa-kabar-1796901862690_169.png?w=1200&q=90",
+      "source": "CNBC Indonesia",
+      "source_key": "cnbcindonesia",
+      "source_url": "https://www.cnbcindonesia.com"
+    },
+    {
+      "id": "cnnindonesia-10",
+      "title": "Besok Transmart Full Day Sale Tebar Diskon Besar-besaran Jelang Nataru",
+      "link": "https://www.cnnindonesia.com/ekonomi/20261218103330-97-1440360/besok-transmart-full-day-sale-tebar-diskon-besar-besaran-jelang-nataru",
+      "pub_date_iso": "2026-12-19T18:00:10+07:00",
+      "date_wib": "2026-12-19",
+      "date_id": "Sabtu, 19 Desember 2026",
+      "time_wib": "18:00 WIB",
+      "time_wita": "19:00 WITA",
+      "summary": "Selama pesta diskon Transmart Full Day Sale berlangsung, pelanggan bisa belanja berbagai kebutuhan Nataru dengan lebih hemat.",
+      "image_url": "https://akcdn.detik.net.id/visual/2026/04/05/transmart-full-day-sale-1775380942209_169.jpeg?w=360&q=90",
+      "source": "CNN Indonesia",
+      "source_key": "cnnindonesia",
+      "source_url": "https://www.cnnindonesia.com"
+    },
+    {
+      "id": "bloombergtechnoz-15",
+      "title": "Riwayat Perubahan BI Rate Sepanjang 2026: Dari 4,75% Kini 6,25%",
+      "link": "https://www.bloombergtechnoz.com/detail-news/131155/riwayat-perubahan-bi-rate-sepanjang-2026-dari-4-75-kini-6-25",
+      "pub_date_iso": "2026-12-19T18:00:00+07:00",
+      "date_wib": "2026-12-19",
+      "date_id": "Sabtu, 19 Desember 2026",
+      "time_wib": "18:00 WIB",
+      "time_wita": "19:00 WITA",
+      "summary": "Dinamika kebijakan moneter dalam negeri sepanjang 2026 terbilang cukup agresif. Berikut riwayat BI Rate sepanjang tahun ini.",
+      "image_url": "https://images.bloombergtechnoz.com/data/2025/09/image-20250917153812.jpg",
+      "source": "Bloomberg Technoz",
+      "source_key": "bloombergtechnoz",
+      "source_url": "https://www.bloombergtechnoz.com"
+    },
+    {
+      "id": "cnbcindonesia-28",
+      "title": "Serbu! Transmart Full Day Sale Balik Lagi, Ada Diskon Hingga 50% + 20%",
+      "link": "https://www.cnbcindonesia.com/news/20261219160259-4-795642/serbu-transmart-full-day-sale-balik-lagi-ada-diskon-hingga-50---20",
+      "pub_date_iso": "2026-12-19T18:00:00+07:00",
+      "date_wib": "2026-12-19",
+      "date_id": "Sabtu, 19 Desember 2026",
+      "time_wib": "18:00 WIB",
+      "time_wita": "19:00 WITA",
+      "summary": "Transmart menggelar Full Day Sale dengan diskon hingga 50% untuk produk rumah tangga. Nikmati potongan ekstra 20% dengan syarat tertentu. Promo satu hari saja!",
+      "image_url": "https://awsimages.detik.net.id/visual/2026/01/04/transmart-1767510240236_169.jpeg?w=1200&q=90",
+      "source": "CNBC Indonesia",
+      "source_key": "cnbcindonesia",
+      "source_url": "https://www.cnbcindonesia.com"
+    },
+    {
+      "id": "bloombergtechnoz-16",
+      "title": "RKAB Batu Bara 2027 Dibatasi, Ruang Ekspor & Margin Tambang Susut",
+      "link": "https://www.bloombergtechnoz.com/detail-news/131149/rkab-batu-bara-2027-dibatasi-ruang-ekspor-margin-tambang-susut",
+      "pub_date_iso": "2026-12-19T17:45:00+07:00",
+      "date_wib": "2026-12-19",
+      "date_id": "Sabtu, 19 Desember 2026",
+      "time_wib": "17:45 WIB",
+      "time_wita": "18:45 WITA",
+      "summary": "Pembatasan kuota produksi batu bara dalam RKAB 2027 diproyeksi membuat ruang penjualan ekspor penambang kian terjepit.",
+      "image_url": "https://images.bloombergtechnoz.com/data/2024/12/image-20241219123645.jpg",
+      "source": "Bloomberg Technoz",
+      "source_key": "bloombergtechnoz",
+      "source_url": "https://www.bloombergtechnoz.com"
+    },
+    {
+      "id": "cnbcindonesia-29",
+      "title": "Gerah Data Bocor Ribuan Kali, Pemerintah Ancam Hacker Penjara 20 Tahun",
+      "link": "https://www.cnbcindonesia.com/tech/20261219155219-37-795641/gerah-data-bocor-ribuan-kali-pemerintah-ancam-hacker-penjara-20-tahun",
+      "pub_date_iso": "2026-12-19T17:45:00+07:00",
+      "date_wib": "2026-12-19",
+      "date_id": "Sabtu, 19 Desember 2026",
+      "time_wib": "17:45 WIB",
+      "time_wita": "18:45 WITA",
+      "summary": "Pemerintah Korsel akan tingkatkan hukuman penjara bagi hacker hingga 20 tahun dan beralih ke sistem keamanan siber berbasis AI untuk mencegah kebocoran data.",
+      "image_url": "https://awsimages.detik.net.id/visual/2018/01/24/d6eebc70-0f2d-4982-a2ba-e1bf1b8f2854_169.jpeg?w=1200&q=90",
+      "source": "CNBC Indonesia",
+      "source_key": "cnbcindonesia",
+      "source_url": "https://www.cnbcindonesia.com"
+    },
+    {
+      "id": "bloombergtechnoz-17",
+      "title": "Jakarta Diguyur Hujan Deras, Kawasan Blok M Hub Digenang Banjir",
+      "link": "https://www.bloombergtechnoz.com/detail-news/131166/jakarta-diguyur-hujan-deras-kawasan-blok-m-hub-digenang-banjir",
+      "pub_date_iso": "2026-12-19T17:30:00+07:00",
+      "date_wib": "2026-12-19",
+      "date_id": "Sabtu, 19 Desember 2026",
+      "time_wib": "17:30 WIB",
+      "time_wita": "18:30 WITA",
+      "summary": "Hujan deras disertai angin kencang yang mengguyur wilayah Jakarta pada Sabtu (19/12/2026) turut enyebabkan kawasan Blok M Hub banjir.",
+      "image_url": "https://images.bloombergtechnoz.com/data/2026/12/image-20261219171522.png",
+      "source": "Bloomberg Technoz",
+      "source_key": "bloombergtechnoz",
+      "source_url": "https://www.bloombergtechnoz.com"
+    },
+    {
+      "id": "cnbcindonesia-30",
+      "title": "Segini Modal Buka Gerai Alfamart Tipe 9 Rak dan Usaha Warung Madura",
+      "link": "https://www.cnbcindonesia.com/market/20261219153246-17-795632/segini-modal-buka-gerai-alfamart-tipe-9-rak-usaha-warung-madura",
+      "pub_date_iso": "2026-12-19T17:30:00+07:00",
+      "date_wib": "2026-12-19",
+      "date_id": "Sabtu, 19 Desember 2026",
+      "time_wib": "17:30 WIB",
+      "time_wita": "18:30 WITA",
+      "summary": "Bisnis ritel seperti minimarket dan toko kelontong menawarkan peluang menarik. Pelajari model franchise Alfamart dan alternatif usaha Warung Madura.",
+      "image_url": "https://awsimages.detik.net.id/visual/2024/12/17/foto-kombinasi-warung-madura-dan-alfamart-ist_169.png?w=1200&q=90",
+      "source": "CNBC Indonesia",
+      "source_key": "cnbcindonesia",
+      "source_url": "https://www.cnbcindonesia.com"
+    },
+    {
+      "id": "cnbcindonesia-31",
+      "title": "Pertamina Raih Penghargaan BUMN Penggerak Desa Energi Berdikari",
+      "link": "https://www.cnbcindonesia.com/news/20261219170647-4-795648/pertamina-raih-penghargaan-bumn-penggerak-desa-energi-berdikari",
+      "pub_date_iso": "2026-12-19T17:29:47+07:00",
+      "date_wib": "2026-12-19",
+      "date_id": "Sabtu, 19 Desember 2026",
+      "time_wib": "17:29 WIB",
+      "time_wita": "18:29 WITA",
+      "summary": "Pertamina raih penghargaan BUMN Penggerak Desa Energi Berdikari. Program ini jangkau 333 lokasi, dukung akses energi bersih dan pertumbuhan ekonomi masyarakat.",
+      "image_url": "https://awsimages.detik.net.id/visual/2026/12/19/dok-pertamina-1797674918148_169.jpeg?w=1200&q=90",
+      "source": "CNBC Indonesia",
+      "source_key": "cnbcindonesia",
+      "source_url": "https://www.cnbcindonesia.com"
+    },
+    {
+      "id": "bloombergtechnoz-18",
+      "title": "Telaah Ketangguhan Stok BBM Lewat Tren Impor Crude Pertamina 2026",
+      "link": "https://www.bloombergtechnoz.com/detail-news/131152/telaah-ketangguhan-stok-bbm-lewat-tren-impor-crude-pertamina-2026",
+      "pub_date_iso": "2026-12-19T17:15:00+07:00",
+      "date_wib": "2026-12-19",
+      "date_id": "Sabtu, 19 Desember 2026",
+      "time_wib": "17:15 WIB",
+      "time_wita": "18:15 WITA",
+      "summary": "Pertamina memastikan telah mengunci skenario pengadaan minyak termasuk pengolahan kilang, hingga importasi BBM sampai akhir kuartal I-2027.",
+      "image_url": "https://images.bloombergtechnoz.com/data/2026/09/image-20260915203551.jpg",
+      "source": "Bloomberg Technoz",
+      "source_key": "bloombergtechnoz",
+      "source_url": "https://www.bloombergtechnoz.com"
+    },
+    {
+      "id": "cnbcindonesia-32",
+      "title": "14 Titik Megathrust Kepung RI: Bisa Picu Gempa M9,2-Tsunami Mematikan",
+      "link": "https://www.cnbcindonesia.com/news/20261219151551-4-795630/14-titik-megathrust-kepung-ri-bisa-picu-gempa-m92-tsunami-mematikan",
+      "pub_date_iso": "2026-12-19T17:15:00+07:00",
+      "date_wib": "2026-12-19",
+      "date_id": "Sabtu, 19 Desember 2026",
+      "time_wib": "17:15 WIB",
+      "time_wita": "18:15 WITA",
+      "summary": "Indonesia berada di jalur tektonik aktif dengan 14 segmen megathrust berpotensi gempa besar. BMKG memperingatkan risiko gempa dan tsunami di wilayah tersebut.",
+      "image_url": "https://awsimages.detik.net.id/visual/2026/09/04/paparan-anggota-iabi-daryono-terkait-gambaran-seismic-gap-segmen-megathrust-1788522367601_169.jpeg?w=1200&q=90",
+      "source": "CNBC Indonesia",
+      "source_key": "cnbcindonesia",
+      "source_url": "https://www.cnbcindonesia.com"
+    },
+    {
+      "id": "cnbcindonesia-33",
+      "title": "Mendagri Apresiasi Kolaborasi Program Pemulihan Nagari di Tanah Datar",
+      "link": "https://www.cnbcindonesia.com/news/20261219170203-4-795647/mendagri-apresiasi-kolaborasi-program-pemulihan-nagari-di-tanah-datar",
+      "pub_date_iso": "2026-12-19T17:05:25+07:00",
+      "date_wib": "2026-12-19",
+      "date_id": "Sabtu, 19 Desember 2026",
+      "time_wib": "17:05 WIB",
+      "time_wita": "18:05 WITA",
+      "summary": "Pemulihan pascabencana di Tanah Datar didukung program pemerintah, mencakup pendidikan, irigasi, dan UMKM. Total dukungan mencapai Rp20 miliar.",
+      "image_url": "https://awsimages.detik.net.id/visual/2026/12/19/dok-kementerian-dalam-negeri-1797674713953_169.jpeg?w=1200&q=90",
+      "source": "CNBC Indonesia",
+      "source_key": "cnbcindonesia",
+      "source_url": "https://www.cnbcindonesia.com"
+    },
+    {
+      "id": "cnbcindonesia-34",
+      "title": "Di Balik Sihir Disney World, Ada Strategi 'Peras' Dompet Pengunjung",
+      "link": "https://www.cnbcindonesia.com/research/20261216144034-128-794792/di-balik-sihir-disney-world-ada-strategi-peras-dompet-pengunjung",
+      "pub_date_iso": "2026-12-19T17:00:23+07:00",
+      "date_wib": "2026-12-19",
+      "date_id": "Sabtu, 19 Desember 2026",
+      "time_wib": "17:00 WIB",
+      "time_wita": "18:00 WITA",
+      "summary": "Disney World menunjukkan bagaimana taman hiburan dapat menjadi mesin keuntungan melalui strategi",
+      "image_url": "https://awsimages.detik.net.id/visual/2018/01/17/a329ab78-8c73-4434-afd5-224472a474d5_169.jpeg?w=1200&q=90",
+      "source": "CNBC Indonesia",
+      "source_key": "cnbcindonesia",
+      "source_url": "https://www.cnbcindonesia.com"
+    },
+    {
+      "id": "cnbcindonesia-35",
+      "title": "Video: Perbaharui Data Konsumsi, BPS 2027 Lakukan SPKRT di 38 Provinsi",
+      "link": "https://www.cnbcindonesia.com/news/20261211142511-8-793345/video-perbaharui-data-konsumsi-bps-2027-lakukan-spkrt-di-38-provinsi",
+      "pub_date_iso": "2026-12-19T17:00:08+07:00",
+      "date_wib": "2026-12-19",
+      "date_id": "Sabtu, 19 Desember 2026",
+      "time_wib": "17:00 WIB",
+      "time_wita": "18:00 WITA",
+      "summary": "Perbaharui Data Konsumsi Rumah Tangga, BPS 2027 Lakukan SPKRT di 514 Kab/Kota dan 38 Provinsi",
+      "image_url": "https://awsimages.detik.net.id/visual/2026/12/11/perbaharui-data-konsumsi-rumah-tangga-bps-2027-lakukan-spkrt-di-514-kabkota-38-provinsi-1796975195125_169.png?w=1200&q=90",
+      "source": "CNBC Indonesia",
+      "source_key": "cnbcindonesia",
+      "source_url": "https://www.cnbcindonesia.com"
+    },
+    {
+      "id": "bloombergtechnoz-19",
+      "title": "Konser BTS di Singapura Hasilkan Rp3,04 T, Bagaimana di RI?",
+      "link": "https://www.bloombergtechnoz.com/detail-news/131163/konser-bts-di-singapura-hasilkan-rp3-04-t-bagaimana-di-ri",
+      "pub_date_iso": "2026-12-19T17:00:00+07:00",
+      "date_wib": "2026-12-19",
+      "date_id": "Sabtu, 19 Desember 2026",
+      "time_wib": "17:00 WIB",
+      "time_wita": "18:00 WITA",
+      "summary": "Konser BTS di National Stadium Singapura disebut cukup menjadi salah satu mesin pendorong ekonomi pariwisata negara tersebut.",
+      "image_url": "https://images.bloombergtechnoz.com/data/2023/02/image-20230210152440.jpg",
+      "source": "Bloomberg Technoz",
+      "source_key": "bloombergtechnoz",
+      "source_url": "https://www.bloombergtechnoz.com"
+    },
+    {
+      "id": "cnbcindonesia-36",
+      "title": "PLN Buka Suara Ungkap Penyebab Pemadaman Listrik Landa Karawang-Bekasi",
+      "link": "https://www.cnbcindonesia.com/news/20261219164627-4-795645/pln-buka-suara-ungkap-penyebab-pemadaman-listrik-landa-karawang-bekasi",
+      "pub_date_iso": "2026-12-19T16:58:08+07:00",
+      "date_wib": "2026-12-19",
+      "date_id": "Sabtu, 19 Desember 2026",
+      "time_wib": "16:58 WIB",
+      "time_wita": "17:58 WITA",
+      "summary": "PT PLN cepat tangani gangguan listrik di Karawang akibat cuaca ekstrem. Pemulihan dilakukan bertahap dengan fokus pada keselamatan masyarakat dan petugas.",
+      "image_url": "https://awsimages.detik.net.id/visual/2026/12/19/ilustrasi-mati-lampu-cnbc-indonesiamuhammad-sabki-1797674059651_169.jpeg?w=1200&q=90",
+      "source": "CNBC Indonesia",
+      "source_key": "cnbcindonesia",
+      "source_url": "https://www.cnbcindonesia.com"
+    },
+    {
+      "id": "bloombergtechnoz-20",
       "title": "Wacana Kenaikan BBM Subsidi, Ekonom Sarankan Usai Lebaran 2027",
       "link": "https://www.bloombergtechnoz.com/detail-news/131161/wacana-kenaikan-bbm-subsidi-ekonom-sarankan-usai-lebaran-2027",
       "pub_date_iso": "2026-12-19T16:45:00+07:00",
@@ -47,7 +1022,7 @@
       "source_url": "https://www.bloombergtechnoz.com"
     },
     {
-      "id": "cnbcindonesia-1",
+      "id": "cnbcindonesia-37",
       "title": "Hujan 3 Hari Nonstop Bikin Permukiman Lenyap, 30.000 Orang Tewas",
       "link": "https://www.cnbcindonesia.com/entrepreneur/20261214155813-25-794062/hujan-3-hari-nonstop-bikin-permukiman-lenyap-30000-orang-tewas",
       "pub_date_iso": "2026-12-19T16:45:00+07:00",
@@ -62,7 +1037,7 @@
       "source_url": "https://www.cnbcindonesia.com"
     },
     {
-      "id": "cnnindonesia-1",
+      "id": "cnnindonesia-11",
       "title": "PU Siapkan Alat Berat Antisipasi Cuaca Ekstrem di Titik Rawan Bencana",
       "link": "https://www.cnnindonesia.com/ekonomi/20261219163634-92-1440902/pu-siapkan-alat-berat-antisipasi-cuaca-ekstrem-di-titik-rawan-bencana",
       "pub_date_iso": "2026-12-19T16:42:15+07:00",
@@ -77,7 +1052,7 @@
       "source_url": "https://www.cnnindonesia.com"
     },
     {
-      "id": "bloombergtechnoz-2",
+      "id": "bloombergtechnoz-21",
       "title": "Meski Ada IEU-CEPA, Hambatan Nontarif Belum Sepenuhnya Hilang",
       "link": "https://www.bloombergtechnoz.com/detail-news/131151/meski-ada-ieu-cepa-hambatan-nontarif-belum-sepenuhnya-hilang",
       "pub_date_iso": "2026-12-19T16:30:00+07:00",
@@ -92,7 +1067,7 @@
       "source_url": "https://www.bloombergtechnoz.com"
     },
     {
-      "id": "cnbcindonesia-2",
+      "id": "cnbcindonesia-38",
       "title": "Horor Ledakan Tambang di India, Korban Tewas Terus Bertambah-Kini 42",
       "link": "https://www.cnbcindonesia.com/news/20261218194453-7-795539/horor-ledakan-tambang-di-india-korban-tewas-terus-bertambah-kini-42",
       "pub_date_iso": "2026-12-19T16:30:00+07:00",
@@ -107,7 +1082,7 @@
       "source_url": "https://www.cnbcindonesia.com"
     },
     {
-      "id": "bloombergtechnoz-3",
+      "id": "bloombergtechnoz-22",
       "title": "Premiere 'Dune 3' di China Dibatalkan Usai Riuh Soal Dalai Lama",
       "link": "https://www.bloombergtechnoz.com/detail-news/131162/premiere-dune-3-di-china-dibatalkan-usai-riuh-soal-dalai-lama",
       "pub_date_iso": "2026-12-19T16:15:00+07:00",
@@ -122,7 +1097,7 @@
       "source_url": "https://www.bloombergtechnoz.com"
     },
     {
-      "id": "cnbcindonesia-3",
+      "id": "cnbcindonesia-39",
       "title": "Jangan Ketinggalan! Ini Cara Bisa Libur 13 Hari di Nataru 2026/2027",
       "link": "https://www.cnbcindonesia.com/lifestyle/20261219140906-33-795622/jangan-ketinggalan-ini-cara-bisa-libur-13-hari-di-nataru-2026-2027",
       "pub_date_iso": "2026-12-19T16:15:00+07:00",
@@ -137,7 +1112,7 @@
       "source_url": "https://www.cnbcindonesia.com"
     },
     {
-      "id": "cnbcindonesia-4",
+      "id": "cnbcindonesia-40",
       "title": "Ini Komoditas Industri yang Harganya Naik Paling Brutal, Rp 80 Juta/Kg",
       "link": "https://www.cnbcindonesia.com/research/20261219125038-128-795621/ini-komoditas-industri-yang-harganya-naik-paling-brutal-rp-80-juta-kg",
       "pub_date_iso": "2026-12-19T16:00:37+07:00",
@@ -152,7 +1127,7 @@
       "source_url": "https://www.cnbcindonesia.com"
     },
     {
-      "id": "cnbcindonesia-5",
+      "id": "cnbcindonesia-41",
       "title": "Video:BRMP: Program PM-AAS Bikin Produksi Padi Naik Hingga 12,4 ton/ha",
       "link": "https://www.cnbcindonesia.com/news/20261210092353-8-792807/videobrmp-program-pm-aas-bikin-produksi-padi-naik-hingga-124-ton-ha",
       "pub_date_iso": "2026-12-19T16:00:18+07:00",
@@ -167,7 +1142,7 @@
       "source_url": "https://www.cnbcindonesia.com"
     },
     {
-      "id": "bloombergtechnoz-4",
+      "id": "bloombergtechnoz-23",
       "title": "Imbas RKAB 2027 RI, China & India Bisa Beralih ke Batu Bara Rusia",
       "link": "https://www.bloombergtechnoz.com/detail-news/131154/imbas-rkab-2027-ri-china-india-bisa-beralih-ke-batu-bara-rusia",
       "pub_date_iso": "2026-12-19T16:00:00+07:00",
@@ -182,7 +1157,7 @@
       "source_url": "https://www.bloombergtechnoz.com"
     },
     {
-      "id": "cnbcindonesia-6",
+      "id": "cnbcindonesia-42",
       "title": "Warga RI Terpaksa Pangkas Gaya Hidup, Forced Frugality Kian Nyata",
       "link": "https://www.cnbcindonesia.com/market/20261219114235-17-795611/warga-ri-terpaksa-pangkas-gaya-hidup-forced-frugality-kian-nyata",
       "pub_date_iso": "2026-12-19T15:45:00+07:00",
@@ -197,7 +1172,7 @@
       "source_url": "https://www.cnbcindonesia.com"
     },
     {
-      "id": "bloombergtechnoz-5",
+      "id": "bloombergtechnoz-24",
       "title": "MBG Libur, BGN Petakan Ulang Dapur SPPG Agar Lebih Dekat Sekolah",
       "link": "https://www.bloombergtechnoz.com/detail-news/131156/mbg-libur-bgn-petakan-ulang-dapur-sppg-agar-lebih-dekat-sekolah",
       "pub_date_iso": "2026-12-19T15:30:00+07:00",
@@ -212,7 +1187,7 @@
       "source_url": "https://www.bloombergtechnoz.com"
     },
     {
-      "id": "cnbcindonesia-7",
+      "id": "cnbcindonesia-43",
       "title": "Jangan Asal Daftar Kuliah, 10 Jurusan Ini Banyak Cetak Pengangguran",
       "link": "https://www.cnbcindonesia.com/lifestyle/20261219073443-33-795588/jangan-asal-daftar-kuliah-10-jurusan-ini-banyak-cetak-pengangguran",
       "pub_date_iso": "2026-12-19T15:30:00+07:00",
@@ -227,7 +1202,7 @@
       "source_url": "https://www.cnbcindonesia.com"
     },
     {
-      "id": "cnnindonesia-2",
+      "id": "cnnindonesia-12",
       "title": "Lomba Karya Jurnalistik dan Fotografi ESDM 2026 Umumkan 15 Pemenang",
       "link": "https://www.cnnindonesia.com/ekonomi/20261219152046-90-1440884/lomba-karya-jurnalistik-dan-fotografi-esdm-2026-umumkan-15-pemenang",
       "pub_date_iso": "2026-12-19T15:25:30+07:00",
@@ -242,7 +1217,7 @@
       "source_url": "https://www.cnnindonesia.com"
     },
     {
-      "id": "cnbcindonesia-8",
+      "id": "cnbcindonesia-44",
       "title": "Matangkan Persiapan Akad Massal KUR di Malang, BRI Siapkan Rp1 Triliun",
       "link": "https://www.cnbcindonesia.com/market/20261219151730-17-795631/matangkan-persiapan-akad-massal-kur-di-malang-bri-siapkan-rp1-triliun",
       "pub_date_iso": "2026-12-19T15:21:27+07:00",
@@ -257,7 +1232,7 @@
       "source_url": "https://www.cnbcindonesia.com"
     },
     {
-      "id": "cnnindonesia-3",
+      "id": "cnnindonesia-13",
       "title": "887 Ribu Penumpang Diprediksi Padati Bandara Juanda saat Nataru",
       "link": "https://www.cnnindonesia.com/ekonomi/20261219125010-99-1440826/887-ribu-penumpang-diprediksi-padati-bandara-juanda-saat-nataru",
       "pub_date_iso": "2026-12-19T15:20:11+07:00",
@@ -272,7 +1247,7 @@
       "source_url": "https://www.cnnindonesia.com"
     },
     {
-      "id": "cnbcindonesia-9",
+      "id": "cnbcindonesia-45",
       "title": "PGN Mulai Uji Coba Mini LNG di Yogyakarta, Sasar 1.015 SR",
       "link": "https://www.cnbcindonesia.com/news/20261219151226-4-795629/pgn-mulai-uji-coba-mini-lng-di-yogyakarta-sasar-1015-sr",
       "pub_date_iso": "2026-12-19T15:16:39+07:00",
@@ -287,7 +1262,7 @@
       "source_url": "https://www.cnbcindonesia.com"
     },
     {
-      "id": "cnbcindonesia-10",
+      "id": "cnbcindonesia-46",
       "title": "Daftar Lengkap Ruas Tol Gratis Sumatera-Jawa dan Kalimantan saat Nataru",
       "link": "https://www.cnbcindonesia.com/news/20261219112644-4-795609/daftar-lengkap-ruas-tol-gratis-sumatera-jawa-kalimantan-saat-nataru",
       "pub_date_iso": "2026-12-19T15:15:00+07:00",
@@ -302,7 +1277,7 @@
       "source_url": "https://www.cnbcindonesia.com"
     },
     {
-      "id": "cnbcindonesia-11",
+      "id": "cnbcindonesia-47",
       "title": "Peringatan! Hati Hati Banjir Rob Landa Jakarta 19-21 Desember",
       "link": "https://www.cnbcindonesia.com/news/20261219150725-4-795627/peringatan-hati-hati-banjir-rob-landa-jakarta-19-21-desember",
       "pub_date_iso": "2026-12-19T15:13:09+07:00",
@@ -317,7 +1292,7 @@
       "source_url": "https://www.cnbcindonesia.com"
     },
     {
-      "id": "cnbcindonesia-12",
+      "id": "cnbcindonesia-48",
       "title": "BGN Pastikan Mulai 2027 Daftar Mitra MBG Tak Wajib Lewat Yayasan",
       "link": "https://www.cnbcindonesia.com/news/20261219150825-4-795628/bgn-pastikan-mulai-2027-daftar-mitra-mbg-tak-wajib-lewat-yayasan",
       "pub_date_iso": "2026-12-19T15:10:03+07:00",
@@ -332,7 +1307,7 @@
       "source_url": "https://www.cnbcindonesia.com"
     },
     {
-      "id": "cnbcindonesia-13",
+      "id": "cnbcindonesia-49",
       "title": "Jakarta Masuk 3 Besar Kota dengan Sewa Apartemen Termurah di Dunia",
       "link": "https://www.cnbcindonesia.com/lifestyle/20261219062232-33-795578/jakarta-masuk-3-besar-kota-dengan-sewa-apartemen-termurah-di-dunia",
       "pub_date_iso": "2026-12-19T15:10:00+07:00",
@@ -347,7 +1322,7 @@
       "source_url": "https://www.cnbcindonesia.com"
     },
     {
-      "id": "cnbcindonesia-14",
+      "id": "cnbcindonesia-50",
       "title": "Dari Pengekor Jadi Raja! China Rebut Tahta Penguasa Baja Dunia dari AS",
       "link": "https://www.cnbcindonesia.com/research/20261219121945-128-795615/dari-pengekor-jadi-raja-china-rebut-tahta-penguasa-baja-dunia-dari-as",
       "pub_date_iso": "2026-12-19T15:00:32+07:00",
@@ -362,7 +1337,7 @@
       "source_url": "https://www.cnbcindonesia.com"
     },
     {
-      "id": "cnbcindonesia-15",
+      "id": "cnbcindonesia-51",
       "title": "Video: Jurus RI Dorong Investasi Hilirisasi Emas - Logam Tanah Jarang",
       "link": "https://www.cnbcindonesia.com/news/20261207192358-8-791786/video-jurus-ri-dorong-investasi-hilirisasi-emas--logam-tanah-jarang",
       "pub_date_iso": "2026-12-19T15:00:14+07:00",
@@ -377,7 +1352,7 @@
       "source_url": "https://www.cnbcindonesia.com"
     },
     {
-      "id": "bloombergtechnoz-6",
+      "id": "bloombergtechnoz-25",
       "title": "Gelombang Dividen Interim Akhir Desember 2026, Ada TOWR & ARCI",
       "link": "https://www.bloombergtechnoz.com/detail-news/131148/gelombang-dividen-interim-akhir-desember-2026-ada-towr-arci",
       "pub_date_iso": "2026-12-19T15:00:00+07:00",
@@ -392,7 +1367,7 @@
       "source_url": "https://www.bloombergtechnoz.com"
     },
     {
-      "id": "cnbcindonesia-16",
+      "id": "cnbcindonesia-52",
       "title": "Muncul Bahaya Ancam Rekening, Bank Raksasa Beri Peringatan ke Nasabah",
       "link": "https://www.cnbcindonesia.com/tech/20261219130105-37-795619/muncul-bahaya-ancam-rekening-bank-raksasa-beri-peringatan-ke-nasabah",
       "pub_date_iso": "2026-12-19T14:55:00+07:00",
@@ -407,7 +1382,7 @@
       "source_url": "https://www.cnbcindonesia.com"
     },
     {
-      "id": "cnnindonesia-4",
+      "id": "cnnindonesia-14",
       "title": "Cerita Dradjad Berat Badan Turun Hampir 2 Kg Sebulan Jadi Wamenko",
       "link": "https://www.cnnindonesia.com/ekonomi/20261218180729-532-1440632/cerita-dradjad-berat-badan-turun-hampir-2-kg-sebulan-jadi-wamenko",
       "pub_date_iso": "2026-12-19T14:50:49+07:00",
@@ -422,7 +1397,7 @@
       "source_url": "https://www.cnnindonesia.com"
     },
     {
-      "id": "cnbcindonesia-17",
+      "id": "cnbcindonesia-53",
       "title": "Sekarang Bisa WhatsApp Call Tanpa Punya Akun, Begini Caranya",
       "link": "https://www.cnbcindonesia.com/tech/20261219073109-37-795587/sekarang-bisa-whatsapp-call-tanpa-punya-akun-begini-caranya",
       "pub_date_iso": "2026-12-19T14:45:00+07:00",
@@ -437,7 +1412,7 @@
       "source_url": "https://www.cnbcindonesia.com"
     },
     {
-      "id": "cnbcindonesia-18",
+      "id": "cnbcindonesia-54",
       "title": "Heboh Toyota RI Diserang Hacker, Bos TMMIN Ungkap Data yang Dicuri",
       "link": "https://www.cnbcindonesia.com/tech/20261219143334-37-795624/heboh-toyota-ri-diserang-hacker-bos-tmmin-ungkap-data-yang-dicuri",
       "pub_date_iso": "2026-12-19T14:42:45+07:00",
@@ -452,7 +1427,7 @@
       "source_url": "https://www.cnbcindonesia.com"
     },
     {
-      "id": "cnnindonesia-5",
+      "id": "cnnindonesia-15",
       "title": "bank bjb Terus Perkuat Layanan, Raih Anugerah VIVA 2026",
       "link": "https://www.cnnindonesia.com/ekonomi/20261219143022-78-1440875/bank-bjb-terus-perkuat-layanan-raih-anugerah-viva-2026",
       "pub_date_iso": "2026-12-19T14:33:43+07:00",
@@ -467,7 +1442,7 @@
       "source_url": "https://www.cnnindonesia.com"
     },
     {
-      "id": "bloombergtechnoz-7",
+      "id": "bloombergtechnoz-26",
       "title": "Lampu Hijau Grup Haji Isam (PACK) Akuisisi Tambang Nikel Bumanik",
       "link": "https://www.bloombergtechnoz.com/detail-news/131147/lampu-hijau-grup-haji-isam-pack-akuisisi-tambang-nikel-bumanik",
       "pub_date_iso": "2026-12-19T14:30:00+07:00",
@@ -482,7 +1457,7 @@
       "source_url": "https://www.bloombergtechnoz.com"
     },
     {
-      "id": "cnbcindonesia-19",
+      "id": "cnbcindonesia-55",
       "title": "Tiket Konser Mahal Selalu Sold Out, Hati-Hati Nilai Daya Beli Warga RI",
       "link": "https://www.cnbcindonesia.com/news/20261219105319-4-795606/tiket-konser-mahal-selalu-sold-out-hati-hati-nilai-daya-beli-warga-ri",
       "pub_date_iso": "2026-12-19T14:30:00+07:00",
@@ -497,7 +1472,7 @@
       "source_url": "https://www.cnbcindonesia.com"
     },
     {
-      "id": "cnbcindonesia-20",
+      "id": "cnbcindonesia-56",
       "title": "Bursa RI Sepi Transaksi-IPO di 2026, Begini Gambaran Pasar Modal 2027",
       "link": "https://www.cnbcindonesia.com/market/20261219131028-17-795620/bursa-ri-sepi-transaksi-ipo-di-2026-begini-gambaran-pasar-modal-2027",
       "pub_date_iso": "2026-12-19T14:20:00+07:00",
@@ -512,7 +1487,7 @@
       "source_url": "https://www.cnbcindonesia.com"
     },
     {
-      "id": "cnbcindonesia-21",
+      "id": "cnbcindonesia-57",
       "title": "Daftar Konser Internasional di RI 2027: Ada Toto, BIGBANG-Maroon 5",
       "link": "https://www.cnbcindonesia.com/news/20261219101628-4-795603/daftar-konser-internasional-di-ri-2027-ada-toto-bigbang-maroon-5",
       "pub_date_iso": "2026-12-19T14:15:00+07:00",
@@ -527,7 +1502,7 @@
       "source_url": "https://www.cnbcindonesia.com"
     },
     {
-      "id": "cnnindonesia-6",
+      "id": "cnnindonesia-16",
       "title": "Tarif 27 Tol Bakal Didiskon 30 Persen Saat Libur Nataru, Ini Daftarnya",
       "link": "https://www.cnnindonesia.com/ekonomi/20261219122727-92-1440820/tarif-27-tol-bakal-didiskon-30-persen-saat-libur-nataru-ini-daftarnya",
       "pub_date_iso": "2026-12-19T14:05:11+07:00",
@@ -542,7 +1517,7 @@
       "source_url": "https://www.cnnindonesia.com"
     },
     {
-      "id": "cnbcindonesia-22",
+      "id": "cnbcindonesia-58",
       "title": "Video: Cara Bisnis Bullion Bank Dorong Ekonomi-Perdalam Pasar Keuangan",
       "link": "https://www.cnbcindonesia.com/mymoney/20261208142358-74-792044/video-cara-bisnis-bullion-bank-dorong-ekonomi-perdalam-pasar-keuangan",
       "pub_date_iso": "2026-12-19T14:00:13+07:00",
@@ -557,7 +1532,7 @@
       "source_url": "https://www.cnbcindonesia.com"
     },
     {
-      "id": "bloombergtechnoz-8",
+      "id": "bloombergtechnoz-27",
       "title": "Trump Sebut China Sebagai Produsen Utama Cip, Singgung Taiwan",
       "link": "https://www.bloombergtechnoz.com/detail-news/131144/trump-sebut-china-sebagai-produsen-utama-cip-singgung-taiwan",
       "pub_date_iso": "2026-12-19T14:00:00+07:00",
@@ -572,7 +1547,7 @@
       "source_url": "https://www.bloombergtechnoz.com"
     },
     {
-      "id": "cnbcindonesia-23",
+      "id": "cnbcindonesia-59",
       "title": "Jam 4.30 Pagi, Presiden RI Ini Sudah Kerja dan Panggil Menteri ke Istana",
       "link": "https://www.cnbcindonesia.com/entrepreneur/20261219094951-25-795598/jam-430-pagi-presiden-ri-ini-sudah-kerja-panggil-menteri-ke-istana",
       "pub_date_iso": "2026-12-19T14:00:00+07:00",
@@ -587,7 +1562,7 @@
       "source_url": "https://www.cnbcindonesia.com"
     },
     {
-      "id": "cnbcindonesia-24",
+      "id": "cnbcindonesia-60",
       "title": "Penampakan Kapal TransJakarta Rute Kepulauan Seribu: Beroperasi 2027!",
       "link": "https://www.cnbcindonesia.com/news/20261219092022-4-795596/penampakan-kapal-transjakarta-rute-kepulauan-seribu-beroperasi-2027",
       "pub_date_iso": "2026-12-19T13:45:00+07:00",
@@ -602,7 +1577,7 @@
       "source_url": "https://www.cnbcindonesia.com"
     },
     {
-      "id": "cnnindonesia-7",
+      "id": "cnnindonesia-17",
       "title": "Komisi Informasi Jabar Beri bank bjb Predikat Badan Publik Informatif",
       "link": "https://www.cnnindonesia.com/ekonomi/20261219131342-625-1440829/komisi-informasi-jabar-beri-bank-bjb-predikat-badan-publik-informatif",
       "pub_date_iso": "2026-12-19T13:41:26+07:00",
@@ -617,7 +1592,7 @@
       "source_url": "https://www.cnnindonesia.com"
     },
     {
-      "id": "bloombergtechnoz-9",
+      "id": "bloombergtechnoz-28",
       "title": "Profil Afiliasi Megaspeed di Indonesia, Masuk Daftar Hitam AS",
       "link": "https://www.bloombergtechnoz.com/detail-news/131143/profil-afiliasi-megaspeed-di-indonesia-masuk-daftar-hitam-as",
       "pub_date_iso": "2026-12-19T13:30:00+07:00",
@@ -632,7 +1607,7 @@
       "source_url": "https://www.bloombergtechnoz.com"
     },
     {
-      "id": "cnbcindonesia-25",
+      "id": "cnbcindonesia-61",
       "title": "Tidak Boleh Menganggur! Kemensos Ungkap Nasib Lulusan Sekolah Rakyat",
       "link": "https://www.cnbcindonesia.com/lifestyle/20261219081508-33-795592/tidak-boleh-menganggur-kemensos-ungkap-nasib-lulusan-sekolah-rakyat",
       "pub_date_iso": "2026-12-19T13:30:00+07:00",
@@ -647,7 +1622,7 @@
       "source_url": "https://www.cnbcindonesia.com"
     },
     {
-      "id": "cnbcindonesia-26",
+      "id": "cnbcindonesia-62",
       "title": "Momen Polisi Israel Bubarkan Demo Anti Eisenkot, Sampai Lempar Granat",
       "link": "https://www.cnbcindonesia.com/news/20261218191555-7-795527/momen-polisi-israel-bubarkan-demo-anti-eisenkot-sampai-lempar-granat",
       "pub_date_iso": "2026-12-19T13:20:00+07:00",
@@ -662,7 +1637,7 @@
       "source_url": "https://www.cnbcindonesia.com"
     },
     {
-      "id": "cnbcindonesia-27",
+      "id": "cnbcindonesia-63",
       "title": "Daftar Negara dengan Gereja Terbanyak di Asia Tenggara: RI Nomor 1",
       "link": "https://www.cnbcindonesia.com/lifestyle/20261219064439-33-795581/daftar-negara-dengan-gereja-terbanyak-di-asia-tenggara-ri-nomor-1",
       "pub_date_iso": "2026-12-19T13:15:00+07:00",
@@ -677,7 +1652,7 @@
       "source_url": "https://www.cnbcindonesia.com"
     },
     {
-      "id": "cnbcindonesia-28",
+      "id": "cnbcindonesia-64",
       "title": "RI Punya 1.053 BUMD, Laba Tembus Rp 23 Triliun: Terbanyak di Jateng",
       "link": "https://www.cnbcindonesia.com/research/20261219120757-128-795613/ri-punya-1053-bumd-laba-tembus-rp-23-triliun-terbanyak-di-jateng",
       "pub_date_iso": "2026-12-19T13:00:30+07:00",
@@ -692,7 +1667,7 @@
       "source_url": "https://www.cnbcindonesia.com"
     },
     {
-      "id": "cnbcindonesia-29",
+      "id": "cnbcindonesia-65",
       "title": "Video: Target Hilirisasi Perkebunan: Petani Untung - Ekspor Meningkat",
       "link": "https://www.cnbcindonesia.com/news/20261207115038-8-791632/video-target-hilirisasi-perkebunan-petani-untung--ekspor-meningkat",
       "pub_date_iso": "2026-12-19T13:00:18+07:00",
@@ -707,7 +1682,7 @@
       "source_url": "https://www.cnbcindonesia.com"
     },
     {
-      "id": "bloombergtechnoz-10",
+      "id": "bloombergtechnoz-29",
       "title": "IHSG Sepekan: Market Cap Menguap Rp136 T, Volume Transaksi Susut",
       "link": "https://www.bloombergtechnoz.com/detail-news/131142/ihsg-sepekan-market-cap-menguap-rp136-t-volume-transaksi-susut",
       "pub_date_iso": "2026-12-19T13:00:00+07:00",
@@ -722,7 +1697,7 @@
       "source_url": "https://www.bloombergtechnoz.com"
     },
     {
-      "id": "cnbcindonesia-30",
+      "id": "cnbcindonesia-66",
       "title": "9,5 Juta Penumpang Bakal Padati Pesawat di 36 Bandara RI Akhir 2026",
       "link": "https://www.cnbcindonesia.com/news/20261219124838-4-795618/95-juta-penumpang-bakal-padati-pesawat-di-36-bandara-ri-akhir-2026",
       "pub_date_iso": "2026-12-19T12:58:39+07:00",
@@ -737,7 +1712,7 @@
       "source_url": "https://www.cnbcindonesia.com"
     },
     {
-      "id": "cnbcindonesia-31",
+      "id": "cnbcindonesia-67",
       "title": "Paling Dicari Warga RI di Google 2026: Kurs Dolar hingga Kimpul",
       "link": "https://www.cnbcindonesia.com/tech/20261219122735-37-795616/paling-dicari-warga-ri-di-google-2026-kurs-dolar-hingga-kimpul",
       "pub_date_iso": "2026-12-19T12:55:00+07:00",
@@ -752,7 +1727,7 @@
       "source_url": "https://www.cnbcindonesia.com"
     },
     {
-      "id": "cnbcindonesia-32",
+      "id": "cnbcindonesia-68",
       "title": "10 Kerjaan Sampingan Usai Pulang Kantor Ini Bisa Buat Tambah Cuan",
       "link": "https://www.cnbcindonesia.com/mymoney/20261219121636-72-795614/10-kerjaan-sampingan-usai-pulang-kantor-ini-bisa-buat-tambah-cuan",
       "pub_date_iso": "2026-12-19T12:50:00+07:00",
@@ -767,7 +1742,7 @@
       "source_url": "https://www.cnbcindonesia.com"
     },
     {
-      "id": "cnnindonesia-8",
+      "id": "cnnindonesia-18",
       "title": "Tetap Stylish Pakai Trans Fashion Indonesia, Hemat via Allo PayLater",
       "link": "https://www.cnnindonesia.com/ekonomi/20261219124120-625-1440825/tetap-stylish-pakai-trans-fashion-indonesia-hemat-via-allo-paylater",
       "pub_date_iso": "2026-12-19T12:46:17+07:00",
@@ -782,7 +1757,7 @@
       "source_url": "https://www.cnnindonesia.com"
     },
     {
-      "id": "cnbcindonesia-33",
+      "id": "cnbcindonesia-69",
       "title": "Dukung Ketahanan Energi, Pertamina dan Polri Perkuat Pengawasan BBM-LPG",
       "link": "https://www.cnbcindonesia.com/news/20261219123434-4-795617/dukung-ketahanan-energi-pertamina-polri-perkuat-pengawasan-bbm-lpg",
       "pub_date_iso": "2026-12-19T12:44:34+07:00",
@@ -797,7 +1772,7 @@
       "source_url": "https://www.cnbcindonesia.com"
     },
     {
-      "id": "cnnindonesia-9",
+      "id": "cnnindonesia-19",
       "title": "FOTO: Wajah Tol Yogyakarta-Bawen Seksi 6 Dibuka Gratis Buat Nataru",
       "link": "https://www.cnnindonesia.com/ekonomi/20261219111213-94-1440794/foto-wajah-tol-yogyakarta-bawen-seksi-6-dibuka-gratis-buat-nataru",
       "pub_date_iso": "2026-12-19T12:42:06+07:00",
@@ -812,7 +1787,7 @@
       "source_url": "https://www.cnnindonesia.com"
     },
     {
-      "id": "cnbcindonesia-34",
+      "id": "cnbcindonesia-70",
       "title": "Banyak Hari Libur-Ada Konser BTS, Bos Hotel Kok Was-Was Sepi Penghuni?",
       "link": "https://www.cnbcindonesia.com/news/20261219094856-4-795597/banyak-hari-libur-ada-konser-bts-bos-hotel-kok-was-was-sepi-penghuni",
       "pub_date_iso": "2026-12-19T12:40:00+07:00",
@@ -827,7 +1802,7 @@
       "source_url": "https://www.cnbcindonesia.com"
     },
     {
-      "id": "cnnindonesia-10",
+      "id": "cnnindonesia-20",
       "title": "13 Ribu Lebih KDKMP Beroperasi, Data Terbuka Ada di Dashboard Gabungan",
       "link": "https://www.cnnindonesia.com/ekonomi/20261219121051-97-1440815/13-ribu-lebih-kdkmp-beroperasi-data-terbuka-ada-di-dashboard-gabungan",
       "pub_date_iso": "2026-12-19T12:29:12+07:00",
@@ -842,7 +1817,7 @@
       "source_url": "https://www.cnnindonesia.com"
     },
     {
-      "id": "cnbcindonesia-35",
+      "id": "cnbcindonesia-71",
       "title": "Terungkap Alasan Orang Tetap Liburan Nataru Meski Dompet Menipis",
       "link": "https://www.cnbcindonesia.com/lifestyle/20261219082147-33-795594/terungkap-alasan-orang-tetap-liburan-nataru-meski-dompet-menipis",
       "pub_date_iso": "2026-12-19T12:20:00+07:00",
@@ -857,7 +1832,7 @@
       "source_url": "https://www.cnbcindonesia.com"
     },
     {
-      "id": "cnnindonesia-11",
+      "id": "cnnindonesia-21",
       "title": "Bahlil Respons Kabar ExxonMobil Ingin Angkat Kaki dari Blok Cepu",
       "link": "https://www.cnnindonesia.com/ekonomi/20261218205905-85-1440699/bahlil-respons-kabar-exxonmobil-ingin-angkat-kaki-dari-blok-cepu",
       "pub_date_iso": "2026-12-19T12:15:02+07:00",
@@ -872,7 +1847,7 @@
       "source_url": "https://www.cnnindonesia.com"
     },
     {
-      "id": "cnbcindonesia-36",
+      "id": "cnbcindonesia-72",
       "title": "Korban PHK 2027 Dapat Bantuan Upah hingga 6 Bulan, Ini Kriterianya",
       "link": "https://www.cnbcindonesia.com/news/20261219115910-4-795612/korban-phk-2027-dapat-bantuan-upah-hingga-6-bulan-ini-kriterianya",
       "pub_date_iso": "2026-12-19T12:14:53+07:00",
@@ -887,7 +1862,7 @@
       "source_url": "https://www.cnbcindonesia.com"
     },
     {
-      "id": "cnbcindonesia-37",
+      "id": "cnbcindonesia-73",
       "title": "Video: Modernisasi Pertanian PM-AAS Bantu Produksi Sawah Irigasi -Rawa",
       "link": "https://www.cnbcindonesia.com/news/20261202090746-8-790323/video-modernisasi-pertanian-pm-aas-bantu-produksi-sawah-irigasi-rawa",
       "pub_date_iso": "2026-12-19T12:00:37+07:00",
@@ -902,7 +1877,7 @@
       "source_url": "https://www.cnbcindonesia.com"
     },
     {
-      "id": "bloombergtechnoz-11",
+      "id": "bloombergtechnoz-30",
       "title": "ESDM Bidik Program CNG Meluncur Awal 2027",
       "link": "https://www.bloombergtechnoz.com/detail-news/131138/esdm-bidik-program-cng-meluncur-awal-2027",
       "pub_date_iso": "2026-12-19T12:00:00+07:00",
@@ -917,7 +1892,7 @@
       "source_url": "https://www.bloombergtechnoz.com"
     },
     {
-      "id": "cnbcindonesia-38",
+      "id": "cnbcindonesia-74",
       "title": "Transaksi Investor Lokal IHSG Anjlok: Dulu Beli Rp43 T Kini Cuma Rp5 T",
       "link": "https://www.cnbcindonesia.com/research/20261219112741-128-795610/transaksi-investor-lokal-ihsg-anjlok-dulu-beli-rp43-t-kini-cuma-rp5-t",
       "pub_date_iso": "2026-12-19T11:58:36+07:00",
@@ -932,7 +1907,7 @@
       "source_url": "https://www.cnbcindonesia.com"
     },
     {
-      "id": "cnbcindonesia-39",
+      "id": "cnbcindonesia-75",
       "title": "PBB Kesulitan Cari Bos Baru, Catherine Pollard Bakal Jadi Plt di 2027",
       "link": "https://www.cnbcindonesia.com/news/20261219111450-4-795608/pbb-kesulitan-cari-bos-baru-catherine-pollard-bakal-jadi-plt-di-2027",
       "pub_date_iso": "2026-12-19T11:45:00+07:00",
@@ -947,7 +1922,7 @@
       "source_url": "https://www.cnbcindonesia.com"
     },
     {
-      "id": "bloombergtechnoz-12",
+      "id": "bloombergtechnoz-31",
       "title": "Trump Buka Peluang Bertemu Kim Jong Un Tahun Depan",
       "link": "https://www.bloombergtechnoz.com/detail-news/131137/trump-buka-peluang-bertemu-kim-jong-un-tahun-depan",
       "pub_date_iso": "2026-12-19T11:30:00+07:00",
@@ -962,7 +1937,7 @@
       "source_url": "https://www.bloombergtechnoz.com"
     },
     {
-      "id": "cnbcindonesia-40",
+      "id": "cnbcindonesia-76",
       "title": "Tabungan Ludes-Bunuh Diri Akibat AI, Elon Musk Diseret ke Persidangan",
       "link": "https://www.cnbcindonesia.com/tech/20261219065321-37-795582/tabungan-ludes-bunuh-diri-akibat-ai-elon-musk-diseret-ke-persidangan",
       "pub_date_iso": "2026-12-19T11:30:00+07:00",
@@ -977,7 +1952,7 @@
       "source_url": "https://www.cnbcindonesia.com"
     },
     {
-      "id": "cnbcindonesia-41",
+      "id": "cnbcindonesia-77",
       "title": "Aturan Baru Hukuman Mati di RI: Terpidana Kriteria Ini Kebal Eksekusi",
       "link": "https://www.cnbcindonesia.com/news/20261219070930-4-795584/aturan-baru-hukuman-mati-di-ri-terpidana-kriteria-ini-kebal-eksekusi",
       "pub_date_iso": "2026-12-19T11:15:00+07:00",
@@ -992,7 +1967,7 @@
       "source_url": "https://www.cnbcindonesia.com"
     },
     {
-      "id": "cnnindonesia-12",
+      "id": "cnnindonesia-22",
       "title": "Pemerintah Percepat Budi Daya Ikan Tematik, Target 2029 40 Ribu Lokasi",
       "link": "https://www.cnnindonesia.com/ekonomi/20261219102410-97-1440771/pemerintah-percepat-budi-daya-ikan-tematik-target-2029-40-ribu-lokasi",
       "pub_date_iso": "2026-12-19T11:14:11+07:00",
@@ -1007,7 +1982,7 @@
       "source_url": "https://www.cnnindonesia.com"
     },
     {
-      "id": "cnbcindonesia-42",
+      "id": "cnbcindonesia-78",
       "title": "Video: Majukan UMKM Jabar, BI Perkuat Akses Pasar - Digitalisasi",
       "link": "https://www.cnbcindonesia.com/news/20261218122705-8-795377/video-majukan-umkm-jabar-bi-perkuat-akses-pasar--digitalisasi",
       "pub_date_iso": "2026-12-19T11:00:47+07:00",
@@ -1022,7 +1997,7 @@
       "source_url": "https://www.cnbcindonesia.com"
     },
     {
-      "id": "cnbcindonesia-43",
+      "id": "cnbcindonesia-79",
       "title": "Perang Bikin Tajir! 20 Raksasa Senjata Dunia Raup Cuan Rp8.900 Triliun",
       "link": "https://www.cnbcindonesia.com/research/20261219083652-128-795595/perang-bikin-tajir-20-raksasa-senjata-dunia-raup-cuan-rp8900-triliun",
       "pub_date_iso": "2026-12-19T11:00:32+07:00",
@@ -1037,7 +2012,7 @@
       "source_url": "https://www.cnbcindonesia.com"
     },
     {
-      "id": "bloombergtechnoz-13",
+      "id": "bloombergtechnoz-32",
       "title": "Harga Telur & Cabai Naik Jelang Libur Panjang Nataru",
       "link": "https://www.bloombergtechnoz.com/detail-news/131140/harga-telur-cabai-naik-jelang-libur-panjang-nataru",
       "pub_date_iso": "2026-12-19T11:00:00+07:00",
@@ -1052,7 +2027,7 @@
       "source_url": "https://www.bloombergtechnoz.com"
     },
     {
-      "id": "cnnindonesia-13",
+      "id": "cnnindonesia-23",
       "title": "Pemerintah Gratiskan Pajak Bekal Operasi Militer TNI",
       "link": "https://www.cnnindonesia.com/ekonomi/20261218191545-532-1440655/pemerintah-gratiskan-pajak-bekal-operasi-militer-tni",
       "pub_date_iso": "2026-12-19T10:55:08+07:00",
@@ -1067,7 +2042,7 @@
       "source_url": "https://www.cnnindonesia.com"
     },
     {
-      "id": "cnbcindonesia-44",
+      "id": "cnbcindonesia-80",
       "title": "Mendagri Ungkap 21 Sabo Dam Perkuat Pelindungan Warga Tanah Datar",
       "link": "https://www.cnbcindonesia.com/news/20261219101417-4-795602/mendagri-ungkap-21-sabo-dam-perkuat-pelindungan-warga-tanah-datar",
       "pub_date_iso": "2026-12-19T10:48:17+07:00",
@@ -1082,7 +2057,7 @@
       "source_url": "https://www.cnbcindonesia.com"
     },
     {
-      "id": "cnbcindonesia-45",
+      "id": "cnbcindonesia-81",
       "title": "19 Bank di Indonesia Tutup hingga Desember 2026, Ini Daftarnya",
       "link": "https://www.cnbcindonesia.com/market/20261219070320-17-795583/19-bank-di-indonesia-tutup-hingga-desember-2026-ini-daftarnya",
       "pub_date_iso": "2026-12-19T10:45:00+07:00",
@@ -1097,7 +2072,7 @@
       "source_url": "https://www.cnbcindonesia.com"
     },
     {
-      "id": "cnbcindonesia-46",
+      "id": "cnbcindonesia-82",
       "title": "Jadi Awal Kolaborasi Strategis, Suzuyo Akuisisi 34% Saham GTRA",
       "link": "https://www.cnbcindonesia.com/market/20261219103749-17-795605/jadi-awal-kolaborasi-strategis-suzuyo-akuisisi-34-saham-gtra",
       "pub_date_iso": "2026-12-19T10:40:54+07:00",
@@ -1112,7 +2087,7 @@
       "source_url": "https://www.cnbcindonesia.com"
     },
     {
-      "id": "bloombergtechnoz-14",
+      "id": "bloombergtechnoz-33",
       "title": "OJK Bekukan Izin Supra Sekuritas Selama 2 Tahun",
       "link": "https://www.bloombergtechnoz.com/detail-news/131141/ojk-bekukan-izin-supra-sekuritas-selama-2-tahun",
       "pub_date_iso": "2026-12-19T10:37:15+07:00",
@@ -1127,7 +2102,7 @@
       "source_url": "https://www.bloombergtechnoz.com"
     },
     {
-      "id": "cnnindonesia-14",
+      "id": "cnnindonesia-24",
       "title": "Zulhas Salurkan 30 Ton Bantuan Beras bagi 1.012 Penerima di Malang",
       "link": "https://www.cnnindonesia.com/ekonomi/20261219094133-97-1440745/zulhas-salurkan-30-ton-bantuan-beras-bagi-1012-penerima-di-malang",
       "pub_date_iso": "2026-12-19T10:30:15+07:00",
@@ -1142,7 +2117,7 @@
       "source_url": "https://www.cnnindonesia.com"
     },
     {
-      "id": "cnbcindonesia-47",
+      "id": "cnbcindonesia-83",
       "title": "Efek Kasus Chip AI Nvidia: AS Siapkan Aturan Baru Lawan China",
       "link": "https://www.cnbcindonesia.com/tech/20261219063410-37-795579/efek-kasus-chip-ai-nvidia-as-siapkan-aturan-baru-lawan-china",
       "pub_date_iso": "2026-12-19T10:30:00+07:00",
@@ -1157,7 +2132,7 @@
       "source_url": "https://www.cnbcindonesia.com"
     },
     {
-      "id": "cnbcindonesia-48",
+      "id": "cnbcindonesia-84",
       "title": "Mendagri Apresiasi Percepatan Pembangunan 79 Huntap di Tanah Datar",
       "link": "https://www.cnbcindonesia.com/news/20261219100856-4-795601/mendagri-apresiasi-percepatan-pembangunan-79-huntap-di-tanah-datar",
       "pub_date_iso": "2026-12-19T10:24:56+07:00",
@@ -1172,7 +2147,7 @@
       "source_url": "https://www.cnbcindonesia.com"
     },
     {
-      "id": "cnbcindonesia-49",
+      "id": "cnbcindonesia-85",
       "title": "bank bjb Raih Penghargaan Bank Berkinerja Impresif 2026",
       "link": "https://www.cnbcindonesia.com/news/20261219101902-4-795604/bank-bjb-raih-penghargaan-bank-berkinerja-impresif-2026",
       "pub_date_iso": "2026-12-19T10:24:36+07:00",
@@ -1187,7 +2162,7 @@
       "source_url": "https://www.cnbcindonesia.com"
     },
     {
-      "id": "cnnindonesia-15",
+      "id": "cnnindonesia-25",
       "title": "Libur Nataru, Bandara Ngurah Rai Bali Proyeksikan 1,38 Juta Penumpang",
       "link": "https://www.cnnindonesia.com/ekonomi/20261219091602-92-1440740/libur-nataru-bandara-ngurah-rai-bali-proyeksikan-138-juta-penumpang",
       "pub_date_iso": "2026-12-19T10:15:10+07:00",
@@ -1202,7 +2177,7 @@
       "source_url": "https://www.cnnindonesia.com"
     },
     {
-      "id": "cnbcindonesia-50",
+      "id": "cnbcindonesia-86",
       "title": "Waspada! 16 Provinsi Siaga Cuaca Ekstrem Jelang Libur Nataru 2026/2027",
       "link": "https://www.cnbcindonesia.com/lifestyle/20261219074448-33-795590/waspada-16-provinsi-siaga-cuaca-ekstrem-jelang-libur-nataru-2026-2027",
       "pub_date_iso": "2026-12-19T10:15:00+07:00",
@@ -1217,7 +2192,7 @@
       "source_url": "https://www.cnbcindonesia.com"
     },
     {
-      "id": "cnbcindonesia-51",
+      "id": "cnbcindonesia-87",
       "title": "Pakar Kesehatan: Hal Penting Soal Pengaturan Rokok Elektronik",
       "link": "https://www.cnbcindonesia.com/news/20261219095903-4-795600/pakar-kesehatan-hal-penting-soal-pengaturan-rokok-elektronik",
       "pub_date_iso": "2026-12-19T10:07:41+07:00",
@@ -1232,7 +2207,7 @@
       "source_url": "https://www.cnbcindonesia.com"
     },
     {
-      "id": "cnbcindonesia-52",
+      "id": "cnbcindonesia-88",
       "title": "Video: Jurus RI Realisasikan Komitmen Investasi Energi KTT G20 Miami",
       "link": "https://www.cnbcindonesia.com/market/20261218180719-19-795509/video-jurus-ri-realisasikan-komitmen-investasi-energi-ktt-g20-miami",
       "pub_date_iso": "2026-12-19T10:00:19+07:00",
@@ -1247,7 +2222,7 @@
       "source_url": "https://www.cnbcindonesia.com"
     },
     {
-      "id": "bloombergtechnoz-15",
+      "id": "bloombergtechnoz-34",
       "title": "Afiliasi Megaspeed di Indonesia Masuk Daftar Hitam AS",
       "link": "https://www.bloombergtechnoz.com/detail-news/131139/afiliasi-megaspeed-di-indonesia-masuk-daftar-hitam-as",
       "pub_date_iso": "2026-12-19T10:00:00+07:00",
@@ -1262,7 +2237,7 @@
       "source_url": "https://www.bloombergtechnoz.com"
     },
     {
-      "id": "cnbcindonesia-53",
+      "id": "cnbcindonesia-89",
       "title": "Mata Uang Asia Pekan Ini: Rupiah, Yen, Yuan-Ringgit Ambruk, Rupee Naik",
       "link": "https://www.cnbcindonesia.com/research/20261219081523-128-795593/mata-uang-asia-pekan-ini-rupiah-yen-yuan-ringgit-ambruk-rupee-naik",
       "pub_date_iso": "2026-12-19T10:00:00+07:00",
@@ -1277,7 +2252,7 @@
       "source_url": "https://www.cnbcindonesia.com"
     },
     {
-      "id": "cnbcindonesia-54",
+      "id": "cnbcindonesia-90",
       "title": "Pertamina Group Terbaik Terapkan Keberlanjutan, PGE Peringkat Pertama",
       "link": "https://www.cnbcindonesia.com/news/20261219094921-4-795599/pertamina-group-terbaik-terapkan-keberlanjutan-pge-peringkat-pertama",
       "pub_date_iso": "2026-12-19T09:56:38+07:00",
@@ -1292,7 +2267,7 @@
       "source_url": "https://www.cnbcindonesia.com"
     },
     {
-      "id": "cnbcindonesia-55",
+      "id": "cnbcindonesia-91",
       "title": "Jelang Libur Nataru, Deretan Emiten Ini Mau Bagi-Bagi Dividen",
       "link": "https://www.cnbcindonesia.com/market/20261219061447-17-795576/jelang-libur-nataru-deretan-emiten-ini-mau-bagi-bagi-dividen",
       "pub_date_iso": "2026-12-19T09:45:00+07:00",
@@ -1307,7 +2282,7 @@
       "source_url": "https://www.cnbcindonesia.com"
     },
     {
-      "id": "cnnindonesia-16",
+      "id": "cnnindonesia-26",
       "title": "Pemerintah Bentuk Satgas untuk Kelola Sampah Hingga Tingkat Desa",
       "link": "https://www.cnnindonesia.com/ekonomi/20261219092848-97-1440742/pemerintah-bentuk-satgas-untuk-kelola-sampah-hingga-tingkat-desa",
       "pub_date_iso": "2026-12-19T09:44:55+07:00",
@@ -1322,7 +2297,7 @@
       "source_url": "https://www.cnnindonesia.com"
     },
     {
-      "id": "bloombergtechnoz-16",
+      "id": "bloombergtechnoz-35",
       "title": "Gugatan Class Action, Hakim Desak Pengembalian Dana Tarif Trump",
       "link": "https://www.bloombergtechnoz.com/detail-news/131135/gugatan-class-action-hakim-desak-pengembalian-dana-tarif-trump",
       "pub_date_iso": "2026-12-19T09:30:00+07:00",
@@ -1337,7 +2312,7 @@
       "source_url": "https://www.bloombergtechnoz.com"
     },
     {
-      "id": "cnbcindonesia-56",
+      "id": "cnbcindonesia-92",
       "title": "RI Bersiap Perpanjang Tarif Tinggi Bea Masuk Cegah Produk Impor Karpet",
       "link": "https://www.cnbcindonesia.com/news/20261219045300-4-795571/ri-bersiap-perpanjang-tarif-tinggi-bea-masuk-cegah-produk-impor-karpet",
       "pub_date_iso": "2026-12-19T09:30:00+07:00",
@@ -1352,7 +2327,7 @@
       "source_url": "https://www.cnbcindonesia.com"
     },
     {
-      "id": "cnbcindonesia-57",
+      "id": "cnbcindonesia-93",
       "title": "Persaingan Ketat CPNS 2026: 155 Orang Berebut 1 Kursi di Instansi Ini",
       "link": "https://www.cnbcindonesia.com/news/20261218192036-4-795534/persaingan-ketat-cpns-2026-155-orang-berebut-1-kursi-di-instansi-ini",
       "pub_date_iso": "2026-12-19T09:15:00+07:00",
@@ -1367,7 +2342,7 @@
       "source_url": "https://www.cnbcindonesia.com"
     },
     {
-      "id": "cnbcindonesia-58",
+      "id": "cnbcindonesia-94",
       "title": "Iran Mengamuk, 8 Kapal Tanker Diserang! Harga Minyak Dunia Melonjak 6%",
       "link": "https://www.cnbcindonesia.com/research/20261219061738-128-795577/iran-mengamuk-8-kapal-tanker-diserang-harga-minyak-dunia-melonjak-6",
       "pub_date_iso": "2026-12-19T09:00:31+07:00",
@@ -1382,7 +2357,7 @@
       "source_url": "https://www.cnbcindonesia.com"
     },
     {
-      "id": "cnnindonesia-17",
+      "id": "cnnindonesia-27",
       "title": "Beli Emas Perhiasan atau Batangan, Mana Lebih Untung untuk Investasi?",
       "link": "https://www.cnnindonesia.com/ekonomi/20261219064517-83-1440724/beli-emas-perhiasan-atau-batangan-mana-lebih-untung-untuk-investasi",
       "pub_date_iso": "2026-12-19T09:00:03+07:00",
@@ -1397,7 +2372,7 @@
       "source_url": "https://www.cnnindonesia.com"
     },
     {
-      "id": "bloombergtechnoz-17",
+      "id": "bloombergtechnoz-36",
       "title": "Trump Ancam Tarik Pasukan dari Korsel Terkait Defisit Dagang",
       "link": "https://www.bloombergtechnoz.com/detail-news/131134/trump-ancam-tarik-pasukan-dari-korsel-terkait-defisit-dagang",
       "pub_date_iso": "2026-12-19T09:00:00+07:00",
@@ -1412,7 +2387,7 @@
       "source_url": "https://www.bloombergtechnoz.com"
     },
     {
-      "id": "cnnindonesia-18",
+      "id": "cnnindonesia-28",
       "title": "Kepala BGN Tegaskan Dapur MBG Tutup Sementara Bukan karena Dana Habis",
       "link": "https://www.cnnindonesia.com/ekonomi/20261219082846-92-1440736/kepala-bgn-tegaskan-dapur-mbg-tutup-sementara-bukan-karena-dana-habis",
       "pub_date_iso": "2026-12-19T08:55:46+07:00",
@@ -1427,7 +2402,7 @@
       "source_url": "https://www.cnnindonesia.com"
     },
     {
-      "id": "cnnindonesia-19",
+      "id": "cnnindonesia-29",
       "title": "BGN Pangkas Yayasan Calo MBG, Mitra Dapur Kini Bisa Daftar Perorangan",
       "link": "https://www.cnnindonesia.com/ekonomi/20261219081406-92-1440734/bgn-pangkas-yayasan-calo-mbg-mitra-dapur-kini-bisa-daftar-perorangan",
       "pub_date_iso": "2026-12-19T08:45:39+07:00",
@@ -1442,7 +2417,7 @@
       "source_url": "https://www.cnnindonesia.com"
     },
     {
-      "id": "cnbcindonesia-59",
+      "id": "cnbcindonesia-95",
       "title": "Transaksi Kasus Pajak-Kepabeanan Rp250 T di 2026, Lampaui Korupsi",
       "link": "https://www.cnbcindonesia.com/news/20261218182215-4-795511/transaksi-kasus-pajak-kepabeanan-rp250-t-di-2026-lampaui-korupsi",
       "pub_date_iso": "2026-12-19T08:45:00+07:00",
@@ -1457,7 +2432,7 @@
       "source_url": "https://www.cnbcindonesia.com"
     },
     {
-      "id": "bloombergtechnoz-18",
+      "id": "bloombergtechnoz-37",
       "title": "Pertamina Borong Lima Penghargaan ESG UI GreenMetric 2026",
       "link": "https://www.bloombergtechnoz.com/detail-news/131136/pertamina-borong-lima-penghargaan-esg-ui-greenmetric-2026",
       "pub_date_iso": "2026-12-19T08:41:03+07:00",
@@ -1472,7 +2447,7 @@
       "source_url": "https://www.bloombergtechnoz.com"
     },
     {
-      "id": "bloombergtechnoz-19",
+      "id": "bloombergtechnoz-38",
       "title": "United Tractors Andalkan Bisnis Inti untuk Pacu Pertumbuhan",
       "link": "https://www.bloombergtechnoz.com/detail-news/131116/united-tractors-andalkan-bisnis-inti-untuk-pacu-pertumbuhan",
       "pub_date_iso": "2026-12-19T08:34:00+07:00",
@@ -1487,7 +2462,7 @@
       "source_url": "https://www.bloombergtechnoz.com"
     },
     {
-      "id": "cnbcindonesia-60",
+      "id": "cnbcindonesia-96",
       "title": "Harga Jual Kembali Emas Antam Logam Mulia Hari Ini Turun Rp 18.000",
       "link": "https://www.cnbcindonesia.com/research/20261219075330-128-795591/harga-jual-kembali-emas-antam-logam-mulia-hari-ini-turun-rp-18000",
       "pub_date_iso": "2026-12-19T08:30:30+07:00",
@@ -1502,7 +2477,7 @@
       "source_url": "https://www.cnbcindonesia.com"
     },
     {
-      "id": "bloombergtechnoz-20",
+      "id": "bloombergtechnoz-39",
       "title": "Pertamina Siapkan BBM 5,89 Juta KL Saat Nataru, Tahan 45 Hari",
       "link": "https://www.bloombergtechnoz.com/detail-news/131133/pertamina-siapkan-bbm-5-89-juta-kl-saat-nataru-tahan-45-hari",
       "pub_date_iso": "2026-12-19T08:30:00+07:00",
@@ -1517,7 +2492,7 @@
       "source_url": "https://www.bloombergtechnoz.com"
     },
     {
-      "id": "cnnindonesia-20",
+      "id": "cnnindonesia-30",
       "title": "Kepala BGN Klaim MBG Prasmanan di 1.000 Sekolah Nihil Kasus Keracunan",
       "link": "https://www.cnnindonesia.com/ekonomi/20261218203938-92-1440692/kepala-bgn-klaim-mbg-prasmanan-di-1000-sekolah-nihil-kasus-keracunan",
       "pub_date_iso": "2026-12-19T08:15:54+07:00",
@@ -1532,7 +2507,7 @@
       "source_url": "https://www.cnnindonesia.com"
     },
     {
-      "id": "cnbcindonesia-61",
+      "id": "cnbcindonesia-97",
       "title": "Bahlil Jamin Harga BBM dan LPG-Listrik Tak Naik Sampai 31 Desember 2026",
       "link": "https://www.cnbcindonesia.com/news/20261219055723-4-795575/bahlil-jamin-harga-bbm-lpg-listrik-tak-naik-sampai-31-desember-2026",
       "pub_date_iso": "2026-12-19T08:15:00+07:00",
@@ -1547,7 +2522,7 @@
       "source_url": "https://www.cnbcindonesia.com"
     },
     {
-      "id": "cnnindonesia-21",
+      "id": "cnnindonesia-31",
       "title": "Harga Emas Antam Turun Rp15 Ribu Jadi Rp2,458 Juta Hari Ini",
       "link": "https://www.cnnindonesia.com/ekonomi/20261219075647-92-1440732/harga-emas-antam-turun-rp15-ribu-jadi-rp2458-juta-hari-ini",
       "pub_date_iso": "2026-12-19T08:10:48+07:00",
@@ -1562,7 +2537,7 @@
       "source_url": "https://www.cnnindonesia.com"
     },
     {
-      "id": "cnbcindonesia-62",
+      "id": "cnbcindonesia-98",
       "title": "Harga Emas Galeri 24, UBS, Antam dan Antam Retro Hari Ini Melonjak Semua",
       "link": "https://www.cnbcindonesia.com/research/20261219073016-128-795589/harga-emas-galeri-24-ubs-antam-antam-retro-hari-ini-melonjak-semua",
       "pub_date_iso": "2026-12-19T08:00:03+07:00",
@@ -1577,7 +2552,7 @@
       "source_url": "https://www.cnbcindonesia.com"
     },
     {
-      "id": "bloombergtechnoz-21",
+      "id": "bloombergtechnoz-40",
       "title": "BEI Telusuri Lonjakan Utang Emiten Grup Bakrie (BUMI)",
       "link": "https://www.bloombergtechnoz.com/detail-news/131132/bei-telusuri-lonjakan-utang-emiten-grup-bakrie-bumi",
       "pub_date_iso": "2026-12-19T08:00:00+07:00",
@@ -1592,7 +2567,7 @@
       "source_url": "https://www.bloombergtechnoz.com"
     },
     {
-      "id": "cnbcindonesia-63",
+      "id": "cnbcindonesia-99",
       "title": "Awas Macet! Puncak Libur Nataru Terjadi di 4 Tanggal Ini",
       "link": "https://www.cnbcindonesia.com/news/20261219072436-4-795586/awas-macet-puncak-libur-nataru-terjadi-di-4-tanggal-ini",
       "pub_date_iso": "2026-12-19T07:50:00+07:00",
@@ -1607,7 +2582,7 @@
       "source_url": "https://www.cnbcindonesia.com"
     },
     {
-      "id": "cnbcindonesia-64",
+      "id": "cnbcindonesia-100",
       "title": "Jelang Penutupan CPNS 2026, Intip Instansi dengan Persaingan Terketat!",
       "link": "https://www.cnbcindonesia.com/news/20261218184055-4-795517/jelang-penutupan-cpns-2026-intip-instansi-dengan-persaingan-terketat",
       "pub_date_iso": "2026-12-19T07:40:00+07:00",
@@ -1622,7 +2597,7 @@
       "source_url": "https://www.cnbcindonesia.com"
     },
     {
-      "id": "cnnindonesia-22",
+      "id": "cnnindonesia-32",
       "title": "Bahlil Sorot Beban Subsidi Energi Terlalu Besar",
       "link": "https://www.cnnindonesia.com/ekonomi/20261218195936-89-1440670/bahlil-sorot-beban-subsidi-energi-terlalu-besar",
       "pub_date_iso": "2026-12-19T07:30:10+07:00",
@@ -1637,22 +2612,7 @@
       "source_url": "https://www.cnnindonesia.com"
     },
     {
-      "id": "cnbcindonesia-65",
-      "title": "Kondisi Asli Ekonomi Warga RI Terungkap, Tandanya Muncul Jelang Nataru",
-      "link": "https://www.cnbcindonesia.com/news/20261219071623-4-795585/kondisi-asli-ekonomi-warga-ri-terungkap-tandanya-muncul-jelang-nataru",
-      "pub_date_iso": "2026-12-19T07:30:00+07:00",
-      "date_wib": "2026-12-19",
-      "date_id": "Sabtu, 19 Desember 2026",
-      "time_wib": "07:30 WIB",
-      "time_wita": "08:30 WITA",
-      "summary": "Menjelang libur Nataru 2026/2027, masyarakat Indonesia mulai menahan pengeluaran untuk liburan.",
-      "image_url": "https://awsimages.detik.net.id/visual/2026/09/08/penumpang-berjalan-di-terminal-saat-bandara-internasional-soekarno-hatta-dibuka-kembali-pasca-letusan-gunung-anak-krakatau-di--1788861679818_169.jpeg?w=1200&q=90",
-      "source": "CNBC Indonesia",
-      "source_key": "cnbcindonesia",
-      "source_url": "https://www.cnbcindonesia.com"
-    },
-    {
-      "id": "cnnindonesia-23",
+      "id": "cnnindonesia-33",
       "title": "Taruna Ikrar Resmika Beautiverse, Dorong Ekosistem Industri Kecantikan",
       "link": "https://www.cnnindonesia.com/ekonomi/20261219070521-625-1440726/taruna-ikrar-resmika-beautiverse-dorong-ekosistem-industri-kecantikan",
       "pub_date_iso": "2026-12-19T07:23:39+07:00",
@@ -1667,22 +2627,7 @@
       "source_url": "https://www.cnnindonesia.com"
     },
     {
-      "id": "cnbcindonesia-66",
-      "title": "Daftar Lengkap 64 RUU Prioritas 2027: Penyadapan, Pasar, hingga EBT",
-      "link": "https://www.cnbcindonesia.com/news/20261218203852-4-795555/daftar-lengkap-64-ruu-prioritas-2027-penyadapan-pasar-hingga-ebt",
-      "pub_date_iso": "2026-12-19T07:20:00+07:00",
-      "date_wib": "2026-12-19",
-      "date_id": "Sabtu, 19 Desember 2026",
-      "time_wib": "07:20 WIB",
-      "time_wita": "08:20 WITA",
-      "summary": "Baleg DPR menetapkan 64 RUU sebagai prioritas Prolegnas 2027.",
-      "image_url": "https://awsimages.detik.net.id/visual/2026/06/26/gedung-nusantara-di-kompleks-mpr-dpr-dpr-parlemen-ri-jakarta-cnbc-indonesiafaisal-rahman-1782439538755_169.jpeg?w=1200&q=90",
-      "source": "CNBC Indonesia",
-      "source_key": "cnbcindonesia",
-      "source_url": "https://www.cnbcindonesia.com"
-    },
-    {
-      "id": "bloombergtechnoz-22",
+      "id": "bloombergtechnoz-41",
       "title": "Deretan Jenderal Polri yang Dipecat dalam Dua Bulan Terakhir",
       "link": "https://www.bloombergtechnoz.com/detail-news/131131/deretan-jenderal-polri-yang-dipecat-dalam-dua-bulan-terakhir",
       "pub_date_iso": "2026-12-19T07:15:00+07:00",
@@ -1697,22 +2642,7 @@
       "source_url": "https://www.bloombergtechnoz.com"
     },
     {
-      "id": "cnbcindonesia-67",
-      "title": "Harga Emas Menunggu Kepastian, Sinyal The Fed Bikin Bandar Cemas",
-      "link": "https://www.cnbcindonesia.com/research/20261219052559-128-795574/harga-emas-menunggu-kepastian-sinyal-the-fed-bikin-bandar-cemas",
-      "pub_date_iso": "2026-12-19T07:00:00+07:00",
-      "date_wib": "2026-12-19",
-      "date_id": "Sabtu, 19 Desember 2026",
-      "time_wib": "07:00 WIB",
-      "time_wita": "08:00 WITA",
-      "summary": "Harga emas dunia melemah lebih dari 1%.",
-      "image_url": "https://awsimages.detik.net.id/visual/2023/03/12/emas-3_169.jpeg?w=1200&q=90",
-      "source": "CNBC Indonesia",
-      "source_key": "cnbcindonesia",
-      "source_url": "https://www.cnbcindonesia.com"
-    },
-    {
-      "id": "cnnindonesia-24",
+      "id": "cnnindonesia-34",
       "title": "Bahlil Beri Sinyal Positif soal Divestasi Saham Freeport ke Pemerintah",
       "link": "https://www.cnnindonesia.com/ekonomi/20261218195530-85-1440669/bahlil-beri-sinyal-positif-soal-divestasi-saham-freeport-ke-pemerintah",
       "pub_date_iso": "2026-12-19T06:44:02+07:00",
@@ -1727,52 +2657,7 @@
       "source_url": "https://www.cnnindonesia.com"
     },
     {
-      "id": "cnbcindonesia-68",
-      "title": "Siaga 1! Potret Warga Berjubel Pantau Bendung Bekasi Malam-Malam",
-      "link": "https://www.cnbcindonesia.com/news/20261219024924-7-795560/siaga-1-potret-warga-berjubel-pantau-bendung-bekasi-malam-malam",
-      "pub_date_iso": "2026-12-19T06:40:00+07:00",
-      "date_wib": "2026-12-19",
-      "date_id": "Sabtu, 19 Desember 2026",
-      "time_wib": "06:40 WIB",
-      "time_wita": "07:40 WITA",
-      "summary": "Warga padati Bendung Bekasi setelah tinggi muka air Kali Bekasi meningkat hingga Siaga 1.",
-      "image_url": "https://awsimages.detik.net.id/visual/2026/12/19/puluhan-warga-melihat-ketinggian-air-kali-bekasi-di-bendung-bekasi-kota-bekasi-jawa-barat-jumat-18122026-1797623314766_169.jpeg?w=1200&q=90",
-      "source": "CNBC Indonesia",
-      "source_key": "cnbcindonesia",
-      "source_url": "https://www.cnbcindonesia.com"
-    },
-    {
-      "id": "cnbcindonesia-69",
-      "title": "Waspada! Gunung Semeru Dilanda Banjir Lahar Dingin",
-      "link": "https://www.cnbcindonesia.com/news/20261219052650-4-795573/waspada-gunung-semeru-dilanda-banjir-lahar-dingin",
-      "pub_date_iso": "2026-12-19T06:20:00+07:00",
-      "date_wib": "2026-12-19",
-      "date_id": "Sabtu, 19 Desember 2026",
-      "time_wib": "06:20 WIB",
-      "time_wita": "07:20 WITA",
-      "summary": "BNPB mengingatkan potensi banjir lahar hujan dari Gunung Semeru di Lumajang. Masyarakat diminta waspada dan menghindari area berisiko.",
-      "image_url": "https://awsimages.detik.net.id/visual/2026/12/18/arus-deras-aliran-lahar-dingin-menghantam-wilayah-curah-kobokan-lumajang-jawa-timur-jumat-18122026-1797587063986_169.png?w=1200&q=90",
-      "source": "CNBC Indonesia",
-      "source_key": "cnbcindonesia",
-      "source_url": "https://www.cnbcindonesia.com"
-    },
-    {
-      "id": "cnbcindonesia-70",
-      "title": "Gempa Kekuatan M7,2 Guncang Hokkaido, Tsunami Sempat Ancam Jepang Lagi",
-      "link": "https://www.cnbcindonesia.com/news/20261219051143-4-795572/gempa-kekuatan-m72-guncang-hokkaido-tsunami-sempat-ancam-jepang-lagi",
-      "pub_date_iso": "2026-12-19T06:00:00+07:00",
-      "date_wib": "2026-12-19",
-      "date_id": "Sabtu, 19 Desember 2026",
-      "time_wib": "06:00 WIB",
-      "time_wita": "07:00 WITA",
-      "summary": "Gempa magnitudo 7,2 mengguncang lepas pantai timur Hokkaido, Jepang. Intensitas mencapai 5 di Kota Betsukai.",
-      "image_url": "https://awsimages.detik.net.id/visual/2026/04/21/foto-udara-menujukkan-garis-pantai-tomakomai-prefektur-hokkaido-jepang-setelah-peringatan-tsunami-dikeluarkan-menyusul-gempa-b-1776728111093_169.jpeg?w=1200&q=90",
-      "source": "CNBC Indonesia",
-      "source_key": "cnbcindonesia",
-      "source_url": "https://www.cnbcindonesia.com"
-    },
-    {
-      "id": "cnnindonesia-25",
+      "id": "cnnindonesia-35",
       "title": "Wamenko Buka Kanal Aduan Pengusaha Terkendala Izin, Bisa Langsung WA",
       "link": "https://www.cnnindonesia.com/ekonomi/20261218173548-532-1440611/wamenko-buka-kanal-aduan-pengusaha-terkendala-izin-bisa-langsung-wa",
       "pub_date_iso": "2026-12-19T05:45:33+07:00",
@@ -1787,7 +2672,7 @@
       "source_url": "https://www.cnnindonesia.com"
     },
     {
-      "id": "bloombergtechnoz-23",
+      "id": "bloombergtechnoz-42",
       "title": "Indonesia Kantongi Dua Kesepakatan Dagang dengan AS dan Uni Eropa",
       "link": "https://www.bloombergtechnoz.com/detail-news/131146/indonesia-kantongi-dua-kesepakatan-dagang-dengan-as-dan-uni-eropa",
       "pub_date_iso": "2026-12-19T05:00:00+07:00",
@@ -1802,22 +2687,7 @@
       "source_url": "https://www.bloombergtechnoz.com"
     },
     {
-      "id": "cnbcindonesia-71",
-      "title": "AS Blacklist 47 Perusahaan: Megaspeed, Novagate Indonesia Masuk Daftar",
-      "link": "https://www.cnbcindonesia.com/research/20261219043729-128-795570/as-blacklist-47-perusahaan-megaspeed-novagate-indonesia-masuk-daftar",
-      "pub_date_iso": "2026-12-19T04:47:57+07:00",
-      "date_wib": "2026-12-19",
-      "date_id": "Sabtu, 19 Desember 2026",
-      "time_wib": "04:47 WIB",
-      "time_wita": "05:47 WITA",
-      "summary": "Departemen Perdagangan Amerika Serikat (AS) memasukkan 47 perusahaan ke dalam daftar hitam perdagangan",
-      "image_url": "https://awsimages.detik.net.id/visual/2024/11/18/ini-janji-janji-presiden-terpilih-as-donald-trump-1_169.jpeg?w=1200&q=90",
-      "source": "CNBC Indonesia",
-      "source_key": "cnbcindonesia",
-      "source_url": "https://www.cnbcindonesia.com"
-    },
-    {
-      "id": "cnnindonesia-26",
+      "id": "cnnindonesia-36",
       "title": "AirNav Larang Warga Main Lampion hingga Drone Tanpa Izin Dekat Bandara",
       "link": "https://www.cnnindonesia.com/ekonomi/20261218091034-92-1440318/airnav-larang-warga-main-lampion-hingga-drone-tanpa-izin-dekat-bandara",
       "pub_date_iso": "2026-12-19T04:45:11+07:00",
@@ -1832,7 +2702,7 @@
       "source_url": "https://www.cnnindonesia.com"
     },
     {
-      "id": "cnnindonesia-27",
+      "id": "cnnindonesia-37",
       "title": "Puncak Mudik Nataru di Bandara Hasanuddin Diprediksi 23 Desember",
       "link": "https://www.cnnindonesia.com/ekonomi/20261218125355-92-1440430/puncak-mudik-nataru-di-bandara-hasanuddin-diprediksi-23-desember",
       "pub_date_iso": "2026-12-19T03:45:32+07:00",
