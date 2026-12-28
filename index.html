@@ -3269,41 +3269,41 @@
 
             <!-- Grid 2 Kolom: Kiri (2 Kartu KPI Tumpuk Atas-Bawah) & Kanan (Grafik Perkembangan Utama) -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-              <!-- Kiri: 2 Kartu KPI Ringkasan Tumpuk Atas-Bawah -->
-              <div class="lg:col-span-4 flex flex-col gap-3 justify-between">
+              <!-- Kiri: 2 Kartu KPI Ringkasan Tumpuk Atas-Bawah (Rapat & Proporsional) -->
+              <div class="lg:col-span-4 flex flex-col gap-2.5 justify-center">
                 <!-- KPI 1: Pertumbuhan Ekonomi Kab/Kota yang Disorot -->
-                <div class="flex-1 bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-2xs flex flex-col justify-between min-h-[108px]">
+                <div class="bg-white border border-slate-200/90 rounded-2xl p-3.5 sm:p-4 shadow-2xs flex flex-col justify-center gap-1.5">
                   <div class="flex items-center justify-between gap-2">
                     <span id="pdrbKpiLatestLabel" class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 leading-tight">Pertumbuhan Ekonomi • Kota Kendari</span>
                     <span class="w-7 h-7 rounded-lg bg-blue-50 text-[#012b6a] flex items-center justify-center text-xs font-black shrink-0">📈</span>
                   </div>
-                  <div class="my-1.5">
+                  <div>
                     <div class="flex items-baseline gap-2.5 flex-wrap">
                       <span id="pdrbKpiLatestVal" class="text-2xl sm:text-3xl font-black text-[#012b6a] tracking-tight tabular-nums">-</span>
                       <span id="pdrbKpiLatestDelta" class="text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 tabular-nums">-</span>
                     </div>
-                    <div id="pdrbKpiLatestSub" class="text-xs font-semibold text-slate-500 truncate mt-1">Triwulan III 2026</div>
+                    <div id="pdrbKpiLatestSub" class="text-xs font-semibold text-slate-500 truncate mt-0.5">Triwulan III 2026</div>
                   </div>
                 </div>
 
                 <!-- KPI 2: Pertumbuhan Ekonomi Provinsi Sulawesi Tenggara -->
-                <div class="flex-1 bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-2xs flex flex-col justify-between min-h-[108px]">
+                <div class="bg-white border border-slate-200/90 rounded-2xl p-3.5 sm:p-4 shadow-2xs flex flex-col justify-center gap-1.5">
                   <div class="flex items-center justify-between gap-2">
                     <span id="pdrbKpiSultraLabel" class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 leading-tight">Pertumbuhan Ekonomi • Provinsi Sulawesi Tenggara</span>
                     <span class="w-7 h-7 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center text-xs font-black shrink-0">🏛️</span>
                   </div>
-                  <div class="my-1.5">
+                  <div>
                     <div class="flex items-baseline gap-2.5 flex-wrap">
                       <span id="pdrbKpiSultraVal" class="text-2xl sm:text-3xl font-black text-amber-700 tracking-tight tabular-nums">-</span>
                       <span id="pdrbKpiSultraDelta" class="text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 tabular-nums">-</span>
                     </div>
-                    <div id="pdrbKpiSultraSub" class="text-xs font-semibold text-slate-500 truncate mt-1">PDRB Pengeluaran • Triwulan III 2026</div>
+                    <div id="pdrbKpiSultraSub" class="text-xs font-semibold text-slate-500 truncate mt-0.5">PDRB Pengeluaran • Triwulan III 2026</div>
                   </div>
                 </div>
               </div>
 
               <!-- Kanan: Grafik Perkembangan Utama (SVG Interaktif) -->
-              <div class="lg:col-span-8 min-w-0 bg-slate-50/70 border border-slate-200/90 rounded-2xl p-4 sm:p-5 flex flex-col justify-between space-y-3">
+              <div class="lg:col-span-8 min-w-0 bg-slate-50/70 border border-slate-200/90 rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between space-y-2">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <h3 id="pdrbTrendChartTitle" class="font-extrabold text-slate-900 text-sm">
                     Perkembangan Laju Pertumbuhan Ekonomi (y-on-y, %)
@@ -13522,7 +13522,7 @@ if (typeof document !== "undefined") {
       }
 
       const W = 940;
-      const H = 325;
+      const H = 235;
       const padL = 28;
       const padR = 28;
       const padT = 36;
