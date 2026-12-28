@@ -3316,35 +3316,7 @@
             </div>
           </div>
 
-          <!-- KARTU 2: GRAFIK PERBANDINGAN 17 KABUPATEN/KOTA -->
-          <div class="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-5 md:p-6 shadow-sm space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
-              <div>
-                <h3 class="font-extrabold text-slate-900 text-sm md:text-base leading-snug">
-                  Perbandingan Pertumbuhan Ekonomi 17 Kabupaten/Kota Se-Sultra (y-on-y, %)
-                </h3>
-              </div>
-              <div class="flex flex-wrap items-center gap-2 shrink-0">
-                <div class="flex items-center gap-1.5">
-                  <label for="pdrbRankQuarter" class="text-xs font-bold text-slate-500 whitespace-nowrap">Triwulan:</label>
-                  <select id="pdrbRankQuarter" onchange="renderPdrbRankingChart()" class="h-[36px] bg-white border border-slate-300 hover:border-blue-400 rounded-xl px-3 text-xs font-bold text-slate-800 focus:ring-2 focus:ring-blue-500 focus:outline-none cursor-pointer shadow-2xs">
-                    <!-- Populated via JS -->
-                  </select>
-                </div>
-                <div class="flex items-center gap-1.5">
-                  <label for="pdrbRankYear" class="text-xs font-bold text-slate-500 whitespace-nowrap">Tahun:</label>
-                  <select id="pdrbRankYear" onchange="onPdrbRankYearChange()" class="h-[36px] bg-white border border-slate-300 hover:border-blue-400 rounded-xl px-3 text-xs font-bold text-slate-800 focus:ring-2 focus:ring-blue-500 focus:outline-none cursor-pointer shadow-2xs">
-                    <!-- Populated via JS -->
-                  </select>
-                </div>
-              </div>
-            </div>
-            <div id="pdrbRankingChartContainer" class="space-y-2">
-              <!-- Horizontal ranked bars rendered dynamically -->
-            </div>
-          </div>
-
-          <!-- KARTU 3: TABEL MATRIKS DATA RESMI BPS -->
+          <!-- KARTU 2: TABEL MATRIKS DATA RESMI BPS -->
           <div class="bg-white border border-slate-200/80 rounded-2xl shadow-sm overflow-hidden">
             <div class="px-4 sm:px-5 py-3.5 bg-slate-50/80 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
               <h3 class="font-extrabold text-slate-900 text-sm">
@@ -13533,23 +13505,6 @@ if (typeof document !== "undefined") {
         });
         selReg.value = "7471";
       }
-
-      const selRankYr = document.getElementById("pdrbRankYear");
-      if (selRankYr && selRankYr.options.length === 0) {
-        const yrsSet = new Set();
-        (BPS_PDRB_DATA.quarters || []).forEach(q => { if (Number(q.tahun) >= PDRB_MIN_YEAR) yrsSet.add(Number(q.tahun)); });
-        (BPS_PDRB_DATA.annual_years || []).forEach(y => { if (Number(y) >= PDRB_MIN_YEAR) yrsSet.add(Number(y)); });
-        const sortedYrs = [...yrsSet].sort((a, b) => b - a);
-        sortedYrs.forEach((yr, idx) => {
-          const opt = document.createElement("option");
-          opt.value = String(yr);
-          opt.textContent = String(yr);
-          if (idx === 0) opt.selected = true;
-          selRankYr.appendChild(opt);
-        });
-        if (sortedYrs.length > 0) selRankYr.value = String(sortedYrs[0]);
-        syncPdrbRankQuarterOptions();
-      }
     }
 
     function setPdrbPeriodMode(mode) {
@@ -13781,86 +13736,6 @@ if (typeof document !== "undefined") {
       `;
     }
 
-    function syncPdrbRankQuarterOptions() {
-      const selYr = document.getElementById("pdrbRankYear");
-      const selQ = document.getElementById("pdrbRankQuarter");
-      if (!selYr || !selQ || typeof BPS_PDRB_DATA === "undefined" || !BPS_PDRB_DATA) return;
-
-      const yrNum = Number(selYr.value || 2026);
-      const prevVal = selQ.value || "";
-      const qNames = { 1: "Triwulan I", 2: "Triwulan II", 3: "Triwulan III", 4: "Triwulan IV" };
-      const availQs = (BPS_PDRB_DATA.quarters || [])
-        .filter(q => Number(q.tahun) === yrNum)
-        .sort((a, b) => b.triwulan - a.triwulan);
-      const hasAnnual = (BPS_PDRB_DATA.annual_years || []).some(y => Number(y) === yrNum);
-
-      const opts = [];
-      availQs.forEach(q => {
-        opts.push({ value: "Q" + q.triwulan, label: qNames[q.triwulan] || ("Triwulan " + q.triwulan) });
-      });
-      if (hasAnnual) {
-        opts.push({ value: "ANNUAL", label: "Tahunan" });
-      }
-
-      selQ.innerHTML = "";
-      if (Array.isArray(selQ.options)) selQ.options.length = 0;
-      opts.forEach(o => {
-        const opt = document.createElement("option");
-        opt.value = o.value;
-        opt.textContent = o.label;
-        selQ.appendChild(opt);
-      });
-      const keepPrev = prevVal && opts.some(o => o.value === prevVal);
-      selQ.value = keepPrev ? prevVal : (opts.length > 0 ? opts[0].value : "Q3");
-    }
-
-    function onPdrbRankYearChange() {
-      syncPdrbRankQuarterOptions();
-      renderPdrbRankingChart();
-    }
-
-    function renderPdrbRankingChart() {
-      const container = document.getElementById("pdrbRankingChartContainer");
-      const selYr = document.getElementById("pdrbRankYear");
-      const selQ = document.getElementById("pdrbRankQuarter");
-      if (!container || !BPS_PDRB_DATA || !Array.isArray(BPS_PDRB_DATA.regions)) return;
-
-      const latestKey = BPS_PDRB_DATA.metadata.periode_terkini_key || "2026-Q3";
-      const yrStr = (selYr && selYr.value) ? selYr.value : latestKey.split("-")[0];
-      const qStr = (selQ && selQ.value) ? selQ.value : (latestKey.split("-")[1] || "Q3");
-      const isAnnual = qStr === "ANNUAL";
-      const key = isAnnual ? yrStr : `${yrStr}-${qStr}`;
-
-      const rows = BPS_PDRB_DATA.regions.map(r => ({
-        code: r.code,
-        nama: r.nama,
-        val: isAnnual ? (r.annual ? r.annual[key] : null) : (r.quarterly ? r.quarterly[key] : null)
-      })).filter(r => r.val !== null && r.val !== undefined)
-        .sort((a, b) => b.val - a.val);
-
-      if (rows.length === 0) {
-        container.innerHTML = `<div class="py-6 text-center text-xs text-slate-500">Data perbandingan tidak tersedia untuk periode ini.</div>`;
-        return;
-      }
-
-      const maxAbs = Math.max(1, ...rows.map(r => Math.abs(r.val)));
-      container.innerHTML = rows.map((r, idx) => {
-        const pctWidth = Math.max(4, (Math.abs(r.val) / maxAbs) * 100);
-        const barColor = r.val < 0 ? "bg-rose-500" : "bg-[#012b6a]";
-        const txtCls = r.val < 0 ? "text-rose-700" : "text-slate-900";
-        return `
-          <button type="button" onclick="selectPdrbRegionFromList('${r.code}')" class="w-full text-left flex items-center gap-2.5 sm:gap-3 px-2.5 py-1.5 rounded-xl border bg-white hover:bg-slate-50 border-slate-100 transition cursor-pointer group">
-            <span class="font-mono text-[11px] font-black text-slate-400 w-5 text-center shrink-0">${idx + 1}</span>
-            <span class="text-xs font-bold text-slate-800 group-hover:text-slate-950 w-36 sm:w-44 truncate shrink-0">${escapeBeritaHtml(r.nama)}</span>
-            <div class="flex-1 h-4 bg-slate-100 rounded-full overflow-hidden">
-              <div class="h-full ${barColor} rounded-full transition-all duration-300" style="width: ${pctWidth.toFixed(1)}%"></div>
-            </div>
-            <span class="text-xs font-black ${txtCls} w-16 text-right tabular-nums shrink-0">${formatPdrbPct(r.val, true)}</span>
-          </button>
-        `;
-      }).join("");
-    }
-
     function renderPdrbOfficialTable() {
       const container = document.getElementById("pdrbTableContainer");
       const selYr = document.getElementById("pdrbTableYear");
@@ -14000,7 +13875,6 @@ if (typeof document !== "undefined") {
       applyDeltaBadge(elSultraDelta, sulCur, sulPrev);
 
       renderPdrbTrendChart(regionObj, cmpObj, yearFilter);
-      renderPdrbRankingChart();
       renderPdrbOfficialTable();
     }
 
