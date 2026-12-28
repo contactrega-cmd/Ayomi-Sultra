@@ -12657,29 +12657,40 @@ if (typeof document !== "undefined") {
       return [...new Set(idxs)];
     }
 
-    // Helper: pick quarterly month ticks (Jan, Apr, Jul, Okt) for clean 3-month spacing
+    // Helper: parse ISO 'YYYY-MM-DD' or 'YYYY-MM' into UTC ms for true calendar-time X-axis
+    function parseMoneterUtcMs(ds) {
+      const m = String(ds || "").match(/^(\d{4})-(\d{2})(?:-(\d{2}))?/);
+      if (!m) return 0;
+      const y = Number(m[1]);
+      const mo = Number(m[2]) - 1;
+      const d = m[3] ? Number(m[3]) : 1;
+      return Date.UTC(y, mo, d);
+    }
+
+    // Helper: build evenly spaced quarterly calendar ticks (1 Jan, 1 Apr, 1 Jul, 1 Okt)
     const MONETER_SHORT_BLN = ["", "Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
-    function pickQuarterlyMonthTicks(data, getDateStr) {
-      const seen = new Set();
+    function buildQuarterlyCalendarTicks(minMs, maxMs, xOfMs, data, getDateStr) {
+      const startDt = new Date(minMs);
+      const endDt = new Date(maxMs);
+      const startYear = startDt.getUTCFullYear();
+      const endYear = endDt.getUTCFullYear();
       const ticks = [];
-      for (let i = 0; i < data.length; i++) {
-        const ds = String(getDateStr(data[i]) || "");
-        const m = ds.match(/^(\d{4})-(\d{2})/);
-        if (!m) continue;
-        const yr = m[1];
-        const mo = Number(m[2]);
-        if (![1, 4, 7, 10].includes(mo)) continue;
-        const key = `${yr}-${m[2]}`;
-        if (seen.has(key)) continue;
-        seen.add(key);
-        ticks.push({ idx: i, label: `${MONETER_SHORT_BLN[mo]} ${yr.slice(2)}` });
+      for (let yr = startYear; yr <= endYear; yr++) {
+        for (const mo of [1, 4, 7, 10]) {
+          const tMs = Date.UTC(yr, mo - 1, 1);
+          // Include ticks inside timeline (small 20-day slack on left so Jan 24 aligns even if first data point is Jan 17)
+          if (tMs >= minMs - 20 * 86400000 && tMs <= maxMs + 5 * 86400000) {
+            const x = xOfMs(Math.max(minMs, Math.min(maxMs, tMs)));
+            ticks.push({ ms: tMs, x, label: `${MONETER_SHORT_BLN[mo]} ${String(yr).slice(2)}` });
+          }
+        }
       }
       if (ticks.length >= 2) return ticks;
       // Fallback for short ranges (e.g. JISDOR 1 Bln / 3 Bln)
       return pickNonOverlappingIndices(data.length, 5).map(idx => {
-        const ds = String(getDateStr(data[idx]) || "");
         const d = data[idx];
-        return { idx, label: d.short_label || ds };
+        const ms = parseMoneterUtcMs(getDateStr(d));
+        return { ms, x: xOfMs(ms), label: d.short_label || String(getDateStr(d)) };
       });
     }
 
@@ -12772,7 +12783,7 @@ if (typeof document !== "undefined") {
       const pal = moneterTrendPalette(rDiff);
 
       const W = 580, H = 185;
-      const pad = { top: 26, right: 20, bottom: 28, left: 16 };
+      const pad = { top: 26, right: 24, bottom: 28, left: 24 };
       const plotW = W - pad.left - pad.right;
       const plotH = H - pad.top - pad.bottom;
 
@@ -12783,7 +12794,12 @@ if (typeof document !== "undefined") {
         minV -= 0.4;
         maxV += 0.4;
       }
-      const xOf = (i) => pad.left + (data.length === 1 ? plotW / 2 : (i / (data.length - 1)) * plotW);
+      const dataMs = data.map(d => parseMoneterUtcMs(d.date));
+      const minMs = dataMs[0];
+      const maxMs = dataMs[dataMs.length - 1];
+      const spanMs = Math.max(1, maxMs - minMs);
+      const xOfMs = (ms) => pad.left + (data.length === 1 ? plotW / 2 : ((ms - minMs) / spanMs) * plotW);
+      const xOf = (i) => xOfMs(dataMs[i]);
       const yOf = (v) => pad.top + ((maxV - v) / (maxV - minV)) * plotH;
 
       // 3 crisp horizontal grid lines (matches reference card)
@@ -12841,13 +12857,11 @@ if (typeof document !== "undefined") {
         if (canDrawLbl) lastLblX = kp.x;
       });
 
-      // Quarterly X-axis labels (Jan, Apr, Jul, Okt)
+      // True calendar-time quarterly X-axis labels (Jan, Apr, Jul, Okt) — evenly spaced & centered
       let xAxisSvg = "";
-      const qTicks = pickQuarterlyMonthTicks(data, d => d.date);
-      qTicks.forEach((tk, pos) => {
-        const x = xOf(tk.idx);
-        const anchor = pos === 0 ? "start" : (pos === qTicks.length - 1 ? "end" : "middle");
-        xAxisSvg += `<text x="${x.toFixed(1)}" y="${H - 8}" text-anchor="${anchor}" fill="#64748b" font-size="9" font-weight="600">${tk.label}</text>`;
+      const qTicks = buildQuarterlyCalendarTicks(minMs, maxMs, xOfMs, data, d => d.date);
+      qTicks.forEach((tk) => {
+        xAxisSvg += `<text x="${tk.x.toFixed(1)}" y="${H - 8}" text-anchor="middle" fill="#64748b" font-size="9" font-weight="600">${tk.label}</text>`;
       });
 
       chartBox.innerHTML = `
@@ -12888,7 +12902,7 @@ if (typeof document !== "undefined") {
       const targetHigh = Number(BI_MONETER_DATA.inflasi_nasional.target_high ?? 3.5);
 
       const W = 580, H = 185;
-      const pad = { top: 26, right: 20, bottom: 28, left: 16 };
+      const pad = { top: 26, right: 24, bottom: 28, left: 24 };
       const plotW = W - pad.left - pad.right;
       const plotH = H - pad.top - pad.bottom;
 
@@ -12898,7 +12912,12 @@ if (typeof document !== "undefined") {
       const minV = rawMin - 0.5;
       const maxV = rawMax + 0.6;
 
-      const xOf = (i) => pad.left + (data.length === 1 ? plotW / 2 : (i / (data.length - 1)) * plotW);
+      const dataMs = data.map(d => parseMoneterUtcMs(d.ym));
+      const minMs = dataMs[0];
+      const maxMs = dataMs[dataMs.length - 1];
+      const spanMs = Math.max(1, maxMs - minMs);
+      const xOfMs = (ms) => pad.left + (data.length === 1 ? plotW / 2 : ((ms - minMs) / spanMs) * plotW);
+      const xOf = (i) => xOfMs(dataMs[i]);
       const yOf = (v) => pad.top + ((maxV - v) / (maxV - minV)) * plotH;
 
       // Subtle green BI target corridor (label placed cleanly in bottom-right corner below data line!)
@@ -12954,13 +12973,11 @@ if (typeof document !== "undefined") {
         }
       });
 
-      // Quarterly X-axis labels (Jan, Apr, Jul, Okt)
+      // True calendar-time quarterly X-axis labels (Jan, Apr, Jul, Okt) — evenly spaced & centered
       let xAxisSvg = "";
-      const qTicks = pickQuarterlyMonthTicks(data, d => d.ym);
-      qTicks.forEach((tk, pos) => {
-        const x = coords[tk.idx][0];
-        const anchor = pos === 0 ? "start" : (pos === qTicks.length - 1 ? "end" : "middle");
-        xAxisSvg += `<text x="${x.toFixed(1)}" y="${H - 8}" text-anchor="${anchor}" fill="#64748b" font-size="9" font-weight="600">${tk.label}</text>`;
+      const qTicks = buildQuarterlyCalendarTicks(minMs, maxMs, xOfMs, data, d => d.ym);
+      qTicks.forEach((tk) => {
+        xAxisSvg += `<text x="${tk.x.toFixed(1)}" y="${H - 8}" text-anchor="middle" fill="#64748b" font-size="9" font-weight="600">${tk.label}</text>`;
       });
 
       chartBox.innerHTML = `
@@ -13003,12 +13020,20 @@ if (typeof document !== "undefined") {
       const rect = svg.getBoundingClientRect();
       if (!rect || rect.width <= 0) return;
 
-      const W = 580, H = 185, padLeft = 52, padRight = 18, padTop = 26, padBottom = 28;
+      const dataMs = data.map(d => parseMoneterUtcMs(d.date));
+      const minMs = dataMs[0];
+      const maxMs = dataMs[dataMs.length - 1];
+      const spanMs = Math.max(1, maxMs - minMs);
+      const W = 580, H = 185, padLeft = 52, padRight = 24, padTop = 26, padBottom = 28;
       const plotW = W - padLeft - padRight;
       const relX = ((evt.clientX - rect.left) / rect.width) * W;
       const clamped = Math.max(padLeft, Math.min(W - padRight, relX));
-      const frac = plotW > 0 ? (clamped - padLeft) / plotW : 0;
-      const idx = Math.max(0, Math.min(data.length - 1, Math.round(frac * (data.length - 1))));
+      const targetMs = minMs + (plotW > 0 ? ((clamped - padLeft) / plotW) * spanMs : 0);
+      let idx = 0, bestDiff = Infinity;
+      for (let i = 0; i < dataMs.length; i++) {
+        const df = Math.abs(dataMs[i] - targetMs);
+        if (df < bestDiff) { bestDiff = df; idx = i; }
+      }
       const row = data[idx];
 
       const vals = data.map(d => Number(d.rate));
@@ -13017,7 +13042,7 @@ if (typeof document !== "undefined") {
       const padV = Math.max(50, (maxV - minV) * 0.14);
       const yMin = Math.floor((minV - padV) / 50) * 50;
       const yMax = Math.ceil((maxV + padV) / 50) * 50;
-      const cx = padLeft + (data.length === 1 ? plotW / 2 : (idx / (data.length - 1)) * plotW);
+      const cx = padLeft + (data.length === 1 ? plotW / 2 : ((dataMs[idx] - minMs) / spanMs) * plotW);
       const cy = padTop + ((yMax - row.rate) / (yMax - yMin)) * (H - padTop - padBottom);
 
       const lineEl = document.getElementById("jisdorHoverLine");
@@ -13095,7 +13120,7 @@ if (typeof document !== "undefined") {
       }
 
       const W = 580, H = 185;
-      const pad = { top: 26, right: 18, bottom: 28, left: 52 };
+      const pad = { top: 26, right: 24, bottom: 28, left: 52 };
       const plotW = W - pad.left - pad.right;
       const plotH = H - pad.top - pad.bottom;
 
@@ -13103,7 +13128,12 @@ if (typeof document !== "undefined") {
       const yMin = Math.floor((minV - padV) / 50) * 50;
       const yMax = Math.ceil((maxV + padV) / 50) * 50;
 
-      const xOf = (i) => pad.left + (data.length === 1 ? plotW / 2 : (i / (data.length - 1)) * plotW);
+      const dataMs = data.map(d => parseMoneterUtcMs(d.date));
+      const minMs = dataMs[0];
+      const maxMs = dataMs[dataMs.length - 1];
+      const spanMs = Math.max(1, maxMs - minMs);
+      const xOfMs = (ms) => pad.left + (data.length === 1 ? plotW / 2 : ((ms - minMs) / spanMs) * plotW);
+      const xOf = (i) => xOfMs(dataMs[i]);
       const yOf = (v) => pad.top + ((yMax - v) / (yMax - yMin)) * plotH;
 
       // 3 crisp Y-axis ticks (exact same minimal aesthetic as reference capture: max / mid / min)
@@ -13132,13 +13162,12 @@ if (typeof document !== "undefined") {
         <circle cx="${xLastPt.toFixed(1)}" cy="${yLastPt.toFixed(1)}" r="4.8" fill="#ffffff" stroke="${pal.stroke}" stroke-width="2.4" />
       `;
 
-      // Quarterly X-axis labels (Jan, Apr, Jul, Okt; falls back smoothly on 1 Bln / 3 Bln)
+      // True calendar-time quarterly X-axis labels (Jan, Apr, Jul, Okt) — evenly spaced & centered
       let xAxisSvg = "";
-      const qTicks = pickQuarterlyMonthTicks(data, d => d.date);
+      const qTicks = buildQuarterlyCalendarTicks(minMs, maxMs, xOfMs, data, d => d.date);
       qTicks.forEach((tk, pos) => {
-        const x = xOf(tk.idx);
-        const anchor = pos === 0 ? "start" : (pos === qTicks.length - 1 ? "end" : "middle");
-        xAxisSvg += `<text x="${x.toFixed(1)}" y="${H - 8}" text-anchor="${anchor}" fill="#64748b" font-size="9" font-weight="600">${tk.label}</text>`;
+        const anchor = qTicks.length < 6 && pos === 0 ? "start" : (qTicks.length < 6 && pos === qTicks.length - 1 ? "end" : "middle");
+        xAxisSvg += `<text x="${tk.x.toFixed(1)}" y="${H - 8}" text-anchor="${anchor}" fill="#64748b" font-size="9" font-weight="600">${tk.label}</text>`;
       });
 
       chartBox.innerHTML = `
