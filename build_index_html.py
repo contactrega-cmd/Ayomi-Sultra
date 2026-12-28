@@ -3390,11 +3390,11 @@ html_content = f"""<!DOCTYPE html>
             </div>
           </div>
 
-          <!-- KARTU 2: TABEL MATRIKS DATA RESMI BPS -->
-          <div class="bg-white border border-slate-200/80 rounded-2xl shadow-sm overflow-hidden">
-            <div class="px-4 sm:px-5 py-3.5 bg-slate-50/80 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
-              <h3 class="font-extrabold text-slate-900 text-sm">
-                Tabel Resmi Laju Pertumbuhan (y-on-y) PDRB Menurut Kabupaten/Kota (%)
+          <!-- KARTU 2: GRID KARTU LAJU PERTUMBUHAN PDRB 17 KABUPATEN/KOTA -->
+          <div class="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-5 md:p-6 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
+              <h3 class="font-extrabold text-slate-900 text-sm md:text-base leading-snug">
+                Laju Pertumbuhan (y-on-y) PDRB Menurut Kabupaten/Kota (%)
               </h3>
               <div class="flex items-center gap-2">
                 <label for="pdrbTableYear" class="text-xs font-bold text-slate-500">Tahun:</label>
@@ -3405,8 +3405,8 @@ html_content = f"""<!DOCTYPE html>
                 </select>
               </div>
             </div>
-            <div id="pdrbTableContainer" class="overflow-x-auto">
-              <!-- Rendered dynamically via renderPdrbOfficialTable() -->
+            <div id="pdrbTableContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- Capture-style cards rendered dynamically via renderPdrbOfficialTable() -->
             </div>
           </div>
 
@@ -10975,58 +10975,154 @@ html_content = f"""<!DOCTYPE html>
       `;
     }}
 
-    function renderPdrbOfficialTable() {{
-      const container = document.getElementById("pdrbTableContainer");
-      const selYr = document.getElementById("pdrbTableYear");
-      const selReg = document.getElementById("pdrbFilterRegion");
-      if (!container || !BPS_PDRB_DATA || !Array.isArray(BPS_PDRB_DATA.regions)) return;
+    function renderPdrbMiniSparklineSvg(points, isUp, uid) {{
+      if (!points || points.length === 0) {{
+        return `<div class="h-24 flex items-center justify-center text-[11px] text-slate-400">Data belum tersedia</div>`;
+      }}
+      const W = 290, H = 112;
+      const padL = 10, padR = 12, padT = 18, padB = 24;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const vals = points.map(p => Number(p.val));
+      let minV = Math.min(...vals);
+      let maxV = Math.max(...vals);
+      if (Math.abs(maxV - minV) < 0.4) {{
+        minV -= 0.5;
+        maxV += 0.5;
+      }} else {{
+        const span = maxV - minV;
+        minV -= span * 0.2;
+        maxV += span * 0.2;
+      }}
+      const xOf = (i) => padL + (points.length === 1 ? plotW / 2 : (i / (points.length - 1)) * plotW);
+      const yOf = (v) => padT + ((maxV - v) / (maxV - minV)) * plotH;
 
-      const yr = selYr && selYr.value ? selYr.value : "2026";
-      const selectedCode = selReg ? Number(selReg.value) : 7471;
+      const strokeCol = isUp === null ? "#64748b" : (isUp ? "#059669" : "#ef4444");
+      const gradId = `pdrbCardGrad_${{uid}}`;
 
-      const fmtCell = (v) => {{
-        if (v === null || v === undefined) return `<span class="text-slate-300">-</span>`;
-        const cls = v < 0 ? "text-rose-700 font-extrabold" : "text-slate-800 font-bold";
-        return `<span class="${{cls}} tabular-nums">${{v.toFixed(2).replace(".", ",")}}</span>`;
-      }};
+      const midY = padT + plotH / 2;
+      const gridSvg = `
+        <line x1="${{padL}}" y1="${{padT}}" x2="${{W - padR}}" y2="${{padT}}" stroke="#e2e8f0" stroke-width="0.9" />
+        <line x1="${{padL}}" y1="${{midY.toFixed(1)}}" x2="${{W - padR}}" y2="${{midY.toFixed(1)}}" stroke="#e2e8f0" stroke-width="0.9" />
+        <line x1="${{padL}}" y1="${{(padT + plotH).toFixed(1)}}" x2="${{W - padR}}" y2="${{(padT + plotH).toFixed(1)}}" stroke="#e2e8f0" stroke-width="0.9" />
+      `;
 
-      const bodyRows = getOrderedPdrbRegions().map((r, idx) => {{
-        const q1 = r.quarterly ? r.quarterly[`${{yr}}-Q1`] : null;
-        const q2 = r.quarterly ? r.quarterly[`${{yr}}-Q2`] : null;
-        const q3 = r.quarterly ? r.quarterly[`${{yr}}-Q3`] : null;
-        const q4 = r.quarterly ? r.quarterly[`${{yr}}-Q4`] : null;
-        const ann = r.annual ? r.annual[yr] : null;
+      const coords = points.map((p, i) => [xOf(i), yOf(p.val)]);
+      const lineD = coords.map((c, i) => `${{i === 0 ? "M" : "L"}} ${{c[0].toFixed(1)}} ${{c[1].toFixed(1)}}`).join(" ");
+      const areaD = coords.length > 1
+        ? `${{lineD}} L ${{coords[coords.length - 1][0].toFixed(1)}} ${{(padT + plotH).toFixed(1)}} L ${{coords[0][0].toFixed(1)}} ${{(padT + plotH).toFixed(1)}} Z`
+        : "";
+
+      const dotsSvg = coords.map((c, i) => {{
+        const p = points[i];
+        const isLast = i === coords.length - 1;
         return `
-          <tr onclick="selectPdrbRegionFromList('${{r.code}}')" class="hover:bg-slate-50 transition cursor-pointer">
-            <td class="py-2.5 px-3 text-center text-slate-400 font-mono font-bold text-xs">${{idx + 1}}</td>
-            <td class="py-2.5 px-3 font-bold text-slate-800 text-xs whitespace-nowrap">${{escapeBeritaHtml(r.nama)}}</td>
-            <td class="py-2.5 px-3 text-right text-xs">${{fmtCell(q1)}}</td>
-            <td class="py-2.5 px-3 text-right text-xs">${{fmtCell(q2)}}</td>
-            <td class="py-2.5 px-3 text-right text-xs">${{fmtCell(q3)}}</td>
-            <td class="py-2.5 px-3 text-right text-xs">${{fmtCell(q4)}}</td>
-            <td class="py-2.5 px-3 text-right text-xs bg-slate-50/70">${{fmtCell(ann)}}</td>
-          </tr>
+          <g>
+            <title>${{escapeBeritaHtml(p.fullLabel)}}: ${{formatPdrbPct(p.val, true)}}</title>
+            <circle cx="${{c[0].toFixed(1)}}" cy="${{c[1].toFixed(1)}}" r="${{isLast ? 4.2 : 3.2}}" fill="#ffffff" stroke="${{strokeCol}}" stroke-width="2.2" />
+            <text x="${{c[0].toFixed(1)}}" y="${{H - 6}}" text-anchor="${{i === 0 ? "start" : (isLast ? "end" : "middle")}}" font-size="9" font-weight="600" fill="#64748b">${{escapeBeritaHtml(p.label)}}</text>
+          </g>
         `;
       }}).join("");
 
-      container.innerHTML = `
-        <table class="w-full text-left border-collapse text-xs">
-          <thead>
-            <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
-              <th class="py-2.5 px-3 text-center w-10">No</th>
-              <th class="py-2.5 px-3 text-left">Kabupaten / Kota</th>
-              <th class="py-2.5 px-3 text-right">Triwulan I</th>
-              <th class="py-2.5 px-3 text-right">Triwulan II</th>
-              <th class="py-2.5 px-3 text-right">Triwulan III</th>
-              <th class="py-2.5 px-3 text-right">Triwulan IV</th>
-              <th class="py-2.5 px-3 text-right bg-slate-100/80">Tahunan</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-slate-100">
-            ${{bodyRows}}
-          </tbody>
-        </table>
+      return `
+        <svg viewBox="0 0 ${{W}} ${{H}}" class="w-full h-auto overflow-visible select-none" role="img" aria-label="Sparkline Pertumbuhan PDRB">
+          <defs>
+            <linearGradient id="${{gradId}}" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${{strokeCol}}" stop-opacity="0.22" />
+              <stop offset="100%" stop-color="${{strokeCol}}" stop-opacity="0.01" />
+            </linearGradient>
+          </defs>
+          ${{gridSvg}}
+          ${{areaD ? `<path d="${{areaD}}" fill="url(#${{gradId}})" />` : ""}}
+          ${{coords.length > 1 ? `<path d="${{lineD}}" fill="none" stroke="${{strokeCol}}" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" />` : ""}}
+          ${{dotsSvg}}
+        </svg>
       `;
+    }}
+
+    function renderPdrbOfficialTable() {{
+      const container = document.getElementById("pdrbTableContainer");
+      const selYr = document.getElementById("pdrbTableYear");
+      if (!container || !BPS_PDRB_DATA || !Array.isArray(BPS_PDRB_DATA.regions)) return;
+
+      const yr = selYr && selYr.value ? selYr.value : "2026";
+      const qMeta = [
+        {{ q: "Q1", short: "TW I", full: `Triwulan I ${{yr}}` }},
+        {{ q: "Q2", short: "TW II", full: `Triwulan II ${{yr}}` }},
+        {{ q: "Q3", short: "TW III", full: `Triwulan III ${{yr}}` }},
+        {{ q: "Q4", short: "TW IV", full: `Triwulan IV ${{yr}}` }},
+      ];
+
+      container.innerHTML = getOrderedPdrbRegions().map((r) => {{
+        const pts = [];
+        qMeta.forEach(m => {{
+          const v = r.quarterly ? r.quarterly[`${{yr}}-${{m.q}}`] : null;
+          if (v !== null && v !== undefined) {{
+            pts.push({{ label: m.short, fullLabel: m.full, val: Number(v) }});
+          }}
+        }});
+
+        const firstPt = pts.length > 0 ? pts[0] : null;
+        const lastPt = pts.length > 0 ? pts[pts.length - 1] : null;
+        const ann = r.annual ? r.annual[yr] : null;
+        const delta = (firstPt && lastPt) ? Number((lastPt.val - firstPt.val).toFixed(2)) : null;
+        const isUp = delta === null ? null : (delta > 0 ? true : (delta < 0 ? false : null));
+
+        const isCity = String(r.nama || "").startsWith("Kota ");
+        const icon = isCity ? "🏙️" : "📍";
+        const arrowHtml = isUp === true
+          ? `<span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-emerald-100 text-emerald-700 text-sm font-bold shrink-0">↗</span>`
+          : (isUp === false
+            ? `<span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-rose-100 text-rose-700 text-sm font-bold shrink-0">↘</span>`
+            : `<span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-500 text-sm font-bold shrink-0">▬</span>`);
+
+        const valCls = !lastPt
+          ? "text-slate-400"
+          : (lastPt.val < 0 ? "text-rose-600" : (isUp === true ? "text-emerald-700" : (isUp === false ? "text-rose-600" : "text-slate-900")));
+        const deltaCls = delta === null ? "text-slate-500" : (delta > 0 ? "text-emerald-600" : (delta < 0 ? "text-rose-600" : "text-slate-600"));
+        const headerLbl = lastPt ? `RILIS ${{lastPt.fullLabel.toUpperCase()}}` : `PDRB TAHUN ${{yr}}`;
+
+        const secondRowLabel = (ann !== null && ann !== undefined) ? `Tahunan ${{yr}}:` : "Perubahan:";
+        const secondRowVal = (ann !== null && ann !== undefined)
+          ? `<span class="font-black text-slate-900 tabular-nums">${{formatPdrbPct(ann, true)}}</span>`
+          : `<span class="font-black ${{deltaCls}} tabular-nums">${{delta !== null ? formatPdrbPct(delta, true) : "-"}}</span>`;
+
+        return `
+          <div onclick="selectPdrbRegionFromList('${{r.code}}')" class="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-sm card-top-blue transition hover:shadow-md cursor-pointer flex flex-col justify-between">
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-2xl bg-slate-100 flex items-center justify-center text-xl shadow-2xs shrink-0">${{icon}}</div>
+                <h4 class="font-bold text-slate-900 text-base leading-tight truncate">${{escapeBeritaHtml(r.nama)}}</h4>
+              </div>
+              ${{arrowHtml}}
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center mt-1">
+              <div class="sm:col-span-5 space-y-1.5 min-w-0">
+                <div>
+                  <div class="text-[10px] font-black text-slate-500 uppercase tracking-wider">${{headerLbl}}</div>
+                  <div class="text-xl sm:text-2xl font-black ${{valCls}} tracking-tight mt-0.5 tabular-nums">
+                    ${{lastPt ? formatPdrbPct(lastPt.val, true) : "-"}}
+                  </div>
+                </div>
+                <div class="space-y-1 pt-1.5 border-t border-slate-100 text-xs">
+                  <div class="flex items-center justify-between text-slate-500">
+                    <span class="truncate mr-1">${{firstPt ? `Mulai (${{firstPt.label}}):` : "Mulai:"}}</span>
+                    <span class="font-bold text-slate-700 shrink-0 tabular-nums">${{firstPt ? formatPdrbPct(firstPt.val, true) : "-"}}</span>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span class="text-slate-500">${{secondRowLabel}}</span>
+                    ${{secondRowVal}}
+                  </div>
+                </div>
+              </div>
+              <div class="sm:col-span-7 min-w-0">
+                ${{renderPdrbMiniSparklineSvg(pts, isUp, `${{r.code}}_${{yr}}`)}}
+              </div>
+            </div>
+          </div>
+        `;
+      }}).join("");
     }}
 
     function renderPertumbuhanEkonomiModule() {{

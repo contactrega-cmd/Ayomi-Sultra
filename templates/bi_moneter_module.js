@@ -63,84 +63,107 @@
       renderMoneterJisdorSection();
     }
 
+    function setMoneterArrowPill(el, delta) {
+      if (!el) return;
+      if (delta > 0.0001) {
+        el.className = "inline-flex items-center justify-center w-8 h-8 rounded-full bg-red-100 text-red-700 text-sm font-bold shrink-0";
+        el.textContent = "↗";
+      } else if (delta < -0.0001) {
+        el.className = "inline-flex items-center justify-center w-8 h-8 rounded-full bg-emerald-100 text-emerald-700 text-sm font-bold shrink-0";
+        el.textContent = "↘";
+      } else {
+        el.className = "inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-500 text-sm font-bold shrink-0";
+        el.textContent = "▬";
+      }
+    }
+
     function renderMoneterKpiCards() {
       if (typeof BI_MONETER_DATA === "undefined" || !BI_MONETER_DATA) return;
 
-      // 1. BI-Rate KPI
+      // 1. BI-Rate KPI & Card Left Column
+      const brSeries = (BI_MONETER_DATA.bi_rate && BI_MONETER_DATA.bi_rate.series) || [];
+      const brFirst = brSeries.length ? brSeries[0] : null;
       const brLatest = BI_MONETER_DATA.bi_rate && BI_MONETER_DATA.bi_rate.latest;
       if (brLatest) {
         const elVal = document.getElementById("moneterKpiBiRateVal");
         const elDelta = document.getElementById("moneterKpiBiRateDelta");
         const elDate = document.getElementById("moneterKpiBiRateDate");
-        if (elVal) elVal.textContent = fmtMoneterPct(brLatest.rate, false);
-        if (elDelta) {
-          const d = Number(brLatest.delta || 0);
-          if (Math.abs(d) < 0.001) {
-            elDelta.className = "inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600 border border-slate-200";
-            elDelta.textContent = "Tetap (0,00%) vs RDG lalu";
-          } else if (d > 0) {
-            elDelta.className = "inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200";
-            elDelta.textContent = `▲ ${fmtMoneterPct(d, true)} vs RDG lalu`;
-          } else {
-            elDelta.className = "inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200";
-            elDelta.textContent = `▼ ${fmtMoneterPct(d, true)} vs RDG lalu`;
-          }
+        const elStartLbl = document.getElementById("moneterBiRateStartLbl");
+        const elStartVal = document.getElementById("moneterBiRateStartVal");
+        const elRange = document.getElementById("moneterBiRateRangeDiff");
+        const d = Number(brLatest.delta || 0);
+        const rDiff = brFirst ? Number((brLatest.rate - brFirst.rate).toFixed(2)) : 0;
+
+        if (elVal) {
+          elVal.textContent = fmtMoneterPct(brLatest.rate, false);
+          elVal.className = `text-3xl sm:text-4xl font-black tracking-tight tabular-nums ${rDiff > 0 ? "text-red-600" : (rDiff < 0 ? "text-emerald-700" : "text-slate-900")}`;
         }
-        if (elDate) elDate.textContent = `RDG ${brLatest.label || brLatest.date}`;
+        if (elDate) elDate.textContent = `RDG ${(brLatest.label || brLatest.date).toUpperCase()}`;
+        if (elStartLbl && brFirst) elStartLbl.textContent = `Mulai (${brFirst.short_label || brFirst.date}):`;
+        if (elStartVal && brFirst) elStartVal.textContent = fmtMoneterPct(brFirst.rate, false);
+        if (elDelta) {
+          elDelta.className = `tabular-nums ${d > 0 ? "text-red-600 font-black" : (d < 0 ? "text-emerald-600 font-black" : "text-slate-600 font-bold")}`;
+          elDelta.textContent = Math.abs(d) < 0.001 ? "Tetap (0,00%)" : fmtMoneterPct(d, true);
+        }
+        if (elRange) {
+          elRange.className = `tabular-nums ${rDiff > 0 ? "text-red-600 font-black" : (rDiff < 0 ? "text-emerald-600 font-black" : "text-slate-600 font-bold")}`;
+          elRange.textContent = Math.abs(rDiff) < 0.001 ? "0,00%" : fmtMoneterPct(rDiff, true);
+        }
+        setMoneterArrowPill(document.getElementById("moneterBiRateArrowPill"), rDiff);
       }
 
-      // 2. Inflasi Nasional KPI
+      // 2. Inflasi Nasional KPI & Card Left Column
+      const infSeries = (BI_MONETER_DATA.inflasi_nasional && BI_MONETER_DATA.inflasi_nasional.series) || [];
+      const infFirst = infSeries.length ? infSeries[0] : null;
       const infLatest = BI_MONETER_DATA.inflasi_nasional && BI_MONETER_DATA.inflasi_nasional.latest;
       if (infLatest) {
         const elVal = document.getElementById("moneterKpiInflasiVal");
         const elDelta = document.getElementById("moneterKpiInflasiDelta");
         const elDate = document.getElementById("moneterKpiInflasiDate");
-        if (elVal) elVal.textContent = fmtMoneterPct(infLatest.yoy, false);
-        if (elDelta) {
-          const d = Number(infLatest.delta || 0);
-          if (Math.abs(d) < 0.001) {
-            elDelta.className = "inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600 border border-slate-200";
-            elDelta.textContent = "Tetap (0,00%) vs bulan lalu";
-          } else if (d > 0) {
-            elDelta.className = "inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200";
-            elDelta.textContent = `▲ ${fmtMoneterPct(d, true)} vs bulan lalu`;
-          } else {
-            elDelta.className = "inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200";
-            elDelta.textContent = `▼ ${fmtMoneterPct(d, true)} vs bulan lalu`;
-          }
+        const elStartLbl = document.getElementById("moneterInflasiStartLbl");
+        const elStartVal = document.getElementById("moneterInflasiStartVal");
+        const elRange = document.getElementById("moneterInflasiRangeDiff");
+        const d = Number(infLatest.delta || 0);
+        const rDiff = infFirst ? Number((infLatest.yoy - infFirst.yoy).toFixed(2)) : 0;
+
+        if (elVal) {
+          elVal.textContent = fmtMoneterPct(infLatest.yoy, false);
+          elVal.className = `text-3xl sm:text-4xl font-black tracking-tight tabular-nums ${rDiff > 0 ? "text-red-600" : (rDiff < 0 ? "text-emerald-700" : "text-slate-900")}`;
         }
-        if (elDate) elDate.textContent = `Periode ${infLatest.label || infLatest.ym}`;
+        if (elDate) elDate.textContent = `PERIODE ${(infLatest.label || infLatest.ym).toUpperCase()}`;
+        if (elStartLbl && infFirst) elStartLbl.textContent = `Mulai (${infFirst.short_label || infFirst.ym}):`;
+        if (elStartVal && infFirst) elStartVal.textContent = fmtMoneterPct(infFirst.yoy, false);
+        if (elDelta) {
+          elDelta.className = `tabular-nums ${d > 0 ? "text-red-600 font-black" : (d < 0 ? "text-emerald-600 font-black" : "text-slate-600 font-bold")}`;
+          elDelta.textContent = Math.abs(d) < 0.001 ? "Tetap (0,00%)" : fmtMoneterPct(d, true);
+        }
+        if (elRange) {
+          elRange.className = `tabular-nums ${rDiff > 0 ? "text-red-600 font-black" : (rDiff < 0 ? "text-emerald-600 font-black" : "text-slate-600 font-bold")}`;
+          elRange.textContent = Math.abs(rDiff) < 0.001 ? "0,00%" : fmtMoneterPct(rDiff, true);
+        }
+        setMoneterArrowPill(document.getElementById("moneterInflasiArrowPill"), rDiff);
       }
 
-      // 3. JISDOR KPI
+      // 3. JISDOR KPI (latest readout; range comparison updated dynamically inside renderMoneterJisdorSection)
       const jsLatest = BI_MONETER_DATA.jisdor && BI_MONETER_DATA.jisdor.latest;
       if (jsLatest) {
         const elVal = document.getElementById("moneterKpiJisdorVal");
         const elDelta = document.getElementById("moneterKpiJisdorDelta");
         const elDate = document.getElementById("moneterKpiJisdorDate");
+        const d = Number(jsLatest.delta || 0);
+        const dp = Number(jsLatest.delta_pct || 0);
         if (elVal) elVal.textContent = fmtMoneterRp(jsLatest.rate, 0, false);
+        if (elDate) elDate.textContent = `TANGGAL ${(jsLatest.label || jsLatest.date).toUpperCase()}`;
         if (elDelta) {
-          const d = Number(jsLatest.delta || 0);
-          const dp = Number(jsLatest.delta_pct || 0);
-          if (Math.abs(d) < 0.01) {
-            elDelta.className = "inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600 border border-slate-200";
-            elDelta.textContent = "Tetap (Rp 0) harian";
-          } else if (d > 0) {
-            elDelta.className = "inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200";
-            elDelta.textContent = `▲ ${fmtMoneterRp(d, 0, true)} (${fmtMoneterPct(dp, true)})`;
-          } else {
-            elDelta.className = "inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200";
-            elDelta.textContent = `▼ ${fmtMoneterRp(d, 0, true)} (${fmtMoneterPct(dp, true)})`;
-          }
+          elDelta.className = `tabular-nums ${d > 0 ? "text-red-600 font-black" : (d < 0 ? "text-emerald-600 font-black" : "text-slate-600 font-bold")}`;
+          elDelta.textContent = Math.abs(d) < 0.01 ? "Tetap (Rp 0)" : `${fmtMoneterRp(d, 0, true)} (${fmtMoneterPct(dp, true)})`;
         }
-        if (elDate) elDate.textContent = `Tanggal ${jsLatest.label || jsLatest.date}`;
       }
     }
 
     function renderMoneterBiRateSection() {
       const chartBox = document.getElementById("moneterBiRateChart");
-      const tableBox = document.getElementById("moneterBiRateTable");
-      if (!chartBox || !tableBox || !BI_MONETER_DATA || !BI_MONETER_DATA.bi_rate) return;
+      if (!chartBox || !BI_MONETER_DATA || !BI_MONETER_DATA.bi_rate) return;
 
       const allSeries = BI_MONETER_DATA.bi_rate.series || [];
       const data = moneterBiRateYear === "all"
@@ -149,7 +172,6 @@
 
       if (!data.length) {
         chartBox.innerHTML = `<div class="py-12 text-center text-xs text-slate-400">Data BI-Rate belum tersedia untuk periode ini.</div>`;
-        tableBox.innerHTML = "";
         return;
       }
 
@@ -246,42 +268,11 @@
           ${xAxisSvg}
         </svg>
       `;
-
-      // Table (newest first)
-      const rowsDesc = [...data].reverse();
-      tableBox.innerHTML = `
-        <table class="w-full text-xs border-collapse">
-          <thead class="sticky top-0 bg-slate-50 border-b border-slate-200 z-10">
-            <tr class="text-[10.5px] uppercase tracking-wider text-slate-500">
-              <th class="text-left py-2 px-2.5 font-extrabold">Tanggal RDG</th>
-              <th class="text-right py-2 px-2.5 font-extrabold">BI-Rate</th>
-              <th class="text-right py-2 px-2.5 font-extrabold">Ubah</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-slate-100">
-            ${rowsDesc.map((r, idx) => {
-              const d = Number(r.delta || 0);
-              const dCls = Math.abs(d) < 0.001
-                ? "text-slate-400"
-                : (d > 0 ? "text-amber-700 font-bold" : "text-emerald-700 font-bold");
-              const dTxt = Math.abs(d) < 0.001 ? "Tetap" : fmtMoneterPct(d, true);
-              return `
-                <tr class="${idx === 0 ? "bg-blue-50/50" : "hover:bg-slate-50"}">
-                  <td class="py-1.5 px-2.5 text-slate-700 font-semibold whitespace-nowrap">${r.label}</td>
-                  <td class="py-1.5 px-2.5 text-right font-extrabold text-slate-900 whitespace-nowrap">${fmtMoneterPct(r.rate)}</td>
-                  <td class="py-1.5 px-2.5 text-right whitespace-nowrap ${dCls}">${dTxt}</td>
-                </tr>
-              `;
-            }).join("")}
-          </tbody>
-        </table>
-      `;
     }
 
     function renderMoneterInflasiSection() {
       const chartBox = document.getElementById("moneterInflasiChart");
-      const tableBox = document.getElementById("moneterInflasiTable");
-      if (!chartBox || !tableBox || !BI_MONETER_DATA || !BI_MONETER_DATA.inflasi_nasional) return;
+      if (!chartBox || !BI_MONETER_DATA || !BI_MONETER_DATA.inflasi_nasional) return;
 
       const allSeries = BI_MONETER_DATA.inflasi_nasional.series || [];
       const data = moneterInflasiYear === "all"
@@ -290,7 +281,6 @@
 
       if (!data.length) {
         chartBox.innerHTML = `<div class="py-12 text-center text-xs text-slate-400">Data Inflasi Nasional belum tersedia untuk periode ini.</div>`;
-        tableBox.innerHTML = "";
         return;
       }
 
@@ -398,36 +388,6 @@
           ${xAxisSvg}
         </svg>
       `;
-
-      // Table (newest first)
-      const rowsDesc = [...data].reverse();
-      tableBox.innerHTML = `
-        <table class="w-full text-xs border-collapse">
-          <thead class="sticky top-0 bg-slate-50 border-b border-slate-200 z-10">
-            <tr class="text-[10.5px] uppercase tracking-wider text-slate-500">
-              <th class="text-left py-2 px-2.5 font-extrabold">Periode</th>
-              <th class="text-right py-2 px-2.5 font-extrabold">Inflasi YoY</th>
-              <th class="text-right py-2 px-2.5 font-extrabold">Ubah</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-slate-100">
-            ${rowsDesc.map((r, idx) => {
-              const d = Number(r.delta || 0);
-              const dCls = Math.abs(d) < 0.001
-                ? "text-slate-400"
-                : (d > 0 ? "text-rose-600 font-bold" : "text-emerald-700 font-bold");
-              const dTxt = Math.abs(d) < 0.001 ? "Tetap" : fmtMoneterPct(d, true);
-              return `
-                <tr class="${idx === 0 ? "bg-sky-50/60" : "hover:bg-slate-50"}">
-                  <td class="py-1.5 px-2.5 text-slate-700 font-semibold whitespace-nowrap">${r.label}</td>
-                  <td class="py-1.5 px-2.5 text-right font-extrabold text-slate-900 whitespace-nowrap">${fmtMoneterPct(r.yoy)}</td>
-                  <td class="py-1.5 px-2.5 text-right whitespace-nowrap ${dCls}">${dTxt}</td>
-                </tr>
-              `;
-            }).join("")}
-          </tbody>
-        </table>
-      `;
     }
 
     function filterJisdorSeries(allSeries, rng) {
@@ -502,9 +462,8 @@
 
     function renderMoneterJisdorSection() {
       const chartBox = document.getElementById("moneterJisdorChart");
-      const tableBox = document.getElementById("moneterJisdorTable");
       const statsBox = document.getElementById("moneterJisdorStats");
-      if (!chartBox || !tableBox || !BI_MONETER_DATA || !BI_MONETER_DATA.jisdor) return;
+      if (!chartBox || !BI_MONETER_DATA || !BI_MONETER_DATA.jisdor) return;
 
       const allSeries = BI_MONETER_DATA.jisdor.series || [];
       const data = filterJisdorSeries(allSeries, moneterJisdorRange);
@@ -512,7 +471,6 @@
 
       if (!data.length) {
         chartBox.innerHTML = `<div class="py-12 text-center text-xs text-slate-400">Data JISDOR belum tersedia.</div>`;
-        tableBox.innerHTML = "";
         return;
       }
 
@@ -531,28 +489,34 @@
       const rangeDiff = lastRow.rate - firstRow.rate;
       const rangePct = firstRow.rate > 0 ? (rangeDiff / firstRow.rate) * 100 : 0;
 
+      const elStartLbl = document.getElementById("moneterJisdorStartLbl");
+      const elStartVal = document.getElementById("moneterJisdorStartVal");
+      const elRangePct = document.getElementById("moneterJisdorRangePct");
+      const elVal = document.getElementById("moneterKpiJisdorVal");
+      if (elStartLbl) elStartLbl.textContent = `Mulai (${firstRow.short_label}):`;
+      if (elStartVal) elStartVal.textContent = fmtMoneterRp(firstRow.rate, 0);
+      if (elRangePct) {
+        elRangePct.className = `tabular-nums ${rangePct > 0 ? "text-red-600 font-black" : (rangePct < 0 ? "text-emerald-600 font-black" : "text-slate-600 font-bold")}`;
+        elRangePct.textContent = fmtMoneterPct(rangePct, true);
+      }
+      if (elVal) {
+        elVal.className = `text-3xl sm:text-4xl font-black tracking-tight tabular-nums ${rangePct > 0 ? "text-red-600" : (rangePct < 0 ? "text-emerald-700" : "text-slate-900")}`;
+      }
+      setMoneterArrowPill(document.getElementById("moneterJisdorArrowPill"), rangePct);
+
       if (statsBox) {
-        const diffCls = rangeDiff > 0 ? "text-rose-700" : (rangeDiff < 0 ? "text-emerald-700" : "text-slate-700");
         statsBox.innerHTML = `
-          <div class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200/80">
-            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Tertinggi</div>
-            <div class="text-xs sm:text-sm font-extrabold text-slate-900">${fmtMoneterRp(maxV, 0)}</div>
-            <div class="text-[10px] text-slate-500">${data[maxIdx].short_label}</div>
+          <div class="px-2 py-1.5 rounded-xl bg-slate-50 border border-slate-200/80 text-center">
+            <div class="text-[9.5px] font-bold uppercase tracking-wider text-slate-400">Tertinggi</div>
+            <div class="text-[11px] font-extrabold text-slate-900 tabular-nums">${Math.round(maxV).toLocaleString("id-ID")}</div>
           </div>
-          <div class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200/80">
-            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Terendah</div>
-            <div class="text-xs sm:text-sm font-extrabold text-slate-900">${fmtMoneterRp(minV, 0)}</div>
-            <div class="text-[10px] text-slate-500">${data[minIdx].short_label}</div>
+          <div class="px-2 py-1.5 rounded-xl bg-slate-50 border border-slate-200/80 text-center">
+            <div class="text-[9.5px] font-bold uppercase tracking-wider text-slate-400">Terendah</div>
+            <div class="text-[11px] font-extrabold text-slate-900 tabular-nums">${Math.round(minV).toLocaleString("id-ID")}</div>
           </div>
-          <div class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200/80">
-            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Rata-rata (${data.length} hr)</div>
-            <div class="text-xs sm:text-sm font-extrabold text-slate-900">${fmtMoneterRp(avgV, 0)}</div>
-            <div class="text-[10px] text-slate-500">${firstRow.short_label} – ${lastRow.short_label}</div>
-          </div>
-          <div class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200/80">
-            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Perubahan Rentang</div>
-            <div class="text-xs sm:text-sm font-extrabold ${diffCls}">${fmtMoneterRp(rangeDiff, 0, true)}</div>
-            <div class="text-[10px] font-bold ${diffCls}">${fmtMoneterPct(rangePct, true)}</div>
+          <div class="px-2 py-1.5 rounded-xl bg-slate-50 border border-slate-200/80 text-center">
+            <div class="text-[9.5px] font-bold uppercase tracking-wider text-slate-400">Rata-rata</div>
+            <div class="text-[11px] font-extrabold text-slate-900 tabular-nums">${Math.round(avgV).toLocaleString("id-ID")}</div>
           </div>
         `;
       }
@@ -638,36 +602,6 @@
           <circle id="jisdorHoverDot" cx="0" cy="0" r="4.8" fill="#0093dd" stroke="#ffffff" stroke-width="2" style="opacity:0;pointer-events:none" />
           ${xAxisSvg}
         </svg>
-      `;
-
-      // Table (newest first; show up to 120 most recent rows of the active filter to keep DOM crisp)
-      const rowsDesc = [...data].reverse().slice(0, 120);
-      tableBox.innerHTML = `
-        <table class="w-full text-xs border-collapse">
-          <thead class="sticky top-0 bg-slate-50 border-b border-slate-200 z-10">
-            <tr class="text-[10.5px] uppercase tracking-wider text-slate-500">
-              <th class="text-left py-2 px-2.5 font-extrabold">Tanggal</th>
-              <th class="text-right py-2 px-2.5 font-extrabold">Kurs (Rp)</th>
-              <th class="text-right py-2 px-2.5 font-extrabold">Harian</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-slate-100">
-            ${rowsDesc.map((r, idx) => {
-              const d = Number(r.delta || 0);
-              const dCls = Math.abs(d) < 0.01
-                ? "text-slate-400"
-                : (d > 0 ? "text-rose-600 font-bold" : "text-emerald-700 font-bold");
-              const dTxt = Math.abs(d) < 0.01 ? "0" : fmtMoneterRp(d, 0, true);
-              return `
-                <tr class="${idx === 0 ? "bg-sky-50/60" : "hover:bg-slate-50"}">
-                  <td class="py-1.5 px-2.5 text-slate-700 font-semibold whitespace-nowrap">${r.short_label}</td>
-                  <td class="py-1.5 px-2.5 text-right font-extrabold text-slate-900 whitespace-nowrap">${fmtMoneterIdNum(r.rate, 2)}</td>
-                  <td class="py-1.5 px-2.5 text-right whitespace-nowrap ${dCls}">${dTxt}</td>
-                </tr>
-              `;
-            }).join("")}
-          </tbody>
-        </table>
       `;
     }
 

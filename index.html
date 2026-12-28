@@ -3316,11 +3316,11 @@
             </div>
           </div>
 
-          <!-- KARTU 2: TABEL MATRIKS DATA RESMI BPS -->
-          <div class="bg-white border border-slate-200/80 rounded-2xl shadow-sm overflow-hidden">
-            <div class="px-4 sm:px-5 py-3.5 bg-slate-50/80 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
-              <h3 class="font-extrabold text-slate-900 text-sm">
-                Tabel Resmi Laju Pertumbuhan (y-on-y) PDRB Menurut Kabupaten/Kota (%)
+          <!-- KARTU 2: GRID KARTU LAJU PERTUMBUHAN PDRB 17 KABUPATEN/KOTA -->
+          <div class="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-5 md:p-6 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
+              <h3 class="font-extrabold text-slate-900 text-sm md:text-base leading-snug">
+                Laju Pertumbuhan (y-on-y) PDRB Menurut Kabupaten/Kota (%)
               </h3>
               <div class="flex items-center gap-2">
                 <label for="pdrbTableYear" class="text-xs font-bold text-slate-500">Tahun:</label>
@@ -3331,8 +3331,8 @@
                 </select>
               </div>
             </div>
-            <div id="pdrbTableContainer" class="overflow-x-auto">
-              <!-- Rendered dynamically via renderPdrbOfficialTable() -->
+            <div id="pdrbTableContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- Capture-style cards rendered dynamically via renderPdrbOfficialTable() -->
             </div>
           </div>
 
@@ -3358,123 +3358,149 @@
             </div>
           </div>
 
-          <!-- 3 Kartu KPI Ringkasan Indikator Moneter -->
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <!-- KPI 1: BI-Rate -->
-            <div class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-sm hover:shadow-md transition relative overflow-hidden">
-              <div class="absolute top-0 left-0 right-0 h-1 bg-[#012b6a]"></div>
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">BI-Rate</span>
-                <a href="https://www.bi.go.id/id/statistik/indikator/bi-rate.aspx" target="_blank" rel="noopener noreferrer" class="text-[10.5px] font-bold text-[#0093dd] hover:underline">bi.go.id ↗</a>
+          <!-- KARTU 1: BI-RATE (FORMAT KARTU SPARKLINE) -->
+          <div class="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 shadow-sm card-top-blue transition hover:shadow-md">
+            <div class="flex items-start justify-between gap-3 mb-4 pb-3 border-b border-slate-100">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-2xl bg-slate-100 flex items-center justify-center text-xl shadow-2xs shrink-0">🏛️</div>
+                <div class="min-w-0">
+                  <h3 class="font-extrabold text-slate-900 text-base md:text-lg leading-tight">
+                    Perkembangan BI-Rate (Suku Bunga Acuan)
+                  </h3>
+                  <p class="text-xs text-slate-500 mt-0.5">
+                    Keputusan Rapat Dewan Gubernur (RDG) Bank Indonesia sejak Januari 2024 (%).
+                  </p>
+                </div>
               </div>
-              <div class="mt-2.5 flex items-baseline gap-2">
-                <span id="moneterKpiBiRateVal" class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">-</span>
-              </div>
-              <div class="mt-2.5 flex flex-wrap items-center gap-2">
-                <span id="moneterKpiBiRateDelta" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600 border border-slate-200">-</span>
-              </div>
-              <div id="moneterKpiBiRateDate" class="mt-2 text-[11px] font-semibold text-slate-400">-</div>
-            </div>
-
-            <!-- KPI 2: Inflasi Nasional (YoY) -->
-            <div class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-sm hover:shadow-md transition relative overflow-hidden">
-              <div class="absolute top-0 left-0 right-0 h-1 bg-[#0093dd]"></div>
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Inflasi Nasional (YoY)</span>
-                <a href="https://www.bi.go.id/id/statistik/indikator/data-inflasi.aspx" target="_blank" rel="noopener noreferrer" class="text-[10.5px] font-bold text-[#0093dd] hover:underline">bi.go.id ↗</a>
-              </div>
-              <div class="mt-2.5 flex items-baseline gap-2">
-                <span id="moneterKpiInflasiVal" class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">-</span>
-                <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-2 py-0.5 rounded-full">Sasaran 2,5 ± 1%</span>
-              </div>
-              <div class="mt-2.5 flex flex-wrap items-center gap-2">
-                <span id="moneterKpiInflasiDelta" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600 border border-slate-200">-</span>
-              </div>
-              <div id="moneterKpiInflasiDate" class="mt-2 text-[11px] font-semibold text-slate-400">-</div>
-            </div>
-
-            <!-- KPI 3: Kurs JISDOR (USD/IDR) -->
-            <div class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-sm hover:shadow-md transition relative overflow-hidden">
-              <div class="absolute top-0 left-0 right-0 h-1 bg-sky-500"></div>
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Kurs JISDOR (USD/IDR)</span>
-                <a href="https://www.bi.go.id/id/statistik/informasi-kurs/jisdor/default.aspx" target="_blank" rel="noopener noreferrer" class="text-[10.5px] font-bold text-[#0093dd] hover:underline">bi.go.id ↗</a>
-              </div>
-              <div class="mt-2.5 flex items-baseline gap-2">
-                <span id="moneterKpiJisdorVal" class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">-</span>
-              </div>
-              <div class="mt-2.5 flex flex-wrap items-center gap-2">
-                <span id="moneterKpiJisdorDelta" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600 border border-slate-200">-</span>
-              </div>
-              <div id="moneterKpiJisdorDate" class="mt-2 text-[11px] font-semibold text-slate-400">-</div>
-            </div>
-          </div>
-
-          <!-- PANEL 1: BI-RATE (2024 - 2026) -->
-          <div class="bg-white border border-slate-200/80 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
-              <div>
-                <h3 class="font-extrabold text-slate-900 text-base md:text-lg leading-snug">
-                  Perkembangan BI-Rate (Suku Bunga Acuan)
-                </h3>
-                <p class="text-xs text-slate-500 mt-0.5">
-                  Keputusan Rapat Dewan Gubernur (RDG) Bank Indonesia sejak Januari 2024 (%).
-                </p>
+              <div class="flex items-center gap-2 shrink-0">
+                <a href="https://www.bi.go.id/id/statistik/indikator/bi-rate.aspx" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-block text-[11px] font-bold text-[#0093dd] hover:underline">bi.go.id ↗</a>
+                <span id="moneterBiRateArrowPill" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-500 text-sm font-bold shrink-0">▬</span>
               </div>
             </div>
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+              <div class="lg:col-span-4 space-y-2.5 min-w-0">
+                <div>
+                  <div id="moneterKpiBiRateDate" class="text-[10.5px] font-black text-slate-500 uppercase tracking-wider">-</div>
+                  <div class="mt-0.5 flex items-baseline gap-1.5">
+                    <span id="moneterKpiBiRateVal" class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight tabular-nums">-</span>
+                    <span class="text-xs font-semibold text-slate-500">p.a.</span>
+                  </div>
+                </div>
+                <div class="space-y-1.5 pt-2.5 border-t border-slate-100 text-xs">
+                  <div class="flex items-center justify-between text-slate-500">
+                    <span id="moneterBiRateStartLbl">Mulai:</span>
+                    <strong id="moneterBiRateStartVal" class="text-slate-800 tabular-nums">-</strong>
+                  </div>
+                  <div class="flex items-center justify-between text-slate-500">
+                    <span>Perubahan RDG lalu:</span>
+                    <strong id="moneterKpiBiRateDelta" class="tabular-nums">-</strong>
+                  </div>
+                  <div class="flex items-center justify-between text-slate-500">
+                    <span>Perubahan Rentang:</span>
+                    <strong id="moneterBiRateRangeDiff" class="tabular-nums">-</strong>
+                  </div>
+                </div>
+              </div>
               <div id="moneterBiRateChart" class="lg:col-span-8 w-full min-w-0"></div>
-              <div class="lg:col-span-4 w-full min-w-0 border border-slate-200/80 rounded-xl overflow-hidden">
-                <div id="moneterBiRateTable" class="max-h-72 overflow-y-auto overflow-x-auto"></div>
-              </div>
             </div>
           </div>
 
-          <!-- PANEL 2: INFLASI NASIONAL (YoY, 2024 - 2026) -->
-          <div class="bg-white border border-slate-200/80 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
-              <div>
-                <h3 class="font-extrabold text-slate-900 text-base md:text-lg leading-snug">
-                  Perkembangan Inflasi Nasional (Year-on-Year)
-                </h3>
-                <p class="text-xs text-slate-500 mt-0.5">
-                  Realisasi Inflasi IHK Nasional (% YoY) dibandingkan koridor sasaran inflasi Bank Indonesia 2,5 ± 1%.
-                </p>
+          <!-- KARTU 2: INFLASI NASIONAL YoY (FORMAT KARTU SPARKLINE) -->
+          <div class="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 shadow-sm card-top-blue transition hover:shadow-md">
+            <div class="flex items-start justify-between gap-3 mb-4 pb-3 border-b border-slate-100">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-2xl bg-slate-100 flex items-center justify-center text-xl shadow-2xs shrink-0">📊</div>
+                <div class="min-w-0">
+                  <h3 class="font-extrabold text-slate-900 text-base md:text-lg leading-tight">
+                    Perkembangan Inflasi Nasional (Year-on-Year)
+                  </h3>
+                  <p class="text-xs text-slate-500 mt-0.5">
+                    Realisasi Inflasi IHK Nasional (% YoY) dibandingkan koridor sasaran inflasi Bank Indonesia 2,5 ± 1%.
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <a href="https://www.bi.go.id/id/statistik/indikator/data-inflasi.aspx" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-block text-[11px] font-bold text-[#0093dd] hover:underline">bi.go.id ↗</a>
+                <span id="moneterInflasiArrowPill" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-500 text-sm font-bold shrink-0">▬</span>
               </div>
             </div>
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+              <div class="lg:col-span-4 space-y-2.5 min-w-0">
+                <div>
+                  <div id="moneterKpiInflasiDate" class="text-[10.5px] font-black text-slate-500 uppercase tracking-wider">-</div>
+                  <div class="mt-0.5 flex flex-wrap items-baseline gap-2">
+                    <span id="moneterKpiInflasiVal" class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight tabular-nums">-</span>
+                    <span class="text-[10.5px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-2 py-0.5 rounded-full">Sasaran 2,5 ± 1%</span>
+                  </div>
+                </div>
+                <div class="space-y-1.5 pt-2.5 border-t border-slate-100 text-xs">
+                  <div class="flex items-center justify-between text-slate-500">
+                    <span id="moneterInflasiStartLbl">Mulai:</span>
+                    <strong id="moneterInflasiStartVal" class="text-slate-800 tabular-nums">-</strong>
+                  </div>
+                  <div class="flex items-center justify-between text-slate-500">
+                    <span>vs Bulan Lalu:</span>
+                    <strong id="moneterKpiInflasiDelta" class="tabular-nums">-</strong>
+                  </div>
+                  <div class="flex items-center justify-between text-slate-500">
+                    <span>Perubahan Rentang:</span>
+                    <strong id="moneterInflasiRangeDiff" class="tabular-nums">-</strong>
+                  </div>
+                </div>
+              </div>
               <div id="moneterInflasiChart" class="lg:col-span-8 w-full min-w-0"></div>
-              <div class="lg:col-span-4 w-full min-w-0 border border-slate-200/80 rounded-xl overflow-hidden">
-                <div id="moneterInflasiTable" class="max-h-72 overflow-y-auto overflow-x-auto"></div>
-              </div>
             </div>
           </div>
 
-          <!-- PANEL 3: JAKARTA INTERBANK SPOT DOLLAR RATE (JISDOR, 2024 - 2026) -->
-          <div class="bg-white border border-slate-200/80 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
-              <div>
-                <h3 class="font-extrabold text-slate-900 text-base md:text-lg leading-snug">
-                  Jakarta Interbank Spot Dollar Rate (JISDOR)
-                </h3>
-                <p class="text-xs text-slate-500 mt-0.5">
-                  Kurs referensi harian USD/IDR publikasi Bank Indonesia berdasarkan transaksi spot antarbank (Rp/USD).
-                </p>
+          <!-- KARTU 3: JISDOR (FORMAT KARTU SPARKLINE) -->
+          <div class="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 shadow-sm card-top-blue transition hover:shadow-md">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-100">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-2xl bg-slate-100 flex items-center justify-center text-xl shadow-2xs shrink-0">💵</div>
+                <div class="min-w-0">
+                  <h3 class="font-extrabold text-slate-900 text-base md:text-lg leading-tight">
+                    Jakarta Interbank Spot Dollar Rate (JISDOR)
+                  </h3>
+                  <p class="text-xs text-slate-500 mt-0.5">
+                    Kurs referensi harian USD/IDR publikasi Bank Indonesia berdasarkan transaksi spot antarbank (Rp/USD).
+                  </p>
+                </div>
               </div>
-              <div class="flex flex-wrap items-center gap-1.5">
+              <div class="flex flex-wrap items-center gap-1.5 shrink-0">
                 <button type="button" id="btnMoneterJisdor_1m" onclick="setMoneterJisdorRange('1m')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer">1 Bln</button>
                 <button type="button" id="btnMoneterJisdor_3m" onclick="setMoneterJisdorRange('3m')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer">3 Bln</button>
                 <button type="button" id="btnMoneterJisdor_6m" onclick="setMoneterJisdorRange('6m')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer">6 Bln</button>
                 <button type="button" id="btnMoneterJisdor_1y" onclick="setMoneterJisdorRange('1y')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer">1 Thn</button>
                 <button type="button" id="btnMoneterJisdor_all" onclick="setMoneterJisdorRange('all')" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-[#012b6a] text-white shadow-2xs transition cursor-pointer">Semua (2024–2026)</button>
+                <span id="moneterJisdorArrowPill" class="ml-1 inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-500 text-sm font-bold shrink-0">▬</span>
               </div>
             </div>
-            <div id="moneterJisdorStats" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-              <div id="moneterJisdorChart" class="lg:col-span-8 w-full min-w-0"></div>
-              <div class="lg:col-span-4 w-full min-w-0 border border-slate-200/80 rounded-xl overflow-hidden">
-                <div id="moneterJisdorTable" class="max-h-80 overflow-y-auto overflow-x-auto"></div>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+              <div class="lg:col-span-4 space-y-2.5 min-w-0">
+                <div>
+                  <div id="moneterKpiJisdorDate" class="text-[10.5px] font-black text-slate-500 uppercase tracking-wider">-</div>
+                  <div class="mt-0.5 flex items-baseline gap-1.5">
+                    <span id="moneterKpiJisdorVal" class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight tabular-nums">-</span>
+                    <span class="text-xs font-semibold text-slate-500">/USD</span>
+                  </div>
+                </div>
+                <div class="space-y-1.5 pt-2.5 border-t border-slate-100 text-xs">
+                  <div class="flex items-center justify-between text-slate-500">
+                    <span id="moneterJisdorStartLbl">Mulai:</span>
+                    <strong id="moneterJisdorStartVal" class="text-slate-800 tabular-nums">-</strong>
+                  </div>
+                  <div class="flex items-center justify-between text-slate-500">
+                    <span>% Rentang:</span>
+                    <strong id="moneterJisdorRangePct" class="tabular-nums">-</strong>
+                  </div>
+                  <div class="flex items-center justify-between text-slate-500">
+                    <span>Harian:</span>
+                    <strong id="moneterKpiJisdorDelta" class="tabular-nums">-</strong>
+                  </div>
+                </div>
+                <div id="moneterJisdorStats" class="grid grid-cols-3 gap-1.5 pt-1"></div>
               </div>
+              <div id="moneterJisdorChart" class="lg:col-span-8 w-full min-w-0"></div>
             </div>
           </div>
 
@@ -12633,84 +12659,107 @@ if (typeof document !== "undefined") {
       renderMoneterJisdorSection();
     }
 
+    function setMoneterArrowPill(el, delta) {
+      if (!el) return;
+      if (delta > 0.0001) {
+        el.className = "inline-flex items-center justify-center w-8 h-8 rounded-full bg-red-100 text-red-700 text-sm font-bold shrink-0";
+        el.textContent = "↗";
+      } else if (delta < -0.0001) {
+        el.className = "inline-flex items-center justify-center w-8 h-8 rounded-full bg-emerald-100 text-emerald-700 text-sm font-bold shrink-0";
+        el.textContent = "↘";
+      } else {
+        el.className = "inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-500 text-sm font-bold shrink-0";
+        el.textContent = "▬";
+      }
+    }
+
     function renderMoneterKpiCards() {
       if (typeof BI_MONETER_DATA === "undefined" || !BI_MONETER_DATA) return;
 
-      // 1. BI-Rate KPI
+      // 1. BI-Rate KPI & Card Left Column
+      const brSeries = (BI_MONETER_DATA.bi_rate && BI_MONETER_DATA.bi_rate.series) || [];
+      const brFirst = brSeries.length ? brSeries[0] : null;
       const brLatest = BI_MONETER_DATA.bi_rate && BI_MONETER_DATA.bi_rate.latest;
       if (brLatest) {
         const elVal = document.getElementById("moneterKpiBiRateVal");
         const elDelta = document.getElementById("moneterKpiBiRateDelta");
         const elDate = document.getElementById("moneterKpiBiRateDate");
-        if (elVal) elVal.textContent = fmtMoneterPct(brLatest.rate, false);
-        if (elDelta) {
-          const d = Number(brLatest.delta || 0);
-          if (Math.abs(d) < 0.001) {
-            elDelta.className = "inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600 border border-slate-200";
-            elDelta.textContent = "Tetap (0,00%) vs RDG lalu";
-          } else if (d > 0) {
-            elDelta.className = "inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200";
-            elDelta.textContent = `▲ ${fmtMoneterPct(d, true)} vs RDG lalu`;
-          } else {
-            elDelta.className = "inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200";
-            elDelta.textContent = `▼ ${fmtMoneterPct(d, true)} vs RDG lalu`;
-          }
+        const elStartLbl = document.getElementById("moneterBiRateStartLbl");
+        const elStartVal = document.getElementById("moneterBiRateStartVal");
+        const elRange = document.getElementById("moneterBiRateRangeDiff");
+        const d = Number(brLatest.delta || 0);
+        const rDiff = brFirst ? Number((brLatest.rate - brFirst.rate).toFixed(2)) : 0;
+
+        if (elVal) {
+          elVal.textContent = fmtMoneterPct(brLatest.rate, false);
+          elVal.className = `text-3xl sm:text-4xl font-black tracking-tight tabular-nums ${rDiff > 0 ? "text-red-600" : (rDiff < 0 ? "text-emerald-700" : "text-slate-900")}`;
         }
-        if (elDate) elDate.textContent = `RDG ${brLatest.label || brLatest.date}`;
+        if (elDate) elDate.textContent = `RDG ${(brLatest.label || brLatest.date).toUpperCase()}`;
+        if (elStartLbl && brFirst) elStartLbl.textContent = `Mulai (${brFirst.short_label || brFirst.date}):`;
+        if (elStartVal && brFirst) elStartVal.textContent = fmtMoneterPct(brFirst.rate, false);
+        if (elDelta) {
+          elDelta.className = `tabular-nums ${d > 0 ? "text-red-600 font-black" : (d < 0 ? "text-emerald-600 font-black" : "text-slate-600 font-bold")}`;
+          elDelta.textContent = Math.abs(d) < 0.001 ? "Tetap (0,00%)" : fmtMoneterPct(d, true);
+        }
+        if (elRange) {
+          elRange.className = `tabular-nums ${rDiff > 0 ? "text-red-600 font-black" : (rDiff < 0 ? "text-emerald-600 font-black" : "text-slate-600 font-bold")}`;
+          elRange.textContent = Math.abs(rDiff) < 0.001 ? "0,00%" : fmtMoneterPct(rDiff, true);
+        }
+        setMoneterArrowPill(document.getElementById("moneterBiRateArrowPill"), rDiff);
       }
 
-      // 2. Inflasi Nasional KPI
+      // 2. Inflasi Nasional KPI & Card Left Column
+      const infSeries = (BI_MONETER_DATA.inflasi_nasional && BI_MONETER_DATA.inflasi_nasional.series) || [];
+      const infFirst = infSeries.length ? infSeries[0] : null;
       const infLatest = BI_MONETER_DATA.inflasi_nasional && BI_MONETER_DATA.inflasi_nasional.latest;
       if (infLatest) {
         const elVal = document.getElementById("moneterKpiInflasiVal");
         const elDelta = document.getElementById("moneterKpiInflasiDelta");
         const elDate = document.getElementById("moneterKpiInflasiDate");
-        if (elVal) elVal.textContent = fmtMoneterPct(infLatest.yoy, false);
-        if (elDelta) {
-          const d = Number(infLatest.delta || 0);
-          if (Math.abs(d) < 0.001) {
-            elDelta.className = "inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600 border border-slate-200";
-            elDelta.textContent = "Tetap (0,00%) vs bulan lalu";
-          } else if (d > 0) {
-            elDelta.className = "inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200";
-            elDelta.textContent = `▲ ${fmtMoneterPct(d, true)} vs bulan lalu`;
-          } else {
-            elDelta.className = "inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200";
-            elDelta.textContent = `▼ ${fmtMoneterPct(d, true)} vs bulan lalu`;
-          }
+        const elStartLbl = document.getElementById("moneterInflasiStartLbl");
+        const elStartVal = document.getElementById("moneterInflasiStartVal");
+        const elRange = document.getElementById("moneterInflasiRangeDiff");
+        const d = Number(infLatest.delta || 0);
+        const rDiff = infFirst ? Number((infLatest.yoy - infFirst.yoy).toFixed(2)) : 0;
+
+        if (elVal) {
+          elVal.textContent = fmtMoneterPct(infLatest.yoy, false);
+          elVal.className = `text-3xl sm:text-4xl font-black tracking-tight tabular-nums ${rDiff > 0 ? "text-red-600" : (rDiff < 0 ? "text-emerald-700" : "text-slate-900")}`;
         }
-        if (elDate) elDate.textContent = `Periode ${infLatest.label || infLatest.ym}`;
+        if (elDate) elDate.textContent = `PERIODE ${(infLatest.label || infLatest.ym).toUpperCase()}`;
+        if (elStartLbl && infFirst) elStartLbl.textContent = `Mulai (${infFirst.short_label || infFirst.ym}):`;
+        if (elStartVal && infFirst) elStartVal.textContent = fmtMoneterPct(infFirst.yoy, false);
+        if (elDelta) {
+          elDelta.className = `tabular-nums ${d > 0 ? "text-red-600 font-black" : (d < 0 ? "text-emerald-600 font-black" : "text-slate-600 font-bold")}`;
+          elDelta.textContent = Math.abs(d) < 0.001 ? "Tetap (0,00%)" : fmtMoneterPct(d, true);
+        }
+        if (elRange) {
+          elRange.className = `tabular-nums ${rDiff > 0 ? "text-red-600 font-black" : (rDiff < 0 ? "text-emerald-600 font-black" : "text-slate-600 font-bold")}`;
+          elRange.textContent = Math.abs(rDiff) < 0.001 ? "0,00%" : fmtMoneterPct(rDiff, true);
+        }
+        setMoneterArrowPill(document.getElementById("moneterInflasiArrowPill"), rDiff);
       }
 
-      // 3. JISDOR KPI
+      // 3. JISDOR KPI (latest readout; range comparison updated dynamically inside renderMoneterJisdorSection)
       const jsLatest = BI_MONETER_DATA.jisdor && BI_MONETER_DATA.jisdor.latest;
       if (jsLatest) {
         const elVal = document.getElementById("moneterKpiJisdorVal");
         const elDelta = document.getElementById("moneterKpiJisdorDelta");
         const elDate = document.getElementById("moneterKpiJisdorDate");
+        const d = Number(jsLatest.delta || 0);
+        const dp = Number(jsLatest.delta_pct || 0);
         if (elVal) elVal.textContent = fmtMoneterRp(jsLatest.rate, 0, false);
+        if (elDate) elDate.textContent = `TANGGAL ${(jsLatest.label || jsLatest.date).toUpperCase()}`;
         if (elDelta) {
-          const d = Number(jsLatest.delta || 0);
-          const dp = Number(jsLatest.delta_pct || 0);
-          if (Math.abs(d) < 0.01) {
-            elDelta.className = "inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600 border border-slate-200";
-            elDelta.textContent = "Tetap (Rp 0) harian";
-          } else if (d > 0) {
-            elDelta.className = "inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200";
-            elDelta.textContent = `▲ ${fmtMoneterRp(d, 0, true)} (${fmtMoneterPct(dp, true)})`;
-          } else {
-            elDelta.className = "inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200";
-            elDelta.textContent = `▼ ${fmtMoneterRp(d, 0, true)} (${fmtMoneterPct(dp, true)})`;
-          }
+          elDelta.className = `tabular-nums ${d > 0 ? "text-red-600 font-black" : (d < 0 ? "text-emerald-600 font-black" : "text-slate-600 font-bold")}`;
+          elDelta.textContent = Math.abs(d) < 0.01 ? "Tetap (Rp 0)" : `${fmtMoneterRp(d, 0, true)} (${fmtMoneterPct(dp, true)})`;
         }
-        if (elDate) elDate.textContent = `Tanggal ${jsLatest.label || jsLatest.date}`;
       }
     }
 
     function renderMoneterBiRateSection() {
       const chartBox = document.getElementById("moneterBiRateChart");
-      const tableBox = document.getElementById("moneterBiRateTable");
-      if (!chartBox || !tableBox || !BI_MONETER_DATA || !BI_MONETER_DATA.bi_rate) return;
+      if (!chartBox || !BI_MONETER_DATA || !BI_MONETER_DATA.bi_rate) return;
 
       const allSeries = BI_MONETER_DATA.bi_rate.series || [];
       const data = moneterBiRateYear === "all"
@@ -12719,7 +12768,6 @@ if (typeof document !== "undefined") {
 
       if (!data.length) {
         chartBox.innerHTML = `<div class="py-12 text-center text-xs text-slate-400">Data BI-Rate belum tersedia untuk periode ini.</div>`;
-        tableBox.innerHTML = "";
         return;
       }
 
@@ -12816,42 +12864,11 @@ if (typeof document !== "undefined") {
           ${xAxisSvg}
         </svg>
       `;
-
-      // Table (newest first)
-      const rowsDesc = [...data].reverse();
-      tableBox.innerHTML = `
-        <table class="w-full text-xs border-collapse">
-          <thead class="sticky top-0 bg-slate-50 border-b border-slate-200 z-10">
-            <tr class="text-[10.5px] uppercase tracking-wider text-slate-500">
-              <th class="text-left py-2 px-2.5 font-extrabold">Tanggal RDG</th>
-              <th class="text-right py-2 px-2.5 font-extrabold">BI-Rate</th>
-              <th class="text-right py-2 px-2.5 font-extrabold">Ubah</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-slate-100">
-            ${rowsDesc.map((r, idx) => {
-              const d = Number(r.delta || 0);
-              const dCls = Math.abs(d) < 0.001
-                ? "text-slate-400"
-                : (d > 0 ? "text-amber-700 font-bold" : "text-emerald-700 font-bold");
-              const dTxt = Math.abs(d) < 0.001 ? "Tetap" : fmtMoneterPct(d, true);
-              return `
-                <tr class="${idx === 0 ? "bg-blue-50/50" : "hover:bg-slate-50"}">
-                  <td class="py-1.5 px-2.5 text-slate-700 font-semibold whitespace-nowrap">${r.label}</td>
-                  <td class="py-1.5 px-2.5 text-right font-extrabold text-slate-900 whitespace-nowrap">${fmtMoneterPct(r.rate)}</td>
-                  <td class="py-1.5 px-2.5 text-right whitespace-nowrap ${dCls}">${dTxt}</td>
-                </tr>
-              `;
-            }).join("")}
-          </tbody>
-        </table>
-      `;
     }
 
     function renderMoneterInflasiSection() {
       const chartBox = document.getElementById("moneterInflasiChart");
-      const tableBox = document.getElementById("moneterInflasiTable");
-      if (!chartBox || !tableBox || !BI_MONETER_DATA || !BI_MONETER_DATA.inflasi_nasional) return;
+      if (!chartBox || !BI_MONETER_DATA || !BI_MONETER_DATA.inflasi_nasional) return;
 
       const allSeries = BI_MONETER_DATA.inflasi_nasional.series || [];
       const data = moneterInflasiYear === "all"
@@ -12860,7 +12877,6 @@ if (typeof document !== "undefined") {
 
       if (!data.length) {
         chartBox.innerHTML = `<div class="py-12 text-center text-xs text-slate-400">Data Inflasi Nasional belum tersedia untuk periode ini.</div>`;
-        tableBox.innerHTML = "";
         return;
       }
 
@@ -12968,36 +12984,6 @@ if (typeof document !== "undefined") {
           ${xAxisSvg}
         </svg>
       `;
-
-      // Table (newest first)
-      const rowsDesc = [...data].reverse();
-      tableBox.innerHTML = `
-        <table class="w-full text-xs border-collapse">
-          <thead class="sticky top-0 bg-slate-50 border-b border-slate-200 z-10">
-            <tr class="text-[10.5px] uppercase tracking-wider text-slate-500">
-              <th class="text-left py-2 px-2.5 font-extrabold">Periode</th>
-              <th class="text-right py-2 px-2.5 font-extrabold">Inflasi YoY</th>
-              <th class="text-right py-2 px-2.5 font-extrabold">Ubah</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-slate-100">
-            ${rowsDesc.map((r, idx) => {
-              const d = Number(r.delta || 0);
-              const dCls = Math.abs(d) < 0.001
-                ? "text-slate-400"
-                : (d > 0 ? "text-rose-600 font-bold" : "text-emerald-700 font-bold");
-              const dTxt = Math.abs(d) < 0.001 ? "Tetap" : fmtMoneterPct(d, true);
-              return `
-                <tr class="${idx === 0 ? "bg-sky-50/60" : "hover:bg-slate-50"}">
-                  <td class="py-1.5 px-2.5 text-slate-700 font-semibold whitespace-nowrap">${r.label}</td>
-                  <td class="py-1.5 px-2.5 text-right font-extrabold text-slate-900 whitespace-nowrap">${fmtMoneterPct(r.yoy)}</td>
-                  <td class="py-1.5 px-2.5 text-right whitespace-nowrap ${dCls}">${dTxt}</td>
-                </tr>
-              `;
-            }).join("")}
-          </tbody>
-        </table>
-      `;
     }
 
     function filterJisdorSeries(allSeries, rng) {
@@ -13072,9 +13058,8 @@ if (typeof document !== "undefined") {
 
     function renderMoneterJisdorSection() {
       const chartBox = document.getElementById("moneterJisdorChart");
-      const tableBox = document.getElementById("moneterJisdorTable");
       const statsBox = document.getElementById("moneterJisdorStats");
-      if (!chartBox || !tableBox || !BI_MONETER_DATA || !BI_MONETER_DATA.jisdor) return;
+      if (!chartBox || !BI_MONETER_DATA || !BI_MONETER_DATA.jisdor) return;
 
       const allSeries = BI_MONETER_DATA.jisdor.series || [];
       const data = filterJisdorSeries(allSeries, moneterJisdorRange);
@@ -13082,7 +13067,6 @@ if (typeof document !== "undefined") {
 
       if (!data.length) {
         chartBox.innerHTML = `<div class="py-12 text-center text-xs text-slate-400">Data JISDOR belum tersedia.</div>`;
-        tableBox.innerHTML = "";
         return;
       }
 
@@ -13101,28 +13085,34 @@ if (typeof document !== "undefined") {
       const rangeDiff = lastRow.rate - firstRow.rate;
       const rangePct = firstRow.rate > 0 ? (rangeDiff / firstRow.rate) * 100 : 0;
 
+      const elStartLbl = document.getElementById("moneterJisdorStartLbl");
+      const elStartVal = document.getElementById("moneterJisdorStartVal");
+      const elRangePct = document.getElementById("moneterJisdorRangePct");
+      const elVal = document.getElementById("moneterKpiJisdorVal");
+      if (elStartLbl) elStartLbl.textContent = `Mulai (${firstRow.short_label}):`;
+      if (elStartVal) elStartVal.textContent = fmtMoneterRp(firstRow.rate, 0);
+      if (elRangePct) {
+        elRangePct.className = `tabular-nums ${rangePct > 0 ? "text-red-600 font-black" : (rangePct < 0 ? "text-emerald-600 font-black" : "text-slate-600 font-bold")}`;
+        elRangePct.textContent = fmtMoneterPct(rangePct, true);
+      }
+      if (elVal) {
+        elVal.className = `text-3xl sm:text-4xl font-black tracking-tight tabular-nums ${rangePct > 0 ? "text-red-600" : (rangePct < 0 ? "text-emerald-700" : "text-slate-900")}`;
+      }
+      setMoneterArrowPill(document.getElementById("moneterJisdorArrowPill"), rangePct);
+
       if (statsBox) {
-        const diffCls = rangeDiff > 0 ? "text-rose-700" : (rangeDiff < 0 ? "text-emerald-700" : "text-slate-700");
         statsBox.innerHTML = `
-          <div class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200/80">
-            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Tertinggi</div>
-            <div class="text-xs sm:text-sm font-extrabold text-slate-900">${fmtMoneterRp(maxV, 0)}</div>
-            <div class="text-[10px] text-slate-500">${data[maxIdx].short_label}</div>
+          <div class="px-2 py-1.5 rounded-xl bg-slate-50 border border-slate-200/80 text-center">
+            <div class="text-[9.5px] font-bold uppercase tracking-wider text-slate-400">Tertinggi</div>
+            <div class="text-[11px] font-extrabold text-slate-900 tabular-nums">${Math.round(maxV).toLocaleString("id-ID")}</div>
           </div>
-          <div class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200/80">
-            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Terendah</div>
-            <div class="text-xs sm:text-sm font-extrabold text-slate-900">${fmtMoneterRp(minV, 0)}</div>
-            <div class="text-[10px] text-slate-500">${data[minIdx].short_label}</div>
+          <div class="px-2 py-1.5 rounded-xl bg-slate-50 border border-slate-200/80 text-center">
+            <div class="text-[9.5px] font-bold uppercase tracking-wider text-slate-400">Terendah</div>
+            <div class="text-[11px] font-extrabold text-slate-900 tabular-nums">${Math.round(minV).toLocaleString("id-ID")}</div>
           </div>
-          <div class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200/80">
-            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Rata-rata (${data.length} hr)</div>
-            <div class="text-xs sm:text-sm font-extrabold text-slate-900">${fmtMoneterRp(avgV, 0)}</div>
-            <div class="text-[10px] text-slate-500">${firstRow.short_label} – ${lastRow.short_label}</div>
-          </div>
-          <div class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200/80">
-            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Perubahan Rentang</div>
-            <div class="text-xs sm:text-sm font-extrabold ${diffCls}">${fmtMoneterRp(rangeDiff, 0, true)}</div>
-            <div class="text-[10px] font-bold ${diffCls}">${fmtMoneterPct(rangePct, true)}</div>
+          <div class="px-2 py-1.5 rounded-xl bg-slate-50 border border-slate-200/80 text-center">
+            <div class="text-[9.5px] font-bold uppercase tracking-wider text-slate-400">Rata-rata</div>
+            <div class="text-[11px] font-extrabold text-slate-900 tabular-nums">${Math.round(avgV).toLocaleString("id-ID")}</div>
           </div>
         `;
       }
@@ -13208,36 +13198,6 @@ if (typeof document !== "undefined") {
           <circle id="jisdorHoverDot" cx="0" cy="0" r="4.8" fill="#0093dd" stroke="#ffffff" stroke-width="2" style="opacity:0;pointer-events:none" />
           ${xAxisSvg}
         </svg>
-      `;
-
-      // Table (newest first; show up to 120 most recent rows of the active filter to keep DOM crisp)
-      const rowsDesc = [...data].reverse().slice(0, 120);
-      tableBox.innerHTML = `
-        <table class="w-full text-xs border-collapse">
-          <thead class="sticky top-0 bg-slate-50 border-b border-slate-200 z-10">
-            <tr class="text-[10.5px] uppercase tracking-wider text-slate-500">
-              <th class="text-left py-2 px-2.5 font-extrabold">Tanggal</th>
-              <th class="text-right py-2 px-2.5 font-extrabold">Kurs (Rp)</th>
-              <th class="text-right py-2 px-2.5 font-extrabold">Harian</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-slate-100">
-            ${rowsDesc.map((r, idx) => {
-              const d = Number(r.delta || 0);
-              const dCls = Math.abs(d) < 0.01
-                ? "text-slate-400"
-                : (d > 0 ? "text-rose-600 font-bold" : "text-emerald-700 font-bold");
-              const dTxt = Math.abs(d) < 0.01 ? "0" : fmtMoneterRp(d, 0, true);
-              return `
-                <tr class="${idx === 0 ? "bg-sky-50/60" : "hover:bg-slate-50"}">
-                  <td class="py-1.5 px-2.5 text-slate-700 font-semibold whitespace-nowrap">${r.short_label}</td>
-                  <td class="py-1.5 px-2.5 text-right font-extrabold text-slate-900 whitespace-nowrap">${fmtMoneterIdNum(r.rate, 2)}</td>
-                  <td class="py-1.5 px-2.5 text-right whitespace-nowrap ${dCls}">${dTxt}</td>
-                </tr>
-              `;
-            }).join("")}
-          </tbody>
-        </table>
       `;
     }
 
@@ -13724,58 +13684,154 @@ if (typeof document !== "undefined") {
       `;
     }
 
-    function renderPdrbOfficialTable() {
-      const container = document.getElementById("pdrbTableContainer");
-      const selYr = document.getElementById("pdrbTableYear");
-      const selReg = document.getElementById("pdrbFilterRegion");
-      if (!container || !BPS_PDRB_DATA || !Array.isArray(BPS_PDRB_DATA.regions)) return;
+    function renderPdrbMiniSparklineSvg(points, isUp, uid) {
+      if (!points || points.length === 0) {
+        return `<div class="h-24 flex items-center justify-center text-[11px] text-slate-400">Data belum tersedia</div>`;
+      }
+      const W = 290, H = 112;
+      const padL = 10, padR = 12, padT = 18, padB = 24;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const vals = points.map(p => Number(p.val));
+      let minV = Math.min(...vals);
+      let maxV = Math.max(...vals);
+      if (Math.abs(maxV - minV) < 0.4) {
+        minV -= 0.5;
+        maxV += 0.5;
+      } else {
+        const span = maxV - minV;
+        minV -= span * 0.2;
+        maxV += span * 0.2;
+      }
+      const xOf = (i) => padL + (points.length === 1 ? plotW / 2 : (i / (points.length - 1)) * plotW);
+      const yOf = (v) => padT + ((maxV - v) / (maxV - minV)) * plotH;
 
-      const yr = selYr && selYr.value ? selYr.value : "2026";
-      const selectedCode = selReg ? Number(selReg.value) : 7471;
+      const strokeCol = isUp === null ? "#64748b" : (isUp ? "#059669" : "#ef4444");
+      const gradId = `pdrbCardGrad_${uid}`;
 
-      const fmtCell = (v) => {
-        if (v === null || v === undefined) return `<span class="text-slate-300">-</span>`;
-        const cls = v < 0 ? "text-rose-700 font-extrabold" : "text-slate-800 font-bold";
-        return `<span class="${cls} tabular-nums">${v.toFixed(2).replace(".", ",")}</span>`;
-      };
+      const midY = padT + plotH / 2;
+      const gridSvg = `
+        <line x1="${padL}" y1="${padT}" x2="${W - padR}" y2="${padT}" stroke="#e2e8f0" stroke-width="0.9" />
+        <line x1="${padL}" y1="${midY.toFixed(1)}" x2="${W - padR}" y2="${midY.toFixed(1)}" stroke="#e2e8f0" stroke-width="0.9" />
+        <line x1="${padL}" y1="${(padT + plotH).toFixed(1)}" x2="${W - padR}" y2="${(padT + plotH).toFixed(1)}" stroke="#e2e8f0" stroke-width="0.9" />
+      `;
 
-      const bodyRows = getOrderedPdrbRegions().map((r, idx) => {
-        const q1 = r.quarterly ? r.quarterly[`${yr}-Q1`] : null;
-        const q2 = r.quarterly ? r.quarterly[`${yr}-Q2`] : null;
-        const q3 = r.quarterly ? r.quarterly[`${yr}-Q3`] : null;
-        const q4 = r.quarterly ? r.quarterly[`${yr}-Q4`] : null;
-        const ann = r.annual ? r.annual[yr] : null;
+      const coords = points.map((p, i) => [xOf(i), yOf(p.val)]);
+      const lineD = coords.map((c, i) => `${i === 0 ? "M" : "L"} ${c[0].toFixed(1)} ${c[1].toFixed(1)}`).join(" ");
+      const areaD = coords.length > 1
+        ? `${lineD} L ${coords[coords.length - 1][0].toFixed(1)} ${(padT + plotH).toFixed(1)} L ${coords[0][0].toFixed(1)} ${(padT + plotH).toFixed(1)} Z`
+        : "";
+
+      const dotsSvg = coords.map((c, i) => {
+        const p = points[i];
+        const isLast = i === coords.length - 1;
         return `
-          <tr onclick="selectPdrbRegionFromList('${r.code}')" class="hover:bg-slate-50 transition cursor-pointer">
-            <td class="py-2.5 px-3 text-center text-slate-400 font-mono font-bold text-xs">${idx + 1}</td>
-            <td class="py-2.5 px-3 font-bold text-slate-800 text-xs whitespace-nowrap">${escapeBeritaHtml(r.nama)}</td>
-            <td class="py-2.5 px-3 text-right text-xs">${fmtCell(q1)}</td>
-            <td class="py-2.5 px-3 text-right text-xs">${fmtCell(q2)}</td>
-            <td class="py-2.5 px-3 text-right text-xs">${fmtCell(q3)}</td>
-            <td class="py-2.5 px-3 text-right text-xs">${fmtCell(q4)}</td>
-            <td class="py-2.5 px-3 text-right text-xs bg-slate-50/70">${fmtCell(ann)}</td>
-          </tr>
+          <g>
+            <title>${escapeBeritaHtml(p.fullLabel)}: ${formatPdrbPct(p.val, true)}</title>
+            <circle cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" r="${isLast ? 4.2 : 3.2}" fill="#ffffff" stroke="${strokeCol}" stroke-width="2.2" />
+            <text x="${c[0].toFixed(1)}" y="${H - 6}" text-anchor="${i === 0 ? "start" : (isLast ? "end" : "middle")}" font-size="9" font-weight="600" fill="#64748b">${escapeBeritaHtml(p.label)}</text>
+          </g>
         `;
       }).join("");
 
-      container.innerHTML = `
-        <table class="w-full text-left border-collapse text-xs">
-          <thead>
-            <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
-              <th class="py-2.5 px-3 text-center w-10">No</th>
-              <th class="py-2.5 px-3 text-left">Kabupaten / Kota</th>
-              <th class="py-2.5 px-3 text-right">Triwulan I</th>
-              <th class="py-2.5 px-3 text-right">Triwulan II</th>
-              <th class="py-2.5 px-3 text-right">Triwulan III</th>
-              <th class="py-2.5 px-3 text-right">Triwulan IV</th>
-              <th class="py-2.5 px-3 text-right bg-slate-100/80">Tahunan</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-slate-100">
-            ${bodyRows}
-          </tbody>
-        </table>
+      return `
+        <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto overflow-visible select-none" role="img" aria-label="Sparkline Pertumbuhan PDRB">
+          <defs>
+            <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${strokeCol}" stop-opacity="0.22" />
+              <stop offset="100%" stop-color="${strokeCol}" stop-opacity="0.01" />
+            </linearGradient>
+          </defs>
+          ${gridSvg}
+          ${areaD ? `<path d="${areaD}" fill="url(#${gradId})" />` : ""}
+          ${coords.length > 1 ? `<path d="${lineD}" fill="none" stroke="${strokeCol}" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" />` : ""}
+          ${dotsSvg}
+        </svg>
       `;
+    }
+
+    function renderPdrbOfficialTable() {
+      const container = document.getElementById("pdrbTableContainer");
+      const selYr = document.getElementById("pdrbTableYear");
+      if (!container || !BPS_PDRB_DATA || !Array.isArray(BPS_PDRB_DATA.regions)) return;
+
+      const yr = selYr && selYr.value ? selYr.value : "2026";
+      const qMeta = [
+        { q: "Q1", short: "TW I", full: `Triwulan I ${yr}` },
+        { q: "Q2", short: "TW II", full: `Triwulan II ${yr}` },
+        { q: "Q3", short: "TW III", full: `Triwulan III ${yr}` },
+        { q: "Q4", short: "TW IV", full: `Triwulan IV ${yr}` },
+      ];
+
+      container.innerHTML = getOrderedPdrbRegions().map((r) => {
+        const pts = [];
+        qMeta.forEach(m => {
+          const v = r.quarterly ? r.quarterly[`${yr}-${m.q}`] : null;
+          if (v !== null && v !== undefined) {
+            pts.push({ label: m.short, fullLabel: m.full, val: Number(v) });
+          }
+        });
+
+        const firstPt = pts.length > 0 ? pts[0] : null;
+        const lastPt = pts.length > 0 ? pts[pts.length - 1] : null;
+        const ann = r.annual ? r.annual[yr] : null;
+        const delta = (firstPt && lastPt) ? Number((lastPt.val - firstPt.val).toFixed(2)) : null;
+        const isUp = delta === null ? null : (delta > 0 ? true : (delta < 0 ? false : null));
+
+        const isCity = String(r.nama || "").startsWith("Kota ");
+        const icon = isCity ? "🏙️" : "📍";
+        const arrowHtml = isUp === true
+          ? `<span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-emerald-100 text-emerald-700 text-sm font-bold shrink-0">↗</span>`
+          : (isUp === false
+            ? `<span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-rose-100 text-rose-700 text-sm font-bold shrink-0">↘</span>`
+            : `<span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-500 text-sm font-bold shrink-0">▬</span>`);
+
+        const valCls = !lastPt
+          ? "text-slate-400"
+          : (lastPt.val < 0 ? "text-rose-600" : (isUp === true ? "text-emerald-700" : (isUp === false ? "text-rose-600" : "text-slate-900")));
+        const deltaCls = delta === null ? "text-slate-500" : (delta > 0 ? "text-emerald-600" : (delta < 0 ? "text-rose-600" : "text-slate-600"));
+        const headerLbl = lastPt ? `RILIS ${lastPt.fullLabel.toUpperCase()}` : `PDRB TAHUN ${yr}`;
+
+        const secondRowLabel = (ann !== null && ann !== undefined) ? `Tahunan ${yr}:` : "Perubahan:";
+        const secondRowVal = (ann !== null && ann !== undefined)
+          ? `<span class="font-black text-slate-900 tabular-nums">${formatPdrbPct(ann, true)}</span>`
+          : `<span class="font-black ${deltaCls} tabular-nums">${delta !== null ? formatPdrbPct(delta, true) : "-"}</span>`;
+
+        return `
+          <div onclick="selectPdrbRegionFromList('${r.code}')" class="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-sm card-top-blue transition hover:shadow-md cursor-pointer flex flex-col justify-between">
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-2xl bg-slate-100 flex items-center justify-center text-xl shadow-2xs shrink-0">${icon}</div>
+                <h4 class="font-bold text-slate-900 text-base leading-tight truncate">${escapeBeritaHtml(r.nama)}</h4>
+              </div>
+              ${arrowHtml}
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center mt-1">
+              <div class="sm:col-span-5 space-y-1.5 min-w-0">
+                <div>
+                  <div class="text-[10px] font-black text-slate-500 uppercase tracking-wider">${headerLbl}</div>
+                  <div class="text-xl sm:text-2xl font-black ${valCls} tracking-tight mt-0.5 tabular-nums">
+                    ${lastPt ? formatPdrbPct(lastPt.val, true) : "-"}
+                  </div>
+                </div>
+                <div class="space-y-1 pt-1.5 border-t border-slate-100 text-xs">
+                  <div class="flex items-center justify-between text-slate-500">
+                    <span class="truncate mr-1">${firstPt ? `Mulai (${firstPt.label}):` : "Mulai:"}</span>
+                    <span class="font-bold text-slate-700 shrink-0 tabular-nums">${firstPt ? formatPdrbPct(firstPt.val, true) : "-"}</span>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span class="text-slate-500">${secondRowLabel}</span>
+                    ${secondRowVal}
+                  </div>
+                </div>
+              </div>
+              <div class="sm:col-span-7 min-w-0">
+                ${renderPdrbMiniSparklineSvg(pts, isUp, `${r.code}_${yr}`)}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
     }
 
     function renderPertumbuhanEkonomiModule() {
