@@ -14012,21 +14012,22 @@ if (typeof document !== "undefined") {
         const periode = meta.periode_lengkap || meta.periode_terkini || "";
         const umum = DISAGREGASI_DATA.kartu_ringkasan.find(k => k.key === "umum");
         const ci = DISAGREGASI_DATA.kartu_ringkasan.find(k => k.key === "ci");
+        const ap = DISAGREGASI_DATA.kartu_ringkasan.find(k => k.key === "ap");
         const vf = DISAGREGASI_DATA.kartu_ringkasan.find(k => k.key === "vf");
         const fmtPct = (v) => (v !== null && v !== undefined) ? `${v > 0 ? "+" : ""}${Number(v).toFixed(2).replace(".", ",")}%` : "-";
         if (umum) {
           addItem(
-            "INFLASI",
+            "INFLASI SULTRA",
             "bg-indigo-50 text-indigo-700 border border-indigo-200/80",
-            `Sultra (${escapeBeritaHtml(periode)}): <strong class="text-slate-900">YoY ${fmtPct(umum.yoy_terkini)}</strong> &middot; MtM <strong class="text-slate-900">${fmtPct(umum.mtm_terkini)}</strong>`,
+            `(${escapeBeritaHtml(periode)}): <strong class="text-slate-900">YoY ${fmtPct(umum.yoy_terkini)}</strong> &middot; MtM <strong class="text-slate-900">${fmtPct(umum.mtm_terkini)}</strong>`,
             "inflasi"
           );
         }
-        if (ci && vf) {
+        if (ci && ap && vf) {
           addItem(
-            "INFLASI",
+            "INFLASI SULTRA",
             "bg-indigo-50 text-indigo-700 border border-indigo-200/80",
-            `Inti (CI) <strong class="text-slate-900">${fmtPct(ci.yoy_terkini)}</strong> &middot; Gejolak Pangan (VF) <strong class="text-rose-700">${fmtPct(vf.yoy_terkini)}</strong>`,
+            `Inti (CI) <strong class="text-slate-900">${fmtPct(ci.yoy_terkini)}</strong> &middot; Administered Prices (AP) <strong class="text-amber-700">${fmtPct(ap.yoy_terkini)}</strong> &middot; Gejolak Pangan (VF) <strong class="text-rose-700">${fmtPct(vf.yoy_terkini)}</strong>`,
             "inflasi"
           );
         }
