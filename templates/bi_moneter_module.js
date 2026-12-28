@@ -458,7 +458,7 @@
       const minMs = dataMs[0];
       const maxMs = dataMs[dataMs.length - 1];
       const spanMs = Math.max(1, maxMs - minMs);
-      const W = 580, H = 185, padLeft = 52, padRight = 24, padTop = 26, padBottom = 28;
+      const W = 860, H = 220, padLeft = 24, padRight = 24, padTop = 26, padBottom = 28;
       const plotW = W - padLeft - padRight;
       const relX = ((evt.clientX - rect.left) / rect.width) * W;
       const clamped = Math.max(padLeft, Math.min(W - padRight, relX));
@@ -553,8 +553,8 @@
         statsBox.innerHTML = `Tertinggi ${Math.round(maxV).toLocaleString("id-ID")} | Terendah ${Math.round(minV).toLocaleString("id-ID")}`;
       }
 
-      const W = 580, H = 185;
-      const pad = { top: 26, right: 24, bottom: 28, left: 52 };
+      const W = 860, H = 220;
+      const pad = { top: 26, right: 24, bottom: 28, left: 24 };
       const plotW = W - pad.left - pad.right;
       const plotH = H - pad.top - pad.bottom;
 
@@ -570,15 +570,11 @@
       const xOf = (i) => xOfMs(dataMs[i]);
       const yOf = (v) => pad.top + ((yMax - v) / (yMax - yMin)) * plotH;
 
-      // 3 crisp Y-axis ticks (exact same minimal aesthetic as reference capture: max / mid / min)
+      // 3 crisp horizontal grid lines (no Y-axis Rupiah numbers)
       let gridSvg = "";
       [0, 0.5, 1].forEach(frac => {
-        const gv = yMax - frac * (yMax - yMin);
         const gy = pad.top + frac * plotH;
-        gridSvg += `
-          <line x1="${pad.left}" y1="${gy.toFixed(1)}" x2="${W - pad.right}" y2="${gy.toFixed(1)}" stroke="#e2e8f0" stroke-width="0.9" />
-          <text x="${pad.left - 8}" y="${(gy + 3.5).toFixed(1)}" text-anchor="end" fill="#94a3b8" font-size="9.5" font-weight="600">${Math.round(gv).toLocaleString("id-ID")}</text>
-        `;
+        gridSvg += `<line x1="${pad.left}" y1="${gy.toFixed(1)}" x2="${W - pad.right}" y2="${gy.toFixed(1)}" stroke="#e2e8f0" stroke-width="0.9" />`;
       });
 
       const lineD = data.map((d, i) => `${i === 0 ? "M" : "L"} ${xOf(i).toFixed(1)} ${yOf(d.rate).toFixed(1)}`).join(" ");
@@ -606,7 +602,7 @@
 
       chartBox.innerHTML = `
         <div class="relative">
-          <div id="jisdorHoverTip" class="pointer-events-none absolute top-0 left-14 px-2 py-0.5 rounded-md bg-slate-900/90 text-white text-[10px] font-bold transition-opacity duration-75" style="opacity:0"></div>
+          <div id="jisdorHoverTip" class="pointer-events-none absolute top-0 left-6 px-2 py-0.5 rounded-md bg-slate-900/90 text-white text-[10px] font-bold transition-opacity duration-75" style="opacity:0"></div>
           <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto overflow-visible cursor-crosshair select-none" role="img" aria-label="Grafik Kurs JISDOR USD/IDR" onmousemove="handleJisdorSvgHover(event)" onmouseleave="clearJisdorSvgHover()">
             <defs>
               <linearGradient id="monJisdorGrad" x1="0" y1="0" x2="0" y2="1">
