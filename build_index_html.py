@@ -3348,7 +3348,7 @@ html_content = f"""<!DOCTYPE html>
                 <!-- KPI 1: Pertumbuhan Ekonomi Kab/Kota yang Disorot -->
                 <div class="bg-white border border-slate-200/90 rounded-2xl p-3.5 sm:p-4 shadow-2xs flex flex-col justify-center gap-1.5">
                   <div class="flex items-center justify-between gap-2">
-                    <span id="pdrbKpiLatestLabel" class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 leading-tight">Pertumbuhan Ekonomi • Kota Kendari</span>
+                    <span id="pdrbKpiLatestLabel" class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 leading-tight">Kota Kendari</span>
                     <span class="w-7 h-7 rounded-lg bg-blue-50 text-[#012b6a] flex items-center justify-center text-xs font-black shrink-0">📈</span>
                   </div>
                   <div>
@@ -3363,7 +3363,7 @@ html_content = f"""<!DOCTYPE html>
                 <!-- KPI 2: Pertumbuhan Ekonomi Provinsi Sulawesi Tenggara -->
                 <div class="bg-white border border-slate-200/90 rounded-2xl p-3.5 sm:p-4 shadow-2xs flex flex-col justify-center gap-1.5">
                   <div class="flex items-center justify-between gap-2">
-                    <span id="pdrbKpiSultraLabel" class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 leading-tight">Pertumbuhan Ekonomi • Provinsi Sulawesi Tenggara</span>
+                    <span id="pdrbKpiSultraLabel" class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 leading-tight">Provinsi Sulawesi Tenggara</span>
                     <span class="w-7 h-7 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center text-xs font-black shrink-0">🏛️</span>
                   </div>
                   <div>
@@ -11033,7 +11033,7 @@ html_content = f"""<!DOCTYPE html>
         }}
       }}
 
-      if (elLatestLabel) elLatestLabel.textContent = `Pertumbuhan Ekonomi • ${{regionObj.nama}}`;
+      if (elLatestLabel) elLatestLabel.textContent = `${{regionObj.nama}}`;
       if (elLatestVal) elLatestVal.textContent = formatPdrbPct(regCur, true);
       if (elLatestSub) elLatestSub.textContent = `${{regionObj.nama}} • ${{periodLbl}}`;
       applyDeltaBadge(elLatestDelta, regCur, regPrev);
