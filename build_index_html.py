@@ -11318,43 +11318,6 @@ html_content = f"""<!DOCTYPE html>
         }}
       }}
 
-      // 4. Ringkasan Harga Pangan Utama (PIHPS Pasar Tradisional Sultra)
-      if (typeof PIHPS_DATA !== "undefined" && PIHPS_DATA && Array.isArray(PIHPS_DATA.data)) {{
-        const latestBi = (PIHPS_DATA.metadata && PIHPS_DATA.metadata.tanggal_terkini_bi) || "";
-        const sultraTrad = PIHPS_DATA.data.filter(r => r.kategori_id === 1 && r.level === 1 && String(r.kota_id || "") === "");
-        const orderedNames = ["Beras", "Cabai Rawit", "Cabai Merah", "Bawang Merah", "Bawang Putih", "Daging Ayam", "Telur Ayam", "Minyak Goreng", "Gula Pasir", "Daging Sapi"];
-        const panganParts = [];
-        orderedNames.forEach(nm => {{
-          const rec = sultraTrad.find(r => r.komoditas === nm);
-          if (!rec || !rec.harga_harian_terkini) return;
-          let p = rec.harga_harian_terkini[latestBi];
-          if (p === null || p === undefined) {{
-            const vals = Object.values(rec.harga_harian_terkini).filter(v => v !== null && v !== undefined && v > 0);
-            p = vals.length ? vals[vals.length - 1] : null;
-          }}
-          if (p && p > 0) {{
-            panganParts.push(`${{escapeBeritaHtml(nm)}} <strong class="text-slate-900">Rp ${{Math.round(Number(p)).toLocaleString("id-ID")}}</strong>`);
-          }}
-        }});
-        if (panganParts.length > 0) {{
-          const dateTag = latestBi ? ` (${{escapeBeritaHtml(latestBi)}})` : "";
-          addItem(
-            "PANGAN",
-            "bg-sky-50 text-[#012b6a] border border-sky-200/90",
-            `PIHPS Sultra${{dateTag}}: ${{panganParts.slice(0, 5).join(" &middot; ")}}`,
-            "komoditas"
-          );
-          if (panganParts.length > 5) {{
-            addItem(
-              "PANGAN",
-              "bg-sky-50 text-[#012b6a] border border-sky-200/90",
-              `${{panganParts.slice(5).join(" &middot; ")}}`,
-              "komoditas"
-            );
-          }}
-        }}
-      }}
-
       if (items.length === 0) return;
       const chunkHtml = items.join("");
       track.innerHTML = `<div class="flex items-center shrink-0">${{chunkHtml}}</div><div class="flex items-center shrink-0" aria-hidden="true">${{chunkHtml}}</div>`;
