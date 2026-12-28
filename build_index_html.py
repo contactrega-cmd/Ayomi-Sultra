@@ -853,9 +853,6 @@ html_content = f"""<!DOCTYPE html>
       will-change: transform;
       animation: ayomiTickerScroll 65s linear infinite;
     }}
-    .ayomi-ticker-wrap:hover .ayomi-ticker-track {{
-      animation-play-state: paused;
-    }}
     @media (prefers-reduced-motion: reduce) {{
       .ayomi-ticker-track {{
         animation: none;
