@@ -108,7 +108,8 @@ if os.path.exists(BPS_PDRB_JSON_PATH):
     with open(BPS_PDRB_JSON_PATH, "r", encoding="utf-8") as f:
         bps_pdrb_data = json.load(f)
 bps_pdrb_str = json.dumps(bps_pdrb_data, ensure_ascii=False).replace("</", "<\\/")
-pdrb_last_update_id = bps_pdrb_data.get("metadata", {}).get("last_update_id", "-")
+pdrb_meta = bps_pdrb_data.get("metadata", {})
+pdrb_last_update_id = pdrb_meta.get("waktu_pembaruan_id") or pdrb_meta.get("last_update_id", "-")
 pdrb_latest_period_id = bps_pdrb_data.get("metadata", {}).get("periode_terkini_label", "-")
 pdrb_bps_url = bps_pdrb_data.get("metadata", {}).get("bps_url", "https://sultra.bps.go.id/id/statistics-table/2/NjI3IzI=/-seri-2010--laju-pertumbuhan--y-on-y--pdrb-menurut-kabupaten-kota--persen-.html")
 
@@ -142,7 +143,14 @@ if os.path.exists(BI_MONETER_JSON_PATH):
     with open(BI_MONETER_JSON_PATH, "r", encoding="utf-8") as f:
         bi_moneter_data = json.load(f)
 bi_moneter_str = json.dumps(bi_moneter_data, ensure_ascii=False, separators=(',', ':')).replace("</", "<\\/")
-bi_moneter_updated_at = bi_moneter_data.get("updated_at", "-")
+bi_moneter_updated_at = bi_moneter_data.get("updated_at_id") or bi_moneter_data.get("updated_at", "-")
+if bi_moneter_data.get("updated_at_iso"):
+    try:
+        _bm_dt = datetime.datetime.fromisoformat(bi_moneter_data["updated_at_iso"]).astimezone(datetime.timezone(datetime.timedelta(hours=8)))
+        _BM_MONTHS = ["", "Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"]
+        bi_moneter_updated_at = f"{_bm_dt.day} {_BM_MONTHS[_bm_dt.month]} {_bm_dt.year}, {_bm_dt.strftime('%H:%M')} WITA"
+    except Exception:
+        pass
 
 BI_MONETER_TAB_HTML_PATH = os.path.join(BASE_DIR, "templates", "bi_moneter_tab.html")
 bi_moneter_tab_html = ""
@@ -2292,7 +2300,7 @@ html_content = f"""<!DOCTYPE html>
                   </h3>
                 </div>
                 <div class="flex items-center gap-2 text-xs flex-wrap self-start sm:self-auto shrink-0 max-w-full">
-                  <div class="inline-flex flex-wrap items-center gap-x-1.5 gap-y-0.5 px-2.5 sm:px-3 py-1 rounded-xl bg-slate-100 border border-slate-200/90 text-slate-700 font-semibold shadow-xs text-[11px] sm:text-xs max-w-full" title="Waktu pembaruan dan scrapping data inflasi BPS Sultra ({bps_last_update_id})">
+                  <div class="inline-flex flex-wrap items-center gap-x-1.5 gap-y-0.5 px-3 py-1 rounded-full bg-slate-100 border border-slate-200/90 text-slate-700 font-semibold shadow-2xs text-[11px] sm:text-xs max-w-full" title="Waktu pembaruan dan scrapping data inflasi BPS Sultra ({bps_last_update_id})">
                     <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
                     <span class="text-slate-500 font-medium">Terakhir Diperbarui:</span>
                     <strong id="bpsTopUpdateTimestamp" class="text-slate-900 font-black">{bps_last_update_id}</strong>
@@ -2798,7 +2806,7 @@ html_content = f"""<!DOCTYPE html>
                   Sebaran Harga Komoditas Pangan Sulawesi Tenggara
                 </h3>
                 <div class="flex items-center gap-2 text-xs flex-wrap self-start sm:self-auto shrink-0 max-w-full">
-                  <div class="inline-flex flex-wrap items-center gap-x-1.5 gap-y-0.5 px-2.5 sm:px-3 py-1 rounded-xl bg-slate-100 border border-slate-200/90 text-slate-700 font-semibold shadow-xs text-[11px] sm:text-xs max-w-full" title="Waktu pembaruan dan sinkronisasi data harga pangan PIHPS Bank Indonesia & SP2KP Kemendag RI ({pihps_last_update_id})">
+                  <div class="inline-flex flex-wrap items-center gap-x-1.5 gap-y-0.5 px-3 py-1 rounded-full bg-slate-100 border border-slate-200/90 text-slate-700 font-semibold shadow-2xs text-[11px] sm:text-xs max-w-full" title="Waktu pembaruan dan sinkronisasi data harga pangan PIHPS Bank Indonesia & SP2KP Kemendag RI ({pihps_last_update_id})">
                     <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
                     <span class="text-slate-500 font-medium">Terakhir Diperbarui:</span>
                     <strong id="pihpsTopUpdateTimestamp" class="text-slate-900 font-black">{pihps_last_update_id}</strong>
@@ -3214,7 +3222,7 @@ html_content = f"""<!DOCTYPE html>
                 </h2>
               </div>
               <div class="flex items-center gap-2 flex-wrap self-start sm:self-auto shrink-0 max-w-full">
-                <div class="inline-flex flex-wrap items-center gap-x-1.5 gap-y-0.5 px-2.5 sm:px-3 py-1 rounded-xl bg-slate-100 border border-slate-200/90 text-slate-700 font-semibold shadow-xs text-[11px] sm:text-xs max-w-full" title="Berita diperbarui otomatis secara live dari RSS resmi (jeda maks. 5 menit; klik Muat Ulang untuk tarik langsung)">
+                <div class="inline-flex flex-wrap items-center gap-x-1.5 gap-y-0.5 px-3 py-1 rounded-full bg-slate-100 border border-slate-200/90 text-slate-700 font-semibold shadow-2xs text-[11px] sm:text-xs max-w-full" title="Berita diperbarui otomatis secara live dari RSS resmi (jeda maks. 5 menit; klik Muat Ulang untuk tarik langsung)">
                   <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
                   <span class="text-slate-500 font-medium">Terakhir Diperbarui:</span>
                   <strong id="beritaTopUpdateTimestamp" class="text-slate-900 font-black">{berita_last_update_id}</strong>
@@ -3266,9 +3274,9 @@ html_content = f"""<!DOCTYPE html>
                 </h2>
               </div>
               <div class="flex items-center gap-2 flex-wrap self-start sm:self-auto shrink-0 max-w-full">
-                <div class="inline-flex flex-wrap items-center gap-x-1.5 gap-y-0.5 px-2.5 sm:px-3 py-1 rounded-xl bg-slate-100 border border-slate-200/90 text-slate-700 font-semibold shadow-xs text-[11px] sm:text-xs max-w-full">
+                <div class="inline-flex flex-wrap items-center gap-x-1.5 gap-y-0.5 px-3 py-1 rounded-full bg-slate-100 border border-slate-200/90 text-slate-700 font-semibold shadow-2xs text-[11px] sm:text-xs max-w-full" title="Waktu pembaruan dan sinkronisasi data PDRB BPS Provinsi Sulawesi Tenggara ({pdrb_last_update_id})">
                   <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
-                  <span class="text-slate-500 font-medium">Rilis BPS Sultra:</span>
+                  <span class="text-slate-500 font-medium">Terakhir Diperbarui:</span>
                   <strong id="pdrbTopUpdateTimestamp" class="text-slate-900 font-black">{pdrb_last_update_id}</strong>
                 </div>
               </div>

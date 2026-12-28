@@ -529,8 +529,10 @@ def main() -> int:
         jisdor_res = fut_jisdor.result()
 
     now_wita = datetime.now(WITA)
+    updated_at_id = f"{now_wita.day} {BULAN_ID[now_wita.month]} {now_wita.year}, {now_wita.strftime('%H:%M')} WITA"
     payload = {
-        "updated_at": now_wita.strftime("%Y-%m-%d %H:%M WITA"),
+        "updated_at": updated_at_id,
+        "updated_at_id": updated_at_id,
         "updated_at_iso": now_wita.isoformat(),
         "source": "Bank Indonesia (www.bi.go.id)",
         "range_start": f"{args.min_year:04d}-01-01",
