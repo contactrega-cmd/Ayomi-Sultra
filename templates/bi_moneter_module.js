@@ -1,5 +1,6 @@
     // =========================================================================
     // MODUL SUB-MENU LAINNYA 3: PERKEMBANGAN INDIKATOR MONETER (BANK INDONESIA)
+    // Standardized to match the Harga Komoditas sparkline card layout
     // =========================================================================
     let moneterBiRateYear = "all";
     let moneterInflasiYear = "all";
@@ -28,6 +29,22 @@
       if (n < 0) return `-Rp ${absStr}`;
       if (showSign && n > 0) return `+Rp ${absStr}`;
       return `Rp ${absStr}`;
+    }
+
+    function moneterTrendPalette(diff) {
+      if (diff > 0.0001) {
+        return { stroke: "#ef4444", textCls: "text-red-600", pillCls: "bg-red-100 text-red-700", arrow: "↗" };
+      }
+      if (diff < -0.0001) {
+        return { stroke: "#059669", textCls: "text-emerald-600", pillCls: "bg-emerald-100 text-emerald-700", arrow: "↘" };
+      }
+      return { stroke: "#64748b", textCls: "text-slate-900", pillCls: "bg-slate-100 text-slate-500", arrow: "▬" };
+    }
+
+    function applyMoneterArrowPill(el, pal) {
+      if (!el) return;
+      el.className = `inline-flex items-center justify-center w-8 h-8 rounded-full ${pal.pillCls} text-sm font-bold shrink-0`;
+      el.textContent = pal.arrow;
     }
 
     function updateMoneterFilterButtons(prefix, activeVal) {
@@ -63,101 +80,85 @@
       renderMoneterJisdorSection();
     }
 
-    function setMoneterArrowPill(el, delta) {
-      if (!el) return;
-      if (delta > 0.0001) {
-        el.className = "inline-flex items-center justify-center w-8 h-8 rounded-full bg-red-100 text-red-700 text-sm font-bold shrink-0";
-        el.textContent = "↗";
-      } else if (delta < -0.0001) {
-        el.className = "inline-flex items-center justify-center w-8 h-8 rounded-full bg-emerald-100 text-emerald-700 text-sm font-bold shrink-0";
-        el.textContent = "↘";
-      } else {
-        el.className = "inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-500 text-sm font-bold shrink-0";
-        el.textContent = "▬";
+    // Helper: pick evenly spaced X-axis tick indices guaranteeing zero overlap
+    function pickNonOverlappingIndices(count, maxTicks) {
+      if (count <= 0) return [];
+      if (count <= maxTicks) return Array.from({ length: count }, (_, i) => i);
+      const idxs = [];
+      for (let t = 0; t < maxTicks; t++) {
+        idxs.push(Math.round((t / (maxTicks - 1)) * (count - 1)));
       }
+      return [...new Set(idxs)];
     }
 
     function renderMoneterKpiCards() {
       if (typeof BI_MONETER_DATA === "undefined" || !BI_MONETER_DATA) return;
 
-      // 1. BI-Rate KPI & Card Left Column
+      // 1. BI-Rate
       const brSeries = (BI_MONETER_DATA.bi_rate && BI_MONETER_DATA.bi_rate.series) || [];
       const brFirst = brSeries.length ? brSeries[0] : null;
       const brLatest = BI_MONETER_DATA.bi_rate && BI_MONETER_DATA.bi_rate.latest;
       if (brLatest) {
+        const rDiff = brFirst ? Number((brLatest.rate - brFirst.rate).toFixed(2)) : 0;
+        const pal = moneterTrendPalette(rDiff);
         const elVal = document.getElementById("moneterKpiBiRateVal");
-        const elDelta = document.getElementById("moneterKpiBiRateDelta");
         const elDate = document.getElementById("moneterKpiBiRateDate");
         const elStartLbl = document.getElementById("moneterBiRateStartLbl");
         const elStartVal = document.getElementById("moneterBiRateStartVal");
         const elRange = document.getElementById("moneterBiRateRangeDiff");
-        const d = Number(brLatest.delta || 0);
-        const rDiff = brFirst ? Number((brLatest.rate - brFirst.rate).toFixed(2)) : 0;
-
+        const elDelta = document.getElementById("moneterKpiBiRateDelta");
         if (elVal) {
           elVal.textContent = fmtMoneterPct(brLatest.rate, false);
-          elVal.className = `text-3xl sm:text-4xl font-black tracking-tight tabular-nums ${rDiff > 0 ? "text-red-600" : (rDiff < 0 ? "text-emerald-700" : "text-slate-900")}`;
+          elVal.className = `text-2xl sm:text-3xl font-black tracking-tight tabular-nums ${pal.textCls}`;
         }
         if (elDate) elDate.textContent = `RDG ${(brLatest.label || brLatest.date).toUpperCase()}`;
         if (elStartLbl && brFirst) elStartLbl.textContent = `Mulai (${brFirst.short_label || brFirst.date}):`;
         if (elStartVal && brFirst) elStartVal.textContent = fmtMoneterPct(brFirst.rate, false);
-        if (elDelta) {
-          elDelta.className = `tabular-nums ${d > 0 ? "text-red-600 font-black" : (d < 0 ? "text-emerald-600 font-black" : "text-slate-600 font-bold")}`;
-          elDelta.textContent = Math.abs(d) < 0.001 ? "Tetap (0,00%)" : fmtMoneterPct(d, true);
-        }
         if (elRange) {
-          elRange.className = `tabular-nums ${rDiff > 0 ? "text-red-600 font-black" : (rDiff < 0 ? "text-emerald-600 font-black" : "text-slate-600 font-bold")}`;
+          elRange.className = `font-black tabular-nums ${pal.textCls}`;
           elRange.textContent = Math.abs(rDiff) < 0.001 ? "0,00%" : fmtMoneterPct(rDiff, true);
         }
-        setMoneterArrowPill(document.getElementById("moneterBiRateArrowPill"), rDiff);
+        if (elDelta) elDelta.textContent = fmtMoneterPct(brLatest.delta || 0, true);
+        applyMoneterArrowPill(document.getElementById("moneterBiRateArrowPill"), pal);
       }
 
-      // 2. Inflasi Nasional KPI & Card Left Column
+      // 2. Inflasi Nasional
       const infSeries = (BI_MONETER_DATA.inflasi_nasional && BI_MONETER_DATA.inflasi_nasional.series) || [];
       const infFirst = infSeries.length ? infSeries[0] : null;
       const infLatest = BI_MONETER_DATA.inflasi_nasional && BI_MONETER_DATA.inflasi_nasional.latest;
       if (infLatest) {
+        const rDiff = infFirst ? Number((infLatest.yoy - infFirst.yoy).toFixed(2)) : 0;
+        const pal = moneterTrendPalette(rDiff);
         const elVal = document.getElementById("moneterKpiInflasiVal");
-        const elDelta = document.getElementById("moneterKpiInflasiDelta");
         const elDate = document.getElementById("moneterKpiInflasiDate");
         const elStartLbl = document.getElementById("moneterInflasiStartLbl");
         const elStartVal = document.getElementById("moneterInflasiStartVal");
         const elRange = document.getElementById("moneterInflasiRangeDiff");
-        const d = Number(infLatest.delta || 0);
-        const rDiff = infFirst ? Number((infLatest.yoy - infFirst.yoy).toFixed(2)) : 0;
-
+        const elDelta = document.getElementById("moneterKpiInflasiDelta");
         if (elVal) {
           elVal.textContent = fmtMoneterPct(infLatest.yoy, false);
-          elVal.className = `text-3xl sm:text-4xl font-black tracking-tight tabular-nums ${rDiff > 0 ? "text-red-600" : (rDiff < 0 ? "text-emerald-700" : "text-slate-900")}`;
+          elVal.className = `text-2xl sm:text-3xl font-black tracking-tight tabular-nums ${pal.textCls}`;
         }
         if (elDate) elDate.textContent = `PERIODE ${(infLatest.label || infLatest.ym).toUpperCase()}`;
         if (elStartLbl && infFirst) elStartLbl.textContent = `Mulai (${infFirst.short_label || infFirst.ym}):`;
         if (elStartVal && infFirst) elStartVal.textContent = fmtMoneterPct(infFirst.yoy, false);
-        if (elDelta) {
-          elDelta.className = `tabular-nums ${d > 0 ? "text-red-600 font-black" : (d < 0 ? "text-emerald-600 font-black" : "text-slate-600 font-bold")}`;
-          elDelta.textContent = Math.abs(d) < 0.001 ? "Tetap (0,00%)" : fmtMoneterPct(d, true);
-        }
         if (elRange) {
-          elRange.className = `tabular-nums ${rDiff > 0 ? "text-red-600 font-black" : (rDiff < 0 ? "text-emerald-600 font-black" : "text-slate-600 font-bold")}`;
+          elRange.className = `font-black tabular-nums ${pal.textCls}`;
           elRange.textContent = Math.abs(rDiff) < 0.001 ? "0,00%" : fmtMoneterPct(rDiff, true);
         }
-        setMoneterArrowPill(document.getElementById("moneterInflasiArrowPill"), rDiff);
+        if (elDelta) elDelta.textContent = fmtMoneterPct(infLatest.delta || 0, true);
+        applyMoneterArrowPill(document.getElementById("moneterInflasiArrowPill"), pal);
       }
 
-      // 3. JISDOR KPI (latest readout; range comparison updated dynamically inside renderMoneterJisdorSection)
+      // 3. JISDOR (base latest info; range updated in renderMoneterJisdorSection)
       const jsLatest = BI_MONETER_DATA.jisdor && BI_MONETER_DATA.jisdor.latest;
       if (jsLatest) {
         const elVal = document.getElementById("moneterKpiJisdorVal");
-        const elDelta = document.getElementById("moneterKpiJisdorDelta");
         const elDate = document.getElementById("moneterKpiJisdorDate");
-        const d = Number(jsLatest.delta || 0);
-        const dp = Number(jsLatest.delta_pct || 0);
+        const elDelta = document.getElementById("moneterKpiJisdorDelta");
         if (elVal) elVal.textContent = fmtMoneterRp(jsLatest.rate, 0, false);
         if (elDate) elDate.textContent = `TANGGAL ${(jsLatest.label || jsLatest.date).toUpperCase()}`;
-        if (elDelta) {
-          elDelta.className = `tabular-nums ${d > 0 ? "text-red-600 font-black" : (d < 0 ? "text-emerald-600 font-black" : "text-slate-600 font-bold")}`;
-          elDelta.textContent = Math.abs(d) < 0.01 ? "Tetap (Rp 0)" : `${fmtMoneterRp(d, 0, true)} (${fmtMoneterPct(dp, true)})`;
-        }
+        if (elDelta) elDelta.textContent = fmtMoneterRp(jsLatest.delta || 0, 0, true);
       }
     }
 
@@ -171,37 +172,36 @@
         : allSeries.filter(r => String(r.year) === moneterBiRateYear);
 
       if (!data.length) {
-        chartBox.innerHTML = `<div class="py-12 text-center text-xs text-slate-400">Data BI-Rate belum tersedia untuk periode ini.</div>`;
+        chartBox.innerHTML = `<div class="py-10 text-center text-xs text-slate-400">Data BI-Rate belum tersedia.</div>`;
         return;
       }
 
-      const W = 720, H = 270;
-      const pad = { top: 28, right: 24, bottom: 40, left: 18 };
+      const rDiff = data.length >= 2 ? Number((data[data.length - 1].rate - data[0].rate).toFixed(2)) : 0;
+      const pal = moneterTrendPalette(rDiff);
+
+      const W = 580, H = 185;
+      const pad = { top: 26, right: 20, bottom: 28, left: 16 };
       const plotW = W - pad.left - pad.right;
       const plotH = H - pad.top - pad.bottom;
 
       const vals = data.map(d => Number(d.rate));
-      let minV = Math.floor((Math.min(...vals) - 0.5) * 2) / 2;
-      let maxV = Math.ceil((Math.max(...vals) + 0.5) * 2) / 2;
-      if (maxV - minV < 1) {
-        minV = Math.max(0, minV - 0.5);
-        maxV = maxV + 0.5;
+      let minV = Math.min(...vals) - 0.35;
+      let maxV = Math.max(...vals) + 0.35;
+      if (maxV - minV < 1.2) {
+        minV -= 0.4;
+        maxV += 0.4;
       }
       const xOf = (i) => pad.left + (data.length === 1 ? plotW / 2 : (i / (data.length - 1)) * plotW);
       const yOf = (v) => pad.top + ((maxV - v) / (maxV - minV)) * plotH;
 
-      // Grid lines
+      // 3 crisp horizontal grid lines (matches reference card)
       let gridSvg = "";
-      const steps = 4;
-      for (let s = 0; s <= steps; s++) {
-        const gv = minV + (s / steps) * (maxV - minV);
-        const gy = yOf(gv);
-        gridSvg += `
-          <line x1="${pad.left}" y1="${gy.toFixed(1)}" x2="${W - pad.right}" y2="${gy.toFixed(1)}" stroke="#e2e8f0" stroke-dasharray="3 3" stroke-width="1" />
-        `;
-      }
+      [0, 0.5, 1].forEach(frac => {
+        const gy = pad.top + frac * plotH;
+        gridSvg += `<line x1="${pad.left}" y1="${gy.toFixed(1)}" x2="${W - pad.right}" y2="${gy.toFixed(1)}" stroke="#e2e8f0" stroke-width="0.9" />`;
+      });
 
-      // Step path (BI-Rate changes in discrete RDG steps)
+      // Step path
       let lineD = "";
       let areaD = "";
       data.forEach((d, i) => {
@@ -216,54 +216,61 @@
           areaD += ` L ${x.toFixed(1)} ${prevY.toFixed(1)} L ${x.toFixed(1)} ${y.toFixed(1)}`;
         }
       });
-      const lastX = xOf(data.length - 1);
-      areaD += ` L ${lastX.toFixed(1)} ${(pad.top + plotH).toFixed(1)} Z`;
+      areaD += ` L ${xOf(data.length - 1).toFixed(1)} ${(pad.top + plotH).toFixed(1)} Z`;
 
-      // Points & smart labels (show on change, first, last, or all when <= 12)
-      let ptsSvg = "";
-      let lastLabelX = -999;
+      // Only draw hollow white-filled circle markers & non-overlapping labels on key points (first, rate changes, last)
+      const keyPoints = [];
       data.forEach((d, i) => {
-        const x = xOf(i);
-        const y = yOf(d.rate);
-        const changed = i === 0 || i === data.length - 1 || Math.abs(d.rate - data[i - 1].rate) >= 0.01;
-        const showLbl = data.length <= 12 || changed;
-        const canDrawLbl = showLbl && (x - lastLabelX >= 36 || i === data.length - 1);
+        const isFirst = i === 0;
         const isLast = i === data.length - 1;
-        const r = isLast ? 4.8 : (changed ? 3.6 : 2.3);
-        const fill = isLast ? "#0093dd" : "#012b6a";
-        ptsSvg += `
-          <g>
-            <title>${d.label}: ${fmtMoneterPct(d.rate)} (${d.delta === 0 ? "Tetap" : fmtMoneterPct(d.delta, true)})</title>
-            <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${fill}" stroke="#ffffff" stroke-width="1.5" />
-            ${canDrawLbl ? `<text x="${x.toFixed(1)}" y="${(y - 9).toFixed(1)}" text-anchor="${isLast ? "end" : (i === 0 ? "start" : "middle")}" fill="${isLast ? "#012b6a" : "#334155"}" font-size="${isLast ? "10.5" : "9.5"}" font-weight="${isLast ? "800" : "700"}">${fmtMoneterIdNum(d.rate, 2)}%</text>` : ""}
-          </g>
-        `;
-        if (canDrawLbl) lastLabelX = x;
-      });
-
-      // X-axis ticks
-      let xAxisSvg = "";
-      const tickStep = data.length <= 12 ? 2 : Math.max(1, Math.ceil(data.length / 8));
-      data.forEach((d, i) => {
-        if (i % tickStep === 0 || i === data.length - 1) {
-          const x = xOf(i);
-          const lbl = d.short_label ? d.short_label.replace(/^\d+\s+/, "") : d.date.slice(0, 7);
-          const anchor = i === 0 ? "start" : (i === data.length - 1 ? "end" : "middle");
-          xAxisSvg += `<text x="${x.toFixed(1)}" y="${H - 12}" text-anchor="${anchor}" fill="#64748b" font-size="9.5" font-weight="600">${lbl}</text>`;
+        const changed = !isFirst && Math.abs(d.rate - data[i - 1].rate) >= 0.01;
+        if (isFirst || isLast || changed) {
+          keyPoints.push({ d, i, x: xOf(i), y: yOf(d.rate), isFirst, isLast, prevRate: isFirst ? d.rate : data[i - 1].rate });
         }
       });
 
+      let ptsSvg = "";
+      let lastLblX = -999;
+      keyPoints.forEach((kp, kIdx) => {
+        const r = kp.isLast ? 4.8 : 3.6;
+        const nextKp = keyPoints[kIdx + 1];
+        const tooCloseToLast = !kp.isLast && nextKp && nextKp.isLast && (nextKp.x - kp.x < 46);
+        const canDrawLbl = (kp.isFirst || kp.isLast || ((kp.x - lastLblX >= 44) && !tooCloseToLast));
+        const wentDown = !kp.isFirst && kp.d.rate < kp.prevRate;
+        const lblY = wentDown ? Math.min(pad.top + plotH - 4, kp.y + 16) : Math.max(13, kp.y - 10);
+        const anchor = kp.isFirst ? "start" : (kp.isLast ? "end" : "middle");
+        ptsSvg += `
+          <g>
+            <title>${kp.d.label}: ${fmtMoneterPct(kp.d.rate)}</title>
+            <circle cx="${kp.x.toFixed(1)}" cy="${kp.y.toFixed(1)}" r="${r}" fill="#ffffff" stroke="${pal.stroke}" stroke-width="2.3" />
+            ${canDrawLbl ? `<text x="${kp.x.toFixed(1)}" y="${lblY.toFixed(1)}" text-anchor="${anchor}" fill="${kp.isLast ? "#0f172a" : "#475569"}" font-size="${kp.isLast ? "10.5" : "9.5"}" font-weight="${kp.isLast ? "800" : "700"}">${fmtMoneterIdNum(kp.d.rate, 2)}%</text>` : ""}
+          </g>
+        `;
+        if (canDrawLbl) lastLblX = kp.x;
+      });
+
+      // Strictly non-overlapping X-axis labels (5 evenly spaced ticks)
+      let xAxisSvg = "";
+      const xIdxs = pickNonOverlappingIndices(data.length, 5);
+      xIdxs.forEach((idx, pos) => {
+        const d = data[idx];
+        const x = xOf(idx);
+        const lbl = d.short_label ? d.short_label.replace(/^\d+\s+/, "") : d.date.slice(0, 7);
+        const anchor = pos === 0 ? "start" : (pos === xIdxs.length - 1 ? "end" : "middle");
+        xAxisSvg += `<text x="${x.toFixed(1)}" y="${H - 8}" text-anchor="${anchor}" fill="#64748b" font-size="9.5" font-weight="600">${lbl}</text>`;
+      });
+
       chartBox.innerHTML = `
-        <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto overflow-visible" role="img" aria-label="Grafik Perkembangan BI-Rate">
+        <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto overflow-visible select-none" role="img" aria-label="Grafik Perkembangan BI-Rate">
           <defs>
             <linearGradient id="monBiRateGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#012b6a" stop-opacity="0.18" />
-              <stop offset="100%" stop-color="#012b6a" stop-opacity="0.01" />
+              <stop offset="0%" stop-color="${pal.stroke}" stop-opacity="0.22" />
+              <stop offset="100%" stop-color="${pal.stroke}" stop-opacity="0.01" />
             </linearGradient>
           </defs>
           ${gridSvg}
           <path d="${areaD}" fill="url(#monBiRateGrad)" />
-          <path d="${lineD}" fill="none" stroke="#012b6a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+          <path d="${lineD}" fill="none" stroke="${pal.stroke}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
           ${ptsSvg}
           ${xAxisSvg}
         </svg>
@@ -280,110 +287,105 @@
         : allSeries.filter(r => String(r.year) === moneterInflasiYear);
 
       if (!data.length) {
-        chartBox.innerHTML = `<div class="py-12 text-center text-xs text-slate-400">Data Inflasi Nasional belum tersedia untuk periode ini.</div>`;
+        chartBox.innerHTML = `<div class="py-10 text-center text-xs text-slate-400">Data Inflasi Nasional belum tersedia.</div>`;
         return;
       }
+
+      const rDiff = data.length >= 2 ? Number((data[data.length - 1].yoy - data[0].yoy).toFixed(2)) : 0;
+      const pal = moneterTrendPalette(rDiff);
 
       const targetLow = Number(BI_MONETER_DATA.inflasi_nasional.target_low ?? 1.5);
       const targetHigh = Number(BI_MONETER_DATA.inflasi_nasional.target_high ?? 3.5);
 
-      const W = 720, H = 270;
-      const pad = { top: 28, right: 24, bottom: 40, left: 18 };
+      const W = 580, H = 185;
+      const pad = { top: 26, right: 20, bottom: 28, left: 16 };
       const plotW = W - pad.left - pad.right;
       const plotH = H - pad.top - pad.bottom;
 
       const vals = data.map(d => Number(d.yoy));
       const rawMin = Math.min(...vals, targetLow, 0);
       const rawMax = Math.max(...vals, targetHigh);
-      let minV = Math.floor((rawMin - 0.5) * 2) / 2;
-      let maxV = Math.ceil((rawMax + 0.5) * 2) / 2;
-      if (maxV - minV < 1.5) maxV = minV + 1.5;
+      const minV = rawMin - 0.5;
+      const maxV = rawMax + 0.6;
 
       const xOf = (i) => pad.left + (data.length === 1 ? plotW / 2 : (i / (data.length - 1)) * plotW);
       const yOf = (v) => pad.top + ((maxV - v) / (maxV - minV)) * plotH;
 
-      // Target corridor shading (1.5% - 3.5%)
+      // Subtle green BI target corridor (label placed cleanly in bottom-right corner below data line!)
       const yTgtHigh = yOf(targetHigh);
       const yTgtLow = yOf(targetLow);
       const targetBandSvg = `
-        <rect x="${pad.left}" y="${yTgtHigh.toFixed(1)}" width="${plotW}" height="${Math.max(0, yTgtLow - yTgtHigh).toFixed(1)}" fill="#10b981" fill-opacity="0.09" />
-        <line x1="${pad.left}" y1="${yTgtHigh.toFixed(1)}" x2="${W - pad.right}" y2="${yTgtHigh.toFixed(1)}" stroke="#059669" stroke-dasharray="4 3" stroke-width="1" stroke-opacity="0.55" />
-        <line x1="${pad.left}" y1="${yTgtLow.toFixed(1)}" x2="${W - pad.right}" y2="${yTgtLow.toFixed(1)}" stroke="#059669" stroke-dasharray="4 3" stroke-width="1" stroke-opacity="0.55" />
-        <text x="${W - pad.right - 4}" y="${(yTgtHigh + 12).toFixed(1)}" text-anchor="end" fill="#047857" font-size="9" font-weight="700">Sasaran BI 2,5 ± 1% (1,5%–3,5%)</text>
+        <rect x="${pad.left}" y="${yTgtHigh.toFixed(1)}" width="${plotW}" height="${Math.max(0, yTgtLow - yTgtHigh).toFixed(1)}" fill="#10b981" fill-opacity="0.08" />
+        <line x1="${pad.left}" y1="${yTgtHigh.toFixed(1)}" x2="${W - pad.right}" y2="${yTgtHigh.toFixed(1)}" stroke="#059669" stroke-dasharray="4 3" stroke-width="0.9" stroke-opacity="0.5" />
+        <line x1="${pad.left}" y1="${yTgtLow.toFixed(1)}" x2="${W - pad.right}" y2="${yTgtLow.toFixed(1)}" stroke="#059669" stroke-dasharray="4 3" stroke-width="0.9" stroke-opacity="0.5" />
+        <text x="${W - pad.right - 2}" y="${(yTgtLow + 12).toFixed(1)}" text-anchor="end" fill="#047857" font-size="8.5" font-weight="700">Sasaran BI 1,5%–3,5%</text>
       `;
 
-      // Grid lines
+      // 3 crisp horizontal grid lines
       let gridSvg = "";
-      const steps = 4;
-      for (let s = 0; s <= steps; s++) {
-        const gv = minV + (s / steps) * (maxV - minV);
-        const gy = yOf(gv);
-        gridSvg += `
-          <line x1="${pad.left}" y1="${gy.toFixed(1)}" x2="${W - pad.right}" y2="${gy.toFixed(1)}" stroke="#e2e8f0" stroke-dasharray="3 3" stroke-width="1" />
-        `;
-      }
+      [0, 0.5, 1].forEach(frac => {
+        const gy = pad.top + frac * plotH;
+        gridSvg += `<line x1="${pad.left}" y1="${gy.toFixed(1)}" x2="${W - pad.right}" y2="${gy.toFixed(1)}" stroke="#e2e8f0" stroke-width="0.9" />`;
+      });
 
       // Line + area path
       const coords = data.map((d, i) => [xOf(i), yOf(d.yoy)]);
       const lineD = coords.map((c, i) => `${i === 0 ? "M" : "L"} ${c[0].toFixed(1)} ${c[1].toFixed(1)}`).join(" ");
-      const baseZeroY = yOf(Math.max(minV, 0));
-      const areaD = `${lineD} L ${coords[coords.length - 1][0].toFixed(1)} ${baseZeroY.toFixed(1)} L ${coords[0][0].toFixed(1)} ${baseZeroY.toFixed(1)} Z`;
+      const baseBottomY = pad.top + plotH;
+      const areaD = `${lineD} L ${coords[coords.length - 1][0].toFixed(1)} ${baseBottomY.toFixed(1)} L ${coords[0][0].toFixed(1)} ${baseBottomY.toFixed(1)} Z`;
 
-      // Find global min/max indices so they always get labeled
+      // Find global min/max indices
       let minIdx = 0, maxIdx = 0;
       vals.forEach((v, i) => {
         if (v < vals[minIdx]) minIdx = i;
         if (v > vals[maxIdx]) maxIdx = i;
       });
 
+      // Only label first, min, max, last — guaranteed zero collisions & crystal clear!
+      const labelSet = new Set([0, minIdx, maxIdx, data.length - 1]);
       let ptsSvg = "";
-      let lastLblX = -999;
       data.forEach((d, i) => {
         const [x, y] = coords[i];
         const isLast = i === data.length - 1;
-        const isExtreme = i === minIdx || i === maxIdx;
-        const showAll = data.length <= 12;
-        const wantLbl = showAll || isLast || i === 0 || isExtreme || (i % 4 === 0);
-        const canDrawLbl = wantLbl && (x - lastLblX >= 34 || isLast || isExtreme);
-        const inTarget = d.yoy >= targetLow && d.yoy <= targetHigh;
-        const dotColor = isLast ? "#012b6a" : (inTarget ? "#0093dd" : "#d97706");
-        const r = isLast ? 4.8 : (isExtreme || showAll ? 3.5 : 2.5);
-        const lblY = (i === minIdx && !isLast) ? (y + 15) : (y - 9);
-        const anchor = isLast ? "end" : (i === 0 ? "start" : "middle");
-
-        ptsSvg += `
-          <g>
-            <title>${d.label}: ${fmtMoneterPct(d.yoy)} YoY (${fmtMoneterPct(d.delta, true)} vs bln lalu)</title>
-            <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${dotColor}" stroke="#ffffff" stroke-width="1.5" />
-            ${canDrawLbl ? `<text x="${x.toFixed(1)}" y="${lblY.toFixed(1)}" text-anchor="${anchor}" fill="${isLast ? "#012b6a" : "#334155"}" font-size="${isLast ? "10.5" : "9.5"}" font-weight="${isLast ? "800" : "700"}">${fmtMoneterIdNum(d.yoy, 2)}</text>` : ""}
-          </g>
-        `;
-        if (canDrawLbl) lastLblX = x;
-      });
-
-      // X-axis ticks
-      let xAxisSvg = "";
-      const tickStep = data.length <= 12 ? 1 : Math.max(1, Math.ceil(data.length / 8));
-      data.forEach((d, i) => {
-        if (i % tickStep === 0 || i === data.length - 1) {
-          const x = coords[i][0];
-          const anchor = i === 0 ? "start" : (i === data.length - 1 ? "end" : "middle");
-          xAxisSvg += `<text x="${x.toFixed(1)}" y="${H - 12}" text-anchor="${anchor}" fill="#64748b" font-size="9.5" font-weight="600">${d.short_label || d.ym}</text>`;
+        const isKey = labelSet.has(i);
+        const isMin = i === minIdx;
+        const lblY = (isMin && !isLast) ? Math.min(H - 22, y + 14) : Math.max(13, y - 10);
+        const anchor = i === 0 ? "start" : (isLast ? "end" : "middle");
+        if (isKey) {
+          ptsSvg += `
+            <g>
+              <title>${d.label}: ${fmtMoneterPct(d.yoy)} YoY</title>
+              <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${isLast ? 4.8 : 3.6}" fill="#ffffff" stroke="${pal.stroke}" stroke-width="2.3" />
+              <text x="${x.toFixed(1)}" y="${lblY.toFixed(1)}" text-anchor="${anchor}" fill="${isLast ? "#0f172a" : "#475569"}" font-size="${isLast ? "10.5" : "9.5"}" font-weight="${isLast ? "800" : "700"}">${fmtMoneterIdNum(d.yoy, 2)}%</text>
+            </g>
+          `;
+        } else {
+          ptsSvg += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.1" fill="#ffffff" stroke="${pal.stroke}" stroke-width="1.3"><title>${d.label}: ${fmtMoneterPct(d.yoy)} YoY</title></circle>`;
         }
       });
 
+      // Strictly non-overlapping X-axis labels (5 evenly spaced ticks)
+      let xAxisSvg = "";
+      const xIdxs = pickNonOverlappingIndices(data.length, 5);
+      xIdxs.forEach((idx, pos) => {
+        const d = data[idx];
+        const x = coords[idx][0];
+        const anchor = pos === 0 ? "start" : (pos === xIdxs.length - 1 ? "end" : "middle");
+        xAxisSvg += `<text x="${x.toFixed(1)}" y="${H - 8}" text-anchor="${anchor}" fill="#64748b" font-size="9.5" font-weight="600">${d.short_label || d.ym}</text>`;
+      });
+
       chartBox.innerHTML = `
-        <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto overflow-visible" role="img" aria-label="Grafik Inflasi Nasional YoY">
+        <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto overflow-visible select-none" role="img" aria-label="Grafik Inflasi Nasional YoY">
           <defs>
             <linearGradient id="monInflasiGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#0093dd" stop-opacity="0.20" />
-              <stop offset="100%" stop-color="#0093dd" stop-opacity="0.01" />
+              <stop offset="0%" stop-color="${pal.stroke}" stop-opacity="0.22" />
+              <stop offset="100%" stop-color="${pal.stroke}" stop-opacity="0.01" />
             </linearGradient>
           </defs>
           ${gridSvg}
           ${targetBandSvg}
           <path d="${areaD}" fill="url(#monInflasiGrad)" />
-          <path d="${lineD}" fill="none" stroke="#0093dd" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
+          <path d="${lineD}" fill="none" stroke="${pal.stroke}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
           ${ptsSvg}
           ${xAxisSvg}
         </svg>
@@ -412,7 +414,7 @@
       const rect = svg.getBoundingClientRect();
       if (!rect || rect.width <= 0) return;
 
-      const W = 720, padLeft = 58, padRight = 24, padTop = 26, padBottom = 40, H = 280;
+      const W = 580, H = 185, padLeft = 52, padRight = 18, padTop = 26, padBottom = 28;
       const plotW = W - padLeft - padRight;
       const relX = ((evt.clientX - rect.left) / rect.width) * W;
       const clamped = Math.max(padLeft, Math.min(W - padRight, relX));
@@ -423,7 +425,7 @@
       const vals = data.map(d => Number(d.rate));
       const minV = Math.min(...vals);
       const maxV = Math.max(...vals);
-      const padV = Math.max(50, (maxV - minV) * 0.12);
+      const padV = Math.max(50, (maxV - minV) * 0.14);
       const yMin = Math.floor((minV - padV) / 50) * 50;
       const yMax = Math.ceil((maxV + padV) / 50) * 50;
       const cx = padLeft + (data.length === 1 ? plotW / 2 : (idx / (data.length - 1)) * plotW);
@@ -431,7 +433,7 @@
 
       const lineEl = document.getElementById("jisdorHoverLine");
       const dotEl = document.getElementById("jisdorHoverDot");
-      const readoutEl = document.getElementById("moneterJisdorHoverReadout");
+      const tipEl = document.getElementById("jisdorHoverTip");
       if (lineEl) {
         lineEl.setAttribute("x1", cx.toFixed(1));
         lineEl.setAttribute("x2", cx.toFixed(1));
@@ -442,22 +444,19 @@
         dotEl.setAttribute("cy", cy.toFixed(1));
         dotEl.style.opacity = "1";
       }
-      if (readoutEl) {
-        const dTxt = row.delta === 0 ? "Tetap" : `${fmtMoneterRp(row.delta, 0, true)} (${fmtMoneterPct(row.delta_pct, true)})`;
-        readoutEl.innerHTML = `<span class="text-slate-500 font-semibold">${row.label}:</span> <strong class="text-[#012b6a]">${fmtMoneterRp(row.rate, 2)}</strong> <span class="text-[11px] text-slate-500">(${dTxt})</span>`;
+      if (tipEl) {
+        tipEl.textContent = `${row.short_label}: ${fmtMoneterRp(row.rate, 0)}`;
+        tipEl.style.opacity = "1";
       }
     }
 
     function clearJisdorSvgHover() {
       const lineEl = document.getElementById("jisdorHoverLine");
       const dotEl = document.getElementById("jisdorHoverDot");
-      const readoutEl = document.getElementById("moneterJisdorHoverReadout");
+      const tipEl = document.getElementById("jisdorHoverTip");
       if (lineEl) lineEl.style.opacity = "0";
       if (dotEl) dotEl.style.opacity = "0";
-      if (readoutEl && moneterJisdorActiveSeries.length) {
-        const last = moneterJisdorActiveSeries[moneterJisdorActiveSeries.length - 1];
-        readoutEl.innerHTML = `<span class="text-slate-500 font-semibold">Terkini (${last.label}):</span> <strong class="text-[#012b6a]">${fmtMoneterRp(last.rate, 2)}</strong>`;
-      }
+      if (tipEl) tipEl.style.opacity = "0";
     }
 
     function renderMoneterJisdorSection() {
@@ -470,24 +469,23 @@
       moneterJisdorActiveSeries = data;
 
       if (!data.length) {
-        chartBox.innerHTML = `<div class="py-12 text-center text-xs text-slate-400">Data JISDOR belum tersedia.</div>`;
+        chartBox.innerHTML = `<div class="py-10 text-center text-xs text-slate-400">Data JISDOR belum tersedia.</div>`;
         return;
       }
 
       const vals = data.map(d => Number(d.rate));
-      let minIdx = 0, maxIdx = 0, sumV = 0;
+      let minIdx = 0, maxIdx = 0;
       vals.forEach((v, i) => {
-        sumV += v;
         if (v < vals[minIdx]) minIdx = i;
         if (v > vals[maxIdx]) maxIdx = i;
       });
       const minV = vals[minIdx];
       const maxV = vals[maxIdx];
-      const avgV = sumV / vals.length;
       const firstRow = data[0];
       const lastRow = data[data.length - 1];
       const rangeDiff = lastRow.rate - firstRow.rate;
       const rangePct = firstRow.rate > 0 ? (rangeDiff / firstRow.rate) * 100 : 0;
+      const pal = moneterTrendPalette(rangePct);
 
       const elStartLbl = document.getElementById("moneterJisdorStartLbl");
       const elStartVal = document.getElementById("moneterJisdorStartVal");
@@ -496,112 +494,84 @@
       if (elStartLbl) elStartLbl.textContent = `Mulai (${firstRow.short_label}):`;
       if (elStartVal) elStartVal.textContent = fmtMoneterRp(firstRow.rate, 0);
       if (elRangePct) {
-        elRangePct.className = `tabular-nums ${rangePct > 0 ? "text-red-600 font-black" : (rangePct < 0 ? "text-emerald-600 font-black" : "text-slate-600 font-bold")}`;
+        elRangePct.className = `font-black tabular-nums ${pal.textCls}`;
         elRangePct.textContent = fmtMoneterPct(rangePct, true);
       }
       if (elVal) {
-        elVal.className = `text-3xl sm:text-4xl font-black tracking-tight tabular-nums ${rangePct > 0 ? "text-red-600" : (rangePct < 0 ? "text-emerald-700" : "text-slate-900")}`;
+        elVal.className = `text-2xl sm:text-3xl font-black tracking-tight tabular-nums ${pal.textCls}`;
       }
-      setMoneterArrowPill(document.getElementById("moneterJisdorArrowPill"), rangePct);
-
+      applyMoneterArrowPill(document.getElementById("moneterJisdorArrowPill"), pal);
       if (statsBox) {
-        statsBox.innerHTML = `
-          <div class="px-2 py-1.5 rounded-xl bg-slate-50 border border-slate-200/80 text-center">
-            <div class="text-[9.5px] font-bold uppercase tracking-wider text-slate-400">Tertinggi</div>
-            <div class="text-[11px] font-extrabold text-slate-900 tabular-nums">${Math.round(maxV).toLocaleString("id-ID")}</div>
-          </div>
-          <div class="px-2 py-1.5 rounded-xl bg-slate-50 border border-slate-200/80 text-center">
-            <div class="text-[9.5px] font-bold uppercase tracking-wider text-slate-400">Terendah</div>
-            <div class="text-[11px] font-extrabold text-slate-900 tabular-nums">${Math.round(minV).toLocaleString("id-ID")}</div>
-          </div>
-          <div class="px-2 py-1.5 rounded-xl bg-slate-50 border border-slate-200/80 text-center">
-            <div class="text-[9.5px] font-bold uppercase tracking-wider text-slate-400">Rata-rata</div>
-            <div class="text-[11px] font-extrabold text-slate-900 tabular-nums">${Math.round(avgV).toLocaleString("id-ID")}</div>
-          </div>
-        `;
+        statsBox.innerHTML = `Tertinggi ${Math.round(maxV).toLocaleString("id-ID")} | Terendah ${Math.round(minV).toLocaleString("id-ID")}`;
       }
 
-      const W = 720, H = 280;
-      const pad = { top: 26, right: 24, bottom: 40, left: 58 };
+      const W = 580, H = 185;
+      const pad = { top: 26, right: 18, bottom: 28, left: 52 };
       const plotW = W - pad.left - pad.right;
       const plotH = H - pad.top - pad.bottom;
 
-      const padV = Math.max(50, (maxV - minV) * 0.12);
+      const padV = Math.max(50, (maxV - minV) * 0.14);
       const yMin = Math.floor((minV - padV) / 50) * 50;
       const yMax = Math.ceil((maxV + padV) / 50) * 50;
 
       const xOf = (i) => pad.left + (data.length === 1 ? plotW / 2 : (i / (data.length - 1)) * plotW);
       const yOf = (v) => pad.top + ((yMax - v) / (yMax - yMin)) * plotH;
 
-      // Grid lines
+      // 3 crisp Y-axis ticks (exact same minimal aesthetic as reference capture: max / mid / min)
       let gridSvg = "";
-      const steps = 4;
-      for (let s = 0; s <= steps; s++) {
-        const gv = yMin + (s / steps) * (yMax - yMin);
-        const gy = yOf(gv);
+      [0, 0.5, 1].forEach(frac => {
+        const gv = yMax - frac * (yMax - yMin);
+        const gy = pad.top + frac * plotH;
         gridSvg += `
-          <line x1="${pad.left}" y1="${gy.toFixed(1)}" x2="${W - pad.right}" y2="${gy.toFixed(1)}" stroke="#e2e8f0" stroke-dasharray="3 3" stroke-width="1" />
-          <text x="${pad.left - 8}" y="${(gy + 3.5).toFixed(1)}" text-anchor="end" fill="#64748b" font-size="10" font-weight="600">${Math.round(gv).toLocaleString("id-ID")}</text>
+          <line x1="${pad.left}" y1="${gy.toFixed(1)}" x2="${W - pad.right}" y2="${gy.toFixed(1)}" stroke="#e2e8f0" stroke-width="0.9" />
+          <text x="${pad.left - 8}" y="${(gy + 3.5).toFixed(1)}" text-anchor="end" fill="#94a3b8" font-size="9.5" font-weight="600">${Math.round(gv).toLocaleString("id-ID")}</text>
         `;
-      }
+      });
 
-      // Downsample path points gently only if > 800, otherwise keep all exact points (~703 is fast in SVG)
       const lineD = data.map((d, i) => `${i === 0 ? "M" : "L"} ${xOf(i).toFixed(1)} ${yOf(d.rate).toFixed(1)}`).join(" ");
       const areaD = `${lineD} L ${xOf(data.length - 1).toFixed(1)} ${(pad.top + plotH).toFixed(1)} L ${xOf(0).toFixed(1)} ${(pad.top + plotH).toFixed(1)} Z`;
 
-      // Highlight High, Low, Latest markers
       const xMaxPt = xOf(maxIdx), yMaxPt = yOf(maxV);
       const xMinPt = xOf(minIdx), yMinPt = yOf(minV);
       const xLastPt = xOf(data.length - 1), yLastPt = yOf(lastRow.rate);
 
       const markersSvg = `
-        <g>
-          <circle cx="${xMaxPt.toFixed(1)}" cy="${yMaxPt.toFixed(1)}" r="3.6" fill="#dc2626" stroke="#fff" stroke-width="1.4" />
-          <text x="${xMaxPt.toFixed(1)}" y="${Math.max(14, yMaxPt - 8).toFixed(1)}" text-anchor="${maxIdx > data.length * 0.85 ? "end" : (maxIdx < data.length * 0.15 ? "start" : "middle")}" fill="#b91c1c" font-size="9.5" font-weight="800">High ${Math.round(maxV).toLocaleString("id-ID")}</text>
-        </g>
-        <g>
-          <circle cx="${xMinPt.toFixed(1)}" cy="${yMinPt.toFixed(1)}" r="3.6" fill="#059669" stroke="#fff" stroke-width="1.4" />
-          <text x="${xMinPt.toFixed(1)}" y="${Math.min(pad.top + plotH - 4, yMinPt + 14).toFixed(1)}" text-anchor="${minIdx > data.length * 0.85 ? "end" : (minIdx < data.length * 0.15 ? "start" : "middle")}" fill="#047857" font-size="9.5" font-weight="800">Low ${Math.round(minV).toLocaleString("id-ID")}</text>
-        </g>
-        <g>
-          <circle cx="${xLastPt.toFixed(1)}" cy="${yLastPt.toFixed(1)}" r="4.6" fill="#012b6a" stroke="#ffffff" stroke-width="1.8" />
-        </g>
+        <circle cx="${xMaxPt.toFixed(1)}" cy="${yMaxPt.toFixed(1)}" r="3.4" fill="#ffffff" stroke="${pal.stroke}" stroke-width="2" />
+        <text x="${xMaxPt.toFixed(1)}" y="${Math.max(12, yMaxPt - 8).toFixed(1)}" text-anchor="${maxIdx > data.length * 0.8 ? "end" : (maxIdx < data.length * 0.2 ? "start" : "middle")}" fill="#475569" font-size="9" font-weight="700">High ${Math.round(maxV).toLocaleString("id-ID")}</text>
+        <circle cx="${xMinPt.toFixed(1)}" cy="${yMinPt.toFixed(1)}" r="3.4" fill="#ffffff" stroke="#059669" stroke-width="2" />
+        <text x="${xMinPt.toFixed(1)}" y="${Math.min(pad.top + plotH + 1, yMinPt + 13).toFixed(1)}" text-anchor="${minIdx > data.length * 0.8 ? "end" : (minIdx < data.length * 0.2 ? "start" : "middle")}" fill="#047857" font-size="9" font-weight="700">Low ${Math.round(minV).toLocaleString("id-ID")}</text>
+        <circle cx="${xLastPt.toFixed(1)}" cy="${yLastPt.toFixed(1)}" r="4.8" fill="#ffffff" stroke="${pal.stroke}" stroke-width="2.4" />
       `;
 
-      // X-axis ticks (6-7 evenly spaced dates)
+      // Strictly non-overlapping X-axis labels (5 ticks)
       let xAxisSvg = "";
-      const tickCount = Math.min(7, data.length);
-      for (let t = 0; t < tickCount; t++) {
-        const idx = tickCount === 1 ? 0 : Math.round((t / (tickCount - 1)) * (data.length - 1));
+      const xIdxs = pickNonOverlappingIndices(data.length, 5);
+      xIdxs.forEach((idx, pos) => {
         const d = data[idx];
         const x = xOf(idx);
-        const anchor = t === 0 ? "start" : (t === tickCount - 1 ? "end" : "middle");
-        xAxisSvg += `<text x="${x.toFixed(1)}" y="${H - 12}" text-anchor="${anchor}" fill="#64748b" font-size="9.5" font-weight="600">${d.short_label}</text>`;
-      }
+        const anchor = pos === 0 ? "start" : (pos === xIdxs.length - 1 ? "end" : "middle");
+        xAxisSvg += `<text x="${x.toFixed(1)}" y="${H - 8}" text-anchor="${anchor}" fill="#64748b" font-size="9.5" font-weight="600">${d.short_label}</text>`;
+      });
 
       chartBox.innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-2 text-xs">
-          <div id="moneterJisdorHoverReadout" class="text-slate-600">
-            <span class="text-slate-500 font-semibold">Terkini (${lastRow.label}):</span>
-            <strong class="text-[#012b6a]">${fmtMoneterRp(lastRow.rate, 2)}</strong>
-          </div>
-          <span class="text-[10.5px] text-slate-400">Arahkan kursor pada grafik untuk melihat kurs harian</span>
+        <div class="relative">
+          <div id="jisdorHoverTip" class="pointer-events-none absolute top-0 left-14 px-2 py-0.5 rounded-md bg-slate-900/90 text-white text-[10px] font-bold transition-opacity duration-75" style="opacity:0"></div>
+          <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto overflow-visible cursor-crosshair select-none" role="img" aria-label="Grafik Kurs JISDOR USD/IDR" onmousemove="handleJisdorSvgHover(event)" onmouseleave="clearJisdorSvgHover()">
+            <defs>
+              <linearGradient id="monJisdorGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="${pal.stroke}" stop-opacity="0.22" />
+                <stop offset="100%" stop-color="${pal.stroke}" stop-opacity="0.01" />
+              </linearGradient>
+            </defs>
+            ${gridSvg}
+            <path d="${areaD}" fill="url(#monJisdorGrad)" />
+            <path d="${lineD}" fill="none" stroke="${pal.stroke}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" />
+            ${markersSvg}
+            <line id="jisdorHoverLine" x1="0" y1="${pad.top}" x2="0" y2="${pad.top + plotH}" stroke="#64748b" stroke-width="1" stroke-dasharray="3 3" style="opacity:0;pointer-events:none" />
+            <circle id="jisdorHoverDot" cx="0" cy="0" r="4.6" fill="#ffffff" stroke="${pal.stroke}" stroke-width="2.2" style="opacity:0;pointer-events:none" />
+            ${xAxisSvg}
+          </svg>
         </div>
-        <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto overflow-visible cursor-crosshair select-none" role="img" aria-label="Grafik Kurs JISDOR USD/IDR" onmousemove="handleJisdorSvgHover(event)" onmouseleave="clearJisdorSvgHover()">
-          <defs>
-            <linearGradient id="monJisdorGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#0284c7" stop-opacity="0.22" />
-              <stop offset="100%" stop-color="#0284c7" stop-opacity="0.01" />
-            </linearGradient>
-          </defs>
-          ${gridSvg}
-          <path d="${areaD}" fill="url(#monJisdorGrad)" />
-          <path d="${lineD}" fill="none" stroke="#0284c7" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
-          ${markersSvg}
-          <line id="jisdorHoverLine" x1="0" y1="${pad.top}" x2="0" y2="${pad.top + plotH}" stroke="#012b6a" stroke-width="1" stroke-dasharray="3 3" style="opacity:0;pointer-events:none" />
-          <circle id="jisdorHoverDot" cx="0" cy="0" r="4.8" fill="#0093dd" stroke="#ffffff" stroke-width="2" style="opacity:0;pointer-events:none" />
-          ${xAxisSvg}
-        </svg>
       `;
     }
 
