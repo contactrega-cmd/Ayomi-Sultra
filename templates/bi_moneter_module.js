@@ -216,7 +216,7 @@
       const rDiff = data.length >= 2 ? Number((data[data.length - 1].rate - data[0].rate).toFixed(2)) : 0;
       const pal = moneterTrendPalette(rDiff);
 
-      const W = 580, H = 185;
+      const W = 860, H = 220;
       const pad = { top: 26, right: 24, bottom: 28, left: 24 };
       const plotW = W - pad.left - pad.right;
       const plotH = H - pad.top - pad.bottom;
@@ -335,7 +335,7 @@
       const targetLow = Number(BI_MONETER_DATA.inflasi_nasional.target_low ?? 1.5);
       const targetHigh = Number(BI_MONETER_DATA.inflasi_nasional.target_high ?? 3.5);
 
-      const W = 580, H = 185;
+      const W = 860, H = 220;
       const pad = { top: 26, right: 24, bottom: 28, left: 24 };
       const plotW = W - pad.left - pad.right;
       const plotH = H - pad.top - pad.bottom;
