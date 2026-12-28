@@ -11274,7 +11274,7 @@ html_content = f"""<!DOCTYPE html>
           addItem(
             "INFLASI SULTRA",
             "bg-indigo-50 text-indigo-700 border border-indigo-200/80",
-            `(${{escapeBeritaHtml(periode)}}): <strong class="text-slate-900">YoY ${{fmtPct(umum.yoy_terkini)}}</strong> &middot; MtM <strong class="text-slate-900">${{fmtPct(umum.mtm_terkini)}}</strong>`,
+            `(${{escapeBeritaHtml(periode)}}): YoY <strong class="text-slate-900">${{fmtPct(umum.yoy_terkini)}}</strong> &middot; MtM <strong class="text-slate-900">${{fmtPct(umum.mtm_terkini)}}</strong>`,
             "inflasi"
           );
         }}
