@@ -298,7 +298,7 @@
       const targetHigh = Number(BI_MONETER_DATA.inflasi_nasional.target_high ?? 3.5);
 
       const W = 720, H = 270;
-      const pad = { top: 28, right: 24, bottom: 40, left: 46 };
+      const pad = { top: 28, right: 24, bottom: 40, left: 18 };
       const plotW = W - pad.left - pad.right;
       const plotH = H - pad.top - pad.bottom;
 
@@ -330,7 +330,6 @@
         const gy = yOf(gv);
         gridSvg += `
           <line x1="${pad.left}" y1="${gy.toFixed(1)}" x2="${W - pad.right}" y2="${gy.toFixed(1)}" stroke="#e2e8f0" stroke-dasharray="3 3" stroke-width="1" />
-          <text x="${pad.left - 8}" y="${(gy + 3.5).toFixed(1)}" text-anchor="end" fill="#64748b" font-size="10" font-weight="600">${fmtMoneterIdNum(gv, 1)}%</text>
         `;
       }
 

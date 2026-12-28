@@ -7579,11 +7579,9 @@ html_content = f"""<!DOCTYPE html>
           const gy = scaleY(gridVal);
           svgParts.push(`
             <line x1="${{padL}}" y1="${{gy}}" x2="${{W - padR}}" y2="${{gy}}" stroke="#e2e8f0" stroke-width="0.8" stroke-dasharray="2,2" />
-            <text x="${{padL - 6}}" y="${{gy + 3}}" fill="#94a3b8" font-size="8.5" font-weight="bold" text-anchor="end">${{gridVal}}%</text>
           `);
         }}
       }});
-      svgParts.push(`<text x="${{padL - 6}}" y="${{zeroY + 3}}" fill="#64748b" font-size="8.5" font-weight="black" text-anchor="end">0%</text>`);
 
       // 3. MtM Bars
       series.forEach((d, i) => {{
@@ -8588,11 +8586,9 @@ html_content = f"""<!DOCTYPE html>
           const gy = scaleY(gVal);
           svgParts.push(`
             <line x1="${{padL}}" y1="${{gy}}" x2="${{W - padR}}" y2="${{gy}}" stroke="#e2e8f0" stroke-width="0.8" stroke-dasharray="2,2" />
-            <text x="${{padL - 6}}" y="${{gy + 3}}" fill="#94a3b8" font-size="8.5" font-weight="bold" text-anchor="end">${{gVal}}%</text>
           `);
         }}
       }});
-      svgParts.push(`<text x="${{padL - 6}}" y="${{zeroY + 3}}" fill="#64748b" font-size="8.5" font-weight="black" text-anchor="end">0%</text>`);
 
       // 3. Stacked Bars: CI (Sky), AP (Amber), VF (Rose)
       rows.forEach((r, i) => {{
