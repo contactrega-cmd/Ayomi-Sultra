@@ -14085,7 +14085,7 @@ if (typeof document !== "undefined") {
           monParts.push(`BI-Rate <strong class="text-slate-900">${Number(br.rate).toFixed(2).replace(".", ",")}%</strong>`);
         }
         if (inf && inf.yoy !== undefined) {
-          monParts.push(`Inflasi Nasional <strong class="text-slate-900">${Number(inf.yoy).toFixed(2).replace(".", ",")}% YoY</strong> (${escapeBeritaHtml(inf.label || "")})`);
+          monParts.push(`Inflasi Nasional <strong class="text-slate-900">${Number(inf.yoy).toFixed(2).replace(".", ",")}%</strong> (${escapeBeritaHtml(inf.label || "")})`);
         }
         if (js && js.rate !== undefined) {
           monParts.push(`JISDOR <strong class="text-slate-900">Rp ${Math.round(Number(js.rate)).toLocaleString("id-ID")}</strong> (${escapeBeritaHtml(js.short_label || "")})`);
