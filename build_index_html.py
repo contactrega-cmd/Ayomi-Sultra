@@ -11308,7 +11308,7 @@ html_content = f"""<!DOCTYPE html>
           addItem(
             "PDRB",
             "bg-emerald-50 text-emerald-700 border border-emerald-200/80",
-            `Sultra (${{escapeBeritaHtml(qLbl)}}): <strong class="text-slate-900">${{formatPdrbPct(sulVal, true)}} (y-on-y)</strong>${{kValTxt}}${{topTxt}}`,
+            `Sultra (${{escapeBeritaHtml(qLbl)}}): <strong class="text-slate-900">${{formatPdrbPct(sulVal, true)}}</strong>${{kValTxt}}${{topTxt}}`,
             "ekonomi"
           );
         }}
