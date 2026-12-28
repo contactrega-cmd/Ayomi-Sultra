@@ -128,74 +128,76 @@
       });
     }
 
+    function setMoneterHeaderReadout(prefix, valText, deltaNum, deltaText, dateText) {
+      const pal = moneterTrendPalette(deltaNum);
+      const elVal = document.getElementById(`moneterHeader${prefix}Val`);
+      const elDelta = document.getElementById(`moneterHeader${prefix}Delta`);
+      const elDate = document.getElementById(`moneterHeader${prefix}Date`);
+      if (elVal) {
+        elVal.textContent = valText;
+        elVal.className = `text-lg sm:text-xl font-black tabular-nums ${pal.textCls}`;
+      }
+      if (elDelta) {
+        elDelta.textContent = deltaText;
+        elDelta.className = deltaNum > 0.0001
+          ? "text-[10.5px] font-extrabold px-1.5 py-0.5 rounded-md bg-red-50 text-red-700 border border-red-200/80 tabular-nums"
+          : (deltaNum < -0.0001
+            ? "text-[10.5px] font-extrabold px-1.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200/80 tabular-nums"
+            : "text-[10.5px] font-extrabold px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-600 tabular-nums");
+      }
+      if (elDate) elDate.textContent = dateText;
+    }
+
     function renderMoneterKpiCards() {
       if (typeof BI_MONETER_DATA === "undefined" || !BI_MONETER_DATA) return;
 
-      // 1. BI-Rate
+      // 1. BI-Rate header readout
       const brSeries = (BI_MONETER_DATA.bi_rate && BI_MONETER_DATA.bi_rate.series) || [];
       const brFirst = brSeries.length ? brSeries[0] : null;
       const brLatest = BI_MONETER_DATA.bi_rate && BI_MONETER_DATA.bi_rate.latest;
       if (brLatest) {
+        const d = Number(brLatest.delta || 0);
         const rDiff = brFirst ? Number((brLatest.rate - brFirst.rate).toFixed(2)) : 0;
         const pal = moneterTrendPalette(rDiff);
-        const elVal = document.getElementById("moneterKpiBiRateVal");
-        const elDate = document.getElementById("moneterKpiBiRateDate");
-        const elStartLbl = document.getElementById("moneterBiRateStartLbl");
-        const elStartVal = document.getElementById("moneterBiRateStartVal");
-        const elRange = document.getElementById("moneterBiRateRangeDiff");
-        const elDelta = document.getElementById("moneterKpiBiRateDelta");
-        if (elVal) {
-          elVal.textContent = fmtMoneterPct(brLatest.rate, false);
-          elVal.className = `text-2xl sm:text-3xl font-black tracking-tight tabular-nums ${pal.textCls}`;
-        }
-        if (elDate) elDate.textContent = `RDG ${(brLatest.label || brLatest.date).toUpperCase()}`;
-        if (elStartLbl && brFirst) elStartLbl.textContent = `Mulai (${brFirst.short_label || brFirst.date}):`;
-        if (elStartVal && brFirst) elStartVal.textContent = fmtMoneterPct(brFirst.rate, false);
-        if (elRange) {
-          elRange.className = `font-black tabular-nums ${pal.textCls}`;
-          elRange.textContent = Math.abs(rDiff) < 0.001 ? "0,00%" : fmtMoneterPct(rDiff, true);
-        }
-        if (elDelta) elDelta.textContent = fmtMoneterPct(brLatest.delta || 0, true);
+        setMoneterHeaderReadout(
+          "BiRate",
+          fmtMoneterPct(brLatest.rate, false),
+          d,
+          Math.abs(d) < 0.001 ? "Tetap" : fmtMoneterPct(d, true),
+          `RDG ${brLatest.short_label || brLatest.date}`
+        );
         applyMoneterArrowPill(document.getElementById("moneterBiRateArrowPill"), pal);
       }
 
-      // 2. Inflasi Nasional
+      // 2. Inflasi Nasional header readout
       const infSeries = (BI_MONETER_DATA.inflasi_nasional && BI_MONETER_DATA.inflasi_nasional.series) || [];
       const infFirst = infSeries.length ? infSeries[0] : null;
       const infLatest = BI_MONETER_DATA.inflasi_nasional && BI_MONETER_DATA.inflasi_nasional.latest;
       if (infLatest) {
+        const d = Number(infLatest.delta || 0);
         const rDiff = infFirst ? Number((infLatest.yoy - infFirst.yoy).toFixed(2)) : 0;
         const pal = moneterTrendPalette(rDiff);
-        const elVal = document.getElementById("moneterKpiInflasiVal");
-        const elDate = document.getElementById("moneterKpiInflasiDate");
-        const elStartLbl = document.getElementById("moneterInflasiStartLbl");
-        const elStartVal = document.getElementById("moneterInflasiStartVal");
-        const elRange = document.getElementById("moneterInflasiRangeDiff");
-        const elDelta = document.getElementById("moneterKpiInflasiDelta");
-        if (elVal) {
-          elVal.textContent = fmtMoneterPct(infLatest.yoy, false);
-          elVal.className = `text-2xl sm:text-3xl font-black tracking-tight tabular-nums ${pal.textCls}`;
-        }
-        if (elDate) elDate.textContent = `PERIODE ${(infLatest.label || infLatest.ym).toUpperCase()}`;
-        if (elStartLbl && infFirst) elStartLbl.textContent = `Mulai (${infFirst.short_label || infFirst.ym}):`;
-        if (elStartVal && infFirst) elStartVal.textContent = fmtMoneterPct(infFirst.yoy, false);
-        if (elRange) {
-          elRange.className = `font-black tabular-nums ${pal.textCls}`;
-          elRange.textContent = Math.abs(rDiff) < 0.001 ? "0,00%" : fmtMoneterPct(rDiff, true);
-        }
-        if (elDelta) elDelta.textContent = fmtMoneterPct(infLatest.delta || 0, true);
+        setMoneterHeaderReadout(
+          "Inflasi",
+          fmtMoneterPct(infLatest.yoy, false),
+          d,
+          Math.abs(d) < 0.001 ? "Tetap" : fmtMoneterPct(d, true),
+          infLatest.label || infLatest.ym
+        );
         applyMoneterArrowPill(document.getElementById("moneterInflasiArrowPill"), pal);
       }
 
-      // 3. JISDOR (base latest info; range updated in renderMoneterJisdorSection)
+      // 3. JISDOR header readout
       const jsLatest = BI_MONETER_DATA.jisdor && BI_MONETER_DATA.jisdor.latest;
       if (jsLatest) {
-        const elVal = document.getElementById("moneterKpiJisdorVal");
-        const elDate = document.getElementById("moneterKpiJisdorDate");
-        const elDelta = document.getElementById("moneterKpiJisdorDelta");
-        if (elVal) elVal.textContent = fmtMoneterRp(jsLatest.rate, 0, false);
-        if (elDate) elDate.textContent = `TANGGAL ${(jsLatest.label || jsLatest.date).toUpperCase()}`;
-        if (elDelta) elDelta.textContent = fmtMoneterRp(jsLatest.delta || 0, 0, true);
+        const d = Number(jsLatest.delta || 0);
+        setMoneterHeaderReadout(
+          "Jisdor",
+          fmtMoneterRp(jsLatest.rate, 0, false),
+          d,
+          Math.abs(d) < 0.01 ? "Tetap" : fmtMoneterRp(d, 0, true),
+          jsLatest.short_label || jsLatest.date
+        );
       }
     }
 

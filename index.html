@@ -3343,14 +3343,23 @@
 
           <!-- KARTU 1: BI-RATE -->
           <div class="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-sm card-top-blue transition hover:shadow-md flex flex-col justify-between">
-            <div class="flex items-start justify-between gap-2 mb-3">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
               <div class="flex items-center gap-3 min-w-0">
                 <div class="w-10 h-10 rounded-2xl bg-slate-100 flex items-center justify-center text-xl shadow-2xs shrink-0">🏛️</div>
                 <h3 class="font-bold text-slate-900 text-base leading-tight truncate">
                   BI-Rate (Suku Bunga Acuan)
                 </h3>
               </div>
-              <span id="moneterBiRateArrowPill" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-500 text-sm font-bold shrink-0">▬</span>
+              <div class="flex items-center gap-2.5 shrink-0">
+                <div class="text-right leading-tight">
+                  <div class="flex items-baseline justify-end gap-1.5">
+                    <span id="moneterHeaderBiRateVal" class="text-lg sm:text-xl font-black text-slate-900 tabular-nums">-</span>
+                    <span id="moneterHeaderBiRateDelta" class="text-[10.5px] font-extrabold px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-600 tabular-nums">-</span>
+                  </div>
+                  <div id="moneterHeaderBiRateDate" class="text-[10px] font-semibold text-slate-400">-</div>
+                </div>
+                <span id="moneterBiRateArrowPill" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-500 text-sm font-bold shrink-0">▬</span>
+              </div>
             </div>
             <div class="mt-2 w-full min-w-0">
               <div id="moneterBiRateChart" class="w-full min-w-0"></div>
@@ -3359,14 +3368,23 @@
 
           <!-- KARTU 2: INFLASI NASIONAL (YoY) -->
           <div class="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-sm card-top-blue transition hover:shadow-md flex flex-col justify-between">
-            <div class="flex items-start justify-between gap-2 mb-3">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
               <div class="flex items-center gap-3 min-w-0">
                 <div class="w-10 h-10 rounded-2xl bg-slate-100 flex items-center justify-center text-xl shadow-2xs shrink-0">📊</div>
                 <h3 class="font-bold text-slate-900 text-base leading-tight truncate">
                   Inflasi Nasional (YoY)
                 </h3>
               </div>
-              <span id="moneterInflasiArrowPill" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-500 text-sm font-bold shrink-0">▬</span>
+              <div class="flex items-center gap-2.5 shrink-0">
+                <div class="text-right leading-tight">
+                  <div class="flex items-baseline justify-end gap-1.5">
+                    <span id="moneterHeaderInflasiVal" class="text-lg sm:text-xl font-black text-slate-900 tabular-nums">-</span>
+                    <span id="moneterHeaderInflasiDelta" class="text-[10.5px] font-extrabold px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-600 tabular-nums">-</span>
+                  </div>
+                  <div id="moneterHeaderInflasiDate" class="text-[10px] font-semibold text-slate-400">-</div>
+                </div>
+                <span id="moneterInflasiArrowPill" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-500 text-sm font-bold shrink-0">▬</span>
+              </div>
             </div>
             <div class="mt-2 w-full min-w-0">
               <div id="moneterInflasiChart" class="w-full min-w-0"></div>
@@ -3375,20 +3393,31 @@
 
           <!-- KARTU 3: JISDOR -->
           <div class="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-sm card-top-blue transition hover:shadow-md flex flex-col justify-between">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
               <div class="flex items-center gap-3 min-w-0">
                 <div class="w-10 h-10 rounded-2xl bg-slate-100 flex items-center justify-center text-xl shadow-2xs shrink-0">💵</div>
-                <h3 class="font-bold text-slate-900 text-base leading-tight truncate">
-                  Jakarta Interbank Spot Dollar Rate (JISDOR)
-                </h3>
+                <div class="min-w-0">
+                  <h3 class="font-bold text-slate-900 text-base leading-tight truncate">
+                    Jakarta Interbank Spot Dollar Rate (JISDOR)
+                  </h3>
+                  <div class="flex flex-wrap items-center gap-1 mt-1.5">
+                    <button type="button" id="btnMoneterJisdor_1m" onclick="setMoneterJisdorRange('1m')" class="px-2 py-0.5 rounded-lg text-[10.5px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer">1 Bln</button>
+                    <button type="button" id="btnMoneterJisdor_3m" onclick="setMoneterJisdorRange('3m')" class="px-2 py-0.5 rounded-lg text-[10.5px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer">3 Bln</button>
+                    <button type="button" id="btnMoneterJisdor_6m" onclick="setMoneterJisdorRange('6m')" class="px-2 py-0.5 rounded-lg text-[10.5px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer">6 Bln</button>
+                    <button type="button" id="btnMoneterJisdor_1y" onclick="setMoneterJisdorRange('1y')" class="px-2 py-0.5 rounded-lg text-[10.5px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer">1 Thn</button>
+                    <button type="button" id="btnMoneterJisdor_all" onclick="setMoneterJisdorRange('all')" class="px-2 py-0.5 rounded-lg text-[10.5px] font-extrabold bg-[#012b6a] text-white shadow-2xs transition cursor-pointer">Semua (2024–2026)</button>
+                  </div>
+                </div>
               </div>
-              <div class="flex flex-wrap items-center gap-1.5 shrink-0">
-                <button type="button" id="btnMoneterJisdor_1m" onclick="setMoneterJisdorRange('1m')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer">1 Bln</button>
-                <button type="button" id="btnMoneterJisdor_3m" onclick="setMoneterJisdorRange('3m')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer">3 Bln</button>
-                <button type="button" id="btnMoneterJisdor_6m" onclick="setMoneterJisdorRange('6m')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer">6 Bln</button>
-                <button type="button" id="btnMoneterJisdor_1y" onclick="setMoneterJisdorRange('1y')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer">1 Thn</button>
-                <button type="button" id="btnMoneterJisdor_all" onclick="setMoneterJisdorRange('all')" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-[#012b6a] text-white shadow-2xs transition cursor-pointer">Semua (2024–2026)</button>
-                <span id="moneterJisdorArrowPill" class="ml-1 inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-500 text-sm font-bold shrink-0">▬</span>
+              <div class="flex items-center gap-2.5 shrink-0">
+                <div class="text-right leading-tight">
+                  <div class="flex items-baseline justify-end gap-1.5">
+                    <span id="moneterHeaderJisdorVal" class="text-lg sm:text-xl font-black text-slate-900 tabular-nums">-</span>
+                    <span id="moneterHeaderJisdorDelta" class="text-[10.5px] font-extrabold px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-600 tabular-nums">-</span>
+                  </div>
+                  <div id="moneterHeaderJisdorDate" class="text-[10px] font-semibold text-slate-400">-</div>
+                </div>
+                <span id="moneterJisdorArrowPill" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-500 text-sm font-bold shrink-0">▬</span>
               </div>
             </div>
             <div class="mt-2 w-full min-w-0">
@@ -12616,74 +12645,76 @@ if (typeof document !== "undefined") {
       });
     }
 
+    function setMoneterHeaderReadout(prefix, valText, deltaNum, deltaText, dateText) {
+      const pal = moneterTrendPalette(deltaNum);
+      const elVal = document.getElementById(`moneterHeader${prefix}Val`);
+      const elDelta = document.getElementById(`moneterHeader${prefix}Delta`);
+      const elDate = document.getElementById(`moneterHeader${prefix}Date`);
+      if (elVal) {
+        elVal.textContent = valText;
+        elVal.className = `text-lg sm:text-xl font-black tabular-nums ${pal.textCls}`;
+      }
+      if (elDelta) {
+        elDelta.textContent = deltaText;
+        elDelta.className = deltaNum > 0.0001
+          ? "text-[10.5px] font-extrabold px-1.5 py-0.5 rounded-md bg-red-50 text-red-700 border border-red-200/80 tabular-nums"
+          : (deltaNum < -0.0001
+            ? "text-[10.5px] font-extrabold px-1.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200/80 tabular-nums"
+            : "text-[10.5px] font-extrabold px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-600 tabular-nums");
+      }
+      if (elDate) elDate.textContent = dateText;
+    }
+
     function renderMoneterKpiCards() {
       if (typeof BI_MONETER_DATA === "undefined" || !BI_MONETER_DATA) return;
 
-      // 1. BI-Rate
+      // 1. BI-Rate header readout
       const brSeries = (BI_MONETER_DATA.bi_rate && BI_MONETER_DATA.bi_rate.series) || [];
       const brFirst = brSeries.length ? brSeries[0] : null;
       const brLatest = BI_MONETER_DATA.bi_rate && BI_MONETER_DATA.bi_rate.latest;
       if (brLatest) {
+        const d = Number(brLatest.delta || 0);
         const rDiff = brFirst ? Number((brLatest.rate - brFirst.rate).toFixed(2)) : 0;
         const pal = moneterTrendPalette(rDiff);
-        const elVal = document.getElementById("moneterKpiBiRateVal");
-        const elDate = document.getElementById("moneterKpiBiRateDate");
-        const elStartLbl = document.getElementById("moneterBiRateStartLbl");
-        const elStartVal = document.getElementById("moneterBiRateStartVal");
-        const elRange = document.getElementById("moneterBiRateRangeDiff");
-        const elDelta = document.getElementById("moneterKpiBiRateDelta");
-        if (elVal) {
-          elVal.textContent = fmtMoneterPct(brLatest.rate, false);
-          elVal.className = `text-2xl sm:text-3xl font-black tracking-tight tabular-nums ${pal.textCls}`;
-        }
-        if (elDate) elDate.textContent = `RDG ${(brLatest.label || brLatest.date).toUpperCase()}`;
-        if (elStartLbl && brFirst) elStartLbl.textContent = `Mulai (${brFirst.short_label || brFirst.date}):`;
-        if (elStartVal && brFirst) elStartVal.textContent = fmtMoneterPct(brFirst.rate, false);
-        if (elRange) {
-          elRange.className = `font-black tabular-nums ${pal.textCls}`;
-          elRange.textContent = Math.abs(rDiff) < 0.001 ? "0,00%" : fmtMoneterPct(rDiff, true);
-        }
-        if (elDelta) elDelta.textContent = fmtMoneterPct(brLatest.delta || 0, true);
+        setMoneterHeaderReadout(
+          "BiRate",
+          fmtMoneterPct(brLatest.rate, false),
+          d,
+          Math.abs(d) < 0.001 ? "Tetap" : fmtMoneterPct(d, true),
+          `RDG ${brLatest.short_label || brLatest.date}`
+        );
         applyMoneterArrowPill(document.getElementById("moneterBiRateArrowPill"), pal);
       }
 
-      // 2. Inflasi Nasional
+      // 2. Inflasi Nasional header readout
       const infSeries = (BI_MONETER_DATA.inflasi_nasional && BI_MONETER_DATA.inflasi_nasional.series) || [];
       const infFirst = infSeries.length ? infSeries[0] : null;
       const infLatest = BI_MONETER_DATA.inflasi_nasional && BI_MONETER_DATA.inflasi_nasional.latest;
       if (infLatest) {
+        const d = Number(infLatest.delta || 0);
         const rDiff = infFirst ? Number((infLatest.yoy - infFirst.yoy).toFixed(2)) : 0;
         const pal = moneterTrendPalette(rDiff);
-        const elVal = document.getElementById("moneterKpiInflasiVal");
-        const elDate = document.getElementById("moneterKpiInflasiDate");
-        const elStartLbl = document.getElementById("moneterInflasiStartLbl");
-        const elStartVal = document.getElementById("moneterInflasiStartVal");
-        const elRange = document.getElementById("moneterInflasiRangeDiff");
-        const elDelta = document.getElementById("moneterKpiInflasiDelta");
-        if (elVal) {
-          elVal.textContent = fmtMoneterPct(infLatest.yoy, false);
-          elVal.className = `text-2xl sm:text-3xl font-black tracking-tight tabular-nums ${pal.textCls}`;
-        }
-        if (elDate) elDate.textContent = `PERIODE ${(infLatest.label || infLatest.ym).toUpperCase()}`;
-        if (elStartLbl && infFirst) elStartLbl.textContent = `Mulai (${infFirst.short_label || infFirst.ym}):`;
-        if (elStartVal && infFirst) elStartVal.textContent = fmtMoneterPct(infFirst.yoy, false);
-        if (elRange) {
-          elRange.className = `font-black tabular-nums ${pal.textCls}`;
-          elRange.textContent = Math.abs(rDiff) < 0.001 ? "0,00%" : fmtMoneterPct(rDiff, true);
-        }
-        if (elDelta) elDelta.textContent = fmtMoneterPct(infLatest.delta || 0, true);
+        setMoneterHeaderReadout(
+          "Inflasi",
+          fmtMoneterPct(infLatest.yoy, false),
+          d,
+          Math.abs(d) < 0.001 ? "Tetap" : fmtMoneterPct(d, true),
+          infLatest.label || infLatest.ym
+        );
         applyMoneterArrowPill(document.getElementById("moneterInflasiArrowPill"), pal);
       }
 
-      // 3. JISDOR (base latest info; range updated in renderMoneterJisdorSection)
+      // 3. JISDOR header readout
       const jsLatest = BI_MONETER_DATA.jisdor && BI_MONETER_DATA.jisdor.latest;
       if (jsLatest) {
-        const elVal = document.getElementById("moneterKpiJisdorVal");
-        const elDate = document.getElementById("moneterKpiJisdorDate");
-        const elDelta = document.getElementById("moneterKpiJisdorDelta");
-        if (elVal) elVal.textContent = fmtMoneterRp(jsLatest.rate, 0, false);
-        if (elDate) elDate.textContent = `TANGGAL ${(jsLatest.label || jsLatest.date).toUpperCase()}`;
-        if (elDelta) elDelta.textContent = fmtMoneterRp(jsLatest.delta || 0, 0, true);
+        const d = Number(jsLatest.delta || 0);
+        setMoneterHeaderReadout(
+          "Jisdor",
+          fmtMoneterRp(jsLatest.rate, 0, false),
+          d,
+          Math.abs(d) < 0.01 ? "Tetap" : fmtMoneterRp(d, 0, true),
+          jsLatest.short_label || jsLatest.date
+        );
       }
     }
 

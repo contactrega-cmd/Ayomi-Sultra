@@ -18,14 +18,23 @@
 
           <!-- KARTU 1: BI-RATE -->
           <div class="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-sm card-top-blue transition hover:shadow-md flex flex-col justify-between">
-            <div class="flex items-start justify-between gap-2 mb-3">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
               <div class="flex items-center gap-3 min-w-0">
                 <div class="w-10 h-10 rounded-2xl bg-slate-100 flex items-center justify-center text-xl shadow-2xs shrink-0">🏛️</div>
                 <h3 class="font-bold text-slate-900 text-base leading-tight truncate">
                   BI-Rate (Suku Bunga Acuan)
                 </h3>
               </div>
-              <span id="moneterBiRateArrowPill" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-500 text-sm font-bold shrink-0">▬</span>
+              <div class="flex items-center gap-2.5 shrink-0">
+                <div class="text-right leading-tight">
+                  <div class="flex items-baseline justify-end gap-1.5">
+                    <span id="moneterHeaderBiRateVal" class="text-lg sm:text-xl font-black text-slate-900 tabular-nums">-</span>
+                    <span id="moneterHeaderBiRateDelta" class="text-[10.5px] font-extrabold px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-600 tabular-nums">-</span>
+                  </div>
+                  <div id="moneterHeaderBiRateDate" class="text-[10px] font-semibold text-slate-400">-</div>
+                </div>
+                <span id="moneterBiRateArrowPill" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-500 text-sm font-bold shrink-0">▬</span>
+              </div>
             </div>
             <div class="mt-2 w-full min-w-0">
               <div id="moneterBiRateChart" class="w-full min-w-0"></div>
@@ -34,14 +43,23 @@
 
           <!-- KARTU 2: INFLASI NASIONAL (YoY) -->
           <div class="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-sm card-top-blue transition hover:shadow-md flex flex-col justify-between">
-            <div class="flex items-start justify-between gap-2 mb-3">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
               <div class="flex items-center gap-3 min-w-0">
                 <div class="w-10 h-10 rounded-2xl bg-slate-100 flex items-center justify-center text-xl shadow-2xs shrink-0">📊</div>
                 <h3 class="font-bold text-slate-900 text-base leading-tight truncate">
                   Inflasi Nasional (YoY)
                 </h3>
               </div>
-              <span id="moneterInflasiArrowPill" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-500 text-sm font-bold shrink-0">▬</span>
+              <div class="flex items-center gap-2.5 shrink-0">
+                <div class="text-right leading-tight">
+                  <div class="flex items-baseline justify-end gap-1.5">
+                    <span id="moneterHeaderInflasiVal" class="text-lg sm:text-xl font-black text-slate-900 tabular-nums">-</span>
+                    <span id="moneterHeaderInflasiDelta" class="text-[10.5px] font-extrabold px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-600 tabular-nums">-</span>
+                  </div>
+                  <div id="moneterHeaderInflasiDate" class="text-[10px] font-semibold text-slate-400">-</div>
+                </div>
+                <span id="moneterInflasiArrowPill" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-500 text-sm font-bold shrink-0">▬</span>
+              </div>
             </div>
             <div class="mt-2 w-full min-w-0">
               <div id="moneterInflasiChart" class="w-full min-w-0"></div>
@@ -50,20 +68,31 @@
 
           <!-- KARTU 3: JISDOR -->
           <div class="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-sm card-top-blue transition hover:shadow-md flex flex-col justify-between">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
               <div class="flex items-center gap-3 min-w-0">
                 <div class="w-10 h-10 rounded-2xl bg-slate-100 flex items-center justify-center text-xl shadow-2xs shrink-0">💵</div>
-                <h3 class="font-bold text-slate-900 text-base leading-tight truncate">
-                  Jakarta Interbank Spot Dollar Rate (JISDOR)
-                </h3>
+                <div class="min-w-0">
+                  <h3 class="font-bold text-slate-900 text-base leading-tight truncate">
+                    Jakarta Interbank Spot Dollar Rate (JISDOR)
+                  </h3>
+                  <div class="flex flex-wrap items-center gap-1 mt-1.5">
+                    <button type="button" id="btnMoneterJisdor_1m" onclick="setMoneterJisdorRange('1m')" class="px-2 py-0.5 rounded-lg text-[10.5px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer">1 Bln</button>
+                    <button type="button" id="btnMoneterJisdor_3m" onclick="setMoneterJisdorRange('3m')" class="px-2 py-0.5 rounded-lg text-[10.5px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer">3 Bln</button>
+                    <button type="button" id="btnMoneterJisdor_6m" onclick="setMoneterJisdorRange('6m')" class="px-2 py-0.5 rounded-lg text-[10.5px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer">6 Bln</button>
+                    <button type="button" id="btnMoneterJisdor_1y" onclick="setMoneterJisdorRange('1y')" class="px-2 py-0.5 rounded-lg text-[10.5px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer">1 Thn</button>
+                    <button type="button" id="btnMoneterJisdor_all" onclick="setMoneterJisdorRange('all')" class="px-2 py-0.5 rounded-lg text-[10.5px] font-extrabold bg-[#012b6a] text-white shadow-2xs transition cursor-pointer">Semua (2024–2026)</button>
+                  </div>
+                </div>
               </div>
-              <div class="flex flex-wrap items-center gap-1.5 shrink-0">
-                <button type="button" id="btnMoneterJisdor_1m" onclick="setMoneterJisdorRange('1m')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer">1 Bln</button>
-                <button type="button" id="btnMoneterJisdor_3m" onclick="setMoneterJisdorRange('3m')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer">3 Bln</button>
-                <button type="button" id="btnMoneterJisdor_6m" onclick="setMoneterJisdorRange('6m')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer">6 Bln</button>
-                <button type="button" id="btnMoneterJisdor_1y" onclick="setMoneterJisdorRange('1y')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer">1 Thn</button>
-                <button type="button" id="btnMoneterJisdor_all" onclick="setMoneterJisdorRange('all')" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-[#012b6a] text-white shadow-2xs transition cursor-pointer">Semua (2024–2026)</button>
-                <span id="moneterJisdorArrowPill" class="ml-1 inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-500 text-sm font-bold shrink-0">▬</span>
+              <div class="flex items-center gap-2.5 shrink-0">
+                <div class="text-right leading-tight">
+                  <div class="flex items-baseline justify-end gap-1.5">
+                    <span id="moneterHeaderJisdorVal" class="text-lg sm:text-xl font-black text-slate-900 tabular-nums">-</span>
+                    <span id="moneterHeaderJisdorDelta" class="text-[10.5px] font-extrabold px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-600 tabular-nums">-</span>
+                  </div>
+                  <div id="moneterHeaderJisdorDate" class="text-[10px] font-semibold text-slate-400">-</div>
+                </div>
+                <span id="moneterJisdorArrowPill" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-500 text-sm font-bold shrink-0">▬</span>
               </div>
             </div>
             <div class="mt-2 w-full min-w-0">
