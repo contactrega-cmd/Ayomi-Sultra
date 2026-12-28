@@ -13502,7 +13502,7 @@ if (typeof document !== "undefined") {
       }
 
       const W = 940;
-      const H = 235;
+      const H = 260;
       const padL = 28;
       const padR = 28;
       const padT = 36;
@@ -13619,33 +13619,33 @@ if (typeof document !== "undefined") {
           const hasCmpPt = Boolean(cmpObj && p.cmpVal !== null && p.cmpVal !== undefined);
           const cmpY = hasCmpPt ? yOf(p.cmpVal) : null;
 
-          let lblY = isNeg ? (cy + 16) : (cy - 10);
-          let cmpLblY = hasCmpPt ? (p.cmpVal < 0 ? (cmpY + 16) : (cmpY - 10)) : null;
+          let lblY = isNeg ? (cy + 22) : (cy - 14);
+          let cmpLblY = hasCmpPt ? (p.cmpVal < 0 ? (cmpY + 22) : (cmpY - 14)) : null;
 
-          if (hasCmpPt && Math.abs(lblY - cmpLblY) < 16) {
+          if (hasCmpPt && Math.abs(lblY - cmpLblY) < 22) {
             if (cy <= cmpY) {
-              lblY = cy - 10;
-              cmpLblY = Math.max(cmpY + 15, lblY + 16);
+              lblY = cy - 14;
+              cmpLblY = Math.max(cmpY + 21, lblY + 22);
             } else {
-              cmpLblY = cmpY - 10;
-              lblY = Math.max(cy + 15, cmpLblY + 16);
+              cmpLblY = cmpY - 14;
+              lblY = Math.max(cy + 21, cmpLblY + 22);
             }
           }
-          lblY = Math.max(14, Math.min(H - 30, lblY));
+          lblY = Math.max(18, Math.min(H - 34, lblY));
           if (cmpLblY !== null) {
-            cmpLblY = Math.max(14, Math.min(H - 30, cmpLblY));
+            cmpLblY = Math.max(18, Math.min(H - 34, cmpLblY));
           }
 
           const cmpTitle = hasCmpPt
             ? ` | ${cmpObj.nama}: ${formatPdrbPct(p.cmpVal, true)}`
             : "";
           bodySvg += `
-            <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="4.8" fill="#ffffff" stroke="${ptColor}" stroke-width="2.6">
+            <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="5.2" fill="#ffffff" stroke="${ptColor}" stroke-width="2.8">
               <title>${escapeBeritaHtml(regionObj.nama)} (${p.fullLabel}): ${formatPdrbPct(p.val, true)}${escapeBeritaHtml(cmpTitle)}</title>
             </circle>
-            <text x="${cx.toFixed(1)}" y="${lblY.toFixed(1)}" text-anchor="middle" font-size="10" font-weight="800" fill="${ptColor}" paint-order="stroke" stroke="#f8fafc" stroke-width="3" stroke-linejoin="round">${p.val.toFixed(2).replace(".", ",")}</text>
-            ${hasCmpPt ? `<text x="${cx.toFixed(1)}" y="${cmpLblY.toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#b45309" paint-order="stroke" stroke="#f8fafc" stroke-width="3" stroke-linejoin="round">${p.cmpVal.toFixed(2).replace(".", ",")}</text>` : ""}
-            <text x="${cx.toFixed(1)}" y="${H - 14}" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">${escapeBeritaHtml(p.label)}</text>
+            <text x="${cx.toFixed(1)}" y="${lblY.toFixed(1)}" text-anchor="middle" font-size="14" font-weight="800" fill="${ptColor}" paint-order="stroke" stroke="#f8fafc" stroke-width="3.5" stroke-linejoin="round">${p.val.toFixed(2).replace(".", ",")}</text>
+            ${hasCmpPt ? `<text x="${cx.toFixed(1)}" y="${cmpLblY.toFixed(1)}" text-anchor="middle" font-size="13" font-weight="800" fill="#b45309" paint-order="stroke" stroke="#f8fafc" stroke-width="3.5" stroke-linejoin="round">${p.cmpVal.toFixed(2).replace(".", ",")}</text>` : ""}
+            <text x="${cx.toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">${escapeBeritaHtml(p.label)}</text>
           `;
         });
       }
