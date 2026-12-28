@@ -161,6 +161,15 @@ def fetch_grid_data(price_type_id, regency_id, tipe_laporan, start_date, end_dat
                 return None
     return None
 
+def parse_ddmmyyyy_date(date_str):
+    try:
+        parts = str(date_str).strip().split("/")
+        if len(parts) == 3 and all(p.isdigit() for p in parts):
+            return datetime(int(parts[2]), int(parts[1]), int(parts[0])).date()
+    except Exception:
+        pass
+    return None
+
 def sync_pihps_data():
     print("=" * 85)
     print("MEMULAI SCRAPING LIVE PIHPS RESMI BANK INDONESIA (PROVINSI SULAWESI TENGGARA)")
@@ -200,9 +209,11 @@ def sync_pihps_data():
     if curr_month_key not in ordered_date_keys:
         ordered_date_keys.append(curr_month_key)
 
-    # 2. Query data harian Oktober s.d. Terkini (November 2026) ke website Bank Indonesia
-    start_date_daily = "2026-10-01"
-    end_date_daily = today.strftime("%Y-%m-%d")
+    # 2. Query data harian rolling window 90 hari terakhir s.d. hari ini (aman lintas tahun 2026 -> 2027+)
+    start_dt_daily = (today - timedelta(days=90)).date()
+    start_date_daily = start_dt_daily.strftime("%Y-%m-%d")
+    end_dt_daily = today.date()
+    end_date_daily = end_dt_daily.strftime("%Y-%m-%d")
 
     all_records = []
     daily_dates_set = set()
@@ -220,7 +231,7 @@ def sync_pihps_data():
             city_name = city["name"]
             city_key_str = str(city_id)
 
-            print(f"-> Scraping [{pt_name}] - [{city_name}] (Harian Oktober)...")
+            print(f"-> Scraping [{pt_name}] - [{city_name}] (Harian {start_date_daily} s.d. {end_date_daily})...")
             res_d = fetch_grid_data(pt_id, city_id, 1, start_date_daily, end_date_daily)
             rows_d = res_d.get("data", []) if res_d and isinstance(res_d, dict) else []
 
@@ -373,27 +384,31 @@ def sync_pihps_data():
         print("[ABORT] Tidak ada tanggal survei rilis resmi yang didapat dari live API BI. Mempertahankan dataset eksisting tanpa menimpa.")
         return False
 
-    # Filter agar seluruh record hanya menyajikan tanggal survei yang telah resmi dirilis
+    # Filter agar seluruh record hanya menyajikan tanggal survei dalam window aktif yang telah resmi dirilis
+    sorted_daily_dates_set = set(sorted_daily_dates)
     for rec in all_records:
         h = rec.get("harga_harian_terkini", {})
         for d in list(h.keys()):
-            if ("/10/2026" in d or "/11/2026" in d or "/12/2026" in d) and d not in sorted_daily_dates:
+            dt_obj = parse_ddmmyyyy_date(d)
+            if dt_obj is not None and start_dt_daily <= dt_obj <= end_dt_daily and d not in sorted_daily_dates_set:
                 del h[d]
 
     print("\n" + "=" * 85)
     print(f"HASIL SCRAPING: Total Record: {len(all_records)}")
     print(f"Tanggal Rilis Harian BI Terkini: {latest_published_date}")
-    print(f"Daftar Tanggal Harian Rilis BI: {sorted_daily_dates}")
+    print(f"Daftar Tanggal Harian Rilis BI: {len(sorted_daily_dates)} hari ({sorted_daily_dates[0]} s.d. {latest_published_date})")
     print("=" * 85)
 
-    # Validasi sanity check: Cabai Rawit & Cabai Merah Pasar Tradisional Sultra
+    # Validasi sanity check: Cabai Rawit, Cabai Merah & Daging Ayam Pasar Tradisional Sultra (2 rilis terakhir)
     cr_sultra = tradisional_sultra_daily.get("Cabai Rawit", {})
     cm_sultra = tradisional_sultra_daily.get("Cabai Merah", {})
     da_sultra = tradisional_sultra_daily.get("Daging Ayam", {})
+    chk_d1 = sorted_daily_dates[-2] if len(sorted_daily_dates) >= 2 else latest_published_date
+    chk_d2 = latest_published_date
     print(f"\n[SANITY CHECK HARGA PASAR TRADISIONAL SULTRA]")
-    print(f"  Cabai Rawit : {cr_sultra.get('30/10/2026')} (30 Okt) | {cr_sultra.get('02/11/2026')} (02 Nov)")
-    print(f"  Cabai Merah : {cm_sultra.get('30/10/2026')} (30 Okt) | {cm_sultra.get('02/11/2026')} (02 Nov)")
-    print(f"  Daging Ayam : {da_sultra.get('30/10/2026')} (30 Okt) | {da_sultra.get('02/11/2026')} (02 Nov)")
+    print(f"  Cabai Rawit : {cr_sultra.get(chk_d1)} ({chk_d1}) | {cr_sultra.get(chk_d2)} ({chk_d2})")
+    print(f"  Cabai Merah : {cm_sultra.get(chk_d1)} ({chk_d1}) | {cm_sultra.get(chk_d2)} ({chk_d2})")
+    print(f"  Daging Ayam : {da_sultra.get(chk_d1)} ({chk_d1}) | {da_sultra.get(chk_d2)} ({chk_d2})")
 
     # 3. Simpan pihps_sultra_all.json
     now_dt = now_wita()
@@ -449,10 +464,11 @@ def sync_pihps_data():
             if p_val is not None:
                 daily_lookup[cname][d] = p_val
 
-    # Bersihkan tanggal yang belum dirilis resmi
+    # Bersihkan tanggal dalam window aktif yang belum dirilis resmi (aman lintas tahun)
     for cname in list(daily_lookup.keys()):
         for d in list(daily_lookup[cname].keys()):
-            if ("/10/2026" in d or "/11/2026" in d or "/12/2026" in d) and d not in sorted_daily_dates:
+            dt_obj = parse_ddmmyyyy_date(d)
+            if dt_obj is not None and start_dt_daily <= dt_obj <= end_dt_daily and d not in sorted_daily_dates_set:
                 del daily_lookup[cname][d]
 
     with open(lookup_path, "w", encoding="utf-8") as f:
@@ -472,9 +488,12 @@ def sync_pihps_data():
                     if p_val is not None:
                         row[d] = f"{int(p_val):,}"
 
-            # Bersihkan tanggal belum rilis
+            # Bersihkan tanggal belum rilis dalam window aktif (aman lintas tahun)
             for d in list(row.keys()):
-                if ("/10/2026" in d or "/11/2026" in d or "/12/2026" in d) and d not in sorted_daily_dates and d not in ("no", "name", "level", "id", "cat_id"):
+                if d in ("no", "name", "level", "id", "cat_id"):
+                    continue
+                dt_obj = parse_ddmmyyyy_date(d)
+                if dt_obj is not None and start_dt_daily <= dt_obj <= end_dt_daily and d not in sorted_daily_dates_set:
                     del row[d]
 
         with open(jul_oct_path, "w", encoding="utf-8") as f:
