@@ -80,7 +80,7 @@
       renderMoneterJisdorSection();
     }
 
-    // Helper: pick evenly spaced X-axis tick indices guaranteeing zero overlap
+    // Helper: pick evenly spaced X-axis tick indices (fallback for short ranges)
     function pickNonOverlappingIndices(count, maxTicks) {
       if (count <= 0) return [];
       if (count <= maxTicks) return Array.from({ length: count }, (_, i) => i);
@@ -89,6 +89,32 @@
         idxs.push(Math.round((t / (maxTicks - 1)) * (count - 1)));
       }
       return [...new Set(idxs)];
+    }
+
+    // Helper: pick quarterly month ticks (Jan, Apr, Jul, Okt) for clean 3-month spacing
+    const MONETER_SHORT_BLN = ["", "Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+    function pickQuarterlyMonthTicks(data, getDateStr) {
+      const seen = new Set();
+      const ticks = [];
+      for (let i = 0; i < data.length; i++) {
+        const ds = String(getDateStr(data[i]) || "");
+        const m = ds.match(/^(\d{4})-(\d{2})/);
+        if (!m) continue;
+        const yr = m[1];
+        const mo = Number(m[2]);
+        if (![1, 4, 7, 10].includes(mo)) continue;
+        const key = `${yr}-${m[2]}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        ticks.push({ idx: i, label: `${MONETER_SHORT_BLN[mo]} ${yr.slice(2)}` });
+      }
+      if (ticks.length >= 2) return ticks;
+      // Fallback for short ranges (e.g. JISDOR 1 Bln / 3 Bln)
+      return pickNonOverlappingIndices(data.length, 5).map(idx => {
+        const ds = String(getDateStr(data[idx]) || "");
+        const d = data[idx];
+        return { idx, label: d.short_label || ds };
+      });
     }
 
     function renderMoneterKpiCards() {
@@ -249,15 +275,13 @@
         if (canDrawLbl) lastLblX = kp.x;
       });
 
-      // Strictly non-overlapping X-axis labels (5 evenly spaced ticks)
+      // Quarterly X-axis labels (Jan, Apr, Jul, Okt)
       let xAxisSvg = "";
-      const xIdxs = pickNonOverlappingIndices(data.length, 5);
-      xIdxs.forEach((idx, pos) => {
-        const d = data[idx];
-        const x = xOf(idx);
-        const lbl = d.short_label ? d.short_label.replace(/^\d+\s+/, "") : d.date.slice(0, 7);
-        const anchor = pos === 0 ? "start" : (pos === xIdxs.length - 1 ? "end" : "middle");
-        xAxisSvg += `<text x="${x.toFixed(1)}" y="${H - 8}" text-anchor="${anchor}" fill="#64748b" font-size="9.5" font-weight="600">${lbl}</text>`;
+      const qTicks = pickQuarterlyMonthTicks(data, d => d.date);
+      qTicks.forEach((tk, pos) => {
+        const x = xOf(tk.idx);
+        const anchor = pos === 0 ? "start" : (pos === qTicks.length - 1 ? "end" : "middle");
+        xAxisSvg += `<text x="${x.toFixed(1)}" y="${H - 8}" text-anchor="${anchor}" fill="#64748b" font-size="9" font-weight="600">${tk.label}</text>`;
       });
 
       chartBox.innerHTML = `
@@ -364,14 +388,13 @@
         }
       });
 
-      // Strictly non-overlapping X-axis labels (5 evenly spaced ticks)
+      // Quarterly X-axis labels (Jan, Apr, Jul, Okt)
       let xAxisSvg = "";
-      const xIdxs = pickNonOverlappingIndices(data.length, 5);
-      xIdxs.forEach((idx, pos) => {
-        const d = data[idx];
-        const x = coords[idx][0];
-        const anchor = pos === 0 ? "start" : (pos === xIdxs.length - 1 ? "end" : "middle");
-        xAxisSvg += `<text x="${x.toFixed(1)}" y="${H - 8}" text-anchor="${anchor}" fill="#64748b" font-size="9.5" font-weight="600">${d.short_label || d.ym}</text>`;
+      const qTicks = pickQuarterlyMonthTicks(data, d => d.ym);
+      qTicks.forEach((tk, pos) => {
+        const x = coords[tk.idx][0];
+        const anchor = pos === 0 ? "start" : (pos === qTicks.length - 1 ? "end" : "middle");
+        xAxisSvg += `<text x="${x.toFixed(1)}" y="${H - 8}" text-anchor="${anchor}" fill="#64748b" font-size="9" font-weight="600">${tk.label}</text>`;
       });
 
       chartBox.innerHTML = `
@@ -543,14 +566,13 @@
         <circle cx="${xLastPt.toFixed(1)}" cy="${yLastPt.toFixed(1)}" r="4.8" fill="#ffffff" stroke="${pal.stroke}" stroke-width="2.4" />
       `;
 
-      // Strictly non-overlapping X-axis labels (5 ticks)
+      // Quarterly X-axis labels (Jan, Apr, Jul, Okt; falls back smoothly on 1 Bln / 3 Bln)
       let xAxisSvg = "";
-      const xIdxs = pickNonOverlappingIndices(data.length, 5);
-      xIdxs.forEach((idx, pos) => {
-        const d = data[idx];
-        const x = xOf(idx);
-        const anchor = pos === 0 ? "start" : (pos === xIdxs.length - 1 ? "end" : "middle");
-        xAxisSvg += `<text x="${x.toFixed(1)}" y="${H - 8}" text-anchor="${anchor}" fill="#64748b" font-size="9.5" font-weight="600">${d.short_label}</text>`;
+      const qTicks = pickQuarterlyMonthTicks(data, d => d.date);
+      qTicks.forEach((tk, pos) => {
+        const x = xOf(tk.idx);
+        const anchor = pos === 0 ? "start" : (pos === qTicks.length - 1 ? "end" : "middle");
+        xAxisSvg += `<text x="${x.toFixed(1)}" y="${H - 8}" text-anchor="${anchor}" fill="#64748b" font-size="9" font-weight="600">${tk.label}</text>`;
       });
 
       chartBox.innerHTML = `
