@@ -2,8 +2,8 @@ name: Auto-Update Harian PIHPS BI & SP2KP Kemendag
 
 on:
   schedule:
-    # Jalan otomatis setiap hari kerja (Senin - Jumat) pukul 13:00 WITA (05:00 UTC)
-    - cron: '0 5 * * 1-5'
+    # Jalan otomatis setiap hari kerja (Senin - Jumat) pukul 13:17 & 17:17 WITA (05:17 & 09:17 UTC)
+    - cron: '17 5,9 * * 1-5'
   workflow_dispatch:
 
 permissions:
@@ -47,6 +47,7 @@ jobs:
             data/sp2kp_daily_sultra.json
             data/ews_alps_matrix.json
             data/alps_17_kabkota.json
+            data/bi_moneter_2024_2026.json
             index.html
           )
 
