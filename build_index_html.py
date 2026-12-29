@@ -3348,37 +3348,52 @@ html_content = f"""<!DOCTYPE html>
               </div>
             </div>
 
-            <!-- Grid 2 Kolom: Kiri (2 Kartu KPI Tumpuk Atas-Bawah) & Kanan (Grafik Perkembangan Utama) -->
+            <!-- Grid 2 Kolom: Kiri (3 Kartu KPI Tumpuk Atas-Bawah) & Kanan (Grafik Perkembangan Utama) -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-              <!-- Kiri: 2 Kartu KPI Ringkasan Tumpuk Atas-Bawah (Rapat & Proporsional) -->
-              <div class="lg:col-span-4 flex flex-col gap-2.5 justify-center">
+              <!-- Kiri: 3 Kartu KPI Ringkasan Tumpuk Atas-Bawah (Kota/Kab, Provinsi, Nasional) -->
+              <div class="lg:col-span-4 flex flex-col gap-2 justify-center">
                 <!-- KPI 1: Pertumbuhan Ekonomi Kab/Kota yang Disorot -->
-                <div class="bg-white border border-slate-200/90 rounded-2xl p-3.5 sm:p-4 shadow-2xs flex flex-col justify-center gap-1.5">
+                <div class="bg-white border border-slate-200/90 rounded-2xl p-3 sm:p-3.5 shadow-2xs flex flex-col justify-center gap-1">
                   <div class="flex items-center justify-between gap-2">
                     <span id="pdrbKpiLatestLabel" class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 leading-tight">Kota Kendari</span>
                     <span class="w-7 h-7 rounded-lg bg-blue-50 text-[#012b6a] flex items-center justify-center text-xs font-black shrink-0">📈</span>
                   </div>
                   <div>
-                    <div class="flex items-baseline gap-2.5 flex-wrap">
-                      <span id="pdrbKpiLatestVal" class="text-2xl sm:text-3xl font-black text-[#012b6a] tracking-tight tabular-nums">-</span>
-                      <span id="pdrbKpiLatestDelta" class="text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 tabular-nums">-</span>
+                    <div class="flex items-baseline gap-2 flex-wrap">
+                      <span id="pdrbKpiLatestVal" class="text-xl sm:text-2xl font-black text-[#012b6a] tracking-tight tabular-nums">-</span>
+                      <span id="pdrbKpiLatestDelta" class="text-[10.5px] font-extrabold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 tabular-nums">-</span>
                     </div>
-                    <div id="pdrbKpiLatestSub" class="text-xs font-semibold text-slate-500 truncate mt-0.5">{pdrb_latest_period_id}</div>
+                    <div id="pdrbKpiLatestSub" class="text-[11.5px] font-semibold text-slate-500 truncate mt-0.5">{pdrb_latest_period_id}</div>
                   </div>
                 </div>
 
                 <!-- KPI 2: Pertumbuhan Ekonomi Provinsi Sulawesi Tenggara -->
-                <div class="bg-white border border-slate-200/90 rounded-2xl p-3.5 sm:p-4 shadow-2xs flex flex-col justify-center gap-1.5">
+                <div class="bg-white border border-slate-200/90 rounded-2xl p-3 sm:p-3.5 shadow-2xs flex flex-col justify-center gap-1">
                   <div class="flex items-center justify-between gap-2">
                     <span id="pdrbKpiSultraLabel" class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 leading-tight">Provinsi Sulawesi Tenggara</span>
                     <span class="w-7 h-7 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center text-xs font-black shrink-0">🏛️</span>
                   </div>
                   <div>
-                    <div class="flex items-baseline gap-2.5 flex-wrap">
-                      <span id="pdrbKpiSultraVal" class="text-2xl sm:text-3xl font-black text-amber-700 tracking-tight tabular-nums">-</span>
-                      <span id="pdrbKpiSultraDelta" class="text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 tabular-nums">-</span>
+                    <div class="flex items-baseline gap-2 flex-wrap">
+                      <span id="pdrbKpiSultraVal" class="text-xl sm:text-2xl font-black text-amber-700 tracking-tight tabular-nums">-</span>
+                      <span id="pdrbKpiSultraDelta" class="text-[10.5px] font-extrabold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 tabular-nums">-</span>
                     </div>
-                    <div id="pdrbKpiSultraSub" class="text-xs font-semibold text-slate-500 truncate mt-0.5">PDRB Pengeluaran • {pdrb_latest_period_id}</div>
+                    <div id="pdrbKpiSultraSub" class="text-[11.5px] font-semibold text-slate-500 truncate mt-0.5">PDRB Pengeluaran • {pdrb_latest_period_id}</div>
+                  </div>
+                </div>
+
+                <!-- KPI 3: Pertumbuhan Ekonomi Nasional (PDB BPS RI) -->
+                <div class="bg-white border border-slate-200/90 rounded-2xl p-3 sm:p-3.5 shadow-2xs flex flex-col justify-center gap-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span id="pdrbKpiNasionalLabel" class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 leading-tight">Nasional (PDB)</span>
+                    <span class="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center text-xs font-black shrink-0">🇮🇩</span>
+                  </div>
+                  <div>
+                    <div class="flex items-baseline gap-2 flex-wrap">
+                      <span id="pdrbKpiNasionalVal" class="text-xl sm:text-2xl font-black text-emerald-700 tracking-tight tabular-nums">-</span>
+                      <span id="pdrbKpiNasionalDelta" class="text-[10.5px] font-extrabold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 tabular-nums">-</span>
+                    </div>
+                    <div id="pdrbKpiNasionalSub" class="text-[11.5px] font-semibold text-slate-500 truncate mt-0.5">PDB Indonesia (BPS RI) • {pdrb_latest_period_id}</div>
                   </div>
                 </div>
               </div>
@@ -10759,7 +10774,27 @@ html_content = f"""<!DOCTYPE html>
       }}
     }}
 
-    function renderPdrbTrendChart(regionObj, cmpObj, yearFilter) {{
+    function getPdrbNasionalObj() {{
+      if (typeof BPS_PDB_NASIONAL_DATA === "undefined" || !BPS_PDB_NASIONAL_DATA) return null;
+      const series = Array.isArray(BPS_PDB_NASIONAL_DATA.series) ? BPS_PDB_NASIONAL_DATA.series : [];
+      const quarterly = {{}};
+      series.forEach(item => {{
+        if (item && item.key && item.yoy !== null && item.yoy !== undefined) {{
+          quarterly[item.key] = Number(item.yoy);
+        }}
+      }});
+      const annual = BPS_PDB_NASIONAL_DATA.annual && typeof BPS_PDB_NASIONAL_DATA.annual === "object"
+        ? BPS_PDB_NASIONAL_DATA.annual
+        : {{}};
+      if (Object.keys(quarterly).length === 0 && Object.keys(annual).length === 0) return null;
+      return {{
+        nama: "Nasional (PDB)",
+        quarterly,
+        annual
+      }};
+    }}
+
+    function renderPdrbTrendChart(regionObj, cmpObj, natObj, yearFilter) {{
       const container = document.getElementById("pdrbTrendChartContainer");
       const titleEl = document.getElementById("pdrbTrendChartTitle");
       const legendEl = document.getElementById("pdrbChartLegend");
@@ -10778,7 +10813,8 @@ html_content = f"""<!DOCTYPE html>
             label: k,
             fullLabel: `Tahunan ${{k}}`,
             val: regionObj.annual ? regionObj.annual[k] : null,
-            cmpVal: cmpObj && cmpObj.annual ? cmpObj.annual[k] : null
+            cmpVal: cmpObj && cmpObj.annual ? cmpObj.annual[k] : null,
+            natVal: natObj && natObj.annual ? natObj.annual[k] : null
           }};
         }}).filter(p => p.val !== null && p.val !== undefined);
       }} else {{
@@ -10788,7 +10824,8 @@ html_content = f"""<!DOCTYPE html>
           label: yearFilter === "all" ? q.label_sumbu : `TW ${{["", "I", "II", "III", "IV"][q.triwulan]}}`,
           fullLabel: q.label_lengkap,
           val: regionObj.quarterly ? regionObj.quarterly[q.key] : null,
-          cmpVal: cmpObj && cmpObj.quarterly ? cmpObj.quarterly[q.key] : null
+          cmpVal: cmpObj && cmpObj.quarterly ? cmpObj.quarterly[q.key] : null,
+          natVal: natObj && natObj.quarterly ? natObj.quarterly[q.key] : null
         }})).filter(p => p.val !== null && p.val !== undefined);
       }}
 
@@ -10801,6 +10838,9 @@ html_content = f"""<!DOCTYPE html>
         if (cmpObj) {{
           leg += `<span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-0.5 border-t-2 border-dashed border-amber-500 inline-block"></span><span>${{escapeBeritaHtml(cmpObj.nama)}}</span></span>`;
         }}
+        if (natObj) {{
+          leg += `<span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-0.5 border-t-2 border-dotted border-emerald-600 inline-block"></span><span>${{escapeBeritaHtml(natObj.nama)}}</span></span>`;
+        }}
         legendEl.innerHTML = leg;
       }}
 
@@ -10810,7 +10850,7 @@ html_content = f"""<!DOCTYPE html>
       }}
 
       const W = 940;
-      const H = 260;
+      const H = 282;
       const padL = 28;
       const padR = 28;
       const padT = 36;
@@ -10822,6 +10862,7 @@ html_content = f"""<!DOCTYPE html>
       points.forEach(p => {{
         allVals.push(p.val);
         if (p.cmpVal !== null && p.cmpVal !== undefined) allVals.push(p.cmpVal);
+        if (p.natVal !== null && p.natVal !== undefined) allVals.push(p.natVal);
       }});
       allVals.push(0);
       let minV = Math.min(...allVals);
@@ -10851,39 +10892,42 @@ html_content = f"""<!DOCTYPE html>
 
       let bodySvg = "";
       if (isAnnual || points.length <= 2) {{
-        // Vertical Bar Chart for Tahunan
+        // Grouped Vertical Bar Chart for Tahunan (Kota/Kab, Provinsi Sultra, Nasional)
         const groupW = plotW / points.length;
-        const hasCmp = Boolean(cmpObj);
-        const barW = Math.min(hasCmp ? 44 : 64, groupW * (hasCmp ? 0.30 : 0.44));
+        const seriesCount = 1 + (cmpObj ? 1 : 0) + (natObj ? 1 : 0);
+        const barGap = 6;
+        const barW = Math.min(seriesCount === 3 ? 38 : (seriesCount === 2 ? 44 : 64), (groupW * 0.68 - barGap * (seriesCount - 1)) / seriesCount);
+        const totalGroupW = barW * seriesCount + barGap * (seriesCount - 1);
+
         points.forEach((p, idx) => {{
           const cx = padL + idx * groupW + groupW / 2;
-          const x1 = hasCmp ? (cx - barW - 4) : (cx - barW / 2);
-          const y1Top = Math.min(yOf(p.val), yZero);
-          const h1 = Math.max(2, Math.abs(yOf(p.val) - yZero));
-          const fill1 = p.val >= 0 ? "#012b6a" : "#e11d48";
-          const lblY1 = p.val >= 0 ? (y1Top - 6) : (y1Top + h1 + 13);
-          bodySvg += `
-            <rect x="${{x1.toFixed(1)}}" y="${{y1Top.toFixed(1)}}" width="${{barW.toFixed(1)}}" height="${{h1.toFixed(1)}}" rx="6" fill="${{fill1}}" opacity="0.92">
-              <title>${{escapeBeritaHtml(regionObj.nama)}} (${{p.fullLabel}}): ${{formatPdrbPct(p.val, true)}}</title>
-            </rect>
-            <text x="${{(x1 + barW / 2).toFixed(1)}}" y="${{lblY1.toFixed(1)}}" text-anchor="middle" font-size="11" font-weight="800" fill="${{fill1}}">${{formatPdrbPct(p.val)}}</text>
-          `;
-          if (hasCmp && p.cmpVal !== null && p.cmpVal !== undefined) {{
-            const x2 = cx + 4;
-            const y2Top = Math.min(yOf(p.cmpVal), yZero);
-            const h2 = Math.max(2, Math.abs(yOf(p.cmpVal) - yZero));
-            const lblY2 = p.cmpVal >= 0 ? (y2Top - 6) : (y2Top + h2 + 13);
+          let curX = cx - totalGroupW / 2;
+
+          const drawBar = (val, color, textFill, name) => {{
+            if (val === null || val === undefined) {{
+              curX += barW + barGap;
+              return;
+            }}
+            const yTop = Math.min(yOf(val), yZero);
+            const h = Math.max(2, Math.abs(yOf(val) - yZero));
+            const lblY = val >= 0 ? (yTop - 6) : (yTop + h + 13);
             bodySvg += `
-              <rect x="${{x2.toFixed(1)}}" y="${{y2Top.toFixed(1)}}" width="${{barW.toFixed(1)}}" height="${{h2.toFixed(1)}}" rx="6" fill="#f59e0b" opacity="0.88">
-                <title>${{escapeBeritaHtml(cmpObj.nama)}} (${{p.fullLabel}}): ${{formatPdrbPct(p.cmpVal, true)}}</title>
+              <rect x="${{curX.toFixed(1)}}" y="${{yTop.toFixed(1)}}" width="${{barW.toFixed(1)}}" height="${{h.toFixed(1)}}" rx="6" fill="${{color}}" opacity="0.92">
+                <title>${{escapeBeritaHtml(name)}} (${{p.fullLabel}}): ${{formatPdrbPct(val, true)}}</title>
               </rect>
-              <text x="${{(x2 + barW / 2).toFixed(1)}}" y="${{lblY2.toFixed(1)}}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#b45309">${{formatPdrbPct(p.cmpVal)}}</text>
+              <text x="${{(curX + barW / 2).toFixed(1)}}" y="${{lblY.toFixed(1)}}" text-anchor="middle" font-size="11" font-weight="800" fill="${{textFill}}">${{formatPdrbPct(val)}}</text>
             `;
-          }}
+            curX += barW + barGap;
+          }};
+
+          drawBar(p.val, p.val >= 0 ? "#012b6a" : "#e11d48", p.val >= 0 ? "#012b6a" : "#e11d48", regionObj.nama);
+          if (cmpObj) drawBar(p.cmpVal, "#f59e0b", "#b45309", cmpObj.nama);
+          if (natObj) drawBar(p.natVal, "#059669", "#047857", natObj.nama);
+
           bodySvg += `<text x="${{cx.toFixed(1)}}" y="${{H - 14}}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#334155">${{escapeBeritaHtml(p.label)}}</text>`;
         }});
       }} else {{
-        // Line + Soft Area Chart for Triwulanan
+        // 3-Line + Soft Area Chart for Triwulanan (Kab/Kota, Provinsi Sultra, Nasional PDB)
         const stepX = points.length > 1 ? plotW / (points.length - 1) : 0;
         const xOf = (i) => padL + i * stepX;
 
@@ -10894,14 +10938,28 @@ html_content = f"""<!DOCTYPE html>
         bodySvg += `
           <defs>
             <linearGradient id="pdrbAreaGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#0093dd" stop-opacity="0.22" />
+              <stop offset="0%" stop-color="#0093dd" stop-opacity="0.20" />
               <stop offset="100%" stop-color="#012b6a" stop-opacity="0.01" />
             </linearGradient>
           </defs>
           <path d="${{areaPath}}" fill="url(#pdrbAreaGrad)" />
         `;
 
-        // Comparison dashed line
+        // Nasional (PDB) dotted-dashed green line
+        if (natObj) {{
+          const natCoords = points
+            .map((p, i) => (p.natVal !== null && p.natVal !== undefined ? [xOf(i), yOf(p.natVal), p] : null))
+            .filter(Boolean);
+          if (natCoords.length >= 2) {{
+            const natPath = natCoords.map((c, i) => `${{i === 0 ? "M" : "L"}} ${{c[0].toFixed(1)}} ${{c[1].toFixed(1)}}`).join(" ");
+            bodySvg += `<path d="${{natPath}}" fill="none" stroke="#059669" stroke-width="2.2" stroke-dasharray="2.5,3.5" stroke-linecap="round" stroke-linejoin="round" />`;
+          }}
+          natCoords.forEach(([cx, cy, p]) => {{
+            bodySvg += `<circle cx="${{cx.toFixed(1)}}" cy="${{cy.toFixed(1)}}" r="3.6" fill="#ffffff" stroke="#059669" stroke-width="2.1"><title>${{escapeBeritaHtml(natObj.nama)}} (${{p.fullLabel}}): ${{formatPdrbPct(p.natVal, true)}}</title></circle>`;
+          }});
+        }}
+
+        // Provinsi Sultra comparison dashed amber line
         if (cmpObj) {{
           const cmpCoords = points
             .map((p, i) => (p.cmpVal !== null && p.cmpVal !== undefined ? [xOf(i), yOf(p.cmpVal), p] : null))
@@ -10911,55 +10969,106 @@ html_content = f"""<!DOCTYPE html>
             bodySvg += `<path d="${{cmpPath}}" fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-dasharray="6,4" stroke-linecap="round" stroke-linejoin="round" />`;
           }}
           cmpCoords.forEach(([cx, cy, p]) => {{
-            bodySvg += `<circle cx="${{cx.toFixed(1)}}" cy="${{cy.toFixed(1)}}" r="3.5" fill="#ffffff" stroke="#f59e0b" stroke-width="2"><title>${{escapeBeritaHtml(cmpObj.nama)}} (${{p.fullLabel}}): ${{formatPdrbPct(p.cmpVal, true)}}</title></circle>`;
+            bodySvg += `<circle cx="${{cx.toFixed(1)}}" cy="${{cy.toFixed(1)}}" r="3.6" fill="#ffffff" stroke="#f59e0b" stroke-width="2.1"><title>${{escapeBeritaHtml(cmpObj.nama)}} (${{p.fullLabel}}): ${{formatPdrbPct(p.cmpVal, true)}}</title></circle>`;
           }});
         }}
 
-        // Primary line
+        // Primary Kab/Kota solid navy line
         bodySvg += `<path d="${{linePath}}" fill="none" stroke="#012b6a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />`;
 
-        // Points, collision-aware data labels (both Region & PDRB Pengeluaran Sultra), and X-axis labels
+        // Points, 3-series collision-free data labels, and X-axis labels
+        const MIN_LBL_GAP = 16.5;
+        const LBL_MIN_Y = 17;
+        const LBL_MAX_Y = H - 31;
+
         points.forEach((p, i) => {{
           const cx = xOf(i);
           const cy = yOf(p.val);
           const isNeg = p.val < 0;
           const ptColor = isNeg ? "#e11d48" : "#012b6a";
           const hasCmpPt = Boolean(cmpObj && p.cmpVal !== null && p.cmpVal !== undefined);
-          const cmpY = hasCmpPt ? yOf(p.cmpVal) : null;
+          const hasNatPt = Boolean(natObj && p.natVal !== null && p.natVal !== undefined);
 
-          let lblY = isNeg ? (cy + 22) : (cy - 14);
-          let cmpLblY = hasCmpPt ? (p.cmpVal < 0 ? (cmpY + 22) : (cmpY - 14)) : null;
+          const labelItems = [
+            {{
+              cy,
+              y: isNeg ? (cy + 19) : (cy - 13),
+              color: ptColor,
+              size: 13,
+              text: p.val.toFixed(2).replace(".", ",")
+            }}
+          ];
+          if (hasCmpPt) {{
+            const cmpY = yOf(p.cmpVal);
+            labelItems.push({{
+              cy: cmpY,
+              y: p.cmpVal < 0 ? (cmpY + 19) : (cmpY - 12),
+              color: "#b45309",
+              size: 11.5,
+              text: p.cmpVal.toFixed(2).replace(".", ",")
+            }});
+          }}
+          if (hasNatPt) {{
+            const natY = yOf(p.natVal);
+            labelItems.push({{
+              cy: natY,
+              y: p.natVal < 0 ? (natY + 19) : (natY + 18),
+              color: "#047857",
+              size: 11.5,
+              text: p.natVal.toFixed(2).replace(".", ",")
+            }});
+          }}
 
-          if (hasCmpPt && Math.abs(lblY - cmpLblY) < 22) {{
-            if (cy <= cmpY) {{
-              lblY = cy - 14;
-              cmpLblY = Math.max(cmpY + 21, lblY + 22);
-            }} else {{
-              cmpLblY = cmpY - 14;
-              lblY = Math.max(cy + 21, cmpLblY + 22);
+          // Sort top-to-bottom by actual dot position and position labels cleanly without overlap
+          labelItems.sort((a, b) => a.cy - b.cy);
+          if (labelItems.length === 2) {{
+            labelItems[0].y = labelItems[0].cy - 13;
+            labelItems[1].y = labelItems[1].cy + 18;
+          }} else if (labelItems.length === 3) {{
+            labelItems[0].y = labelItems[0].cy - 13;
+            labelItems[2].y = labelItems[2].cy + 18;
+            const upperGap = labelItems[1].cy - labelItems[0].y;
+            const lowerGap = labelItems[2].y - labelItems[1].cy;
+            labelItems[1].y = upperGap >= lowerGap ? (labelItems[1].cy - 10) : (labelItems[1].cy + 14);
+          }}
+          for (let j = 1; j < labelItems.length; j++) {{
+            if (labelItems[j].y - labelItems[j - 1].y < MIN_LBL_GAP) {{
+              labelItems[j].y = labelItems[j - 1].y + MIN_LBL_GAP;
             }}
           }}
-          lblY = Math.max(18, Math.min(H - 34, lblY));
-          if (cmpLblY !== null) {{
-            cmpLblY = Math.max(18, Math.min(H - 34, cmpLblY));
+          if (labelItems[labelItems.length - 1].y > LBL_MAX_Y) {{
+            labelItems[labelItems.length - 1].y = LBL_MAX_Y;
+            for (let j = labelItems.length - 2; j >= 0; j--) {{
+              if (labelItems[j + 1].y - labelItems[j].y < MIN_LBL_GAP) {{
+                labelItems[j].y = labelItems[j + 1].y - MIN_LBL_GAP;
+              }}
+            }}
+          }}
+          if (labelItems[0].y < LBL_MIN_Y) {{
+            labelItems[0].y = LBL_MIN_Y;
+            for (let j = 1; j < labelItems.length; j++) {{
+              if (labelItems[j].y - labelItems[j - 1].y < MIN_LBL_GAP) {{
+                labelItems[j].y = labelItems[j - 1].y + MIN_LBL_GAP;
+              }}
+            }}
           }}
 
-          const cmpTitle = hasCmpPt
-            ? ` | ${{cmpObj.nama}}: ${{formatPdrbPct(p.cmpVal, true)}}`
-            : "";
+          const cmpTitle = hasCmpPt ? ` | ${{cmpObj.nama}}: ${{formatPdrbPct(p.cmpVal, true)}}` : "";
+          const natTitle = hasNatPt ? ` | ${{natObj.nama}}: ${{formatPdrbPct(p.natVal, true)}}` : "";
           bodySvg += `
-            <circle cx="${{cx.toFixed(1)}}" cy="${{cy.toFixed(1)}}" r="5.2" fill="#ffffff" stroke="${{ptColor}}" stroke-width="2.8">
-              <title>${{escapeBeritaHtml(regionObj.nama)}} (${{p.fullLabel}}): ${{formatPdrbPct(p.val, true)}}${{escapeBeritaHtml(cmpTitle)}}</title>
+            <circle cx="${{cx.toFixed(1)}}" cy="${{cy.toFixed(1)}}" r="5" fill="#ffffff" stroke="${{ptColor}}" stroke-width="2.7">
+              <title>${{escapeBeritaHtml(regionObj.nama)}} (${{p.fullLabel}}): ${{formatPdrbPct(p.val, true)}}${{escapeBeritaHtml(cmpTitle)}}${{escapeBeritaHtml(natTitle)}}</title>
             </circle>
-            <text x="${{cx.toFixed(1)}}" y="${{lblY.toFixed(1)}}" text-anchor="middle" font-size="14" font-weight="800" fill="${{ptColor}}" paint-order="stroke" stroke="#f8fafc" stroke-width="3.5" stroke-linejoin="round">${{p.val.toFixed(2).replace(".", ",")}}</text>
-            ${{hasCmpPt ? `<text x="${{cx.toFixed(1)}}" y="${{cmpLblY.toFixed(1)}}" text-anchor="middle" font-size="13" font-weight="800" fill="#b45309" paint-order="stroke" stroke="#f8fafc" stroke-width="3.5" stroke-linejoin="round">${{p.cmpVal.toFixed(2).replace(".", ",")}}</text>` : ""}}
-            <text x="${{cx.toFixed(1)}}" y="${{H - 12}}" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">${{escapeBeritaHtml(p.label)}}</text>
           `;
+          labelItems.forEach(item => {{
+            bodySvg += `<text x="${{cx.toFixed(1)}}" y="${{item.y.toFixed(1)}}" text-anchor="middle" font-size="${{item.size}}" font-weight="800" fill="${{item.color}}" paint-order="stroke" stroke="#f8fafc" stroke-width="3.5" stroke-linejoin="round">${{item.text}}</text>`;
+          }});
+          bodySvg += `<text x="${{cx.toFixed(1)}}" y="${{H - 12}}" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">${{escapeBeritaHtml(p.label)}}</text>`;
         }});
       }}
 
       container.innerHTML = `
-        <svg viewBox="0 0 ${{W}} ${{H}}" class="w-full min-w-[640px] h-auto select-none" role="img" aria-label="Grafik Perkembangan Pertumbuhan Ekonomi PDRB">
+        <svg viewBox="0 0 ${{W}} ${{H}}" class="w-full min-w-[640px] h-auto select-none" role="img" aria-label="Grafik Perkembangan Pertumbuhan Ekonomi Kab/Kota, Provinsi, dan Nasional">
           ${{gridSvg}}
           ${{bodySvg}}
         </svg>
@@ -10978,12 +11087,13 @@ html_content = f"""<!DOCTYPE html>
       const regCode = selReg && selReg.value ? Number(selReg.value) : 7471;
       const regionObj = regions.find(r => r.code === regCode) || regions[0];
 
-      // Default permanen pembanding: PDRB Pengeluaran Provinsi Sulawesi Tenggara
+      // Default permanen pembanding: PDRB Pengeluaran Provinsi Sulawesi Tenggara & PDB Nasional (BPS RI)
       const cmpObj = BPS_PDRB_DATA.sultra_pdrb_pengeluaran || null;
+      const natObj = getPdrbNasionalObj();
 
       const yearFilter = selYr && selYr.value ? selYr.value : "all";
 
-      // Update 2 Kartu KPI (Kab/Kota Terpilih vs Provinsi Sulawesi Tenggara)
+      // Update 3 Kartu KPI (Kab/Kota Terpilih, Provinsi Sulawesi Tenggara, Nasional PDB)
       const elLatestLabel = document.getElementById("pdrbKpiLatestLabel");
       const elLatestVal = document.getElementById("pdrbKpiLatestVal");
       const elLatestDelta = document.getElementById("pdrbKpiLatestDelta");
@@ -10991,6 +11101,9 @@ html_content = f"""<!DOCTYPE html>
       const elSultraVal = document.getElementById("pdrbKpiSultraVal");
       const elSultraDelta = document.getElementById("pdrbKpiSultraDelta");
       const elSultraSub = document.getElementById("pdrbKpiSultraSub");
+      const elNatVal = document.getElementById("pdrbKpiNasionalVal");
+      const elNatDelta = document.getElementById("pdrbKpiNasionalDelta");
+      const elNatSub = document.getElementById("pdrbKpiNasionalSub");
 
       const applyDeltaBadge = (el, curVal, prevVal) => {{
         if (!el) return;
@@ -10999,19 +11112,19 @@ html_content = f"""<!DOCTYPE html>
           const arrow = d > 0 ? "▲" : (d < 0 ? "▼" : "▬");
           el.textContent = `${{arrow}} ${{d > 0 ? "+" : ""}}${{d.toFixed(2).replace(".", ",")}}%`;
           el.className = d > 0
-            ? "text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 tabular-nums"
+            ? "text-[10.5px] font-extrabold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 tabular-nums"
             : (d < 0
-              ? "text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-rose-50 text-rose-700 border border-rose-200 tabular-nums"
-              : "text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 tabular-nums");
+              ? "text-[10.5px] font-extrabold px-2 py-0.5 rounded-md bg-rose-50 text-rose-700 border border-rose-200 tabular-nums"
+              : "text-[10.5px] font-extrabold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 tabular-nums");
         }} else {{
           el.textContent = "-";
-          el.className = "text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-slate-100 text-slate-500 tabular-nums";
+          el.className = "text-[10.5px] font-extrabold px-2 py-0.5 rounded-md bg-slate-100 text-slate-500 tabular-nums";
         }}
       }};
 
       const allQs = BPS_PDRB_DATA.quarters || [];
       const allYears = BPS_PDRB_DATA.annual_years || [];
-      let regCur = null, regPrev = null, sulCur = null, sulPrev = null, periodLbl = meta.periode_terkini_label || "-";
+      let regCur = null, regPrev = null, sulCur = null, sulPrev = null, natCur = null, natPrev = null, periodLbl = meta.periode_terkini_label || "-";
 
       if (pdrbPeriodMode === "annual") {{
         const validYrs = allYears.filter(y => Number(y) >= PDRB_MIN_YEAR);
@@ -11025,6 +11138,8 @@ html_content = f"""<!DOCTYPE html>
           regPrev = regionObj.annual ? regionObj.annual[prevK] : null;
           sulCur = cmpObj && cmpObj.annual ? cmpObj.annual[curK] : null;
           sulPrev = cmpObj && cmpObj.annual ? cmpObj.annual[prevK] : null;
+          natCur = natObj && natObj.annual ? natObj.annual[curK] : null;
+          natPrev = natObj && natObj.annual ? natObj.annual[prevK] : null;
         }}
       }} else {{
         const validQs = allQs.filter(q => Number(q.tahun) >= PDRB_MIN_YEAR);
@@ -11038,6 +11153,8 @@ html_content = f"""<!DOCTYPE html>
           regPrev = (prevQ && regionObj.quarterly) ? regionObj.quarterly[prevQ.key] : null;
           sulCur = (cmpObj && cmpObj.quarterly) ? cmpObj.quarterly[activeQ.key] : null;
           sulPrev = (prevQ && cmpObj && cmpObj.quarterly) ? cmpObj.quarterly[prevQ.key] : null;
+          natCur = (natObj && natObj.quarterly) ? natObj.quarterly[activeQ.key] : null;
+          natPrev = (prevQ && natObj && natObj.quarterly) ? natObj.quarterly[prevQ.key] : null;
         }}
       }}
 
@@ -11050,7 +11167,11 @@ html_content = f"""<!DOCTYPE html>
       if (elSultraSub) elSultraSub.textContent = `PDRB Pengeluaran • ${{periodLbl}}`;
       applyDeltaBadge(elSultraDelta, sulCur, sulPrev);
 
-      renderPdrbTrendChart(regionObj, cmpObj, yearFilter);
+      if (elNatVal) elNatVal.textContent = formatPdrbPct(natCur, true);
+      if (elNatSub) elNatSub.textContent = `PDB Indonesia (BPS RI) • ${{periodLbl}}`;
+      applyDeltaBadge(elNatDelta, natCur, natPrev);
+
+      renderPdrbTrendChart(regionObj, cmpObj, natObj, yearFilter);
     }}
 
     // ==========================================
