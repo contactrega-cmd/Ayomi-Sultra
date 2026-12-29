@@ -12817,23 +12817,34 @@ if (typeof document !== "undefined") {
       });
 
       let ptsSvg = "";
-      let lastLblX = -999;
-      keyPoints.forEach((kp, kIdx) => {
+      keyPoints.forEach((kp) => {
         const r = kp.isLast ? 4.8 : 3.6;
-        const nextKp = keyPoints[kIdx + 1];
-        const tooCloseToLast = !kp.isLast && nextKp && nextKp.isLast && (nextKp.x - kp.x < 46);
-        const canDrawLbl = (kp.isFirst || kp.isLast || ((kp.x - lastLblX >= 44) && !tooCloseToLast));
         const wentDown = !kp.isFirst && kp.d.rate < kp.prevRate;
-        const lblY = wentDown ? Math.min(pad.top + plotH - 4, kp.y + 16) : Math.max(13, kp.y - 10);
-        const anchor = kp.isFirst ? "start" : (kp.isLast ? "end" : "middle");
+        const wentUp = !kp.isFirst && kp.d.rate > kp.prevRate;
+        let anchor = "middle";
+        let lx = kp.x;
+        let ly = kp.y - 10;
+        if (kp.isFirst) {
+          anchor = "start";
+          lx = kp.x;
+          ly = Math.max(13, kp.y - 10);
+        } else if (kp.isLast) {
+          anchor = "end";
+          lx = kp.x + 4;
+          ly = Math.max(13, kp.y - 10);
+        } else if (wentDown || wentUp) {
+          // Letakkan di sebelah kiri titik agar seluruh titik pergantian tangga selalu terbaca tanpa tumpang tindih
+          anchor = "end";
+          lx = kp.x - 8;
+          ly = Math.min(pad.top + plotH - 4, Math.max(13, kp.y + 3.5));
+        }
         ptsSvg += `
           <g>
             <title>${kp.d.label}: ${fmtMoneterPct(kp.d.rate)}</title>
             <circle cx="${kp.x.toFixed(1)}" cy="${kp.y.toFixed(1)}" r="${r}" fill="#ffffff" stroke="${pal.stroke}" stroke-width="2.3" />
-            ${canDrawLbl ? `<text x="${kp.x.toFixed(1)}" y="${lblY.toFixed(1)}" text-anchor="${anchor}" fill="${kp.isLast ? "#0f172a" : "#475569"}" font-size="${kp.isLast ? "10.5" : "9.5"}" font-weight="${kp.isLast ? "800" : "700"}">${fmtMoneterIdNum(kp.d.rate, 2)}%</text>` : ""}
+            <text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anchor}" fill="${kp.isLast ? "#0f172a" : "#334155"}" font-size="${kp.isLast ? "10.5" : "9.5"}" font-weight="${kp.isLast ? "800" : "700"}" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">${fmtMoneterIdNum(kp.d.rate, 2)}%</text>
           </g>
         `;
-        if (canDrawLbl) lastLblX = kp.x;
       });
 
       // True calendar-time quarterly X-axis labels (Jan, Apr, Jul, Okt) — evenly spaced & centered
