@@ -10834,12 +10834,15 @@ html_content = f"""<!DOCTYPE html>
         titleEl.textContent = `Perkembangan Pertumbuhan Ekonomi ${{modeTxt}} — ${{regionObj.nama}} (y-on-y, %)`;
       }}
       if (legendEl) {{
-        let leg = `<span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-[#012b6a] inline-block"></span><span>${{escapeBeritaHtml(regionObj.nama)}}</span></span>`;
+        const swatch = (colorCls) => isAnnual
+          ? `<span class="w-3 h-3 rounded-sm ${{colorCls}} inline-block"></span>`
+          : `<span class="w-4 h-[3px] rounded-full ${{colorCls}} inline-block"></span>`;
+        let leg = `<span class="inline-flex items-center gap-1.5">${{swatch("bg-[#012b6a]")}}<span>${{escapeBeritaHtml(regionObj.nama)}}</span></span>`;
         if (cmpObj) {{
-          leg += `<span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-0.5 border-t-2 border-dashed border-amber-500 inline-block"></span><span>${{escapeBeritaHtml(cmpObj.nama)}}</span></span>`;
+          leg += `<span class="inline-flex items-center gap-1.5">${{swatch("bg-amber-500")}}<span>${{escapeBeritaHtml(cmpObj.nama)}}</span></span>`;
         }}
         if (natObj) {{
-          leg += `<span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-0.5 border-t-2 border-dotted border-emerald-600 inline-block"></span><span>${{escapeBeritaHtml(natObj.nama)}}</span></span>`;
+          leg += `<span class="inline-flex items-center gap-1.5">${{swatch("bg-emerald-600")}}<span>${{escapeBeritaHtml(natObj.nama)}}</span></span>`;
         }}
         legendEl.innerHTML = leg;
       }}
@@ -10945,36 +10948,36 @@ html_content = f"""<!DOCTYPE html>
           <path d="${{areaPath}}" fill="url(#pdrbAreaGrad)" />
         `;
 
-        // Nasional (PDB) dotted-dashed green line
+        // Nasional (PDB) solid emerald line (ketebalan sama)
         if (natObj) {{
           const natCoords = points
             .map((p, i) => (p.natVal !== null && p.natVal !== undefined ? [xOf(i), yOf(p.natVal), p] : null))
             .filter(Boolean);
           if (natCoords.length >= 2) {{
             const natPath = natCoords.map((c, i) => `${{i === 0 ? "M" : "L"}} ${{c[0].toFixed(1)}} ${{c[1].toFixed(1)}}`).join(" ");
-            bodySvg += `<path d="${{natPath}}" fill="none" stroke="#059669" stroke-width="2.2" stroke-dasharray="2.5,3.5" stroke-linecap="round" stroke-linejoin="round" />`;
+            bodySvg += `<path d="${{natPath}}" fill="none" stroke="#059669" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />`;
           }}
           natCoords.forEach(([cx, cy, p]) => {{
-            bodySvg += `<circle cx="${{cx.toFixed(1)}}" cy="${{cy.toFixed(1)}}" r="3.6" fill="#ffffff" stroke="#059669" stroke-width="2.1"><title>${{escapeBeritaHtml(natObj.nama)}} (${{p.fullLabel}}): ${{formatPdrbPct(p.natVal, true)}}</title></circle>`;
+            bodySvg += `<circle cx="${{cx.toFixed(1)}}" cy="${{cy.toFixed(1)}}" r="4.6" fill="#ffffff" stroke="#059669" stroke-width="2.5"><title>${{escapeBeritaHtml(natObj.nama)}} (${{p.fullLabel}}): ${{formatPdrbPct(p.natVal, true)}}</title></circle>`;
           }});
         }}
 
-        // Provinsi Sultra comparison dashed amber line
+        // Provinsi Sultra solid amber line (ketebalan sama)
         if (cmpObj) {{
           const cmpCoords = points
             .map((p, i) => (p.cmpVal !== null && p.cmpVal !== undefined ? [xOf(i), yOf(p.cmpVal), p] : null))
             .filter(Boolean);
           if (cmpCoords.length >= 2) {{
             const cmpPath = cmpCoords.map((c, i) => `${{i === 0 ? "M" : "L"}} ${{c[0].toFixed(1)}} ${{c[1].toFixed(1)}}`).join(" ");
-            bodySvg += `<path d="${{cmpPath}}" fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-dasharray="6,4" stroke-linecap="round" stroke-linejoin="round" />`;
+            bodySvg += `<path d="${{cmpPath}}" fill="none" stroke="#f59e0b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />`;
           }}
           cmpCoords.forEach(([cx, cy, p]) => {{
-            bodySvg += `<circle cx="${{cx.toFixed(1)}}" cy="${{cy.toFixed(1)}}" r="3.6" fill="#ffffff" stroke="#f59e0b" stroke-width="2.1"><title>${{escapeBeritaHtml(cmpObj.nama)}} (${{p.fullLabel}}): ${{formatPdrbPct(p.cmpVal, true)}}</title></circle>`;
+            bodySvg += `<circle cx="${{cx.toFixed(1)}}" cy="${{cy.toFixed(1)}}" r="4.6" fill="#ffffff" stroke="#f59e0b" stroke-width="2.5"><title>${{escapeBeritaHtml(cmpObj.nama)}} (${{p.fullLabel}}): ${{formatPdrbPct(p.cmpVal, true)}}</title></circle>`;
           }});
         }}
 
-        // Primary Kab/Kota solid navy line
-        bodySvg += `<path d="${{linePath}}" fill="none" stroke="#012b6a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />`;
+        // Primary Kab/Kota solid navy line (ketebalan sama)
+        bodySvg += `<path d="${{linePath}}" fill="none" stroke="#012b6a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />`;
 
         // Points, 3-series collision-free data labels, and X-axis labels
         const MIN_LBL_GAP = 16.5;
@@ -11056,7 +11059,7 @@ html_content = f"""<!DOCTYPE html>
           const cmpTitle = hasCmpPt ? ` | ${{cmpObj.nama}}: ${{formatPdrbPct(p.cmpVal, true)}}` : "";
           const natTitle = hasNatPt ? ` | ${{natObj.nama}}: ${{formatPdrbPct(p.natVal, true)}}` : "";
           bodySvg += `
-            <circle cx="${{cx.toFixed(1)}}" cy="${{cy.toFixed(1)}}" r="5" fill="#ffffff" stroke="${{ptColor}}" stroke-width="2.7">
+            <circle cx="${{cx.toFixed(1)}}" cy="${{cy.toFixed(1)}}" r="4.6" fill="#ffffff" stroke="${{ptColor}}" stroke-width="2.5">
               <title>${{escapeBeritaHtml(regionObj.nama)}} (${{p.fullLabel}}): ${{formatPdrbPct(p.val, true)}}${{escapeBeritaHtml(cmpTitle)}}${{escapeBeritaHtml(natTitle)}}</title>
             </circle>
           `;
