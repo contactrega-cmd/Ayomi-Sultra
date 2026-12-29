@@ -401,8 +401,8 @@
         if (v > vals[maxIdx]) maxIdx = i;
       });
 
-      // Only label first, min, max, last — guaranteed zero collisions & crystal clear!
-      const labelSet = new Set([0, minIdx, maxIdx, data.length - 1]);
+      // Only label min, max, last (omit starting point percentage label)
+      const labelSet = new Set([minIdx, maxIdx, data.length - 1]);
       let ptsSvg = "";
       data.forEach((d, i) => {
         const [x, y] = coords[i];
@@ -410,13 +410,13 @@
         const isKey = labelSet.has(i);
         const isMin = i === minIdx;
         const lblY = (isMin && !isLast) ? Math.min(H - 22, y + 14) : Math.max(13, y - 10);
-        const anchor = i === 0 ? "start" : (isLast ? "end" : "middle");
+        const anchor = isLast ? "end" : "middle";
         if (isKey) {
           ptsSvg += `
             <g>
               <title>${d.label}: ${fmtMoneterPct(d.yoy)} YoY</title>
               <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${isLast ? 4.8 : 3.6}" fill="#ffffff" stroke="${pal.stroke}" stroke-width="2.3" />
-              <text x="${x.toFixed(1)}" y="${lblY.toFixed(1)}" text-anchor="${anchor}" fill="${isLast ? "#0f172a" : "#475569"}" font-size="${isLast ? "10.5" : "9.5"}" font-weight="${isLast ? "800" : "700"}">${fmtMoneterIdNum(d.yoy, 2)}%</text>
+              ${i !== 0 ? `<text x="${x.toFixed(1)}" y="${lblY.toFixed(1)}" text-anchor="${anchor}" fill="${isLast ? "#0f172a" : "#475569"}" font-size="${isLast ? "10.5" : "9.5"}" font-weight="${isLast ? "800" : "700"}">${fmtMoneterIdNum(d.yoy, 2)}%</text>` : ""}
             </g>
           `;
         } else {
