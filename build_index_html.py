@@ -164,6 +164,13 @@ if os.path.exists(BI_MONETER_MODULE_JS_PATH):
     with open(BI_MONETER_MODULE_JS_PATH, "r", encoding="utf-8") as f:
         bi_moneter_module_js = f.read()
 
+BPS_PDB_NASIONAL_JSON_PATH = os.path.join(DATA_DIR, "bps_pdb_nasional_2024_2026.json")
+bps_pdb_nasional_data = {"updated_at": "-", "source": "BPS RI", "annual": {}, "series": []}
+if os.path.exists(BPS_PDB_NASIONAL_JSON_PATH):
+    with open(BPS_PDB_NASIONAL_JSON_PATH, "r", encoding="utf-8") as f:
+        bps_pdb_nasional_data = json.load(f)
+bps_pdb_nasional_str = json.dumps(bps_pdb_nasional_data, ensure_ascii=False, separators=(',', ':')).replace("</", "<\\/")
+
 PIHPS_DAILY_LOOKUP_PATH = os.path.join(DATA_DIR, "pihps_daily_lookup.json")
 daily_lookup_data = {}
 if os.path.exists(PIHPS_DAILY_LOOKUP_PATH):
@@ -3471,6 +3478,7 @@ html_content = f"""<!DOCTYPE html>
     let BLOOMBERG_NEWS_DATA = {bloomberg_news_str};
     const BPS_PDRB_DATA = {bps_pdrb_str};
     const BI_MONETER_DATA = {bi_moneter_str};
+    const BPS_PDB_NASIONAL_DATA = {bps_pdb_nasional_str};
     let lastBeritaLiveFetchMs = 0;
     let activeBeritaSourceFilter = "all";
     let pdrbPeriodMode = "quarterly"; // "quarterly" | "annual"

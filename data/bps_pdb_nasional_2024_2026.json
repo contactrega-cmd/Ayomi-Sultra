@@ -1,0 +1,160 @@
+{
+  "updated_at": "29 Desember 2026, 19:16 WITA",
+  "updated_at_id": "29 Desember 2026, 19:16 WITA",
+  "updated_at_iso": "2026-12-29T19:16:57.218487+08:00",
+  "source": "Badan Pusat Statistik (BPS RI)",
+  "source_url": "https://www.bps.go.id/id/statistics-table/2/MTA0IzI=/pertumbuhan-ekonomi--triwulan-iii-2026.html",
+  "bps_last_update": "2026-11-05 11:33:24",
+  "bps_last_update_id": "5 November 2026",
+  "range_start": "2024-Q1",
+  "count": 11,
+  "latest": {
+    "key": "2026-Q3",
+    "year": 2026,
+    "quarter": 3,
+    "short_label": "TW III'26",
+    "label": "Triwulan III 2026",
+    "yoy": 5.47,
+    "ctoc": 5.45,
+    "qtoq": 1.59,
+    "delta": 0.18
+  },
+  "previous": {
+    "key": "2026-Q2",
+    "year": 2026,
+    "quarter": 2,
+    "short_label": "TW II'26",
+    "label": "Triwulan II 2026",
+    "yoy": 5.29,
+    "ctoc": 5.45,
+    "qtoq": 3.73,
+    "delta": -0.32
+  },
+  "annual": {
+    "2024": 5.03,
+    "2025": 5.11
+  },
+  "series": [
+    {
+      "key": "2024-Q1",
+      "year": 2024,
+      "quarter": 1,
+      "short_label": "TW I'24",
+      "label": "Triwulan I 2024",
+      "yoy": 5.11,
+      "ctoc": 5.11,
+      "qtoq": -0.83,
+      "delta": 0.0
+    },
+    {
+      "key": "2024-Q2",
+      "year": 2024,
+      "quarter": 2,
+      "short_label": "TW II'24",
+      "label": "Triwulan II 2024",
+      "yoy": 5.05,
+      "ctoc": 5.08,
+      "qtoq": 3.79,
+      "delta": -0.06
+    },
+    {
+      "key": "2024-Q3",
+      "year": 2024,
+      "quarter": 3,
+      "short_label": "TW III'24",
+      "label": "Triwulan III 2024",
+      "yoy": 4.95,
+      "ctoc": 5.04,
+      "qtoq": 1.5,
+      "delta": -0.1
+    },
+    {
+      "key": "2024-Q4",
+      "year": 2024,
+      "quarter": 4,
+      "short_label": "TW IV'24",
+      "label": "Triwulan IV 2024",
+      "yoy": 5.02,
+      "ctoc": 5.03,
+      "qtoq": 0.52,
+      "delta": 0.07
+    },
+    {
+      "key": "2025-Q1",
+      "year": 2025,
+      "quarter": 1,
+      "short_label": "TW I'25",
+      "label": "Triwulan I 2025",
+      "yoy": 4.87,
+      "ctoc": 4.87,
+      "qtoq": -0.98,
+      "delta": -0.15
+    },
+    {
+      "key": "2025-Q2",
+      "year": 2025,
+      "quarter": 2,
+      "short_label": "TW II'25",
+      "label": "Triwulan II 2025",
+      "yoy": 5.12,
+      "ctoc": 5.0,
+      "qtoq": 4.04,
+      "delta": 0.25
+    },
+    {
+      "key": "2025-Q3",
+      "year": 2025,
+      "quarter": 3,
+      "short_label": "TW III'25",
+      "label": "Triwulan III 2025",
+      "yoy": 5.04,
+      "ctoc": 5.01,
+      "qtoq": 1.42,
+      "delta": -0.08
+    },
+    {
+      "key": "2025-Q4",
+      "year": 2025,
+      "quarter": 4,
+      "short_label": "TW IV'25",
+      "label": "Triwulan IV 2025",
+      "yoy": 5.39,
+      "ctoc": 5.11,
+      "qtoq": 0.86,
+      "delta": 0.35
+    },
+    {
+      "key": "2026-Q1",
+      "year": 2026,
+      "quarter": 1,
+      "short_label": "TW I'26",
+      "label": "Triwulan I 2026",
+      "yoy": 5.61,
+      "ctoc": 5.61,
+      "qtoq": -0.77,
+      "delta": 0.22
+    },
+    {
+      "key": "2026-Q2",
+      "year": 2026,
+      "quarter": 2,
+      "short_label": "TW II'26",
+      "label": "Triwulan II 2026",
+      "yoy": 5.29,
+      "ctoc": 5.45,
+      "qtoq": 3.73,
+      "delta": -0.32
+    },
+    {
+      "key": "2026-Q3",
+      "year": 2026,
+      "quarter": 3,
+      "short_label": "TW III'26",
+      "label": "Triwulan III 2026",
+      "yoy": 5.47,
+      "ctoc": 5.45,
+      "qtoq": 1.59,
+      "delta": 0.18
+    }
+  ]
+}
