@@ -1,12 +1,12 @@
 {
-  "updated_period": "Desember 2026 (Posisi s.d. 28/12/2026 - BI PIHPS)",
+  "updated_period": "Desember 2026 (Posisi s.d. 29/12/2026 - BI PIHPS)",
   "headline": {
     "title": "Perkembangan Harga 10 Komoditas Pangan Strategis (PIHPS Sultra)",
-    "description": "Perkembangan harga 10 komoditas pangan strategis posisi terkini Bank Indonesia PIHPS menunjukkan bahwa 0 komoditas stabil, 2 komoditas turun, dan 8 komoditas mengalami kenaikan terutama Cabai Merah (+54.69%), Cabai Rawit (+32.0%), dan Bawang Merah (+11.04%).",
+    "description": "Perkembangan harga 10 komoditas pangan strategis posisi terkini Bank Indonesia PIHPS menunjukkan bahwa 1 komoditas stabil, 2 komoditas turun, dan 7 komoditas mengalami kenaikan terutama Cabai Merah (+53.74%), Cabai Rawit (+35.52%), dan Bawang Merah (+11.04%).",
     "summary_stats": {
-      "stabil": 0,
+      "stabil": 1,
       "turun": 2,
-      "naik": 8
+      "naik": 7
     }
   },
   "komoditas_10": [
@@ -15,8 +15,8 @@
       "komoditas": "Cabai Merah",
       "icon": "🌶️",
       "september": 63450,
-      "oktober": 98150,
-      "mtd_pct": 54.69,
+      "oktober": 97550,
+      "mtd_pct": 53.74,
       "status": "naik",
       "status_label": "Naik Drastis",
       "satuan": "kg"
@@ -26,8 +26,8 @@
       "komoditas": "Cabai Rawit",
       "icon": "🔥",
       "september": 125000,
-      "oktober": 165000,
-      "mtd_pct": 32.0,
+      "oktober": 169400,
+      "mtd_pct": 35.52,
       "status": "naik",
       "status_label": "Naik Drastis",
       "satuan": "kg"
@@ -78,17 +78,6 @@
     },
     {
       "no": 7,
-      "komoditas": "Daging Sapi",
-      "icon": "🥩",
-      "september": 138750,
-      "oktober": 141250,
-      "mtd_pct": 1.8,
-      "status": "naik",
-      "status_label": "Naik",
-      "satuan": "kg"
-    },
-    {
-      "no": 8,
       "komoditas": "Beras",
       "icon": "🌾",
       "september": 15900,
@@ -96,6 +85,17 @@
       "mtd_pct": 0.31,
       "status": "naik",
       "status_label": "Naik",
+      "satuan": "kg"
+    },
+    {
+      "no": 8,
+      "komoditas": "Daging Sapi",
+      "icon": "🥩",
+      "september": 138750,
+      "oktober": 138750,
+      "mtd_pct": 0.0,
+      "status": "stabil",
+      "status_label": "Stabil",
       "satuan": "kg"
     },
     {
@@ -137,6 +137,6 @@
     "Sep Pekan III",
     "Sep Pekan IV",
     "Okt Pekan I",
-    "Okt (28/12/2026)"
+    "Okt (29/12/2026)"
   ]
 }
