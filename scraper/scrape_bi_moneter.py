@@ -524,9 +524,31 @@ def main() -> int:
         fut_inflasi = pool.submit(scrape_inflasi_nasional, args.min_year)
         fut_jisdor = pool.submit(scrape_jisdor, args.min_year, existing_jisdor, args.incremental)
 
-        bi_rate_res = fut_birate.result()
-        inflasi_res = fut_inflasi.result()
-        jisdor_res = fut_jisdor.result()
+        results: Dict[str, Any] = {}
+        ok_count = 0
+        for key, fut in (
+            ("bi_rate", fut_birate),
+            ("inflasi_nasional", fut_inflasi),
+            ("jisdor", fut_jisdor),
+        ):
+            try:
+                results[key] = fut.result()
+                ok_count += 1
+            except Exception as exc:
+                prev_block = existing_data.get(key) if isinstance(existing_data, dict) else None
+                if prev_block and prev_block.get("series"):
+                    print(f"[WARN] {key} gagal diambil ({exc}); mempertahankan data tersimpan sebelumnya.")
+                    results[key] = prev_block
+                else:
+                    raise RuntimeError(f"{key} gagal diambil dan tidak ada data cadangan: {exc}") from exc
+
+    if ok_count == 0:
+        print("[ERROR] Seluruh 3 indikator moneter BI gagal diambil.")
+        return 1
+
+    bi_rate_res = results["bi_rate"]
+    inflasi_res = results["inflasi_nasional"]
+    jisdor_res = results["jisdor"]
 
     now_wita = datetime.now(WITA)
     updated_at_id = f"{now_wita.day} {BULAN_ID[now_wita.month]} {now_wita.year}, {now_wita.strftime('%H:%M')} WITA"
