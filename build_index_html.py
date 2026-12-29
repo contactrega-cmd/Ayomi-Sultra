@@ -11202,87 +11202,62 @@ html_content = f"""<!DOCTYPE html>
         `);
       }};
 
-      // 1. Ringkasan Inflasi Sultra (BPS)
-      if (typeof DISAGREGASI_DATA !== "undefined" && DISAGREGASI_DATA && Array.isArray(DISAGREGASI_DATA.kartu_ringkasan)) {{
-        const meta = DISAGREGASI_DATA.metadata || {{}};
-        const periode = meta.periode_lengkap || meta.periode_terkini || "";
-        const umum = DISAGREGASI_DATA.kartu_ringkasan.find(k => k.key === "umum");
-        const ci = DISAGREGASI_DATA.kartu_ringkasan.find(k => k.key === "ci");
-        const ap = DISAGREGASI_DATA.kartu_ringkasan.find(k => k.key === "ap");
-        const vf = DISAGREGASI_DATA.kartu_ringkasan.find(k => k.key === "vf");
-        const fmtPct = (v) => (v !== null && v !== undefined) ? `${{v > 0 ? "+" : ""}}${{Number(v).toFixed(2).replace(".", ",")}}%` : "-";
-        if (umum) {{
-          addItem(
-            "INFLASI SULTRA",
-            "bg-indigo-50 text-indigo-700 border border-indigo-200/80",
-            `(${{escapeBeritaHtml(periode)}}): YoY <strong class="text-slate-900">${{fmtPct(umum.yoy_terkini)}}</strong> &middot; MtM <strong class="text-slate-900">${{fmtPct(umum.mtm_terkini)}}</strong>`,
-            "inflasi"
-          );
-        }}
-        if (ci && ap && vf) {{
-          addItem(
-            "INFLASI SULTRA",
-            "bg-indigo-50 text-indigo-700 border border-indigo-200/80",
-            `Inti (CI) <strong class="text-slate-900">${{fmtPct(ci.yoy_terkini)}}</strong> &middot; Administered Prices (AP) <strong class="text-amber-700">${{fmtPct(ap.yoy_terkini)}}</strong> &middot; Gejolak Pangan (VF) <strong class="text-rose-700">${{fmtPct(vf.yoy_terkini)}}</strong>`,
-            "inflasi"
-          );
-        }}
-      }}
-
-      // 2. Ringkasan Pertumbuhan Ekonomi / PDRB (BPS Sultra)
-      if (typeof BPS_PDRB_DATA !== "undefined" && BPS_PDRB_DATA && BPS_PDRB_DATA.sultra_pdrb_pengeluaran) {{
-        const pMeta = BPS_PDRB_DATA.metadata || {{}};
-        const qKey = pMeta.periode_terkini_key || "2026-Q3";
-        const qLbl = (pMeta.periode_terkini_label || qKey).replace("Triwulan ", "TW ");
-        const sulVal = BPS_PDRB_DATA.sultra_pdrb_pengeluaran.quarterly ? BPS_PDRB_DATA.sultra_pdrb_pengeluaran.quarterly[qKey] : null;
-        const kendari = (BPS_PDRB_DATA.regions || []).find(r => r.code === 7471);
-        const topReg = [...(BPS_PDRB_DATA.regions || [])]
-          .filter(r => r.latest_q_val !== null && r.latest_q_val !== undefined)
-          .sort((a, b) => b.latest_q_val - a.latest_q_val)[0];
-        if (sulVal !== null && sulVal !== undefined) {{
-          const kValTxt = (kendari && kendari.latest_q_val !== null && kendari.latest_q_val !== undefined)
-            ? ` &middot; Kota Kendari <strong class="text-slate-900">${{formatPdrbPct(kendari.latest_q_val, true)}}</strong>`
-            : "";
-          const topTxt = topReg
-            ? ` &middot; Tertinggi: ${{escapeBeritaHtml(topReg.nama)}} <strong class="text-emerald-700">${{formatPdrbPct(topReg.latest_q_val, true)}}</strong>`
-            : "";
-          addItem(
-            "PDRB",
-            "bg-emerald-50 text-emerald-700 border border-emerald-200/80",
-            `Sultra (${{escapeBeritaHtml(qLbl)}}): <strong class="text-slate-900">${{formatPdrbPct(sulVal, true)}}</strong>${{kValTxt}}${{topTxt}}`,
-            "ekonomi"
-          );
-        }}
-      }}
-
-      // 3. Ringkasan Indikator Moneter (Bank Indonesia: BI-Rate, Inflasi Nasional, JISDOR)
       if (typeof BI_MONETER_DATA !== "undefined" && BI_MONETER_DATA) {{
+        // 1. BI Rate
         const br = BI_MONETER_DATA.bi_rate && BI_MONETER_DATA.bi_rate.latest;
-        const inf = BI_MONETER_DATA.inflasi_nasional && BI_MONETER_DATA.inflasi_nasional.latest;
-        const js = BI_MONETER_DATA.jisdor && BI_MONETER_DATA.jisdor.latest;
-        const monParts = [];
         if (br && br.rate !== undefined) {{
-          monParts.push(`BI-Rate <strong class="text-slate-900">${{Number(br.rate).toFixed(2).replace(".", ",")}}%</strong>`);
-        }}
-        if (inf && inf.yoy !== undefined) {{
-          monParts.push(`Inflasi Nasional <strong class="text-slate-900">${{Number(inf.yoy).toFixed(2).replace(".", ",")}}%</strong> (${{escapeBeritaHtml(inf.label || "")}})`);
-        }}
-        if (js && js.rate !== undefined) {{
-          monParts.push(`JISDOR <strong class="text-slate-900">Rp ${{Math.round(Number(js.rate)).toLocaleString("id-ID")}}</strong> (${{escapeBeritaHtml(js.short_label || "")}})`);
-        }}
-        if (monParts.length > 0) {{
+          const brDate = br.short_label ? ` (${{escapeBeritaHtml(br.short_label)}})` : "";
           addItem(
-            "MONETER",
-            "bg-amber-50 text-amber-800 border border-amber-200/80",
-            monParts.join(" &middot; "),
+            "BI RATE",
+            "bg-blue-50 text-[#012b6a] border border-blue-200/80",
+            `<strong class="text-slate-900">${{Number(br.rate).toFixed(2).replace(".", ",")}}%</strong>${{brDate}}`,
             "moneter"
+          );
+        }}
+
+        // 2. JISDOR
+        const js = BI_MONETER_DATA.jisdor && BI_MONETER_DATA.jisdor.latest;
+        if (js && js.rate !== undefined) {{
+          const jsDate = js.short_label ? ` (${{escapeBeritaHtml(js.short_label)}})` : "";
+          addItem(
+            "JISDOR",
+            "bg-amber-50 text-amber-800 border border-amber-200/80",
+            `<strong class="text-slate-900">Rp ${{Math.round(Number(js.rate)).toLocaleString("id-ID")}}</strong>${{jsDate}}`,
+            "moneter"
+          );
+        }}
+
+        // 3. Inflasi Nasional
+        const inf = BI_MONETER_DATA.inflasi_nasional && BI_MONETER_DATA.inflasi_nasional.latest;
+        if (inf && inf.yoy !== undefined) {{
+          const infDate = inf.label ? ` (${{escapeBeritaHtml(inf.label)}})` : "";
+          addItem(
+            "INFLASI NASIONAL",
+            "bg-rose-50 text-rose-700 border border-rose-200/80",
+            `<strong class="text-slate-900">${{Number(inf.yoy).toFixed(2).replace(".", ",")}}%</strong>${{infDate}}`,
+            "moneter"
+          );
+        }}
+      }}
+
+      // 4. PDB Nasional (BPS RI)
+      if (typeof BPS_PDB_NASIONAL_DATA !== "undefined" && BPS_PDB_NASIONAL_DATA && BPS_PDB_NASIONAL_DATA.latest) {{
+        const pdb = BPS_PDB_NASIONAL_DATA.latest;
+        if (pdb.yoy !== undefined && pdb.yoy !== null) {{
+          const pdbPeriod = pdb.short_label || pdb.label || pdb.key || "";
+          const pdbDate = pdbPeriod ? ` (${{escapeBeritaHtml(pdbPeriod)}})` : "";
+          addItem(
+            "PDB",
+            "bg-emerald-50 text-emerald-700 border border-emerald-200/80",
+            `<strong class="text-slate-900">${{formatPdrbPct(Number(pdb.yoy), true)}}</strong>${{pdbDate}}`,
+            "ekonomi"
           );
         }}
       }}
 
       if (items.length === 0) return;
       const chunkHtml = items.join("");
-      const halfHtml = chunkHtml + chunkHtml;
+      const halfHtml = chunkHtml + chunkHtml + chunkHtml;
       track.innerHTML = `<div class="ayomi-ticker-group">${{halfHtml}}</div><div class="ayomi-ticker-group" aria-hidden="true">${{halfHtml}}</div>`;
       // Sesuaikan durasi agar kecepatan gerak stabil (~52 px/detik) tanpa lonjakan loop
       const applyTickerDuration = () => {{
