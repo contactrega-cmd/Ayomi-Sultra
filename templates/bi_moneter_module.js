@@ -48,10 +48,14 @@
     }
 
     function updateMoneterFilterButtons(prefix, activeVal) {
-      const vals = prefix === "Jisdor"
-        ? ["1m", "3m", "6m", "1y", "all"]
-        : ["all", "2026", "2025", "2024"];
-      vals.forEach(v => {
+      if (prefix === "Jisdor") {
+        const sel = document.getElementById("moneterJisdorRangeSelect");
+        if (sel && sel.value !== String(activeVal)) {
+          sel.value = String(activeVal);
+        }
+        return;
+      }
+      ["all", "2026", "2025", "2024"].forEach(v => {
         const btn = document.getElementById(`btnMoneter${prefix}_${v}`);
         if (!btn) return;
         if (String(v) === String(activeVal)) {

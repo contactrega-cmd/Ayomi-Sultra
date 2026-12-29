@@ -3400,12 +3400,15 @@
                   <h3 class="font-bold text-slate-900 text-base leading-tight truncate">
                     Jakarta Interbank Spot Dollar Rate (JISDOR)
                   </h3>
-                  <div class="flex flex-wrap items-center gap-1 mt-1.5">
-                    <button type="button" id="btnMoneterJisdor_1m" onclick="setMoneterJisdorRange('1m')" class="px-2 py-0.5 rounded-lg text-[10.5px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer">1 Bln</button>
-                    <button type="button" id="btnMoneterJisdor_3m" onclick="setMoneterJisdorRange('3m')" class="px-2 py-0.5 rounded-lg text-[10.5px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer">3 Bln</button>
-                    <button type="button" id="btnMoneterJisdor_6m" onclick="setMoneterJisdorRange('6m')" class="px-2 py-0.5 rounded-lg text-[10.5px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer">6 Bln</button>
-                    <button type="button" id="btnMoneterJisdor_1y" onclick="setMoneterJisdorRange('1y')" class="px-2 py-0.5 rounded-lg text-[10.5px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer">1 Thn</button>
-                    <button type="button" id="btnMoneterJisdor_all" onclick="setMoneterJisdorRange('all')" class="px-2 py-0.5 rounded-lg text-[10.5px] font-extrabold bg-[#012b6a] text-white shadow-2xs transition cursor-pointer">Semua (2024–2026)</button>
+                  <div class="flex items-center gap-1.5 mt-1.5">
+                    <label for="moneterJisdorRangeSelect" class="text-[11px] font-bold text-slate-500">Periode:</label>
+                    <select id="moneterJisdorRangeSelect" onchange="setMoneterJisdorRange(this.value)" class="h-[30px] bg-white border border-slate-300 hover:border-blue-400 rounded-xl px-2.5 text-[11px] font-bold text-slate-800 focus:ring-2 focus:ring-blue-500 focus:outline-none cursor-pointer shadow-2xs">
+                      <option value="all" selected>Semua (2024–2026)</option>
+                      <option value="1y">1 Tahun Terakhir</option>
+                      <option value="6m">6 Bulan Terakhir</option>
+                      <option value="3m">3 Bulan Terakhir</option>
+                      <option value="1m">1 Bulan Terakhir</option>
+                    </select>
                   </div>
                 </div>
               </div>
@@ -12591,10 +12594,14 @@ if (typeof document !== "undefined") {
     }
 
     function updateMoneterFilterButtons(prefix, activeVal) {
-      const vals = prefix === "Jisdor"
-        ? ["1m", "3m", "6m", "1y", "all"]
-        : ["all", "2026", "2025", "2024"];
-      vals.forEach(v => {
+      if (prefix === "Jisdor") {
+        const sel = document.getElementById("moneterJisdorRangeSelect");
+        if (sel && sel.value !== String(activeVal)) {
+          sel.value = String(activeVal);
+        }
+        return;
+      }
+      ["all", "2026", "2025", "2024"].forEach(v => {
         const btn = document.getElementById(`btnMoneter${prefix}_${v}`);
         if (!btn) return;
         if (String(v) === String(activeVal)) {
