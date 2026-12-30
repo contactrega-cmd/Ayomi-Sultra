@@ -33,12 +33,26 @@ jobs:
           python-version: '3.11'
 
       - name: Tarik BI-Rate, Inflasi Nasional, & JISDOR dari Bank Indonesia
+        id: scrape_moneter
+        continue-on-error: true
         run: python3 scraper/scrape_bi_moneter.py --incremental
 
+      - name: Catat status jika BI tidak dapat diakses dari runner cloud
+        if: steps.scrape_moneter.outcome == 'failure'
+        run: |
+          echo "::warning::www.bi.go.id menolak/timeout dari IP cloud GitHub Actions. Pembaruan dilewati (data tetap dijaga mutakhir oleh launchd lokal Mac)."
+          {
+            echo "### Indikator Moneter BI — Dilewati"
+            echo "- Server \`www.bi.go.id\` sedang tidak mengembalikan data valid ke IP cloud GitHub Actions."
+            echo "- Tidak ada data lama yang ditimpa; pembaruan tetap dijalankan oleh **launchd lokal Mac** (09.00, 13.00, 17.00, 21.00 WITA)."
+          } >> "$GITHUB_STEP_SUMMARY"
+
       - name: Kompilasi ulang index.html
+        if: steps.scrape_moneter.outcome == 'success'
         run: python3 build_index_html.py
 
       - name: Commit dan publikasikan pembaruan ke GitHub (auto-deploy Vercel)
+        if: steps.scrape_moneter.outcome == 'success'
         run: |
           DATA_FILES=(
             data/bi_moneter_2024_2026.json
