@@ -19,3 +19,6 @@ data/*.html
 data/*.txt
 data/*.js
 data/konawe_table_parsed.json
+
+# Log auto-update lokal macOS (launchd)
+logs/
