@@ -1,8 +1,8 @@
 {
-  "updated_period": "Desember 2026 (Posisi s.d. 29/12/2026 - BI PIHPS)",
+  "updated_period": "Desember 2026 (Posisi s.d. 30/12/2026 - BI PIHPS)",
   "headline": {
     "title": "Perkembangan Harga 10 Komoditas Pangan Strategis (PIHPS Sultra)",
-    "description": "Perkembangan harga 10 komoditas pangan strategis posisi terkini Bank Indonesia PIHPS menunjukkan bahwa 1 komoditas stabil, 2 komoditas turun, dan 7 komoditas mengalami kenaikan terutama Cabai Merah (+53.74%), Cabai Rawit (+35.52%), dan Bawang Merah (+11.04%).",
+    "description": "Perkembangan harga 10 komoditas pangan strategis posisi terkini Bank Indonesia PIHPS menunjukkan bahwa 1 komoditas stabil, 2 komoditas turun, dan 7 komoditas mengalami kenaikan terutama Cabai Merah (+55.71%), Cabai Rawit (+41.52%), dan Daging Ayam (+13.32%).",
     "summary_stats": {
       "stabil": 1,
       "turun": 2,
@@ -15,8 +15,8 @@
       "komoditas": "Cabai Merah",
       "icon": "🌶️",
       "september": 63450,
-      "oktober": 97550,
-      "mtd_pct": 53.74,
+      "oktober": 98800,
+      "mtd_pct": 55.71,
       "status": "naik",
       "status_label": "Naik Drastis",
       "satuan": "kg"
@@ -26,30 +26,30 @@
       "komoditas": "Cabai Rawit",
       "icon": "🔥",
       "september": 125000,
-      "oktober": 169400,
-      "mtd_pct": 35.52,
+      "oktober": 176900,
+      "mtd_pct": 41.52,
       "status": "naik",
       "status_label": "Naik Drastis",
       "satuan": "kg"
     },
     {
       "no": 3,
-      "komoditas": "Bawang Merah",
-      "icon": "🧅",
-      "september": 39400,
-      "oktober": 43750,
-      "mtd_pct": 11.04,
+      "komoditas": "Daging Ayam",
+      "icon": "🍗",
+      "september": 32650,
+      "oktober": 37000,
+      "mtd_pct": 13.32,
       "status": "naik",
       "status_label": "Naik",
       "satuan": "kg"
     },
     {
       "no": 4,
-      "komoditas": "Daging Ayam",
-      "icon": "🍗",
-      "september": 32650,
-      "oktober": 36250,
-      "mtd_pct": 11.03,
+      "komoditas": "Bawang Merah",
+      "icon": "🧅",
+      "september": 39400,
+      "oktober": 43750,
+      "mtd_pct": 11.04,
       "status": "naik",
       "status_label": "Naik",
       "satuan": "kg"
@@ -70,8 +70,8 @@
       "komoditas": "Gula Pasir",
       "icon": "🍬",
       "september": 21950,
-      "oktober": 22550,
-      "mtd_pct": 2.73,
+      "oktober": 22700,
+      "mtd_pct": 3.42,
       "status": "naik",
       "status_label": "Naik",
       "satuan": "kg"
@@ -137,6 +137,6 @@
     "Sep Pekan III",
     "Sep Pekan IV",
     "Okt Pekan I",
-    "Okt (29/12/2026)"
+    "Okt (30/12/2026)"
   ]
 }
