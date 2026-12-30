@@ -31,9 +31,14 @@ if ! git pull --rebase --autostash origin main >> "${LOG_FILE}" 2>&1; then
   git rebase --abort >> "${LOG_FILE}" 2>&1 || true
 fi
 
-# 2. Jalankan pipeline penuh (PIHPS BI, SP2KP Kemendag, Indikator Moneter BI, ALPS, & build index.html)
+# 2. Tarik Indikator Moneter Bank Indonesia (terpisah dari pipeline pangan, tetap dikompilasi ke index.html)
+if ! /usr/bin/python3 scraper/scrape_bi_moneter.py --incremental >> "${LOG_FILE}" 2>&1; then
+  log "WARN: Indikator Moneter BI gagal diperbarui; melanjutkan pipeline pangan."
+fi
+
+# 3. Jalankan pipeline pangan penuh (PIHPS BI, SP2KP Kemendag, ALPS, & build index.html)
 if ! /usr/bin/python3 scraper/run_daily_pihps_sp2kp_pipeline.py >> "${LOG_FILE}" 2>&1; then
-  log "ERROR: Pipeline gagal dijalankan."
+  log "ERROR: Pipeline pangan gagal dijalankan."
   exit 1
 fi
 
@@ -64,7 +69,8 @@ s = json.load(open("data/sp2kp_daily_sultra.json")).get("metadata", {}).get("tan
 j = json.load(open("data/bi_moneter_2024_2026.json")).get("jisdor", {}).get("latest", {})
 jt = j.get("short_label", "-")
 jr = int(round(float(j.get("rate", 0)))) if j.get("rate") else 0
-print(f"PIHPS {p}, SP2KP {s}, JISDOR {jt} (Rp {jr:,})".replace(",", "."))
+jr_str = f"{jr:,}".replace(",", ".")
+print(f"PIHPS {p}, SP2KP {s}, JISDOR {jt} (Rp {jr_str})")
 ')
 
 git add "${DATA_FILES[@]}"

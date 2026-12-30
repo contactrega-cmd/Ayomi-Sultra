@@ -47,7 +47,6 @@ jobs:
             data/sp2kp_daily_sultra.json
             data/ews_alps_matrix.json
             data/alps_17_kabkota.json
-            data/bi_moneter_2024_2026.json
             index.html
           )
 

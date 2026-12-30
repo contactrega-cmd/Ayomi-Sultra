@@ -1,0 +1,81 @@
+name: Auto-Update Indikator Moneter Bank Indonesia
+
+on:
+  schedule:
+    # Jalan otomatis setiap hari kerja (Senin - Jumat) pukul 09.00, 13.00, 17.00, dan 21.00 WITA (01:00, 05:00, 09:00, 13:00 UTC)
+    - cron: '0 1,5,9,13 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-indikator-moneter-bi
+  cancel-in-progress: false
+
+env:
+  TZ: Asia/Makassar
+  PYTHONUNBUFFERED: '1'
+
+jobs:
+  update-moneter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Tarik BI-Rate, Inflasi Nasional, & JISDOR dari Bank Indonesia
+        run: python3 scraper/scrape_bi_moneter.py --incremental
+
+      - name: Kompilasi ulang index.html
+        run: python3 build_index_html.py
+
+      - name: Commit dan publikasikan pembaruan ke GitHub (auto-deploy Vercel)
+        run: |
+          DATA_FILES=(
+            data/bi_moneter_2024_2026.json
+            index.html
+          )
+
+          if git diff --quiet -- "${DATA_FILES[@]}"; then
+            echo "Tidak ada perubahan pada data Indikator Moneter maupun index.html."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "${DATA_FILES[@]}"
+          SUMMARY=$(python3 -c '
+          import json
+          d = json.load(open("data/bi_moneter_2024_2026.json"))
+          br = d.get("bi_rate", {}).get("latest", {}).get("rate", "-")
+          inf = d.get("inflasi_nasional", {}).get("latest", {}).get("yoy", "-")
+          j = d.get("jisdor", {}).get("latest", {})
+          jt = j.get("short_label", "-")
+          jr = int(round(float(j.get("rate", 0)))) if j.get("rate") else 0
+          jr_str = f"{jr:,}".replace(",", ".")
+          print(f"BI-Rate {br}%, Inflasi {inf}%, JISDOR {jt} (Rp {jr_str})")
+          ')
+          git commit -m "chore(moneter): perbarui otomatis Indikator Moneter - ${SUMMARY}"
+
+          for attempt in 1 2 3; do
+            if git pull --rebase origin main && git push origin main; then
+              exit 0
+            fi
+            echo "Konflik/race saat push (percobaan ${attempt}/3), rebuild index.html dan ulangi..."
+            git rebase --abort 2>/dev/null || true
+            git pull --rebase origin main || true
+            python3 build_index_html.py
+            git add index.html
+            git commit --amend --no-edit || true
+            sleep 3
+          done
+          exit 1
