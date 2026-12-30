@@ -151,8 +151,15 @@ def fetch_grid_data(price_type_id, regency_id, tipe_laporan, start_date, end_dat
             req = urllib.request.Request(url, headers=HEADERS)
             with urllib.request.urlopen(req, timeout=30) as resp:
                 if resp.status == 200:
-                    raw_data = resp.read().decode("utf-8")
-                    return json.loads(raw_data)
+                    ctype = resp.headers.get("Content-Type", "-")
+                    raw_data = resp.read().decode("utf-8", errors="replace")
+                    if not raw_data.strip():
+                        raise ValueError(f"Respons kosong (HTTP 200, Content-Type={ctype})")
+                    try:
+                        return json.loads(raw_data)
+                    except json.JSONDecodeError as je:
+                        preview = " ".join(raw_data.strip().split())[:100]
+                        raise ValueError(f"Bukan JSON valid (HTTP 200, Content-Type={ctype}, len={len(raw_data)}, awal='{preview}'): {je}")
         except Exception as e:
             if attempt < max_retries:
                 time.sleep(1.5 * attempt)

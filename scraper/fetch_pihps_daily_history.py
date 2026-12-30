@@ -143,6 +143,7 @@ def run_backfill(start_date=date(2024, 1, 1), end_date=None, incremental=False):
     print(f"Periode: {start_date.isoformat()} s.d. {end_date.isoformat()} ({len(chunks)} blok ~2 bulan/blok)")
     print("=" * 85)
 
+    ok_chunks = 0
     for city in CITIES:
         cid = city["id"]
         cname = city["name"]
@@ -150,6 +151,8 @@ def run_backfill(start_date=date(2024, 1, 1), end_date=None, incremental=False):
         for idx, (s_str, e_str) in enumerate(chunks, 1):
             payload = fetch_chunk(cid, s_str, e_str)
             rows = payload.get("data", []) if isinstance(payload, dict) else []
+            if isinstance(payload, dict) and rows:
+                ok_chunks += 1
             lvl1 = [r for r in rows if r.get("level") == 1]
 
             by_name = {}
@@ -206,6 +209,9 @@ def run_backfill(start_date=date(2024, 1, 1), end_date=None, incremental=False):
             }
             print(f"  - {comm:<15}: {len(keys):>3} hari ({first_d} s.d. {last_d})")
 
+    if ok_chunks == 0:
+        print("[ABORT] Seluruh permintaan PIHPS BI gagal atau kosong. Mempertahankan berkas eksisting tanpa mengubah timestamp.")
+        sys.exit(1)
     sorted_all_dates = sort_ddmmyyyy(all_dates_set)
     if not sorted_all_dates:
         print("[ABORT] Tidak ada data harian valid yang terkumpul. Mempertahankan berkas eksisting.")

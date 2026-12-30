@@ -51,6 +51,7 @@ def run_step(label, cmd, required=True):
     print(f"{'=' * 72}")
     env = dict(os.environ)
     env["TZ"] = "Asia/Makassar"
+    env["PYTHONUNBUFFERED"] = "1"
     res = subprocess.run(cmd, cwd=BASE_DIR, env=env)
     if res.returncode != 0:
         msg = f"[{'GAGAL' if required else 'WARN'}] {label} selesai dengan exit code {res.returncode}"
