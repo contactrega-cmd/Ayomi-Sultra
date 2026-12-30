@@ -1012,7 +1012,7 @@ html_content = f"""<!DOCTYPE html>
               onclick="selectNavSubTab('ekonomi')"
               class="w-full text-left px-3.5 py-2.5 text-xs font-bold text-slate-700 hover:bg-blue-50/80 hover:text-[#012b6a] transition flex items-center gap-2 cursor-pointer"
             >
-              <span>Pertumbuhan Ekonomi Sultra</span>
+              <span>Pertumbuhan Ekonomi</span>
             </button>
             <button
               id="navSubBtn_moneter"
@@ -1021,7 +1021,7 @@ html_content = f"""<!DOCTYPE html>
               onclick="selectNavSubTab('moneter')"
               class="w-full text-left px-3.5 py-2.5 text-xs font-bold text-slate-700 hover:bg-blue-50/80 hover:text-[#012b6a] transition flex items-center gap-2 cursor-pointer"
             >
-              <span>Perkembangan Indikator Moneter</span>
+              <span>Indikator Moneter</span>
             </button>
           </div>
         </div>
@@ -1114,10 +1114,10 @@ html_content = f"""<!DOCTYPE html>
               <span>Kanal Berita</span>
             </button>
             <button id="mobileNavBtn_ekonomi" type="button" onclick="selectMobileDashboardTab('ekonomi')" class="w-full text-left py-2 px-3 rounded-xl text-sm font-semibold text-white/85 hover:text-white hover:bg-white/10 flex items-center justify-start cursor-pointer">
-              <span>Pertumbuhan Ekonomi Sultra</span>
+              <span>Pertumbuhan Ekonomi</span>
             </button>
             <button id="mobileNavBtn_moneter" type="button" onclick="selectMobileDashboardTab('moneter')" class="w-full text-left py-2 px-3 rounded-xl text-sm font-semibold text-white/85 hover:text-white hover:bg-white/10 flex items-center justify-start cursor-pointer">
-              <span>Perkembangan Indikator Moneter</span>
+              <span>Indikator Moneter</span>
             </button>
           </div>
         </div>
