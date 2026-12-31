@@ -1,8 +1,8 @@
 {
-  "updated_period": "Desember 2026 (Posisi s.d. 30/12/2026 - BI PIHPS)",
+  "updated_period": "Desember 2026 (Posisi s.d. 31/12/2026 - BI PIHPS)",
   "headline": {
     "title": "Perkembangan Harga 10 Komoditas Pangan Strategis (PIHPS Sultra)",
-    "description": "Perkembangan harga 10 komoditas pangan strategis posisi terkini Bank Indonesia PIHPS menunjukkan bahwa 1 komoditas stabil, 2 komoditas turun, dan 7 komoditas mengalami kenaikan terutama Cabai Merah (+55.71%), Cabai Rawit (+41.52%), dan Daging Ayam (+13.32%).",
+    "description": "Perkembangan harga 10 komoditas pangan strategis posisi terkini Bank Indonesia PIHPS menunjukkan bahwa 1 komoditas stabil, 2 komoditas turun, dan 7 komoditas mengalami kenaikan terutama Cabai Merah (+55.71%), Cabai Rawit (+39.52%), dan Daging Ayam (+14.85%).",
     "summary_stats": {
       "stabil": 1,
       "turun": 2,
@@ -26,8 +26,8 @@
       "komoditas": "Cabai Rawit",
       "icon": "🔥",
       "september": 125000,
-      "oktober": 176900,
-      "mtd_pct": 41.52,
+      "oktober": 174400,
+      "mtd_pct": 39.52,
       "status": "naik",
       "status_label": "Naik Drastis",
       "satuan": "kg"
@@ -37,8 +37,8 @@
       "komoditas": "Daging Ayam",
       "icon": "🍗",
       "september": 32650,
-      "oktober": 37000,
-      "mtd_pct": 13.32,
+      "oktober": 37500,
+      "mtd_pct": 14.85,
       "status": "naik",
       "status_label": "Naik",
       "satuan": "kg"
@@ -137,6 +137,6 @@
     "Sep Pekan III",
     "Sep Pekan IV",
     "Okt Pekan I",
-    "Okt (30/12/2026)"
+    "Okt (31/12/2026)"
   ]
 }
