@@ -4,6 +4,7 @@ set -euo pipefail
 REPO_DIR="/Users/regaprasetyo/.gemini/antigravity/scratch/ews-inflasi-dashboard"
 LOG_DIR="${REPO_DIR}/logs"
 LOG_FILE="${LOG_DIR}/launchd_auto_update.log"
+STAMP_FILE="${LOG_DIR}/.last_slot_done"
 LOCK_DIR="/tmp/ayomi_sultra_launchd.lock"
 
 export TZ="Asia/Makassar"
@@ -16,6 +17,34 @@ log() {
   echo "[$(date '+%Y-%m-%d %H:%M:%S WITA')] $*" | tee -a "${LOG_FILE}"
 }
 
+FORCE_RUN=0
+if [ "${1:-}" = "--force" ]; then
+  FORCE_RUN=1
+fi
+
+# Hitung slot jadwal terakhir yang sudah tercapai hari ini (09, 13, 17, 21 WITA)
+CUR_DATE="$(date '+%Y-%m-%d')"
+CUR_HOUR="$((10#$(date '+%H')))"
+TARGET_SLOT=""
+if [ "${CUR_HOUR}" -ge 21 ]; then
+  TARGET_SLOT="${CUR_DATE}-21"
+elif [ "${CUR_HOUR}" -ge 17 ]; then
+  TARGET_SLOT="${CUR_DATE}-17"
+elif [ "${CUR_HOUR}" -ge 13 ]; then
+  TARGET_SLOT="${CUR_DATE}-13"
+elif [ "${CUR_HOUR}" -ge 9 ]; then
+  TARGET_SLOT="${CUR_DATE}-09"
+fi
+
+if [ "${FORCE_RUN}" -eq 0 ]; then
+  if [ -z "${TARGET_SLOT}" ]; then
+    exit 0
+  fi
+  if [ -f "${STAMP_FILE}" ] && [ "$(cat "${STAMP_FILE}")" = "${TARGET_SLOT}" ]; then
+    exit 0
+  fi
+fi
+
 if ! mkdir "${LOCK_DIR}" 2>/dev/null; then
   log "SKIP: Proses auto-update sebelumnya masih berjalan (${LOCK_DIR})."
   exit 0
@@ -23,22 +52,32 @@ fi
 trap 'rmdir "${LOCK_DIR}" 2>/dev/null || true' EXIT
 
 cd "${REPO_DIR}"
-log "===== MULAI AUTO-UPDATE LOKAL MAC (AYOMI SULTRA) ====="
+log "===== MULAI AUTO-UPDATE LOKAL MAC (slot=${TARGET_SLOT:-manual}) ====="
 
 # 1. Tarik perubahan terbaru dari GitHub terlebih dahulu agar tetap sinkron
 if ! git pull --rebase --autostash origin main >> "${LOG_FILE}" 2>&1; then
-  log "WARN: git pull --rebase awal gagal, melanjutkan dengan kondisi lokal."
+  log "WARN: git pull --rebase awal gagal, membatalkan rebase dan melanjutkan."
   git rebase --abort >> "${LOG_FILE}" 2>&1 || true
 fi
 
-# 2. Tarik Indikator Moneter Bank Indonesia (terpisah dari pipeline pangan, tetap dikompilasi ke index.html)
-if ! /usr/bin/python3 scraper/scrape_bi_moneter.py --incremental >> "${LOG_FILE}" 2>&1; then
+# 2. Tarik Indikator Moneter Bank Indonesia (BI-Rate, Inflasi Nasional, JISDOR)
+MONETER_OK=0
+if /usr/bin/python3 scraper/scrape_bi_moneter.py --incremental >> "${LOG_FILE}" 2>&1; then
+  MONETER_OK=1
+else
   log "WARN: Indikator Moneter BI gagal diperbarui; melanjutkan pipeline pangan."
 fi
 
 # 3. Jalankan pipeline pangan penuh (PIHPS BI, SP2KP Kemendag, ALPS, & build index.html)
-if ! /usr/bin/python3 scraper/run_daily_pihps_sp2kp_pipeline.py >> "${LOG_FILE}" 2>&1; then
+PANGAN_OK=0
+if /usr/bin/python3 scraper/run_daily_pihps_sp2kp_pipeline.py >> "${LOG_FILE}" 2>&1; then
+  PANGAN_OK=1
+else
   log "ERROR: Pipeline pangan gagal dijalankan."
+fi
+
+if [ "${MONETER_OK}" -eq 0 ] && [ "${PANGAN_OK}" -eq 0 ]; then
+  log "ERROR: Baik Indikator Moneter maupun Pipeline Pangan gagal."
   exit 1
 fi
 
@@ -59,6 +98,9 @@ DATA_FILES=(
 
 if git diff --quiet -- "${DATA_FILES[@]}"; then
   log "INFO: Tidak ada perubahan pada dataset maupun index.html."
+  if [ -n "${TARGET_SLOT}" ] && [ "${MONETER_OK}" -eq 1 ] && [ "${PANGAN_OK}" -eq 1 ]; then
+    echo "${TARGET_SLOT}" > "${STAMP_FILE}"
+  fi
   exit 0
 fi
 
@@ -81,17 +123,41 @@ fi
 
 git commit -m "chore(data): auto-update lokal Mac - ${SUMMARY}" >> "${LOG_FILE}" 2>&1
 
-# Sinkronkan jika ada commit remote baru selama pipeline berjalan
-if ! git pull --rebase origin main >> "${LOG_FILE}" 2>&1; then
-  log "WARN: Konflik saat rebase dengan origin/main, membatalkan rebase dan skip push."
-  git rebase --abort >> "${LOG_FILE}" 2>&1 || true
-  exit 1
-fi
+# 4. Sinkronkan & push ke origin/main (auto-resolve konflik file data/index.html dengan aman)
+PUSH_OK=0
+for attempt in 1 2 3; do
+  if git pull --rebase origin main >> "${LOG_FILE}" 2>&1 && git push origin main >> "${LOG_FILE}" 2>&1; then
+    PUSH_OK=1
+    break
+  fi
+  log "WARN: Konflik/race saat rebase/push (percobaan ${attempt}/3), menyelesaikan otomatis..."
+  CONFLICTS="$(git diff --name-only --diff-filter=U || true)"
+  if [ -n "${CONFLICTS}" ]; then
+    NON_INDEX=""
+    for f in ${CONFLICTS}; do
+      if [ "${f}" != "index.html" ]; then
+        git checkout --theirs "${f}" >> "${LOG_FILE}" 2>&1 || true
+        git add "${f}" >> "${LOG_FILE}" 2>&1 || true
+        NON_INDEX="1"
+      fi
+    done
+    # Selalu kompilasi ulang index.html agar menggabungkan berita remote + data lokal terbaru
+    /usr/bin/python3 build_index_html.py >> "${LOG_FILE}" 2>&1 || true
+    git add index.html >> "${LOG_FILE}" 2>&1 || true
+    GIT_EDITOR=true git rebase --continue >> "${LOG_FILE}" 2>&1 || git rebase --abort >> "${LOG_FILE}" 2>&1 || true
+  else
+    git rebase --abort >> "${LOG_FILE}" 2>&1 || true
+  fi
+  sleep 2
+done
 
-if git push origin main >> "${LOG_FILE}" 2>&1; then
+if [ "${PUSH_OK}" -eq 1 ]; then
   log "SUKSES: Ter-push ke origin/main -> ${SUMMARY}"
+  if [ -n "${TARGET_SLOT}" ] && [ "${MONETER_OK}" -eq 1 ] && [ "${PANGAN_OK}" -eq 1 ]; then
+    echo "${TARGET_SLOT}" > "${STAMP_FILE}"
+  fi
 else
-  log "ERROR: git push gagal (cek koneksi internet atau masa berlaku token GitHub)."
+  log "ERROR: git push gagal setelah 3 percobaan (cek koneksi internet atau token GitHub)."
   exit 1
 fi
 
