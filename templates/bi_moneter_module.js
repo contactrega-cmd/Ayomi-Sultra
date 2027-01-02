@@ -48,22 +48,32 @@
     }
 
     function updateMoneterFilterButtons(prefix, activeVal) {
-      if (prefix === "Jisdor") {
-        const sel = document.getElementById("moneterJisdorRangeSelect");
+      const selectMap = {
+        BiRate: "moneterBiRateRangeSelect",
+        Inflasi: "moneterInflasiRangeSelect",
+        Jisdor: "moneterJisdorRangeSelect"
+      };
+      const selId = selectMap[prefix];
+      if (selId) {
+        const sel = document.getElementById(selId);
         if (sel && sel.value !== String(activeVal)) {
           sel.value = String(activeVal);
         }
-        return;
       }
-      ["all", "2026", "2025", "2024"].forEach(v => {
-        const btn = document.getElementById(`btnMoneter${prefix}_${v}`);
-        if (!btn) return;
-        if (String(v) === String(activeVal)) {
-          btn.className = "px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-[#012b6a] text-white shadow-2xs transition cursor-pointer";
-        } else {
-          btn.className = "px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer";
-        }
-      });
+    }
+
+    function filterMoneterSeriesByPeriod(allSeries, periodVal, getDateStr) {
+      if (!Array.isArray(allSeries) || !allSeries.length) return [];
+      const val = String(periodVal || "all");
+      if (val === "all") return allSeries;
+      const daysMap = { "1m": 32, "3m": 95, "6m": 186, "1y": 366 };
+      if (daysMap[val]) {
+        const maxMs = parseMoneterUtcMs(getDateStr(allSeries[allSeries.length - 1]));
+        const cutoffMs = maxMs - daysMap[val] * 86400000;
+        const filtered = allSeries.filter(r => parseMoneterUtcMs(getDateStr(r)) >= cutoffMs);
+        return filtered.length >= 2 ? filtered : allSeries.slice(-2);
+      }
+      return allSeries.filter(r => String(r.year) === val);
     }
 
     function setMoneterBiRateYear(yr) {
@@ -210,9 +220,7 @@
       if (!chartBox || !BI_MONETER_DATA || !BI_MONETER_DATA.bi_rate) return;
 
       const allSeries = BI_MONETER_DATA.bi_rate.series || [];
-      const data = moneterBiRateYear === "all"
-        ? allSeries
-        : allSeries.filter(r => String(r.year) === moneterBiRateYear);
+      const data = filterMoneterSeriesByPeriod(allSeries, moneterBiRateYear, r => r.date);
 
       if (!data.length) {
         chartBox.innerHTML = `<div class="py-10 text-center text-xs text-slate-400">Data BI-Rate belum tersedia.</div>`;
@@ -221,6 +229,7 @@
 
       const rDiff = data.length >= 2 ? Number((data[data.length - 1].rate - data[0].rate).toFixed(2)) : 0;
       const pal = moneterTrendPalette(rDiff);
+      applyMoneterArrowPill(document.getElementById("moneterBiRateArrowPill"), pal);
 
       const W = 860, H = 220;
       const pad = { top: 26, right: 24, bottom: 28, left: 24 };
@@ -337,9 +346,7 @@
       if (!chartBox || !BI_MONETER_DATA || !BI_MONETER_DATA.inflasi_nasional) return;
 
       const allSeries = BI_MONETER_DATA.inflasi_nasional.series || [];
-      const data = moneterInflasiYear === "all"
-        ? allSeries
-        : allSeries.filter(r => String(r.year) === moneterInflasiYear);
+      const data = filterMoneterSeriesByPeriod(allSeries, moneterInflasiYear, r => r.ym);
 
       if (!data.length) {
         chartBox.innerHTML = `<div class="py-10 text-center text-xs text-slate-400">Data Inflasi Nasional belum tersedia.</div>`;
@@ -348,6 +355,7 @@
 
       const rDiff = data.length >= 2 ? Number((data[data.length - 1].yoy - data[0].yoy).toFixed(2)) : 0;
       const pal = moneterTrendPalette(rDiff);
+      applyMoneterArrowPill(document.getElementById("moneterInflasiArrowPill"), pal);
 
       const targetLow = Number(BI_MONETER_DATA.inflasi_nasional.target_low ?? 1.5);
       const targetHigh = Number(BI_MONETER_DATA.inflasi_nasional.target_high ?? 3.5);
