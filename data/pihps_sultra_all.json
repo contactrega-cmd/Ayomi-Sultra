@@ -12,7 +12,7 @@
     "periode_selesai": "2027-01-02",
     "tanggal_terkini_bi": "31/12/2026",
     "tanggal_rilis_bi_id": "31 Desember 2026",
-    "waktu_pembaruan_id": "2 Januari 2027, 12:03 WITA",
+    "waktu_pembaruan_id": "2 Januari 2027, 22:00 WITA",
     "daftar_tanggal_harian_oktober": [
       "05/10/2026",
       "06/10/2026",
@@ -141,7 +141,7 @@
       "01/12/2026",
       "01/01/2027"
     ],
-    "waktu_ekstraksi": "2027-01-02T12:03:43.358851+08:00"
+    "waktu_ekstraksi": "2027-01-02T22:00:45.262341+08:00"
   },
   "data": [
     {
